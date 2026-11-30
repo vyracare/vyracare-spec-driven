@@ -260,6 +260,14 @@ Sem configuracao adicional, os dev-servers dos remotos nao enviaram `Access-Cont
 
 O navegador tambem registrou `Cannot use 'import.meta' outside a module`: o HTML de desenvolvimento do shell carregava `styles.js` como script classico, embora o arquivo gerado contivesse `import.meta`. A correcao na branch de migracao define o caminho dos assets do shell como `/` no servidor local e preserva `publicPath: auto` nas configuracoes de build publicado. Em nova verificacao com os cinco remotos, as cinco paginas renderizaram sem erros de console; passaram tambem 113 testes do shell e o build de producao. O teste continua usando CORS configurado apenas nos remotos locais, token sintetico e APIs simuladas. A promocao coordenada continua condicionada a revisao dos PRs e a validacao funcional real, incluida a experiencia mobile.
 
+## Revisao das versoes em 30 de novembro de 2026
+
+O Angular estavel mais recente identificado no registry era `22.3.0`; os consumidores e o Design System estavam em `22.2.6`, iniciando-se uma nova atualizacao coordenada. Angular e CLI devem permanecer alinhados e o compartilhamento singleton do Module Federation exige teste conjunto antes de qualquer promocao. No Design System, a migracao oficial para 22.3 preservou os peers Angular `^22.0.0` e adicionou `@angular-devkit/core` explicito para o Storybook. Em validacao local passaram 153 testes, build da biblioteca, playground e Storybook; o [PR 1](https://github.com/vyracare/vyracare-design-system/pull/1) obteve CI aprovado. As atualizacoes das aplicacoes e do template ainda precisam ser concluidas e verificadas individualmente.
+
+O .NET 11 e a versao mais recente da [Microsoft](https://dotnet.microsoft.com/en-us/platform/support/policy), mas a [AWS Lambda](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) lista o `dotnet10` como runtime gerenciado .NET mais recente e nao oferece runtime gerenciado .NET 11. As seis APIs continuam em .NET 10 LTS, com JwtBearer 10.0.15 e SDK 10.0.404, evitando alterar o modelo de implantacao para runtime proprio. A possibilidade de .NET 11 com runtime proprio requer decisao e validacao especificas; nao deve ser tratada como uma simples atualizacao de pacote.
+
+Na verificacao inicial de dev, as telas Dashboard, Pacientes, Funcionarios, Procedimentos e Financeiro carregaram em navegador sem erros de console com dados e token sinteticos e chamadas de API interceptadas. Os endpoints de pacientes, procedimentos, agendamentos e financeiro retornaram `401` sem credenciais. Isso nao valida login real, persistencia, isolamento, autorizacao completa nem os fluxos mobile. A promocao da nova versao Angular e a validacao integrada continuam pendentes.
+
 ## Criterios de aceite
 
 - nenhum frontend usa uma versao Angular fora de suporte;
