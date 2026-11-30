@@ -15,11 +15,13 @@ Registro da verificacao de 27 de novembro de 2026. Commits, CI, aprovacoes e con
 | MFE funcionarios | [#44](https://github.com/vyracare/vyracare-app-profile-mfe/pull/44) | `08f633e` | Teste e build CI aprovados. |
 | MFE pacientes | [#51](https://github.com/vyracare/vyracare-app-user-mfe/pull/51) | `3a08716` | Teste e build CI aprovados. |
 | MFE procedimentos | [#39](https://github.com/vyracare/vyracare-app-proceedings-mfe/pull/39) | `f09f398` | Teste e build CI aprovados. |
-| MFE financeiro | [#1](https://github.com/vyracare/vyracare-app-finance-mfe/pull/1) | `ba0dd5a` | Em 30/11, Actions habilitadas, CI aprovado em `f3236d2` e nova execucao necessaria para o head; S3 e CloudFront de dev provisionados, mas credencial de deploy e artefato remoto pendentes. |
+| MFE financeiro | [#1](https://github.com/vyracare/vyracare-app-finance-mfe/pull/1) | `ba0dd5a` | Em 30/11, Actions habilitadas e CI aprovado para o head; S3 e CloudFront de dev provisionados, mas credencial de deploy e artefato remoto pendentes. |
 
 Ausencia de `REVIEW_REQUIRED` na consulta nao prova que um PR recebeu aprovacao. Conferir regras e estado diretamente no GitHub, sem contornar protecoes. PRs antigos de release, inclusive alguns com conflitos, nao fazem parte desta promocao e exigem triagem propria.
 
 Em 30/11, os PRs do shell e da API de procedimentos exigiam uma aprovacao e o usuario GitHub autenticado era o proprio autor; a revisao precisa ser feita por outra pessoa autorizada. Nao reduzir a protecao para realizar a promocao.
+
+No mesmo dia, a consulta da protecao de `develop` do MFE financeiro privado retornou HTTP 403 com a mensagem de que a funcionalidade exige upgrade do plano ou repositorio publico. Nao presumir protecao de branch para esse repositorio. Antes de autorizar uma role OIDC de deploy para `develop`, definir controle equivalente de revisao e acesso sem tornar o repositorio publico; a role atual e apenas de CI e nao permite deploy.
 
 O push em `develop` dos frontends inicia publicacao automatica em dev. No shell, o workflow tambem habilita publicacao de atualizacao mobile; confirmar o destino e a reversao desse fluxo antes da janela. Shell e remotos compartilham Angular com `strictVersion`; coordenar os artefatos e seus rollbacks para evitar uma combinacao Angular 20/22 incompativel. Configurar e validar CORS por origem em dev, sem transportar para publicacao o wildcard usado no teste local.
 
