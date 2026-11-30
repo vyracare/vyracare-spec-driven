@@ -268,6 +268,10 @@ O .NET 11 e a versao mais recente da [Microsoft](https://dotnet.microsoft.com/en
 
 Na verificacao inicial de dev, as telas Dashboard, Pacientes, Funcionarios, Procedimentos e Financeiro carregaram em navegador sem erros de console com dados e token sinteticos e chamadas de API interceptadas. Os endpoints de pacientes, procedimentos, agendamentos e financeiro retornaram `401` sem credenciais. Isso nao valida login real, persistencia, isolamento, autorizacao completa nem os fluxos mobile. A promocao da nova versao Angular e a validacao integrada continuam pendentes.
 
+Na continuidade, o Design System 2.0.1 foi publicado no CodeArtifact com Angular 22.3.0. Os seis frontends e o template foram atualizados em branches, com Angular/CLI 22.3.0, Design System 2.0.1 e tipos Node 24; todos passaram em seus testes e builds individuais, incluindo um projeto gerado pelo template. Os CIs das seis branches e do template passaram. A integracao local do shell com os cinco MFEs tambem carregou as cinco areas sem erros de console, usando token e respostas simuladas. Em dev, uma tentativa de login com identidade ficticia inexistente recebeu `401`. Esses testes nao comprovam login valido, operacoes autenticadas com APIs reais nem a nova versao em dev. Os PRs [shell 111](https://github.com/vyracare/vyracare-app-shell/pull/111), [Dashboard 53](https://github.com/vyracare/vyracare-app-dashboard-mfe/pull/53) e [template 22](https://github.com/vyracare/templates-angular/pull/22) exigem revisao; a promocao dos MFEs deve ser coordenada para evitar incompatibilidade de singletons.
+
+Uma nova rodada com APIs e MongoDB isolados nao foi executada porque o Docker Desktop estava parado e seu daemon retornou erro 500 ao criar a rede; nao foi feito restart para nao interferir em outros trabalhos. As validacoes reais de APIs realizadas na rodada anterior continuam registradas acima e devem ser repetidas no ambiente atualizado quando houver infraestrutura de teste disponivel.
+
 ## Criterios de aceite
 
 - nenhum frontend usa uma versao Angular fora de suporte;
