@@ -272,6 +272,8 @@ Na continuidade, o Design System 2.0.1 foi publicado no CodeArtifact com Angular
 
 Uma nova rodada com APIs e MongoDB isolados nao foi executada porque o Docker Desktop estava parado e seu daemon retornou erro 500 ao criar a rede; nao foi feito restart para nao interferir em outros trabalhos. As validacoes reais de APIs realizadas na rodada anterior continuam registradas acima e devem ser repetidas no ambiente atualizado quando houver infraestrutura de teste disponivel.
 
+A mesma integracao local Angular 22.3 foi verificada em navegador com viewport de 375 x 812: as cinco areas carregaram sem erros de console, pagina de falha ou overflow horizontal, com o componente de navegacao mobile presente. A verificacao usou APIs simuladas e nao cobre todos os formularios, dispositivos ou fluxos autenticados.
+
 ## Criterios de aceite
 
 - nenhum frontend usa uma versao Angular fora de suporte;
