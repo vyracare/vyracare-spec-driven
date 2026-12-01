@@ -278,6 +278,8 @@ Em 01/12/2026, o [PR 22 do template Angular](https://github.com/vyracare/templat
 
 Na sequencia, os PRs do shell e dashboard foram integrados e os quatro MFEs restantes tambem foram mesclados em develop. As seis esteiras de publicacao em dev concluiram com sucesso. No navegador, dashboard, pacientes, funcionarios, procedimentos e financeiro carregaram sem erros de console apos os deploys, usando autenticacao e respostas de API simuladas. Durante a janela entre os deploys foi observada incompatibilidade de versao do Angular em funcionarios, resolvida apos a publicacao do respectivo MFE. Login real, operacoes autenticadas e dados reais continuam pendentes de validacao integrada.
 
+Na verificacao seguinte, as seis funcoes Lambda das APIs VyraCare em dev reportaram runtime `dotnet10`. A pagina de login retornou HTTP 200 e abriu sem erro de JavaScript; as consultas sem token aos endpoints de pacientes, procedimentos, agenda e lancamentos financeiros retornaram HTTP 401. Essas verificacoes nao demonstram conectividade autenticada com o banco nem confirmam os fluxos de negocio. A protecao atual de `develop` no shell e no dashboard exige uma aprovacao, mas nao e aplicada a administradores; os PRs 111 e 53 foram mesclados pela conta autora e nao possuem reviews registradas. Merge administrativo nao equivale a revisao independente.
+
 ## Criterios de aceite
 
 - nenhum frontend usa uma versao Angular fora de suporte;
