@@ -282,6 +282,8 @@ Na verificacao seguinte, as seis funcoes Lambda das APIs VyraCare em dev reporta
 
 Em nova execucao local com o SDK isolado 10.0.404, as seis suites das APIs passaram: autenticacao 20 testes, tenancy 6, clientes 16, agenda 7, procedimentos 7 e financeiro 11, totalizando 67. O Docker Desktop ainda nao disponibilizou o daemon nesta sessao, portanto nao foi repetida a integracao com banco isolado. Esses testes nao substituem a validacao autenticada em dev.
 
+Na continuidade, o Docker voltou a funcionar apos reinicio: o WSL 2.7.14 ja estava atualizado e nao havia distribuicoes em execucao. Um MongoDB temporario isolado e as seis APIs locais foram usados para validar registro e login de dois tenants, papel owner/admin, permissoes de leitura e escrita, isolamento financeiro, parcelas e notificacoes; pacientes, procedimentos e agendamentos passaram nos testes de criacao, autorizacao e isolamento. Adicionalmente, o frontend publicado em dev fez login real contra as APIs locais por redirecionamento de requisicoes e abriu dashboard, pacientes, funcionarios, procedimentos e financeiro sem erros de JavaScript. Foram usados somente dados sinteticos, e o banco temporario e processos de teste foram encerrados. Essa verificacao nao comprova login ou dados reais nas APIs de dev.
+
 ## Criterios de aceite
 
 - nenhum frontend usa uma versao Angular fora de suporte;
