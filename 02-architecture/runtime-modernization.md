@@ -286,6 +286,8 @@ Na continuidade, o Docker voltou a funcionar apos reinicio: o WSL 2.7.14 ja esta
 
 No ambiente dev, o preflight CORS para o endpoint de login retornou 204 e permitiu a origem do shell. Na consulta da ultima hora ao CloudWatch, as metricas Lambda `Errors` de clientes, agenda, procedimentos e financeiro reportaram zero; autenticacao e tenancy nao apresentaram datapoints para o intervalo. A metrica nao inclui necessariamente erros HTTP tratados e nao comprova sucesso dos fluxos de negocio. A validacao autenticada em dev permanece pendente de uma conta de teste apropriada.
 
+Na continuidade, foi criada em dev uma conta sintetica com dominio `example.invalid` e uma empresa identificada como `EMPRESA TESTE - MIGRACAO`. A criacao e o login real passaram; com essa sessao, dashboard, pacientes, funcionarios, procedimentos e financeiro abriram sem erros de JavaScript ou respostas HTTP 4xx/5xx nas chamadas observadas. As credenciais foram geradas para o teste e nao foram documentadas. A conta e a empresa de teste permanecem em dev. A verificacao cobriu acesso e leitura inicial das telas, sem criar pacientes, procedimentos ou lancamentos financeiros e sem validar exaustivamente todas as operacoes.
+
 ## Criterios de aceite
 
 - nenhum frontend usa uma versao Angular fora de suporte;
