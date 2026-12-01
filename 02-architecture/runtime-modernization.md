@@ -280,6 +280,8 @@ Na sequencia, os PRs do shell e dashboard foram integrados e os quatro MFEs rest
 
 Na verificacao seguinte, as seis funcoes Lambda das APIs VyraCare em dev reportaram runtime `dotnet10`. A pagina de login retornou HTTP 200 e abriu sem erro de JavaScript; as consultas sem token aos endpoints de pacientes, procedimentos, agenda e lancamentos financeiros retornaram HTTP 401. Essas verificacoes nao demonstram conectividade autenticada com o banco nem confirmam os fluxos de negocio. A protecao atual de `develop` no shell e no dashboard exige uma aprovacao, mas nao e aplicada a administradores; os PRs 111 e 53 foram mesclados pela conta autora e nao possuem reviews registradas. Merge administrativo nao equivale a revisao independente.
 
+Em nova execucao local com o SDK isolado 10.0.404, as seis suites das APIs passaram: autenticacao 20 testes, tenancy 6, clientes 16, agenda 7, procedimentos 7 e financeiro 11, totalizando 67. O Docker Desktop ainda nao disponibilizou o daemon nesta sessao, portanto nao foi repetida a integracao com banco isolado. Esses testes nao substituem a validacao autenticada em dev.
+
 ## Criterios de aceite
 
 - nenhum frontend usa uma versao Angular fora de suporte;
