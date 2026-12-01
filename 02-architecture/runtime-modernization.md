@@ -274,6 +274,8 @@ Uma nova rodada com APIs e MongoDB isolados nao foi executada porque o Docker De
 
 A mesma integracao local Angular 22.3 foi verificada em navegador com viewport de 375 x 812: as cinco areas carregaram sem erros de console, pagina de falha ou overflow horizontal, com o componente de navegacao mobile presente. A verificacao usou APIs simuladas e nao cobre todos os formularios, dispositivos ou fluxos autenticados.
 
+Em 01/12/2026, o [PR 22 do template Angular](https://github.com/vyracare/templates-angular/pull/22) foi integrado (commit `85bfe8a`); o Angular estavel no registry seguia em 22.3.0. Os PRs do shell e do dashboard continuam aguardando revisao independente, enquanto os demais MFEs estao prontos para merge. A promocao conjunta permanece pendente para preservar a compatibilidade dos singletons. O Docker Desktop local estava parado, impedindo uma nova rodada integrada com banco isolado; as validacoes anteriores com banco e as verificacoes do frontend com respostas simuladas nao substituem uma verificacao autenticada completa em dev.
+
 ## Criterios de aceite
 
 - nenhum frontend usa uma versao Angular fora de suporte;
