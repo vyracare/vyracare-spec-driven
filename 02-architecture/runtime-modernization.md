@@ -298,6 +298,10 @@ A tenancy foi provisionada em producao e as cinco demais APIs foram promovidas a
 
 O Android distribuido no teste interno, build 2, foi compilado para o canal de atualizacoes `dev`; publicar um pacote no canal `production` nao altera o canal desse binario. A comparacao do codigo nativo entre os builds 1 e 2 identificou mudancas de recursos visuais, sem alteracao da logica nativa; o codigo nativo permaneceu igual na preparacao do build 3. A publicacao assinada de bundles mobile foi ativada e validada para hml e production. O manifesto production aceita Android builds 1 a 3; o manifesto dev observado aceita 1 a 2. Foi gerado o Android 1.0.2, codigo 3, configurado para o canal production; APK e AAB assinados tiveram hashes conferidos. O AAB nao foi enviado a Google Play e a instalacao no dispositivo ainda precisa ser testada. Nenhuma publicacao de aplicativo Apple foi realizada.
 
+## Correcao da listagem de funcionarios
+
+O API Gateway de autenticacao nao tinha rota para `GET /api/auth/employees/manage`, produzindo 404 e erro de CORS no navegador. Antes de expor a rota, a API foi corrigida para filtrar a listagem pela projecao de tenant no MongoDB e rejeitar requisicoes sem tenant. A politica administrativa aceita o papel de proprietario ou administrador do tenant, inclusive usuarios legados. A criacao de empresa tambem passou a exigir autenticacao. A verificacao local incluiu duas empresas separadas, chamadas sem token e um proprietario sem perfil legado; os 21 testes automatizados da API passaram. A listagem foi publicada em dev e validada no navegador e em duas empresas sinteticas. Tambem foram corrigidos e publicados somente em dev o seletor e cadastro de funcionarios, com autenticacao e isolamento por tenant; os testes reais com duas empresas passaram. As alteracoes do gateway estao versionadas em infraestrutura. As operacoes individuais de leitura, edicao, status e exclusao ainda exigem isolamento e publicacao das respectivas rotas; nao se deve liberar um proxy generico antes disso. A promocao destas correcoes para hml e producao continua pendente.
+
 ## Criterios de aceite
 
 - nenhum frontend usa uma versao Angular fora de suporte;
