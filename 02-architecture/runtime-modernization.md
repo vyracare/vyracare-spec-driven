@@ -284,6 +284,8 @@ Em nova execucao local com o SDK isolado 10.0.404, as seis suites das APIs passa
 
 Na continuidade, o Docker voltou a funcionar apos reinicio: o WSL 2.7.14 ja estava atualizado e nao havia distribuicoes em execucao. Um MongoDB temporario isolado e as seis APIs locais foram usados para validar registro e login de dois tenants, papel owner/admin, permissoes de leitura e escrita, isolamento financeiro, parcelas e notificacoes; pacientes, procedimentos e agendamentos passaram nos testes de criacao, autorizacao e isolamento. Adicionalmente, o frontend publicado em dev fez login real contra as APIs locais por redirecionamento de requisicoes e abriu dashboard, pacientes, funcionarios, procedimentos e financeiro sem erros de JavaScript. Foram usados somente dados sinteticos, e o banco temporario e processos de teste foram encerrados. Essa verificacao nao comprova login ou dados reais nas APIs de dev.
 
+No ambiente dev, o preflight CORS para o endpoint de login retornou 204 e permitiu a origem do shell. Na consulta da ultima hora ao CloudWatch, as metricas Lambda `Errors` de clientes, agenda, procedimentos e financeiro reportaram zero; autenticacao e tenancy nao apresentaram datapoints para o intervalo. A metrica nao inclui necessariamente erros HTTP tratados e nao comprova sucesso dos fluxos de negocio. A validacao autenticada em dev permanece pendente de uma conta de teste apropriada.
+
 ## Criterios de aceite
 
 - nenhum frontend usa uma versao Angular fora de suporte;
