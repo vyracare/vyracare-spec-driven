@@ -1,4 +1,4 @@
-﻿# Modernizacao de Runtimes e Frameworks
+# Modernizacao de Runtimes e Frameworks
 
 Auditoria realizada em 11 de novembro de 2026 para definir a evolucao dos frontends Angular e das APIs .NET sem romper Module Federation, Design System, esteiras ou AWS Lambda.
 
@@ -311,6 +311,13 @@ Na correcao de cadastro e edicao, a alteracao do perfil de um funcionario passou
 O cadastro de funcionario retornava 503 para uma empresa existente porque a autenticacao consultava `vyracare_db_dev`, enquanto o registro original da empresa e seus vinculos estavam em `vyracare_tenancy_dev`. A API tenancy atualmente utiliza `vyracare_db_dev`. A empresa T&Y e seus dois vinculos ativos foram copiados dos documentos originais para a base atual, preservando identificadores, papeis e datas; foi verificada previamente a ausencia de registros conflitantes. A base antiga nao foi alterada. Nao houve alteracao em homologacao ou producao.
 
 Um cadastro de administrador em empresa sintetica de dev passou antes da recuperacao, e apos a copia foram confirmados a empresa e os dois vinculos na base atual. O cadastro completo com a sessao da empresa recuperada depende de validacao pelo usuario. Antes de futuras mudancas de base de tenancy, inventariar e conciliar empresas e vinculos existentes; nao presumir que a criacao de uma empresa nova valida empresas legadas.
+## Android em homologacao e compatibilidade de dashboard - 02/12/2026
+
+Uma sessao reportou incompatibilidade entre o shell Angular 22 e um dashboard remoto Angular 20 em dev. A navegacao em sessao limpa carregou o dashboard; o cache do remoteEntry de dev foi invalidado. A causa da versao antiga observada no navegador nao foi confirmada. Em homologacao, login e navegacao inicial nas cinco areas passaram com conta sintetica e APIs reais.
+
+As APIs de autenticacao e tenancy foram promovidas para homologacao, e as rotas especificas de empresa e funcionarios foram habilitadas tambem em hml pela infraestrutura versionada, permanecendo indisponiveis em producao. As rotas foram criadas no gateway hml e a esteira Terraform as importa nas proximas execucoes. Cadastro, edicao e alteracao de perfil de funcionario passaram no navegador com empresa sintetica em hml. Os dados de desenvolvimento nao foram copiados para homologacao.
+
+O Android 1.0.3, build 4, foi gerado a partir do artefato do shell publicado em hml, com canal e manifesto hml. Os hashes do APK e AAB foram conferidos e o manifesto hml passou a aceitar builds Android 1 a 4; o codigo nativo usado e o mesmo do build 3. A distribuicao pela Play Store e a validacao no dispositivo continuam pendentes. A instalacao direta de APK assinado com a chave de upload pode exigir remover antes a versao assinada pela Google Play; a remocao apaga dados locais.
 ## Criterios de aceite
 
 - nenhum frontend usa uma versao Angular fora de suporte;
