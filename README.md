@@ -30,6 +30,7 @@ O objetivo nao e substituir o codigo-fonte nem os READMEs dos repositorios. O ob
 - [Fundacao Multi-tenant](./02-architecture/multi-tenant-foundation.md)
 - [Aplicativo Mobile](./02-architecture/mobile-application.md)
 - [Modernizacao de Runtimes e Frameworks](./02-architecture/runtime-modernization.md)
+- [Plano Native Federation, .NET e Mobile](./02-architecture/plano-native-federation-dotnet-mobile.md)
 
 ### Entrega
 - [Esteiras Angular](./03-delivery/angular-pipelines.md)

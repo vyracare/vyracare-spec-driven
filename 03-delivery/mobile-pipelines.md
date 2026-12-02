@@ -51,7 +51,7 @@ Quando habilitado no shell, depois do deploy web bem-sucedido o workflow:
 
 O workflow `publish-web-update.yml` do app mobile baixa esse artefato, localiza o `index.html`, injeta o runtime mobile e chama a reusable workflow de publicacao.
 
-O gancho permanece `false` por padrao na esteira reutilizavel. O shell o habilita explicitamente por ambiente; `develop` e o primeiro ambiente ativado, enquanto `hml` e `production` continuam opt-in apos validacao e aprovacao.
+O gancho permanece `false` por padrao na esteira reutilizavel. Em 02/12/2026, o shell em `main` o habilita explicitamente nos chamadores de dev, hml e production. A publicacao deve seguir a promocao sequencial e ser validada em cada canal.
 
 ## Configuracao exigida para ativacao
 
@@ -72,7 +72,7 @@ No `vyracare-app-mobile`:
 - `MOBILE_ANDROID_MIN_BUILD` e `MOBILE_ANDROID_MAX_BUILD`;
 - `MOBILE_IOS_MIN_BUILD` e `MOBILE_IOS_MAX_BUILD`.
 
-Depois de validar `dev`, o shell pode definir `publish-mobile-update: true` nos chamadores de CD, promovendo separadamente para `hml` e `production`.
+A ativacao do gancho nao comprova que o app instalado recebeu ou ativou um bundle: validar o canal incorporado, a faixa do build, a assinatura e a ativacao no dispositivo.
 
 ## Validacao da infraestrutura
 

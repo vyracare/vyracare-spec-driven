@@ -61,3 +61,7 @@ Uma entrega esta pronta quando:
 "Mais recente" nao significa automaticamente "mais adequado para producao". Atualizacoes devem considerar suporte do provedor, ciclo LTS/STS, compatibilidade de infraestrutura, bibliotecas compartilhadas e estrategia de rollback.
 
 Versoes de framework sao revistas periodicamente e sempre que uma versao em uso se aproxima do fim de suporte. A decisao vigente esta registrada em [Modernizacao de Runtimes e Frameworks](../02-architecture/runtime-modernization.md).
+
+## Promocao sequencial entre ambientes
+
+Toda alteracao aplicavel deve ser promovida e validada em dev, depois hml e depois prod, respeitando protecoes e criterios de aceite. Informar explicitamente ambientes pendentes e bloqueios; deploy em dev nao equivale a entrega nos tres ambientes. Excecoes emergenciais devem ser registradas e reconciliadas. Detalhes e evidencias seguem o [plano de modernizacao](../02-architecture/plano-native-federation-dotnet-mobile.md).
