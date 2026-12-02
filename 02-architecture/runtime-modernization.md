@@ -1,4 +1,4 @@
-# Modernizacao de Runtimes e Frameworks
+﻿# Modernizacao de Runtimes e Frameworks
 
 Auditoria realizada em 11 de novembro de 2026 para definir a evolucao dos frontends Angular e das APIs .NET sem romper Module Federation, Design System, esteiras ou AWS Lambda.
 
@@ -306,6 +306,11 @@ A consulta individual de funcionario tambem foi corrigida para localizar o regis
 
 Na correcao de cadastro e edicao, a alteracao do perfil de um funcionario passou a atualizar o vinculo de tenancy usando comparacao do papel anterior; a gravacao do usuario e restrita ao tenant e, se falhar depois da alteracao do vinculo, e tentada compensacao. Nao e permitida a remocao do papel de proprietario. Foram executados 24 testes de autenticacao em container Linux, sete de tenancy e uma integracao com MongoDB isolado cobrindo cadastro, edicao, acesso entre tenants, promocao e reducao de perfil. As duas APIs e a rota PUT foram publicadas em dev; o fluxo real pelo navegador cadastrou um funcionario sintetico, alterou nome e perfil e voltou a listagem com sucesso. Tokens ja emitidos conservam suas permissoes ate expirarem; um novo login emite token atualizado. Uma falha de compensacao requer reconciliacao operacional. A promocao das correcoes a hml e producao nao foi realizada nesta etapa.
 
+## Recuperacao de empresa em dev - 02/12/2026
+
+O cadastro de funcionario retornava 503 para uma empresa existente porque a autenticacao consultava `vyracare_db_dev`, enquanto o registro original da empresa e seus vinculos estavam em `vyracare_tenancy_dev`. A API tenancy atualmente utiliza `vyracare_db_dev`. A empresa T&Y e seus dois vinculos ativos foram copiados dos documentos originais para a base atual, preservando identificadores, papeis e datas; foi verificada previamente a ausencia de registros conflitantes. A base antiga nao foi alterada. Nao houve alteracao em homologacao ou producao.
+
+Um cadastro de administrador em empresa sintetica de dev passou antes da recuperacao, e apos a copia foram confirmados a empresa e os dois vinculos na base atual. O cadastro completo com a sessao da empresa recuperada depende de validacao pelo usuario. Antes de futuras mudancas de base de tenancy, inventariar e conciliar empresas e vinculos existentes; nao presumir que a criacao de uma empresa nova valida empresas legadas.
 ## Criterios de aceite
 
 - nenhum frontend usa uma versao Angular fora de suporte;
