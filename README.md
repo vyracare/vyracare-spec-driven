@@ -2,7 +2,7 @@
 
 Esta pasta consolida o estado atual da arquitetura, do processo de entrega e das convencoes operacionais do ecossistema Vyracare.
 
-O objetivo nao e substituir o codigo-fonte nem os READMEs dos repositorios. O objetivo e manter uma base de especificacao navegavel, orientada a AI-DLC, para:
+O objetivo nao e substituir o codigo-fonte nem os READMEs dos repositorios. O objetivo e manter uma base de especificacao navegavel, orientada ao BMAD Method, para:
 
 - alinhar arquitetura e operacao entre frontend, backend, templates e infra
 - documentar o fluxo real de ambientes `dev`, `hml` e `prod`
@@ -13,7 +13,8 @@ O objetivo nao e substituir o codigo-fonte nem os READMEs dos repositorios. O ob
 ## Estrutura
 
 ### Fundacao
-- [AI-DLC](./01-foundation/ai-dlc.md)
+- [BMAD Method](./01-foundation/bmad-method.md)
+- [AI-DLC (historico)](./01-foundation/ai-dlc.md)
 - [Governanca de Desenvolvimento](./01-foundation/engineering-governance.md)
 - [Panorama de Repositorios](./01-foundation/repository-landscape.md)
 - [Matriz de Dependencias entre Repositorios](./01-foundation/repository-dependencies.md)
@@ -86,7 +87,7 @@ Esta base reflete o que esta implementado ate o momento nos seguintes grupos:
 
 ## Leitura recomendada
 
-1. Comecar por [AI-DLC](./01-foundation/ai-dlc.md)
+1. Comecar por [BMAD Method](./01-foundation/bmad-method.md)
 2. Ler [Governanca de Desenvolvimento](./01-foundation/engineering-governance.md)
 3. Ler [Panorama de Repositorios](./01-foundation/repository-landscape.md)
 4. Ler [Matriz de Dependencias entre Repositorios](./01-foundation/repository-dependencies.md)

@@ -318,6 +318,11 @@ Uma sessao reportou incompatibilidade entre o shell Angular 22 e um dashboard re
 As APIs de autenticacao e tenancy foram promovidas para homologacao, e as rotas especificas de empresa e funcionarios foram habilitadas tambem em hml pela infraestrutura versionada, permanecendo indisponiveis em producao. As rotas foram criadas no gateway hml e a esteira Terraform as importa nas proximas execucoes. Cadastro, edicao e alteracao de perfil de funcionario passaram no navegador com empresa sintetica em hml. Os dados de desenvolvimento nao foram copiados para homologacao.
 
 O Android 1.0.3, build 4, foi gerado a partir do artefato do shell publicado em hml, com canal e manifesto hml. Os hashes do APK e AAB foram conferidos e o manifesto hml passou a aceitar builds Android 1 a 4; o codigo nativo usado e o mesmo do build 3. A distribuicao pela Play Store e a validacao no dispositivo continuam pendentes. A instalacao direta de APK assinado com a chave de upload pode exigir remover antes a versao assinada pela Google Play; a remocao apaga dados locais.
+## Promocao de funcionarios e adocao BMAD - 02/12/2026
+
+As correcoes de funcionarios foram validadas em dev e, em hml, foram novamente executados cadastro, edicao e alteracao de perfil em navegador com empresa sintetica. As APIs de autenticacao e tenancy foram promovidas a producao por suas esteiras; as rotas especificas de funcionarios e empresa foram habilitadas em producao e versionadas na infraestrutura. A rotina de importacao Terraform foi ajustada para reconhecer essas rotas nos tres ambientes; as rotas criadas diretamente serao importadas na proxima execucao apropriada da esteira. As consultas sem credenciais para empregados e listagem administrativa retornaram 401 em dev, hml e prod. Nao houve cadastro autenticado nem alteracao de dados reais em producao nesta validacao; a validacao com usuario real permanece pendente. O erro especifico relatado em hml nao foi reproduzido com a empresa sintetica e exige detalhes da resposta ou sessao afetada se persistir.
+
+O metodo BMAD 6.12.0 e o modulo BMM foram instalados neste repositorio para Codex; o processo anterior AI-DLC fica registrado como historico. A configuracao operacional e as regras preservadas estao em [BMAD Method](../01-foundation/bmad-method.md).
 ## Criterios de aceite
 
 - nenhum frontend usa uma versao Angular fora de suporte;

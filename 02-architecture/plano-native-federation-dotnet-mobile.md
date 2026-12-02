@@ -1,4 +1,4 @@
-﻿# Plano: Native Federation, .NET e automacao mobile
+# Plano: Native Federation, .NET e automacao mobile
 
 Data: 02/12/2026. Estado: planejamento; nenhuma migracao foi realizada por este documento.
 
@@ -26,7 +26,7 @@ O shell possui disparo de update mobile nos tres ambientes em origin/main. O app
 
 ## Etapa 1: descoberta e especificacao
 
-Inventariar repositorios, URLs efetivas, builders, Node/Angular/TypeScript, versoes do Design System, manifestos mobile, dependencias, runtime e estados CI/CD. Escolher versoes oficiais estaveis no momento de executar e registrar matriz compativel, limitacoes e ADR; nao presumir que versao nova esteja disponivel como runtime gerenciado Lambda. Preparar especificacoes, historias, dependencias, criterios de aceite e plano de rollout/rollback em alinhamento com o processo AI-DLC existente. BMAD somente sera considerado instalado e utilizado apos verificar configuracao e artefatos; referencias historicas isoladas nao demonstram sua instalacao atual.
+Inventariar repositorios, URLs efetivas, builders, Node/Angular/TypeScript, versoes do Design System, manifestos mobile, dependencias, runtime e estados CI/CD. Escolher versoes oficiais estaveis no momento de executar e registrar matriz compativel, limitacoes e ADR; nao presumir que versao nova esteja disponivel como runtime gerenciado Lambda. Preparar especificacoes, historias, dependencias, criterios de aceite e plano de rollout/rollback em alinhamento com o BMAD Method adotado e instalado no repositorio de especificacoes.
 
 ## Etapa 2: Native Federation
 
