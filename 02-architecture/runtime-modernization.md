@@ -304,6 +304,8 @@ O API Gateway de autenticacao nao tinha rota para `GET /api/auth/employees/manag
 
 A consulta individual de funcionario tambem foi corrigida para localizar o registro pelo identificador e tenant em uma unica consulta. Foram executados 22 testes automatizados e verificacoes locais e em dev com duas empresas, incluindo bloqueio de acesso cruzado; a API e a rota especifica foram publicadas em dev. Atualizacao, alteracao de status e exclusao continuam indisponiveis no gateway ate serem adaptadas e testadas com isolamento por tenant e consistencia dos vinculos. As rotas de funcionarios e empresa sao importadas pela esteira Terraform nos proximos deploys de dev.
 
+Na correcao de cadastro e edicao, a alteracao do perfil de um funcionario passou a atualizar o vinculo de tenancy usando comparacao do papel anterior; a gravacao do usuario e restrita ao tenant e, se falhar depois da alteracao do vinculo, e tentada compensacao. Nao e permitida a remocao do papel de proprietario. Foram executados 24 testes de autenticacao em container Linux, sete de tenancy e uma integracao com MongoDB isolado cobrindo cadastro, edicao, acesso entre tenants, promocao e reducao de perfil. As duas APIs e a rota PUT foram publicadas em dev; o fluxo real pelo navegador cadastrou um funcionario sintetico, alterou nome e perfil e voltou a listagem com sucesso. Tokens ja emitidos conservam suas permissoes ate expirarem; um novo login emite token atualizado. Uma falha de compensacao requer reconciliacao operacional. A promocao das correcoes a hml e producao nao foi realizada nesta etapa.
+
 ## Criterios de aceite
 
 - nenhum frontend usa uma versao Angular fora de suporte;
