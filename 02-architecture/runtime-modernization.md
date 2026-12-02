@@ -330,6 +330,11 @@ Um usuario reportou HTTP 403 na consulta de notificacoes financeiras em hml. O s
 A correcao foi testada em sete testes unitarios, publicada sequencialmente em dev, hml e prod e validada em dev e hml por navegador com usuario operacional sintetico. Em producao, a verificacao no navegador usou token sintetico e APIs simuladas, portanto nao valida autenticacao real. Os pipelines de web update publicaram os tres canais; a ativacao em dispositivos instalados nao foi observada. O PR do shell exigia revisao independente e foi integrado usando a opcao administrativa previamente autorizada pelo usuario, sem registrar aprovacao independente.
 
 As rotas de funcionarios de producao foram importadas no estado Terraform em uma nova execucao da esteira de autenticacao. Em hml a reexecucao do workflow antigo foi ignorada porque a release ja estava em main; a importacao permanece para o proximo deploy hml apropriado. O cadastro e edicao em hml passaram em teste sintetico; nao foi comprovado que o erro de notificacao seja a causa de eventual falha de cadastro de funcionario na sessao real.
+## Vinculo de empresa de teste em homologacao - 02/12/2026
+
+Uma conta existente em hml apresentava 403 na listagem administrativa de funcionarios e nas notificacoes de agenda. A investigacao somente de leitura constatou que a conta estava ativa, mas nao tinha tenant nem membership em hml; os servicos exigem contexto de tenant. A conta da proprietaria da empresa real nao existia em hml. Com autorizacao do usuario, foi criada por endpoint interno a organizacao isolada `VyraCare - Empresa de teste HML`, com um unico vinculo Owner ativo para a conta existente e trial de 30 dias. Nenhum dado de producao foi copiado e nenhum outro vinculo foi criado.
+
+O login de autenticacao reconcilia a projecao quando existe um unico vinculo. A conta precisa encerrar a sessao antiga e autenticar novamente para receber token com o contexto da empresa. A reconciliacao real e os endpoints com a sessao do usuario permanecem pendentes de validacao pelo usuario; nenhum token ou senha foi acessado para essa operacao.
 ## Criterios de aceite
 
 - nenhum frontend usa uma versao Angular fora de suporte;
