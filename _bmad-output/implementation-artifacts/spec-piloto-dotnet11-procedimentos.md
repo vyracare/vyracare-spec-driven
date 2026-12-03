@@ -36,3 +36,6 @@ O commit `6abb83e` ampliou e executou o smoke do ZIP em emulador com Mongo sinte
 ## API Gateway temporaria
 
 Foi validada uma API Gateway HTTP temporaria ligada a Lambda isolada com o ZIP e configuracao sintetica: health 200 e rota protegida sem token 401. API, Lambda, bucket, role e logs removidos e ausencia verificada. Nao foram exercitados banco, CRUD, authorizer, CORS, concorrencia ou rollback; a implantacao nos ambientes existentes continua pendente dos gates.
+## Autenticacao HTTP na AWS
+
+A API Gateway temporaria encaminhou token invalido (401), token valido sem empresa (403) e cadastro incompleto com token sintetico valido (400 com erros de campos obrigatorios). A ultima resposta confirma acesso ate a validacao, sem exercitar persistencia ou authorizer do Gateway. Recursos temporarios removidos e ausencia conferida. CRUD e isolamento AWS dependem de banco sintetico isolado e permanecem pendentes.
