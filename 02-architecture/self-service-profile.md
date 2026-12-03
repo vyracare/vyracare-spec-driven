@@ -35,3 +35,7 @@ A revisao identificou que a nova senha nao invalida tokens ja emitidos: eles per
 Como senhas novas usam PBKDF2, reverter para uma versao antiga que so verifica SHA-256 impediria o login das contas que trocaram a senha. O rollback da API deve usar uma versao que mantenha o verificador compativel com ambos os formatos; nao restaurar o runtime legado puro. A foto usa SkiaSharp com biblioteca nativa Linux x86_64 no pacote, sendo necessario validar a funcao real apos cada deploy.
 
 Apos revisao, o shell desconsidera carregamentos antigos de foto apos um upload, preserva uma nova selecao feita enquanto um envio esta pendente e direciona sessoes sem empresa para onboarding. O servidor aplica a orientacao EXIF antes de remover metadados; testes cobrem as oito orientacoes e um JPEG real.
+
+## Previa da foto
+
+O seletor generico `vc-image-picker` do Design System apresenta a imagem atual ou iniciais e gera uma previa local temporaria ao selecionar um JPEG/PNG valido. A imagem so e enviada ao salvar; URLs temporarias sao liberadas ao trocar, invalidar ou destruir o componente. O servidor continua responsavel pela validacao definitiva. O layout e responsivo e o controle nativo de arquivo permanece acessivel pelo teclado.
