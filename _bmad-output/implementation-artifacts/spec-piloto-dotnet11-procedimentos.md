@@ -33,3 +33,6 @@ O commit experimental `4c0e33e` gerou um ZIP self-contained com ICU app-local, e
 ## Contratos adicionais locais
 
 O commit `6abb83e` ampliou e executou o smoke do ZIP em emulador com Mongo sintetico: validacao, texto acentuado, um preco decimal, datas UTC e isolamento por ID e listagem. Contêineres e rede temporarios removidos. Permanecem pendentes a matriz de valores e culturas e os testes com banco e API Gateway no Lambda real.
+## API Gateway temporaria
+
+Foi validada uma API Gateway HTTP temporaria ligada a Lambda isolada com o ZIP e configuracao sintetica: health 200 e rota protegida sem token 401. API, Lambda, bucket, role e logs removidos e ausencia verificada. Nao foram exercitados banco, CRUD, authorizer, CORS, concorrencia ou rollback; a implantacao nos ambientes existentes continua pendente dos gates.
