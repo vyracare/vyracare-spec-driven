@@ -42,3 +42,12 @@ O relato anterior preserva o estado do primeiro experimento. O incremento poster
 - O resolvedor experimental de saída Angular passou em seis testes e foi integrado aos workflows experimentais. O actionlint não reconhece os atributos oficiais novos do contexto `job`; ignorando exclusivamente esses avisos, a validação passou. Os workflows ainda não foram executados no GitHub Actions.
 
 A [estratégia de entrega](../03-delivery/native-federation-estrategia-entrega.md) descreve o empacotamento duplo e rollback necessários, ainda não implementados. É necessária revisão independente e validação integrada antes de promover para dev, depois hml e prod. O incremento não atualizou o runtime .NET nem alterou ambientes.
+## Referência versionada experimental no shell — 03/12/2026
+
+A branch experimental do shell no commit `bee43c4` busca uma referência ao iniciar, com tempo limite, sem cache, sem credenciais e sem aceitar redirecionamento. Valida JSON e aceita entrada nativa apenas na origem configurada e em um caminho de release do ambiente esperado. HTTP é permitido somente para localhost quando explicitamente habilitado. Uma referência inválida ou indisponível mantém o login acessível e leva o dashboard à tela de erro existente; não há fallback silencioso para outra origem. Se a referência estiver desativada, permanece a opção de entrada estática já existente no protótipo.
+
+O shell utiliza a versão selecionada até o reinício da aplicação. No Chromium, com sessão e APIs simuladas, dois pacotes reais de CI foram carregados em sequência antiga → nova → antiga, seguidos por teste de referência inválida com login e erro controlado. Passaram 146 testes unitários do shell; o teste específico foi repetido após um ajuste na validação de MIME. O experimento local não exercita distribuição real, CSP, login real, WebView, retenção ou troca de ponteiro em produção.
+
+As configurações de ponteiro e origem de dev, hml e production permanecem vazias. Não mesclar nem implantar: continuam pendentes revisão de segurança, controle de escrita do ponteiro, releases e CDN versionados, integração com os clientes atuais, teste autenticado e rollback real antes da promoção dev → hml → prod.
+
+As compilações locais do shell experimental para development, dev, hml e production concluíram com Node 24. Os builds não foram publicados e a compilação não valida a integração com os serviços reais.
