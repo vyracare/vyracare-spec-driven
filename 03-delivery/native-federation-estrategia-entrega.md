@@ -108,3 +108,13 @@ Em um bucket S3 temporário com as restrições do piloto, sete arquivos sintét
 Persistem revisão de IAM, auditoria, retenção e lifecycle, testes integrados de CDN e ponteiro, consumidores autenticados, WebView e rollback operacional. Nenhum ambiente existente foi alterado.
 
 O [CI experimental 47138116751](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/47138116751) concluiu build e testes com sucesso; o ensaio real de S3 foi executado separadamente e não integra o CI.
+
+## Ensaio integrado com shell e CDN — 03/12/2026
+
+O experimento `6eeb41e` foi executado em distribuição CloudFront e bucket S3 descartáveis, sem alterar as distribuições existentes. A política de origem OAC foi preservada e os guardrails experimentais foram adicionados somente ao bucket do ensaio. Dois pacotes reais gerados em CI foram enviados a prefixos versionados pelo uploader condicional: 65 objetos cada, sem sobrescrita.
+
+Antes de cada troca, o promotor verificou pela CDN todos os objetos do pacote, incluindo hashes e cabeçalhos. O shell experimental compilado para o domínio temporário abriu o dashboard com a release antiga, depois com a nova e novamente com a antiga após rollback. Uma gravação concorrente usando ETag desatualizado foi recusada, o ponteiro permaneceu na versão nova até a reversão e a entrada antiga permaneceu acessível. O navegador buscou os módulos diretamente no CloudFront do piloto.
+
+A sessão e as APIs foram simuladas; o shell de teste não foi commitado nem publicado. Esse ensaio não demonstra autenticação e autorização reais, CSP, WebView, retenção de longo prazo, implantação nas distribuições existentes ou um procedimento operacional completo para equipes. Persistem revisão de IAM e auditoria, procedência autenticada, política de retenção/lifecycle e a migração dos clientes com URLs antigas antes de promover dev → hml → prod.
+
+Após verificar os 131 objetos esperados, a política temporária e os objetos foram removidos; o Terraform concluiu a exclusão dos cinco recursos restantes. Consultas posteriores não encontraram o bucket nem a distribuição, e o estado ficou vazio. A cópia isolada do shell usada no teste também foi removida.
