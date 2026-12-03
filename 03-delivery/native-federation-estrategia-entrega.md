@@ -138,3 +138,13 @@ Passaram 38 testes locais das ferramentas e os 11 testes específicos do resolve
 Continuam pendentes validação do IAM Access Analyzer, claims OIDC reais, configuração e isolamento operacional de hml/prod, retenção, clientes existentes, autenticação e WebView. Nenhum ambiente foi atualizado.
 
 O [CI experimental 47144238108](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/47144238108) concluiu build e testes com sucesso; o ensaio S3 foi realizado separadamente e não integra o CI.
+
+## Escopos do piloto para os três ambientes — 03/12/2026
+
+A infraestrutura experimental `d54cdf8` permite exercitar `dev`, `hml` e `production` somente em buckets com nome restrito de piloto. Uploader, promotor e guardrails usam os prefixos e ponteiros do ambiente escolhido; os adaptadores recusam acesso cruzado por chave. O shell experimental `8050735` acrescenta testes do resolvedor para os três caminhos e rejeição de releases de outro ambiente. As configurações das aplicações continuam sem ponteiros ativos.
+
+Passaram 43 testes locais das ferramentas e 14 testes específicos do resolvedor do shell. As políticas de hml e production foram aplicadas a dois buckets temporários com dados sintéticos: em ambos, escrita incondicional, sobrescrita de release, ETag antigo e exclusões foram recusados. Os objetos e buckets foram removidos, e sua ausência confirmada. Isso valida operações S3 isoladas, não permissões reais dos papéis IAM, CDN, publicação ou fluxos autenticados nos três ambientes.
+
+O ensaio completo de shell e CloudFront foi realizado anteriormente apenas com o caminho de dev anterior ao último ajuste. Permanecem necessárias validações integradas com os caminhos atuais, claims OIDC, IAM Access Analyzer, retenção, WebView e promoção dev → hml → prod. Nenhum ambiente existente foi alterado.
+
+O [CI experimental 47147890465](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/47147890465) concluiu build e testes com sucesso; os ensaios S3 foram executados separadamente em buckets temporários.
