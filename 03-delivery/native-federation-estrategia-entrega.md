@@ -98,3 +98,13 @@ O experimento `828b948` gera uma política restritiva apenas para buckets tempor
 O protótipo não concede permissões nem impede um administrador de alterar a política. A negação de exclusão para todos exige um procedimento controlado de manutenção antes de qualquer adoção. Além disso, [políticas de bucket não impedem expiração por regras S3 Lifecycle](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-policies.html); retenção, lifecycle, versionamento, identidade autorizada, auditoria e tratamento de multipart/cópias ainda precisam ser projetados e validados. A política foi aplicada somente ao bucket descartável e não foi integrada ao CD ou aos ambientes existentes.
 
 O [CI experimental 47136859689](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/47136859689) concluiu build e testes com sucesso; o ensaio S3 real foi executado separadamente e não integra o CI.
+
+## Upload imutável com retomada — 03/12/2026
+
+A infraestrutura experimental `bfde169` adiciona um uploader restrito a buckets temporários do piloto. Após validar o pacote, grava cada objeto do prefixo versionado com `If-None-Match: *` e não altera o ponteiro. Se o objeto já existir, recupera e compara conteúdo SHA-256, MIME e cache; divergência interrompe o processo. Os testes locais cobrem retomada após interrupção simulada, repetição sem sobrescrita e divergência de arquivo. A promoção deve continuar condicionada à validação completa dos objetos pela CDN.
+
+Em um bucket S3 temporário com as restrições do piloto, sete arquivos sintéticos foram publicados e a repetição confirmou os sete existentes sem substituí-los. Após conferência das sete chaves, a política e os objetos foram removidos, o bucket foi excluído e sua ausência verificada. O ensaio real não simulou uma interrupção nem publicou pacotes dos ambientes. O uploader não prova assinatura ou origem autenticada, não aplica automaticamente as políticas de S3 e não está ligado ao CD.
+
+Persistem revisão de IAM, auditoria, retenção e lifecycle, testes integrados de CDN e ponteiro, consumidores autenticados, WebView e rollback operacional. Nenhum ambiente existente foi alterado.
+
+O [CI experimental 47138116751](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/47138116751) concluiu build e testes com sucesso; o ensaio real de S3 foi executado separadamente e não integra o CI.
