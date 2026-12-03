@@ -148,3 +148,15 @@ Passaram 43 testes locais das ferramentas e 14 testes específicos do resolvedor
 O ensaio completo de shell e CloudFront foi realizado anteriormente apenas com o caminho de dev anterior ao último ajuste. Permanecem necessárias validações integradas com os caminhos atuais, claims OIDC, IAM Access Analyzer, retenção, WebView e promoção dev → hml → prod. Nenhum ambiente existente foi alterado.
 
 O [CI experimental 47147890465](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/47147890465) concluiu build e testes com sucesso; os ensaios S3 foram executados separadamente em buckets temporários.
+
+## Builds experimentais dos três ambientes — 03/12/2026
+
+A infraestrutura experimental `f8a7e89` verifica no CI se as URLs das APIs compiladas nos formatos Webpack e Native Federation coincidem com o arquivo de ambiente do dashboard. O verificador é específico do formato atual dessas URLs; não valida conectividade, autenticação ou comportamento das APIs. Seus testes locais incluem ausência, endereço divergente e configuração inválida.
+
+Foram executados builds sem deploy em branches experimentais do dashboard. Os commits diferem na configuração do workflow, mas o código da aplicação, dependências e `angular.json` são iguais entre eles. Os artefatos foram baixados, tiveram hashes e procedência conferidos e foram comparados com os quatro endpoints esperados em cada formato:
+
+- Dev: commit `a5c8421`, [execução 47149159798](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/47149159798).
+- Homologação: commit `e713333`, [execução 47149095950](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/47149095950).
+- Produção: commit `04f08cd`, [execução 47149095358](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/47149095358).
+
+Essas branches não foram mescladas, e nenhum artefato foi publicado nos ambientes. Continuam pendentes IAM Access Analyzer, OIDC real, publicação e rollback integrados com caminhos atuais, autenticação, políticas de retenção e validação do aplicativo instalado. A promoção, quando segura, deve seguir dev → hml → prod.
