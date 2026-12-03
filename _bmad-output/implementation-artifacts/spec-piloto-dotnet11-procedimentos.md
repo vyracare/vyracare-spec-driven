@@ -39,3 +39,7 @@ Foi validada uma API Gateway HTTP temporaria ligada a Lambda isolada com o ZIP e
 ## Autenticacao HTTP na AWS
 
 A API Gateway temporaria encaminhou token invalido (401), token valido sem empresa (403) e cadastro incompleto com token sintetico valido (400 com erros de campos obrigatorios). A ultima resposta confirma acesso ate a validacao, sem exercitar persistencia ou authorizer do Gateway. Recursos temporarios removidos e ausencia conferida. CRUD e isolamento AWS dependem de banco sintetico isolado e permanecem pendentes.
+## Integracao sintetica na AWS
+
+API Gateway, Lambda e MongoDB sintetico temporarios passaram na criacao (201), leitura da empresa proprietaria (200), recusa por ID a outra empresa (404) e listagem vazia da outra empresa (200), incluindo valor decimal 1234,56. Persistem testes de falha, concorrencia, carga, custos, seguranca, rollback e promocao controlada.
+- [ ] Concluir limpeza da rede: verificar a liberacao da interface `eni-017b7c140c282096c` e excluir o grupo `sg-03e0285aabc08988c`, que nao possui entradas. Os demais recursos temporarios foram removidos e a instancia foi terminada.
