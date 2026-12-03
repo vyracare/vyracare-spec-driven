@@ -118,3 +118,13 @@ Antes de cada troca, o promotor verificou pela CDN todos os objetos do pacote, i
 A sessão e as APIs foram simuladas; o shell de teste não foi commitado nem publicado. Esse ensaio não demonstra autenticação e autorização reais, CSP, WebView, retenção de longo prazo, implantação nas distribuições existentes ou um procedimento operacional completo para equipes. Persistem revisão de IAM e auditoria, procedência autenticada, política de retenção/lifecycle e a migração dos clientes com URLs antigas antes de promover dev → hml → prod.
 
 Após verificar os 131 objetos esperados, a política temporária e os objetos foram removidos; o Terraform concluiu a exclusão dos cinco recursos restantes. Consultas posteriores não encontraram o bucket nem a distribuição, e o estado ficou vazio. A cópia isolada do shell usada no teste também foi removida.
+
+## Desenho experimental de acesso IAM — 03/12/2026
+
+O experimento `b17ac51` modela papéis distintos para upload de releases e promoção do ponteiro, usando bucket sintético e escopos de ambiente. O primeiro pode ler e criar condicionalmente objetos de `releases/<ambiente>/`; o segundo pode ler e gravar condicionalmente apenas `pointers/<ambiente>/current.json`. O desenho não concede exclusão. A confiança proposta restringe audiência, repositório, ambiente GitHub, branch e `job_workflow_ref` de workflows reutilizáveis distintos fixados por SHA. A AWS descreve essas claims na [referência de chaves OIDC](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html).
+
+O IAM Policy Simulator da AWS avaliou dez combinações sintéticas: operações autorizadas por condição foram permitidas e operações sem condição, cruzadas entre ambientes ou atribuídas ao papel errado foram negadas. O simulador não criou recursos e não demonstra o fluxo real de OIDC ou a combinação com outras políticas. Passaram 38 testes locais das ferramentas.
+
+A chamada ao IAM Access Analyzer `ValidatePolicy` retornou AccessDenied porque a identidade AWS disponível não possui `access-analyzer:ValidatePolicy`. Assim, o desenho ainda não passou por essa validação. Nenhuma permissão foi concedida ou alterada. Os nomes de ambientes, branches e workflows são hipóteses e os caminhos propostos para ponteiro diferem do piloto anterior; é necessário adaptar e testar os consumidores, confirmar claims OIDC reais, proteger os ambientes/workflows, rever políticas combinadas e definir auditoria, retenção e acesso de emergência antes de qualquer implantação.
+
+O [CI experimental 47142472357](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/47142472357) concluiu build e testes com sucesso. Ele executou os testes locais do desenho de IAM, não a validação do Access Analyzer nem um ensaio OIDC real.
