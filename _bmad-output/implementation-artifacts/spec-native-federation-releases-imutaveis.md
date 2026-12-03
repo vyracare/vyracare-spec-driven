@@ -14,10 +14,12 @@ Manter recursos de releases anteriores acessíveis a clientes que ainda os utili
 
 - [x] Planejar chaves com ambiente, commit e hash do artefato após validar integridade.
 - [x] Simular troca e retorno do ponteiro, inclusive acesso ao módulo relativo antigo, em servidor HTTP local.
-- [ ] Testar comportamento de origem, tratamento de erros, cache e URLs em CloudFront isolado.
+- [x] Testar comportamento de origem, tratamento de erros, cache e URLs em CloudFront isolado.
 - [ ] Definir e validar publicação imutável, ponteiro, retenção e rollback real para clientes web e móveis.
 - [ ] Validar em dev, hml e prod, nessa ordem, antes de ativar a entrega.
 
 Veja [estratégia e limites](../../03-delivery/native-federation-estrategia-entrega.md). O protótipo não publica nem altera recursos de nuvem.
 
 A [execução experimental no GitHub Actions](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/47128518686) concluiu com sucesso o build e os testes.
+
+O teste AWS isolado verificou dois pacotes, headers, hashes, resposta de arquivo ausente e troca/reversão do ponteiro sintético; detalhes e limites estão na estratégia de entrega.

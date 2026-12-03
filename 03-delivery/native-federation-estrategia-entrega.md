@@ -70,3 +70,13 @@ Uma simulação HTTP local confirmou que uma entrada antiga e seu módulo relati
 Para tornar essas URLs funcionais, ainda é necessário projetar e testar em ambiente isolado um comportamento `/releases/*` que chegue à raiz correta do bucket sem herdar o `OriginPath` mutável; tratar o fallback global que mascara erros de objetos; definir um ponteiro autenticado e transação de promoção/rollback; validar CORS, CSP, MIME e cache; e garantir retenção até o fim da janela de uso dos clientes. O shell legado já publicado continua usando URLs não versionadas, portanto sua transição e os clientes com cache precisam ser testados separadamente. Nenhum desses mecanismos foi implantado ou modifica as distribuições existentes.
 
 O [CI experimental 47128518686](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/47128518686) passou no build do pacote e nos testes do dashboard usando essa revisão da infraestrutura.
+
+## Ensaio real em infraestrutura AWS isolada — 03/12/2026
+
+A infraestrutura experimental `af6d70c` contém o Terraform e o verificador de um ensaio temporário, sem alterar as distribuições existentes. O piloto usou um bucket privado específico, OAC, distribuição separada com origem na raiz do bucket, cache desabilitado, política CORS `*` para o ensaio e sem conversão global de erros em `index.html`.
+
+Foram publicados dois pacotes experimentais já gerados em CI nos seus prefixos versionados. O verificador confirmou acesso aos dois `remoteEntry.js` e módulos nativos de rotas, MIME JavaScript, CORS, `Cache-Control: no-cache` e hashes dos módulos em relação à proveniência dos pacotes. Um ponteiro sintético `current.json` foi atualizado na sequência antiga → nova → antiga; os recursos antigos continuaram acessíveis depois da troca. Um arquivo ausente retornou HTTP 403, sem o falso HTTP 200 com HTML. O teste usou requisições HTTP automatizadas e um ponteiro exclusivo do piloto; não exercitou aplicação real consumindo o ponteiro, login ou rollback de distribuição existente.
+
+Esse resultado valida o arranjo isolado, não resolve automaticamente a migração da distribuição atual, as URLs não versionadas já usadas pelos clientes, a atomicidade do ponteiro, CSP, observabilidade, janela de retenção, WebView ou fluxos autenticados. O CD compartilhado ainda não publica estes prefixos e nenhum ambiente foi promovido.
+
+Após verificar que o bucket continha apenas os objetos do piloto, os objetos foram removidos e o Terraform concluiu a destruição dos seis recursos criados. A consulta posterior não encontrou o bucket nem a distribuição temporários; o estado Terraform ficou sem recursos.
