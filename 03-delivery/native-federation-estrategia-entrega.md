@@ -80,3 +80,13 @@ Foram publicados dois pacotes experimentais já gerados em CI nos seus prefixos 
 Esse resultado valida o arranjo isolado, não resolve automaticamente a migração da distribuição atual, as URLs não versionadas já usadas pelos clientes, a atomicidade do ponteiro, CSP, observabilidade, janela de retenção, WebView ou fluxos autenticados. O CD compartilhado ainda não publica estes prefixos e nenhum ambiente foi promovido.
 
 Após verificar que o bucket continha apenas os objetos do piloto, os objetos foram removidos e o Terraform concluiu a destruição dos seis recursos criados. A consulta posterior não encontrou o bucket nem a distribuição temporários; o estado Terraform ficou sem recursos.
+
+## Ponteiro com gravação condicional — 03/12/2026
+
+O protótipo `6f435c7` aceita somente bucket isolado de piloto e ambiente dev. Antes de gravar o ponteiro, valida por HTTP todos os arquivos do release contra o pacote local, incluindo hashes, MIME, CORS e cache. Ele exige `If-None-Match: *` para criação e `If-Match` com o ETag observado para alteração ou reversão. Cada atualização gera uma revisão distinta. Um conflito interrompe a operação, exigindo nova leitura e avaliação; não é feito retry cego. A semântica e os possíveis conflitos estão na [documentação oficial do S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html).
+
+Passaram 30 testes locais das ferramentas. Em bucket S3 temporário, a criação duplicada e a escrita com ETag desatualizado foram recusadas; a atualização e a reversão com ETag correto funcionaram e a revisão de retorno ficou distinta. O ensaio real de S3 exercitou a gravação condicional, não a validação HTTP completa do protótipo; esta foi testada com respostas simuladas. O único objeto e o bucket temporário foram removidos e sua ausência foi conferida.
+
+O script não está ligado ao CD. Falta impor permissões IAM e política de bucket para escrita condicional, garantir imutabilidade das releases e procedência autenticada, proteger e auditar o ponteiro, testar integração CDN + escrita em conjunto, retenção, sessões reais e rollback operacional antes da promoção dev → hml → prod. ETags verificam precondição de escrita e não são uma assinatura de segurança.
+
+A [execução experimental 47135233198](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/47135233198) concluiu com sucesso os jobs de build e testes, incluindo as verificações locais do ponteiro; não executou o ensaio S3 real nem publicou ambientes.
