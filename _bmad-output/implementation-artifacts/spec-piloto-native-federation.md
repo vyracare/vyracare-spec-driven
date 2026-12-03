@@ -68,3 +68,4 @@ Node 24 em container: builds de desenvolvimento e producao, shell 129 testes e d
 ## Falha do manifesto do host
 
 O shell experimental `48c6148` exibe aviso e recarregamento quando a inicializacao do host falha. Chromium simulou indisponibilidade do manifesto e recuperacao para login em viewport mobile; build development e 149 testes unitarios passaram. CSP real, revisao e integracao continuam pendentes.
+O incremento `338f619` separou o CSS do fallback em arquivo do shell; build e teste de navegador passaram novamente, inclusive verificando o estilo. A CSP efetiva dos ambientes continua sem validacao.
