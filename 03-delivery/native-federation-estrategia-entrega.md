@@ -36,3 +36,9 @@ O dashboard na branch `experiment/native-federation-dashboard`, commit `4324864`
 
 O pacote ainda não está integrado ao CD, nem as políticas de cache, retenção e rollback foram implementadas. Permanecem necessários testes de carregamento real dos dois formatos a partir do mesmo pacote, validação de todos os ambientes, execução da esteira no GitHub Actions e revisão do comportamento dos clientes com cache. Não implantar essas branches ou alterar a origem CloudFront até cumprir os gates.
 Os builds Webpack e nativo de dev concluíram localmente com o mesmo conteúdo de código do commit indicado. O empacotamento real produziu 64 arquivos, incluindo `remoteEntry.js` e `native/remoteEntry.json`; isso ainda não valida carregamento em navegador, CDN ou publicação. O builder Webpack emitiu aviso de depreciação e o build nativo aviso de orçamento de fontes.
+
+## Validação dos dois consumidores — 03/12/2026
+
+O teste em `experiments/dual-federation/` da infraestrutura experimental, commit `9b9b8bc`, abriu o dashboard no Chromium com um shell Webpack e um shell Native Federation, ambos usando o mesmo pacote de dev. O primeiro carregou `remoteEntry.js`; o segundo, `native/remoteEntry.json`. Não houve erro de execução reportado pelo navegador no cenário testado. Os shells foram compilados em modo development; o pacote do dashboard foi compilado com configuração dev. O teste intercepta as URLs locais e entrega os arquivos do pacote via Playwright, com sessão sintética e respostas de APIs simuladas.
+
+A evidência valida o carregamento local dos dois consumidores, não a entrega via S3/CloudFront, autenticação real, CORS/CSP, cabeçalhos ou clientes móveis. A integração de build e empacotamento ao CI/CD ainda não foi concluída; a inclusão dos testes unitários do empacotador no CI experimental não comprova execução no GitHub Actions. Permanecem os gates de retenção, rollback e promoção sequencial dev → hml → prod.
