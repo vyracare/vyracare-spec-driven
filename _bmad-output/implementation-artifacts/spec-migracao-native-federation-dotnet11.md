@@ -30,3 +30,7 @@ Migrar o shell e cinco MFEs para Native Federation e evoluir seis APIs para .NET
 ## Criterios de conclusao
 
 Todos os repositorios previstos operam com a versao alvo escolhida, testes autenticados e de tenant passam nos tres ambientes, o app Android foi validado com o canal correto e rollback foi demonstrado. Bloqueio de runtime, incompatibilidade de coexistencia, falta de acesso ou teste nao executado deve permanecer registrado, sem marcar a iniciativa como concluida. O fluxo legado de recuperacao de senha permanece risco separado.
+
+## Progresso do piloto
+
+O piloto inicial local foi executado e preservado em branches experimentais; a convivencia foi demonstrada apenas com APIs simuladas. Permanecem pendentes revisao tecnica, CI/CD, ambientes, autenticacao real e dispositivo. Evidencias: [relatorio do piloto](../../02-architecture/native-federation-piloto.md). Nenhuma API foi migrada para .NET 11 nesta etapa.
