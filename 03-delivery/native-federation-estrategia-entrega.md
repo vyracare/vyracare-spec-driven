@@ -90,3 +90,11 @@ Passaram 30 testes locais das ferramentas. Em bucket S3 temporário, a criação
 O script não está ligado ao CD. Falta impor permissões IAM e política de bucket para escrita condicional, garantir imutabilidade das releases e procedência autenticada, proteger e auditar o ponteiro, testar integração CDN + escrita em conjunto, retenção, sessões reais e rollback operacional antes da promoção dev → hml → prod. ETags verificam precondição de escrita e não são uma assinatura de segurança.
 
 A [execução experimental 47135233198](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/47135233198) concluiu com sucesso os jobs de build e testes, incluindo as verificações locais do ponteiro; não executou o ensaio S3 real nem publicou ambientes.
+
+## Políticas S3 do piloto — 03/12/2026
+
+O experimento `828b948` gera uma política restritiva apenas para buckets temporários do piloto. Ela nega escrita incondicional do ponteiro, escrita de release sem `If-None-Match` e exclusões por `DeleteObject` e `DeleteObjectVersion`. Em um bucket S3 recém-criado, foram recusadas escrita incondicional do ponteiro e do release, sobrescrita de release, atualização com ETag antigo e exclusão de ambos; criação condicional e atualização com ETag válido passaram. Depois de verificar os únicos dois objetos de teste, a política e os objetos foram removidos, o bucket foi excluído e sua ausência confirmada. Os 31 testes automatizados locais passaram.
+
+O protótipo não concede permissões nem impede um administrador de alterar a política. A negação de exclusão para todos exige um procedimento controlado de manutenção antes de qualquer adoção. Além disso, [políticas de bucket não impedem expiração por regras S3 Lifecycle](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-policies.html); retenção, lifecycle, versionamento, identidade autorizada, auditoria e tratamento de multipart/cópias ainda precisam ser projetados e validados. A política foi aplicada somente ao bucket descartável e não foi integrada ao CD ou aos ambientes existentes.
+
+O [CI experimental 47136859689](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/47136859689) concluiu build e testes com sucesso; o ensaio S3 real foi executado separadamente e não integra o CI.
