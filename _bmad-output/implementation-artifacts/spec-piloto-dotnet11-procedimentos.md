@@ -43,3 +43,6 @@ A API Gateway temporaria encaminhou token invalido (401), token valido sem empre
 
 API Gateway, Lambda e MongoDB sintetico temporarios passaram na criacao (201), leitura da empresa proprietaria (200), recusa por ID a outra empresa (404) e listagem vazia da outra empresa (200), incluindo valor decimal 1234,56. Persistem testes de falha, concorrencia, carga, custos, seguranca, rollback e promocao controlada.
 - [ ] Concluir limpeza da rede: verificar a liberacao da interface `eni-017b7c140c282096c` e excluir o grupo `sg-03e0285aabc08988c`, que nao possui entradas. Os demais recursos temporarios foram removidos e a instancia foi terminada.
+## Decisao de runtime em preparacao
+
+O [ADR preliminar](../../02-architecture/adr-preliminar-dotnet11-lambda.md) compara ZIP e imagem, recomenda continuar investigando ZIP e lista gates de seguranca, esteira e rollback. Nao autoriza implantacao. A limpeza da ENI depende do ciclo de vida Lambda e de permissoes; o papel nao deve ser removido antes da ENI em futuros testes.
