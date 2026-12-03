@@ -1,0 +1,31 @@
+# Estratégia de entrega: transição para Native Federation
+
+Estado: desenho e testes locais em 03/12/2026. **Não autoriza implantação do protótipo atual**: o empacotamento duplo, URLs, testes integrados e rollback ainda precisam ser implementados e verificados.
+
+## Por que a publicação precisa mudar
+
+O CD Angular atual compila um projeto e troca o caminho de origem do CloudFront para o diretório publicado. Um dashboard que publique somente `remoteEntry.json` pode remover a entrada `remoteEntry.js` ainda necessária ao shell Webpack. O Native Federation também usa o builder interno `esbuild` e coloca os artefatos do browser em `dist/<projeto>/browser`; a esteira anterior consultava apenas `architect.build.options.outputPath`. Publicar a pasta pai ou um diretório vazio não é equivalente.
+
+Na branch experimental `experiment/native-federation-output` do repositório de infraestrutura, um resolvedor identifica a saída Webpack, Application Builder e o target interno do Native Federation; recusa caminhos fora do workspace, configurações ausentes e referências cíclicas. CI e CD foram adaptados em cópia isolada para verificar o diretório e o `index.html`. A alteração não foi mesclada nem executada na infraestrutura real; testes GitHub Actions com workflow reutilizável e revisão permanecem necessários. O checkout da fonte do workflow usa `job.workflow_repository` e `job.workflow_sha` para manter o script na mesma revisão do workflow; o `actionlint` local 1.7.12 não reconhece esses atributos recentes, embora estejam na [documentação do GitHub](https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#job-context).
+
+## Corte proposto para dashboard
+
+1. Gerar **do mesmo commit** dois builds do dashboard com configurações independentes do ambiente: Webpack legado e Native Federation. Não sobrepor suas saídas durante o build.
+2. Montar um único diretório de publicação imutável que contenha o artefato legado na raiz (`remoteEntry.js` e seus chunks) e o nativo em um subdiretório próprio (`native/remoteEntry.json` e todas as suas dependências). Preservar o caminho relativo de cada artefato; rejeitar colisões e arquivos ausentes. Validar a integridade e registrar hashes e proveniência de ambos.
+3. Publicar o diretório completo antes de alterar a origem CloudFront; confirmar os dois contratos pela distribuição correta e manter versões antigas acessíveis para clientes com cache. Validar cabeçalhos MIME, CORS, CSP e cache: entradas e manifestos devem permitir atualização, enquanto arquivos versionados podem ter cache longo. Não assumir que o `aws s3 sync` atual já configura esses cabeçalhos.
+4. Com o shell ainda em Webpack, testar que ele continua carregando `remoteEntry.js`. Só depois apontar o shell Native Federation para a entrada nativa do **mesmo ambiente**, mantendo temporariamente os demais remotos legados. A configuração atual mantém as URLs nativas de dev, hml e prod vazias de propósito; elas só devem ser preenchidas depois que a publicação e a validação existirem.
+5. Exercitar autenticação, permissões, fluxos, refresh, erro de remoto, cache e dispositivo móvel. Promover a mesma revisão funcional e a mesma sequência em dev, hml e prod; builds com endpoints embutidos são distintos por ambiente, mas devem ter proveniência comum.
+
+## Reversão
+
+Manter um registro por ambiente das revisões, diretórios imutáveis, distribuições, cabeçalhos, manifestos e versões anteriores. Se a mudança falhar, restaurar primeiro o shell compatível com Webpack, validar a navegação e depois restaurar a origem anterior do dashboard se necessário. Testar também sessões com cache antigo e app instalado; um shell antigo ou novo não pode apontar para um artefato já removido.
+
+A limpeza atual conserva apenas uma quantidade limitada de builds. Antes do corte, definir retenção baseada na janela real de rollback e nos clientes ativos e testar que a limpeza não apague chunks ainda referenciados. Para o app, conferir a compatibilidade do canal OTA e do binário instalado; reverter o site não garante por si só a reversão do pacote no dispositivo.
+
+## Gates ainda abertos
+
+- Implementar e testar o empacotamento duplo e a política de cache, inclusive indisponibilidade e restauração de origem; não basta validar `HTTP 200`.
+- Validar o resolvedor em GitHub Actions reutilizável com branches de teste e conferir compatibilidade com todos os builders existentes antes de atualizar a esteira compartilhada.
+- Definir URLs nativas verificáveis para cada ambiente e impedir explicitamente deploy quando estiverem ausentes.
+- Testar fluxos autenticados com APIs reais em dev/hml, isolamento de empresas, singleton de dependências, desempenho e app Android físico.
+- Demonstrar rollback com a versão anterior; só depois usar CI/CD para promover para produção.

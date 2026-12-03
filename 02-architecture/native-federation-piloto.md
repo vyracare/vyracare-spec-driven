@@ -31,3 +31,14 @@ Experimento local realizado em 03/12/2026. Nenhum ambiente foi atualizado; as br
 2. Tornar manifests e URLs específicos por ambiente, proteger origens, testar CORS/CSP, cache, artefatos imutáveis e rollback conjunto; adaptar `vyracare-infra-pipes-angular` e testes de CI em branches isoladas.
 3. Exercitar fluxos autenticados e com tenant em ambiente controlado e aplicativo Android; só então promover uma revisão adequada em dev, hml e produção, nessa ordem.
 4. Fazer a investigação e o piloto .NET 11 previstos no plano. Esta etapa não alterou as APIs nem o runtime .NET.
+
+## Incremento posterior da ponte — 03/12/2026
+
+O relato anterior preserva o estado do primeiro experimento. O incremento posterior foi enviado às branches experimentais: shell `5e4569e`, dashboard `2f8ef87` e infraestrutura Angular `1a7e6d7`. Nenhum deles foi mesclado ou implantado.
+
+- O dashboard utiliza a instância retornada por `initFederation` por meio de token injetável. A ponte valida compartilhados singleton, aguarda sua importação e preserva a identidade do módulo antes de marcá-lo carregado; falhas levam ao tratamento controlado.
+- O shell passou em 135 testes. Builds development, dev, hml e production passaram em shell e dashboard com Node 24; os bundles foram conferidos quanto à separação de endereços dos ambientes. O servidor de desenvolvimento do shell respondeu HTTP 200. As URLs nativas nos builds dev, hml e prod estão intencionalmente vazias, portanto esses protótipos ainda não podem ser implantados.
+- No Chromium, dashboard e quatro remotos Webpack abriram com Angular compartilhado, sem erros de console ou overflow no viewport testado. Login e fallback também foram verificados com dashboard indisponível. As APIs e a sessão foram simuladas; não houve validação autenticada real, de CORS/CSP, CDN ou dispositivo.
+- O resolvedor experimental de saída Angular passou em seis testes e foi integrado aos workflows experimentais. O actionlint não reconhece os atributos oficiais novos do contexto `job`; ignorando exclusivamente esses avisos, a validação passou. Os workflows ainda não foram executados no GitHub Actions.
+
+A [estratégia de entrega](../03-delivery/native-federation-estrategia-entrega.md) descreve o empacotamento duplo e rollback necessários, ainda não implementados. É necessária revisão independente e validação integrada antes de promover para dev, depois hml e prod. O incremento não atualizou o runtime .NET nem alterou ambientes.

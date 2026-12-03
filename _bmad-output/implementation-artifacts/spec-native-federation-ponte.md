@@ -1,0 +1,34 @@
+---
+title: Evoluir a ponte experimental Native Federation
+type: refactor
+created: 2026-12-03
+status: in-review
+route: dispatch
+---
+
+## Intencao
+
+Evoluir a prova de conceito do host Native Federation e dos remotos Webpack para um incremento revisavel, mantendo os ambientes publicados protegidos. Substituir o carregador nativo depreciado por instancia injetavel, demonstrar o compartilhamento sem marcar bibliotecas nao carregadas e preparar os builds por ambiente.
+
+## Limites
+
+- Trabalhar nas branches experimentais; nao implantar ate validar CI/CD, artefatos, fallback, rollback e fluxo autenticado.
+- Preservar login quando um remoto nao estiver disponivel e manter separacao entre dev, hml e prod.
+- Nao presumir que URLs de artefatos Native Federation ou regras CloudFront ja estejam provisionadas.
+
+## Tarefas
+
+- [x] Usar a instancia retornada por `initFederation` no carregamento do dashboard e testar falhas.
+- [x] Pré-carregar e validar os compartilhados antes de sinaliza-los como carregados; testar ausencia, erro e identidade.
+- [x] Adaptar configuracoes de build/serve e tornar explicito o contrato de URLs por ambiente sem publicar artefatos ficticios.
+- [x] Preparar estrategia de CI/CD, compatibilidade dos dois formatos de remoto e rollback.
+- [x] Executar builds, testes e navegador com dados sinteticos e registrar evidencias e limitacoes.
+- [ ] Commit e push de branches experimentais e documentacao no vyracare-spec-driven.
+
+## Criterios de aceite
+
+Dado dashboard indisponivel, quando o usuario abre login, a pagina permanece disponivel. Dada uma biblioteca compartilhada ausente ou com falha, a ponte falha de modo explicito e nao afirma que foi carregada. Dado o host e os remotos de teste, as cinco areas abrem sem multiplas instancias de Angular ou erros de runtime. Dado um build, suas URLs nao misturam ambientes. Um build isolado ou teste simulado nao comprova implantacao.
+
+## Resultado e pendências
+
+A ponte e as configurações foram validadas em branches experimentais. Os endereços nativos de dev, hml e prod permanecem vazios até que existam artefatos publicados; essas branches não estão prontas para implantação. A estratégia de entrega foi documentada, mas o empacotamento duplo e sua execução no GitHub Actions ainda precisam ser implementados e validados. Persistem revisão técnica independente, testes autenticados, CDN e rollback. O registro detalhado está em [piloto](../../02-architecture/native-federation-piloto.md) e [estratégia de entrega](../../03-delivery/native-federation-estrategia-entrega.md).
