@@ -68,3 +68,8 @@ A imagem local serve para construir e extrair ICU; os pacotes de sistema identif
 ## Varredura automática experimental
 
 O commit `e656d4d9e7f78e6a619401bcf8df04328230df0d` acrescentou à CI experimental a varredura da imagem com Trivy fixado por digest, falhando para vulnerabilidades altas ou críticas e erros da ferramenta. O [run 47186781711](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/47186781711) passou, incluindo auditoria NuGet, testes e empacotamento. A verificação depende de uma base externa mutável e não prova ausência de vulnerabilidades desconhecidas, segurança da plataforma Lambda ou do ZIP implantado. Continuam necessários SBOM, atualização recorrente de pins, rollback, carga e demais gates.
+## Ensaio isolado de reversão por alias
+
+Uma Lambda temporária ZIP `provided.al2023` foi publicada em duas versões imutáveis com o mesmo código e chaves JWT sintéticas diferentes. Uma API Gateway HTTP apontou para o alias temporário. Um mesmo token sintético sem empresa recebeu 403 na versão 1, 401 após mudar o alias para a versão 2 e 403 após voltar à versão 1. Isso comprovou o caminho de tráfego via API Gateway e reversão do alias nesse cenário isolado. API, função, alias, bucket, role e logs foram removidos, com ausência dos recursos conferida.
+
+As versões diferiam em configuração, não em código ou runtime; o ensaio não comprova reversão entre .NET 10 e .NET 11, funcionamento do Terraform, provisioned concurrency, contratos, dados gravados ou recuperação dos ambientes reais. O ZIP era o artefato sintético do piloto anterior, não uma implantação dos commits mais recentes. Persistem os demais gates do plano.
