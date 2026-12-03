@@ -69,3 +69,4 @@ Node 24 em container: builds de desenvolvimento e producao, shell 129 testes e d
 
 O shell experimental `48c6148` exibe aviso e recarregamento quando a inicializacao do host falha. Chromium simulou indisponibilidade do manifesto e recuperacao para login em viewport mobile; build development e 149 testes unitarios passaram. CSP real, revisao e integracao continuam pendentes.
 O incremento `338f619` separou o CSS do fallback em arquivo do shell; build e teste de navegador passaram novamente, inclusive verificando o estilo. A CSP efetiva dos ambientes continua sem validacao.
+O commit `6de40b7` evita processamento critico indevido do CSS de recuperacao; build otimizado e teste do fallback no Chromium passaram sem o aviso anterior. CSP real permanece pendente.
