@@ -37,7 +37,7 @@ Esta matriz consolida os principais acessos, identificadores e recursos por ambi
 | Proceedings | `http://localhost:4204/remoteEntry.js` |
 | Finance | `http://localhost:4205/remoteEntry.js` |
 
-O remoto financeiro ainda nao possui CloudFront provisionado. Por isso, sua rota permanece desabilitada em `dev`, `hml` e `prod` ate a criacao dos recursos e a configuracao do `financeRemoteEntry` no shell.
+O remoto financeiro esta publicado nos tres ambientes; sua disponibilidade depende tambem das permissoes do usuario.
 
 ### Dev
 
@@ -47,15 +47,17 @@ O remoto financeiro ainda nao possui CloudFront provisionado. Por isso, sua rota
 | User | `https://d1qmra1m75dpb9.cloudfront.net/remoteEntry.js` |
 | Profile | `https://dof426tafo2g9.cloudfront.net/remoteEntry.js` |
 | Proceedings | `https://d2k3jf7r93hruy.cloudfront.net/remoteEntry.js` |
+| Finance | `https://d3o6c5c7jpe5f0.cloudfront.net/remoteEntry.js` |
 
 ### HML
 
 | MFE | Remote Entry |
 | --- | --- |
-| Dashboard | `https://d3dtvolcohpeqn.cloudfront.net/remoteEntry.js` |
-| User | `https://d2r6ze9ogurvf9.cloudfront.net/remoteEntry.js` |
-| Profile | `https://d3ko4u9he32ku6.cloudfront.net/remoteEntry.js` |
-| Proceedings | `https://d2k3jf7r93hruy.cloudfront.net/remoteEntry.js` |
+| Dashboard | `https://d35rxv8ljd0ck6.cloudfront.net/remoteEntry.js` |
+| User | `https://d3nh52q3cqgnr4.cloudfront.net/remoteEntry.js` |
+| Profile | `https://d35wbckhaythdp.cloudfront.net/remoteEntry.js` |
+| Proceedings | `https://d2d4tgin9gsc7m.cloudfront.net/remoteEntry.js` |
+| Finance | `https://dfbztyfkhd77y.cloudfront.net/remoteEntry.js` |
 
 ### Prod
 
@@ -65,6 +67,7 @@ O remoto financeiro ainda nao possui CloudFront provisionado. Por isso, sua rota
 | User | `https://d2r6ze9ogurvf9.cloudfront.net/remoteEntry.js` |
 | Profile | `https://d3ko4u9he32ku6.cloudfront.net/remoteEntry.js` |
 | Proceedings | `https://d358sdfw6lk7th.cloudfront.net/remoteEntry.js` |
+| Finance | `https://d13ueuillnqp0s.cloudfront.net/remoteEntry.js` |
 
 ## APIs por ambiente
 
