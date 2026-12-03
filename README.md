@@ -26,6 +26,7 @@ O objetivo nao e substituir o codigo-fonte nem os READMEs dos repositorios. O ob
 - [Gestao Financeira e Notificacoes Operacionais](./02-architecture/financial-management.md)
 - [Gestao de Pacientes](./02-architecture/patient-management.md)
 - [Gestao de Funcionarios e Procedimentos](./02-architecture/clinical-catalog-management.md)
+- [Perfil e Senha do Usuario](./02-architecture/self-service-profile.md)
 - [Estrategia de Ambientes](./02-architecture/environment-strategy.md)
 - [Roadmap de Evolucao para SaaS](./02-architecture/saas-evolution-roadmap.md)
 - [Fundacao Multi-tenant](./02-architecture/multi-tenant-foundation.md)
