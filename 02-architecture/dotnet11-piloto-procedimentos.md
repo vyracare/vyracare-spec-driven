@@ -76,3 +76,8 @@ As versões diferiam em configuração, não em código ou runtime; o ensaio nã
 ## Inventário de componentes experimental
 
 O commit `86470c1401ee29166e7145a54ffb6f3220935760` acrescentou à CI a geração e validação de um SBOM CycloneDX da imagem de construção. O [run 47187775717](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/47187775717) passou e armazenou o artefato `dotnet11-pilot-image-sbom` por sete dias. O inventário cobre a imagem experimental de construção, não representa necessariamente o ZIP, o runtime da AWS ou ambientes existentes. A conferência de licenças, a procedência de todos os insumos, a atualização recorrente e os demais gates continuam pendentes.
+## Reversão isolada entre .NET 10 e .NET 11
+
+Foi criada uma função ZIP temporária com uma versão publicada no runtime gerenciado `dotnet10`, compilada a partir da baseline de procedimentos `af499580f3be0ca3f70b3b3c30c4e25a4231770a`, e outra versão `provided.al2023` com o ZIP self-contained do piloto .NET 11. A API Gateway apontou para um alias; usando chaves JWT sintéticas distintas, a mesma requisição recebeu 403 na versão .NET 10, 401 na .NET 11 e 403 ao retornar à .NET 10. O alias permaneceu na versão publicada durante a atualização de configuração e código da versão não publicada. A API, função, bucket, role e logs temporários foram removidos e suas ausências conferidas.
+
+Esse ensaio demonstra alternância de tráfego entre as duas configurações de runtime numa função temporária. Não valida rollback por Terraform, comportamento com dados gravados, concorrência, provisioned concurrency, contratos completos ou a revisão atual dos ambientes. O ZIP .NET 11 usado é o pacote sintético produzido anteriormente, não comprova implantação do commit mais recente.
