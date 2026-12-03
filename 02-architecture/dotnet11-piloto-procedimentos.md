@@ -84,3 +84,8 @@ Esse ensaio demonstra alternância de tráfego entre as duas configurações de 
 ## Valores adicionais e limite do emulador
 
 O smoke local no commit `58efe85` verificou sequencialmente persistência de 0,01; 99,99; 1.234,56; e 999.999,99 e a ausência desses registros para outra empresa. Uma tentativa de invocações simultâneas encerrou o Lambda Runtime Interface Emulator com panic interno (`nil pointer`); não é evidência de falha ou sucesso de concorrência da aplicação. Os contêineres e a rede local foram removidos. O [run 47191308339](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/47191308339) passou na CI experimental, que não executa esse smoke com Mongo. Concorrência ainda exige ensaio apropriado.
+## Concorrência em Kestrel e CI
+
+O teste `da8d024` executou 20 cadastros HTTP simultâneos, dez por empresa sintética, com Kestrel .NET 11 e MongoDB em rede Docker local. Verificou sucesso, identificadores distintos, valores e isolamento dos resultados; os recursos locais foram removidos. O commit `fdf3449` integrou o teste à CI experimental com imagens fixadas e limpeza dos contêineres. O [run 47192263345](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/47192263345) passou, e seu log registra as 20 criações; auditoria, scan da imagem, SBOM e pacote também passaram.
+
+Isso cobre concorrência limitada do servidor e banco em ambiente de teste. Não comprova concorrência de instâncias Lambda, capacidade sob carga, transações financeiras nem comportamento em dev, hml ou produção.
