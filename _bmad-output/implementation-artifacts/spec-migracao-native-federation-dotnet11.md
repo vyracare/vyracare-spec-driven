@@ -1,0 +1,32 @@
+---
+title: Migracao Native Federation e .NET 11
+type: initiative-plan
+created: 2026-12-03
+status: planning
+---
+
+## Intencao
+
+Migrar o shell e cinco MFEs para Native Federation e evoluir seis APIs para .NET 11 sem perder isolamento por empresa, contratos, compatibilidade mobile ou capacidade de reversao. O plano detalhado, fontes, inventario e criterios estao em [plano executavel](../../02-architecture/plano-executavel-native-federation-dotnet11.md).
+
+## Restricoes
+
+- Promover cada incremento em dev, homologacao e producao nessa ordem, com versoes rastreaveis, configuracoes proprias e evidencias de teste.
+- Usar BMAD e o Design System para componentes macro reutilizaveis; preservar alteracoes locais existentes.
+- Native Federation e .NET 11 sao alvos de migracao, nao caracteristicas atuais implantadas. A coexistencia de federacoes e o uso de runtime .NET 11 em Lambda precisam de prova.
+- Nao copiar dados reais entre ambientes para fins de teste; testes autenticados usam identidades e dados apropriados ao ambiente.
+
+## Epicos e historias planejadas
+
+- [ ] E0: capturar baseline de versoes implantadas, contratos, desempenho, dependencias, mobile, logs e rollback.
+- [ ] E1: executar piloto do shell e dashboard com Native Federation; testar coexistencia e registrar ADR de corte e reversao.
+- [ ] E2: adaptar esteira Angular, migrar cinco remotos e shell em ondas ou corte coordenado, conforme resultado do piloto.
+- [ ] E3: reconciliar `templates-angular` entre main e develop, gerar projeto e validar Design System e template.
+- [ ] E4: comparar runtime proprio e imagem .NET 11 para Lambda e registrar ADR incluindo seguranca, patches, custos e rollback.
+- [ ] E5: pilotar API de procedimentos com dados sinteticos e migrar as demais APIs por ondas com testes de dominio e seguranca.
+- [ ] E6: validar atualizacoes assinadas e compatibilidade do aplicativo Android por ambiente; registrar limites da automacao nativa.
+- [ ] E7: atualizar templates, workflows, arquitetura e evidencias; comprovar entrega em cada ambiente e concluir commits e pushes.
+
+## Criterios de conclusao
+
+Todos os repositorios previstos operam com a versao alvo escolhida, testes autenticados e de tenant passam nos tres ambientes, o app Android foi validado com o canal correto e rollback foi demonstrado. Bloqueio de runtime, incompatibilidade de coexistencia, falta de acesso ou teste nao executado deve permanecer registrado, sem marcar a iniciativa como concluida. O fluxo legado de recuperacao de senha permanece risco separado.

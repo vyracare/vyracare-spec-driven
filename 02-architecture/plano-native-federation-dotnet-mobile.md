@@ -2,6 +2,8 @@
 
 Data: 02/12/2026. Estado: planejamento; nenhuma migracao foi realizada por este documento.
 
+O detalhamento executavel, inventario confirmado em 03/12/2026 e criterios por repositorio estao em [plano Native Federation e .NET 11](./plano-executavel-native-federation-dotnet11.md). Para o estado atual, esse detalhamento prevalece sobre este levantamento inicial quando houver divergencia.
+
 ## Objetivos e restricoes
 
 - Evoluir shell e cinco MFEs de Webpack Module Federation para Native Federation na versao estavel compativel com o Angular mais recente suportado no inicio da implementacao.
