@@ -17,8 +17,16 @@ Investigar o alvo .NET 11 na API de procedimentos sem modificar ambientes ou dad
 - [x] Gerar pacote self-contained linux-x64 e verificar inicializacao no emulador Lambda.
 - [x] Verificar health, token ausente, tenant ausente, criacao sintetica e isolamento entre duas empresas em MongoDB isolado.
 - [x] Registrar dependencias nativas, riscos e passos para reproducao.
-- [ ] Revisar runtime, custos, patches, observabilidade e rollback no Lambda real antes de promover.
+- [x] Validar inicializacao e respostas basicas em Lambda temporaria isolada com pacote ZIP e dados sinteticos; remover e conferir recursos temporarios.
 
 ## Verificacao e revisao
 
-Sete testes passaram em cada runtime; auditoria NuGet da API nao reportou vulnerabilidades; o teste de integracao foi executado em contêineres isolados. A primeira imagem falhou por falta de ICU, resolvida na imagem experimental. Evidencias e limites: [relatorio do piloto](../../02-architecture/dotnet11-piloto-procedimentos.md). A branch permanece experimental; nao houve revisao independente automatizada nem deploy.
+Sete testes passaram em cada runtime; auditoria NuGet da API nao reportou vulnerabilidades; o teste de integracao foi executado em contêineres isolados. A primeira imagem falhou por falta de ICU, resolvida na imagem experimental. Evidencias e limites: [relatorio do piloto](../../02-architecture/dotnet11-piloto-procedimentos.md). A branch permanece experimental; nao houve revisao independente automatizada nem deploy nos ambientes existentes.
+
+## Validacao posterior na AWS
+
+O commit experimental `4c0e33e` gerou um ZIP self-contained com ICU app-local, enviado por S3 a uma Lambda temporaria `provided.al2023`. As respostas foram 200 para health, 401 sem token e 403 com token sintetico sem empresa. Quatro testes do empacotador passaram. Recursos temporarios foram removidos e sua ausencia confirmada. Banco, API Gateway e CRUD entre empresas nao foram testados nessa Lambda.
+
+- [ ] Definir runtime e estrategia de patches do .NET e ICU, avaliar seguranca e rastreabilidade, observabilidade e rollback.
+- [ ] Validar contratos, banco e isolamento entre tenants, desempenho e custos em ambiente controlado.
+- [ ] Promover somente depois dos gates, na ordem dev, homologacao e producao.

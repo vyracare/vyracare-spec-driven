@@ -2,9 +2,9 @@
 
 ## Estado
 
-Experimento local de 03/12/2026, sem implantação na AWS e sem mudança nos ambientes de dev, homologação ou produção. A branch `experiment/dotnet11-lambda` no repositório `vyracare-api-proceedings`, commit `0214126724fbfa771facc61165519d3368a4fe7c`, parte do `develop` `af499580f3be0ca3f70b3b3c30c4e25a4231770a`. **Não mesclar nem publicar a branch como está.**
+Experimento iniciado em 03/12/2026, com teste posterior em Lambda temporária isolada e sem mudança nos ambientes de dev, homologação ou produção. A branch `experiment/dotnet11-lambda` no repositório `vyracare-api-proceedings`, commit `0214126724fbfa771facc61165519d3368a4fe7c`, parte do `develop` `af499580f3be0ca3f70b3b3c30c4e25a4231770a`. **Não mesclar nem publicar a branch como está.**
 
-O protótipo altera o alvo da API e dos testes de `net10.0` para `net11.0`, fixa o SDK 11.0.100 e atualiza JwtBearer para 11.0.0. A AWS continua sem runtime gerenciado `dotnet11`; a prova usa uma imagem de experimento `provided:al2023` e o emulador local do Lambda, não um Lambda real.
+O protótipo altera o alvo da API e dos testes de `net10.0` para `net11.0`, fixa o SDK 11.0.100 e atualiza JwtBearer para 11.0.0. A prova inicial usou uma imagem experimental `provided:al2023` e o emulador local; a validação posterior em Lambda temporária está registrada abaixo.
 
 ## Verificações
 
@@ -18,3 +18,9 @@ O protótipo altera o alvo da API e dos testes de `net10.0` para `net11.0`, fixa
 O emulador não comprova tempo de inicialização no Lambda real, compatibilidade de infraestrutura, API Gateway, SSM, IAM, telemetria, custo ou patching. A imagem não é uma escolha arquitetural definitiva: uma função existente em ZIP pode exigir implantação paralela e roteamento para migrar para imagem. A atualização exige ADR de runtime próprio versus contêiner, estratégia de versão/alias, manutenção de imagens, revisão de dependências e testes com dados sintéticos no Lambda real.
 
 Antes de produção, validar concorrência, erros de Mongo, persistência e isolamento mais amplos, contratos HTTP, dados legados e retorno ao runtime anterior; medir cold start, p95, memória e custo em ambiente controlado. O protótipo não executou testes específicos de formatação de datas ou moedas. Seguir dev → hml → prod após os gates do [plano executável](./plano-executavel-native-federation-dotnet11.md). Scripts e instruções estão em `experiments/dotnet11-lambda/` na branch experimental.
+
+## Lambda temporária com pacote ZIP
+
+O commit `4c0e33e` da branch experimental acrescenta o empacotamento ZIP e quatro testes automatizados aprovados. O pacote self-contained linux-x64 incluiu ICU 67 em modo app-local e configuração exclusivamente sintética. Seu tamanho comprimido foi 67.890.421 bytes, enviado por bucket S3 privado para uma função temporária `provided.al2023`, sem VPC e sem permissão para Parameter Store ou banco. A função respondeu 200 no health, 401 à rota protegida sem token e 403 a um token sintético sem empresa. A função, o objeto e bucket, o papel IAM e o grupo de logs temporários foram removidos e a ausência verificada.
+
+A evidência de CRUD e isolamento entre dois tenants continua limitada ao emulador local. A função real não foi testada com banco, API Gateway ou dados reais. O ZIP é uma alternativa técnica a avaliar, não uma decisão de arquitetura ou autorização para implantação. Permanecem os gates de segurança, gestão de patches do .NET e das bibliotecas ICU, rastreabilidade das dependências, observabilidade, desempenho, contratos, isolamento e rollback. O verificador do pacote confere configurações específicas, mas não garante ausência de credenciais em todos os arquivos.
