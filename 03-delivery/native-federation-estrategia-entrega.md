@@ -128,3 +128,13 @@ O IAM Policy Simulator da AWS avaliou dez combinações sintéticas: operações
 A chamada ao IAM Access Analyzer `ValidatePolicy` retornou AccessDenied porque a identidade AWS disponível não possui `access-analyzer:ValidatePolicy`. Assim, o desenho ainda não passou por essa validação. Nenhuma permissão foi concedida ou alterada. Os nomes de ambientes, branches e workflows são hipóteses e os caminhos propostos para ponteiro diferem do piloto anterior; é necessário adaptar e testar os consumidores, confirmar claims OIDC reais, proteger os ambientes/workflows, rever políticas combinadas e definir auditoria, retenção e acesso de emergência antes de qualquer implantação.
 
 O [CI experimental 47142472357](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/47142472357) concluiu build e testes com sucesso. Ele executou os testes locais do desenho de IAM, não a validação do Access Analyzer nem um ensaio OIDC real.
+
+## Alinhamento do ponteiro por ambiente — 03/12/2026
+
+Os protótipos da infraestrutura `26aa992` e do shell `86f1404` passaram a usar `pointers/dev/current.json` no piloto. O shell valida o caminho exato da referência conforme o ambiente configurado, além da origem e do caminho da release, e rejeita referência de outro ambiente na mesma origem. O publicador e os guardrails continuam deliberadamente restritos a dev e buckets temporários; hml e production ainda não foram habilitados ou testados operacionalmente.
+
+Passaram 38 testes locais das ferramentas e os 11 testes específicos do resolvedor do shell. O build local de desenvolvimento e o teste em Chromium passaram para release antiga, nova, rollback e referência inválida, com sessão e APIs simuladas. Em bucket S3 temporário, a política atualizada recusou escrita incondicional, sobrescrita de release, atualização com ETag antigo e exclusões; depois os dois objetos e o bucket foram removidos. Isso não comprova a integração real entre shell e CDN usando o novo caminho nem a separação real de credenciais entre ambientes.
+
+Continuam pendentes validação do IAM Access Analyzer, claims OIDC reais, configuração e isolamento operacional de hml/prod, retenção, clientes existentes, autenticação e WebView. Nenhum ambiente foi atualizado.
+
+O [CI experimental 47144238108](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/47144238108) concluiu build e testes com sucesso; o ensaio S3 foi realizado separadamente e não integra o CI.
