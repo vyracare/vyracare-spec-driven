@@ -18,3 +18,5 @@ Conferir as claims efetivamente emitidas para o workflow reutilizável do piloto
 - [ ] Validar assinatura e suposição de papel via AWS, além de IAM Access Analyzer e políticas combinadas.
 
 Consulte [estratégia e limitações](../../03-delivery/native-federation-estrategia-entrega.md). A verificação não altera ambientes nem assume papel AWS.
+
+O job do piloto validou também o subject do GitHub Environment isolado nf-oidc-pilot, restrito à branch experimental e sem segredos. Ainda falta validar os ambientes reais e assumir papel AWS em ensaio autorizado.

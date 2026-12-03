@@ -168,3 +168,13 @@ O CI experimental do dashboard `37a2bf0`, usando infraestrutura `7288aa5`, solic
 O job não usou um GitHub Environment. Portanto o teste não valida o subject com ambiente, as regras de proteção desse ambiente ou as condições exatas propostas para dev, hml e production. A validação no IAM Access Analyzer permanece pendente por falta de `access-analyzer:ValidatePolicy`, assim como um ensaio real de `AssumeRoleWithWebIdentity`, políticas combinadas, auditoria e retenção. Nenhum papel ou permissão AWS foi criado ou alterado. Referências: [GitHub OIDC](https://docs.github.com/en/actions/reference/security/oidc) e [chaves OIDC do IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html).
 
 A [execução experimental 47151509019](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/47151509019) concluiu a verificação OIDC, o build e os testes com sucesso, sem etapa de deploy.
+
+## Claims OIDC com GitHub Environment isolado — 03/12/2026
+
+Foi criado no repositório do dashboard o GitHub Environment `nf-oidc-pilot`, separado dos ambientes de entrega, sem segredos e com política de branch que permite apenas `experiment/native-federation-dashboard`. Não há aprovadores configurados nesse ambiente de teste. A configuração foi mantida para que execuções futuras não recriem um ambiente sem restrição; ela não publica o sistema.
+
+O workflow experimental do dashboard `8e2a17c`, usando infraestrutura `edcbb84`, executou um job com esse ambiente e verificou as claims OIDC esperadas, incluindo subject com ambiente, ref da branch, audiência e workflow reutilizável fixado por SHA. O token não foi impresso ou salvo. A verificação comparou dados recebidos do endpoint HTTPS do GitHub, mas não validou a assinatura do JWT nem assumiu papel AWS.
+
+O teste não comprova regras de revisão ou isolamento de dev/hml/prod, nem autoriza usar o ambiente de teste para deploy. Antes de implantar continuam necessários: IAM Access Analyzer, teste real de `AssumeRoleWithWebIdentity` com política revisada, proteção dos workflows e ambientes reais, auditoria, retenção, validação autenticada e rollback. Nenhum papel AWS ou ambiente da aplicação foi alterado. A semântica do GitHub Environment está na [documentação OIDC do GitHub](https://docs.github.com/en/actions/reference/security/oidc).
+
+A [execução 47152507455](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/47152507455) concluiu com sucesso o job OIDC do ambiente isolado, o build e os testes. O ambiente GitHub de teste permanece configurado, restrito à branch experimental, para as próximas execuções.
