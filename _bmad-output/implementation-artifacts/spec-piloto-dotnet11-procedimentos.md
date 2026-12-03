@@ -49,3 +49,4 @@ O [ADR preliminar](../../02-architecture/adr-preliminar-dotnet11-lambda.md) comp
 ## CI experimental
 
 Commit `4c91b4e`, [run 47182662183](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/47182662183): testes e pacote sintetico aprovados, sem deploy. Ha aviso de actions Node 20 e falta fixar origem e versoes da imagem e ICU. A ENI temporaria agora esta orfa e disponivel; a identidade local nao tem permissao para exclui-la. O monitor local foi encerrado e a limpeza permanece pendente de identidade autorizada.
+O commit `22b4ca4` atualizou e fixou as actions por SHA; o [run 47183356341](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/47183356341) passou. Permanecem o pinning e a manutencao da imagem/ICU, os gates de migracao e a limpeza autorizada da ENI orfa.
