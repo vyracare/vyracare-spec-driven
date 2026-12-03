@@ -50,3 +50,13 @@ A branch experimental da infraestrutura, commit `144d7ad`, inclui uma opção de
 A branch experimental do dashboard, commit `97a4d66`, disparou a [execução 47124496826](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/47124496826), concluída com sucesso: 16 testes das ferramentas e 37 testes do dashboard. O artefato de dev baixado continha 64 arquivos, com hashes conferidos e SHA do dashboard correspondente à execução. Esse artefato foi aberto em ambos os shells no Chromium, localmente e com APIs simuladas.
 
 A opção não foi incorporada às branches de entrega e não modifica o CD. Continuam necessários testes de distribuição efetiva, CORS/CSP, retenção, clientes com cache, rollback, fluxos autenticados e validação no aplicativo antes de qualquer promoção. Após os gates, seguir dev → hml → prod. Nenhum ambiente foi atualizado neste incremento.
+
+## Validação de integridade e inspeção CloudFront — 03/12/2026
+
+O protótipo da infraestrutura `df42816` verifica o pacote antes de produzir um plano local de publicação: confere SHA e ambiente, hashes e arquivos adicionais, entradas, referências do manifesto Native Federation e tipos MIME reconhecidos. O plano propõe `Cache-Control: no-cache` para todos os arquivos como medida conservadora inicial. Ele não envia arquivos, configura cabeçalhos, altera CloudFront ou garante por si só a coexistência de versões. A verificação foi adicionada ao CI experimental; 22 testes das ferramentas passaram localmente.
+
+Inspeção somente de leitura das três distribuições do dashboard: dev, hml e prod apontam a diretórios de origem diferentes e possuem TTLs padrão, mínimo e máximo iguais a zero na configuração observada. As três convertem erros 403 e 404 para HTTP 200 com `index.html`. Em dev, uma requisição HEAD a `remoteEntry.js` retornou JavaScript e CORS `*`; para um arquivo `.js` inexistente retornou HTTP 200 com `Content-Type: text/html`. Portanto o gate precisa validar conteúdo e MIME, e não apenas status HTTP. O teste não demonstra CORS de todos os recursos nem o comportamento de cache dos clientes.
+
+Ainda falta uma solução testada que mantenha URLs de recursos de versões antigas acessíveis após a mudança de origem. Conservar objetos no S3, isoladamente, não preserva essas URLs quando a distribuição altera `OriginPath`. Também faltam validação da política efetiva de cache/CORS/CSP, rollback e testes autenticados. Não mudar distribuição nem executar limpeza até demonstrar esses requisitos.
+
+A [execução experimental 47127357436](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/47127357436), usando a revisão fixa da infraestrutura no dashboard, passou no build e nos testes; nenhum deploy foi executado.
