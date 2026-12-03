@@ -30,3 +30,6 @@ O commit experimental `4c0e33e` gerou um ZIP self-contained com ICU app-local, e
 - [ ] Definir runtime e estrategia de patches do .NET e ICU, avaliar seguranca e rastreabilidade, observabilidade e rollback.
 - [ ] Validar contratos, banco e isolamento entre tenants, desempenho e custos em ambiente controlado.
 - [ ] Promover somente depois dos gates, na ordem dev, homologacao e producao.
+## Contratos adicionais locais
+
+O commit `6abb83e` ampliou e executou o smoke do ZIP em emulador com Mongo sintetico: validacao, texto acentuado, um preco decimal, datas UTC e isolamento por ID e listagem. Contêineres e rede temporarios removidos. Permanecem pendentes a matriz de valores e culturas e os testes com banco e API Gateway no Lambda real.
