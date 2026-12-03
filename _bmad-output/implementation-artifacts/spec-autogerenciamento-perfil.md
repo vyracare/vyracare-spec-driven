@@ -52,7 +52,8 @@ context: []
 - [x] Shell -- pagina responsiva, formulario, feedback e atualizacao do avatar, respeitando sessao e tenant.
 - [x] Infra -- expor apenas rotas explicitas seguras, por ambiente, com testes de gateway.
 - [x] `vyracare-spec-driven/02-architecture/` -- documentar contrato, limites, privacidade, runtime e rollout.
-- [ ] Validar testes e smoke em dev e hml antes de prod; atualizar especificacoes, commits e pushes.
+- [x] Validar testes e smoke em dev e hml antes de prod; atualizar especificacoes, commits e pushes.
+- [ ] Validar foto e alteracao de senha autenticadas em producao com conta apropriada.
 
 **Acceptance Criteria:**
 - Dado usuario autenticado, ao abrir menu de perfil, encontra Meu perfil e acessa pagina responsiva.
@@ -74,4 +75,7 @@ Corrigidos: conflito entre resposta antiga e upload; selecao trocada durante upl
 
 ## Verification
 
-**Testes:** 42 testes .NET em Linux, 129 testes no shell e 23 direcionados no Design System. Integracao isolada com MongoDB e identidades sinteticas; testes moveis em dev e hml verificaram foto, troca de senha e novo login. Smoke versionado verifica alteracoes concorrentes. As correcoes posteriores de revisao estao em promocao dev, hml e prod; nao presumir verificacao autenticada em producao.
+**Testes:** 42 testes .NET em Linux, 129 testes no shell e 23 direcionados no Design System. Integracao isolada com MongoDB e identidades sinteticas; testes moveis em dev e hml verificaram foto, troca de senha e novo login. Smoke versionado verifica alteracoes concorrentes. As correcoes posteriores foram promovidas em dev, hml e prod. Testes autenticados com contas sinteticas passaram em dev e hml apos os deploys; em prod o login retornou HTTP 200 e as tres rotas sem credenciais retornaram HTTP 401. Falta teste autenticado de foto e senha em producao.
+
+
+**Promocao:** API runs 47026957252 (dev), 47027456453 (hml), 47028126548 (prod); shell runs 47026997743 (dev), 47027457015 (hml), 47028553681 (prod). Orquestracao mobile web-shell-published 47027824681 (hml) e 47028682135 (prod) finalizou com sucesso. A conclusao dessa esteira nao comprova instalacao nem carregamento no aparelho.

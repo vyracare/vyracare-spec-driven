@@ -18,7 +18,7 @@ Sequência obrigatória: dev, hml e prod, sem remover ou copiar dados entre ambi
 
 ## Estado da verificacao
 
-O seletor foi publicado no Design System 2.1.0. As rotas, API e shell foram implantados em dev e homologacao; a API inicial tambem foi implantada em producao. A revisao posterior corrigiu concorrencia, acesso sem tenant e orientacao de fotos; sua promocao sequencial esta em andamento. Conferir as evidencias finais por ambiente na especificacao antes de considerar o rollout concluido.
+O seletor foi publicado no Design System 2.1.0. API e shell revisados foram promovidos sucessivamente para dev, homologacao e producao. A interface e a API passaram nos testes autenticados com contas sinteticas em dev e homologacao. Em producao o deploy passou, o login web respondeu HTTP 200 e as tres rotas de perfil sem credenciais responderam HTTP 401. Nao foi executado teste autenticado de foto ou troca de senha com conta de producao; esse passo permanece pendente de validacao funcional.
 
 ## Risco preexistente de recuperacao
 
