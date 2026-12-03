@@ -1,0 +1,23 @@
+---
+title: Planejar releases imutáveis e reversão do dashboard federado
+type: infrastructure
+created: 2026-12-03
+status: in-review
+route: dispatch
+---
+
+## Intenção
+
+Manter recursos de releases anteriores acessíveis a clientes que ainda os utilizem, preparando uma reversão verificável antes de habilitar a migração.
+
+## Evidências e pendências
+
+- [x] Planejar chaves com ambiente, commit e hash do artefato após validar integridade.
+- [x] Simular troca e retorno do ponteiro, inclusive acesso ao módulo relativo antigo, em servidor HTTP local.
+- [ ] Testar comportamento de origem, tratamento de erros, cache e URLs em CloudFront isolado.
+- [ ] Definir e validar publicação imutável, ponteiro, retenção e rollback real para clientes web e móveis.
+- [ ] Validar em dev, hml e prod, nessa ordem, antes de ativar a entrega.
+
+Veja [estratégia e limites](../../03-delivery/native-federation-estrategia-entrega.md). O protótipo não publica nem altera recursos de nuvem.
+
+A [execução experimental no GitHub Actions](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/47128518686) concluiu com sucesso o build e os testes.

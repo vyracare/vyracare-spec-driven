@@ -60,3 +60,13 @@ Inspeção somente de leitura das três distribuições do dashboard: dev, hml e
 Ainda falta uma solução testada que mantenha URLs de recursos de versões antigas acessíveis após a mudança de origem. Conservar objetos no S3, isoladamente, não preserva essas URLs quando a distribuição altera `OriginPath`. Também faltam validação da política efetiva de cache/CORS/CSP, rollback e testes autenticados. Não mudar distribuição nem executar limpeza até demonstrar esses requisitos.
 
 A [execução experimental 47127357436](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/47127357436), usando a revisão fixa da infraestrutura no dashboard, passou no build e nos testes; nenhum deploy foi executado.
+
+## Protótipo de URLs versionadas e reversão — 03/12/2026
+
+A infraestrutura experimental `6883038` produz, sem executar upload ou trocar recursos, um plano cujas chaves seguem `releases/<ambiente>/<commit>/<sha256-da-proveniencia>/`. O plano fornece entradas Webpack e nativa, preserva os caminhos relativos e distingue reconstruções que produzem conteúdo diferente. Ele depende de uma origem HTTPS fornecida pelo chamador e não valida que ela corresponda ao ambiente.
+
+Uma simulação HTTP local confirmou que uma entrada antiga e seu módulo relativo continuam acessíveis depois de uma troca de ponteiro e que o ponteiro pode retornar à versão anterior. Foram executados 25 testes locais das ferramentas. Essa simulação não usa CloudFront, S3, navegador autenticado ou o aplicativo instalado e não demonstra que esses recursos estejam configurados.
+
+Para tornar essas URLs funcionais, ainda é necessário projetar e testar em ambiente isolado um comportamento `/releases/*` que chegue à raiz correta do bucket sem herdar o `OriginPath` mutável; tratar o fallback global que mascara erros de objetos; definir um ponteiro autenticado e transação de promoção/rollback; validar CORS, CSP, MIME e cache; e garantir retenção até o fim da janela de uso dos clientes. O shell legado já publicado continua usando URLs não versionadas, portanto sua transição e os clientes com cache precisam ser testados separadamente. Nenhum desses mecanismos foi implantado ou modifica as distribuições existentes.
+
+O [CI experimental 47128518686](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/47128518686) passou no build do pacote e nos testes do dashboard usando essa revisão da infraestrutura.
