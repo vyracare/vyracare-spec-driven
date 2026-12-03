@@ -100,3 +100,7 @@ O primeiro AAB, `vyracare-1.0.0-1.aab`, foi produzido no run `37951987234`, com 
 O envio inicial permanece manual porque o registro do aplicativo, a adesao ao Play App Signing e as declaracoes obrigatorias precisam existir no Play Console. Depois da primeira release interna, a API do Google Play pode ser habilitada para automatizar novos uploads com uma service account de menor privilegio.
 
 As esteiras de loja devem ser manuais ou disparadas por tag, exigir environment protegido e nunca compartilhar os secrets usados para OTA.
+
+## Integracao Play em preparacao
+
+A publicacao automatizada na faixa interna usa identidade federada e permanece desativada ate configurar e validar o acesso Google. O estado atual, pre-requisitos e verificacoes ficam em [Automacao do Teste Interno Google Play](./google-play-internal-automation.md). A geracao do AAB ainda exige definir manualmente um versionCode crescente.

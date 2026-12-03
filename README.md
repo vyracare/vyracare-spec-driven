@@ -38,6 +38,7 @@ O objetivo nao e substituir o codigo-fonte nem os READMEs dos repositorios. O ob
 - [Esteiras .NET](./03-delivery/dotnet-pipelines.md)
 - [Templates e Scaffolding](./03-delivery/template-strategy.md)
 - [Esteiras Mobile](./03-delivery/mobile-pipelines.md)
+- [Automacao de Teste Interno Google Play](./03-delivery/google-play-internal-automation.md)
 
 ### Seguranca
 - [Secrets e Configuracao](./04-security/secrets-and-config.md)
