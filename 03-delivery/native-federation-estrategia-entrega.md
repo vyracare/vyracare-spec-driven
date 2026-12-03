@@ -160,3 +160,11 @@ Foram executados builds sem deploy em branches experimentais do dashboard. Os co
 - Produção: commit `04f08cd`, [execução 47149095358](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/47149095358).
 
 Essas branches não foram mescladas, e nenhum artefato foi publicado nos ambientes. Continuam pendentes IAM Access Analyzer, OIDC real, publicação e rollback integrados com caminhos atuais, autenticação, políticas de retenção e validação do aplicativo instalado. A promoção, quando segura, deve seguir dev → hml → prod.
+
+## Verificação OIDC do workflow experimental — 03/12/2026
+
+O CI experimental do dashboard `37a2bf0`, usando infraestrutura `7288aa5`, solicitou um token OIDC do GitHub sem imprimi-lo ou armazená-lo. A etapa conferiu emissor, audiência `sts.amazonaws.com`, repositório, branch experimental, subject, referência e SHA do workflow reutilizável e prazo das claims. O código compara as claims recebidas do endpoint HTTPS do runner; não verifica a assinatura criptográfica do JWT nem assume um papel na AWS.
+
+O job não usou um GitHub Environment. Portanto o teste não valida o subject com ambiente, as regras de proteção desse ambiente ou as condições exatas propostas para dev, hml e production. A validação no IAM Access Analyzer permanece pendente por falta de `access-analyzer:ValidatePolicy`, assim como um ensaio real de `AssumeRoleWithWebIdentity`, políticas combinadas, auditoria e retenção. Nenhum papel ou permissão AWS foi criado ou alterado. Referências: [GitHub OIDC](https://docs.github.com/en/actions/reference/security/oidc) e [chaves OIDC do IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html).
+
+A [execução experimental 47151509019](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/47151509019) concluiu a verificação OIDC, o build e os testes com sucesso, sem etapa de deploy.
