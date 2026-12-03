@@ -46,3 +46,6 @@ API Gateway, Lambda e MongoDB sintetico temporarios passaram na criacao (201), l
 ## Decisao de runtime em preparacao
 
 O [ADR preliminar](../../02-architecture/adr-preliminar-dotnet11-lambda.md) compara ZIP e imagem, recomenda continuar investigando ZIP e lista gates de seguranca, esteira e rollback. Nao autoriza implantacao. A limpeza da ENI depende do ciclo de vida Lambda e de permissoes; o papel nao deve ser removido antes da ENI em futuros testes.
+## CI experimental
+
+Commit `4c91b4e`, [run 47182662183](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/47182662183): testes e pacote sintetico aprovados, sem deploy. Ha aviso de actions Node 20 e falta fixar origem e versoes da imagem e ICU. A ENI temporaria agora esta orfa e disponivel; a identidade local nao tem permissao para exclui-la. O monitor local foi encerrado e a limpeza permanece pendente de identidade autorizada.
