@@ -34,3 +34,7 @@ Todos os repositorios previstos operam com a versao alvo escolhida, testes auten
 ## Progresso do piloto
 
 O piloto inicial local foi executado e preservado em branches experimentais; a convivencia foi demonstrada apenas com APIs simuladas. Permanecem pendentes revisao tecnica, CI/CD, ambientes, autenticacao real e dispositivo. Evidencias: [relatorio do piloto](../../02-architecture/native-federation-piloto.md). Nenhuma API foi migrada para .NET 11 nesta etapa.
+
+## Progresso do piloto .NET 11
+
+A API de procedimentos foi testada em net11.0, inclusive no emulador Lambda com MongoDB e empresas sinteticas. A imagem base precisou de ICU. O resultado e local; permanecem pendentes ADR, Lambda real, pipelines, metricas e promocao. Detalhes: [relatorio do piloto .NET](../../02-architecture/dotnet11-piloto-procedimentos.md).
