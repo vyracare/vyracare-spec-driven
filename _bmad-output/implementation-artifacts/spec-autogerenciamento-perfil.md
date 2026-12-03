@@ -2,7 +2,7 @@
 title: 'Autogerenciamento de perfil e senha'
 type: 'feature'
 created: '2026-12-02'
-status: 'in-progress'
+status: 'in-review'
 baseline_commit: '0862ef776c6474e4f14c7d8da5c4de2d451d0730'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -47,11 +47,11 @@ context: []
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] Design System -- implementar seletor de imagem reutilizavel e validar acessibilidade, tipo, limite e cancelamento.
-- [ ] API -- perfil proprio e foto com validacao real de conteudo, limites e isolamento; troca de senha com verificacao atual, hash adaptativo e escrita atomica.
-- [ ] Shell -- pagina responsiva, formulario, feedback e atualizacao do avatar, respeitando sessao e tenant.
-- [ ] Infra -- expor apenas rotas explicitas seguras, por ambiente, com testes de gateway.
-- [ ] `vyracare-spec-driven/02-architecture/` -- documentar contrato, limites, privacidade, runtime e rollout.
+- [x] Design System -- implementar seletor de imagem reutilizavel e validar acessibilidade, tipo, limite e cancelamento.
+- [x] API -- perfil proprio e foto com validacao real de conteudo, limites e isolamento; troca de senha com verificacao atual, hash adaptativo e escrita atomica.
+- [x] Shell -- pagina responsiva, formulario, feedback e atualizacao do avatar, respeitando sessao e tenant.
+- [x] Infra -- expor apenas rotas explicitas seguras, por ambiente, com testes de gateway.
+- [x] `vyracare-spec-driven/02-architecture/` -- documentar contrato, limites, privacidade, runtime e rollout.
 - [ ] Validar testes e smoke em dev e hml antes de prod; atualizar especificacoes, commits e pushes.
 
 **Acceptance Criteria:**
@@ -64,10 +64,14 @@ context: []
 
 ## Implementation Notes
 
+Design System 2.1.0 fornece seletor de imagem generico. A API valida imagem, aplica orientacao EXIF, limita tamanho e exige identidade, tenant e vinculo validos. A nova senha usa hash adaptativo e comparacao atomica. O shell preserva selecoes durante envios e descarta respostas antigas. A sessao sem tenant e direcionada ao onboarding.
+
 ## Spec Change Log
 
 ## Review Triage Log
 
+Corrigidos: conflito entre resposta antiga e upload; selecao trocada durante upload; orientacao EXIF; acesso sem tenant. Permanecem registrados em deferred-work.md o fluxo legado de recuperacao sem validacao de identidade (mantido por escolha do usuario), limite distribuido de tentativas, revogacao de tokens e migracao dos hashes legados. Rollback deve manter verificador PBKDF2.
+
 ## Verification
 
-**Commands:** testes e builds de cada repositorio alterado; integracao autenticada com dados sinteticos e testes de seguranca; verificacao progressiva dev, hml e prod.
+**Testes:** 42 testes .NET em Linux, 129 testes no shell e 23 direcionados no Design System. Integracao isolada com MongoDB e identidades sinteticas; testes moveis em dev e hml verificaram foto, troca de senha e novo login. Smoke versionado verifica alteracoes concorrentes. As correcoes posteriores de revisao estao em promocao dev, hml e prod; nao presumir verificacao autenticada em producao.

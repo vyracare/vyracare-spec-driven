@@ -16,14 +16,22 @@ O processamento de imagens depende do SkiaSharp e de suas bibliotecas nativas Li
 
 Sequência obrigatória: dev, hml e prod, sem remover ou copiar dados entre ambientes. Em cada etapa registrar versão implantada, execução dos testes, acesso sem token e sem tenant, isolamento entre duas identidades sintéticas, rejeição de arquivos inválidos/corrompidos/grandes, persistência da foto após novo login, senha atual incorreta, nova senha e compatibilidade de credenciais legadas. Interromper a promoção se alguma verificação falhar ou não puder ser realizada. Preservar evidências sem segredos nem dados pessoais.
 
-## Estado da verificação
+## Estado da verificacao
 
-A implementação está em andamento; não há evidências aqui de implantação ou smoke em dev, hml ou prod. O build e testes locais não substituem a verificação de gateway, persistência e runtime de cada ambiente. Antes de promover, integrar os commits às branches atuais de cada repositório e validar novamente.
+O seletor foi publicado no Design System 2.1.0. As rotas, API e shell foram implantados em dev e homologacao; a API inicial tambem foi implantada em producao. A revisao posterior corrigiu concorrencia, acesso sem tenant e orientacao de fotos; sua promocao sequencial esta em andamento. Conferir as evidencias finais por ambiente na especificacao antes de considerar o rollout concluido.
 
 ## Risco preexistente de recuperacao
 
 O endpoint legado de recuperacao de senha permite redefinicao sem comprovar identidade. O usuario foi informado e escolheu manter temporariamente o fluxo atual; o risco continua presente e exige uma entrega especifica de recuperacao com verificacao de identidade. A nova alteracao autenticada de senha exige a senha atual e nao elimina esse risco. Tokens anteriormente emitidos nao sao revogados pela troca de senha.
 
-## Evidencias locais
+## Evidencias de verificacao
 
-Na branch atualizada da API, 33 testes .NET passaram em container Linux; um teste integrado isolado com MongoDB e duas identidades verificou autenticacao, isolamento da foto, imagem invalida, senha atual incorreta, troca de senha e login legado. O shell passou em 123 testes e limiar de cobertura antes da ultima verificacao adicional; o seletor e campo do Design System passaram em 23 testes direcionados. A promocao remota e testes de dispositivo permanecem pendentes.
+A API passou em 42 testes .NET em Linux. Uma integracao isolada com MongoDB e duas identidades verificou autenticacao, isolamento da foto, entrada invalida e alteracao de senha; um smoke versionado tambem verifica alteracoes concorrentes. O shell passou em 129 testes e o Design System em 23 testes direcionados. Testes moveis automatizados em dev e homologacao verificaram contas sinteticas, foto, alteracao de senha e novo login. Esses testes nao equivalem a validacao autenticada de producao.
+
+## Revisao e plano de recuperacao
+
+A revisao identificou que a nova senha nao invalida tokens ja emitidos: eles permanecem validos ate sua expiracao. Nao existe ainda limite distribuido por conta para tentativas de senha atual. Hashes SHA-256 antigos continuam aceitos e so sao substituidos quando o usuario altera a senha; a migracao automatica no login requer trabalho separado. O fluxo publico legado de recuperacao insegura foi mantido por escolha explicita do usuario e permanece como risco prioritario.
+
+Como senhas novas usam PBKDF2, reverter para uma versao antiga que so verifica SHA-256 impediria o login das contas que trocaram a senha. O rollback da API deve usar uma versao que mantenha o verificador compativel com ambos os formatos; nao restaurar o runtime legado puro. A foto usa SkiaSharp com biblioteca nativa Linux x86_64 no pacote, sendo necessario validar a funcao real apos cada deploy.
+
+Apos revisao, o shell desconsidera carregamentos antigos de foto apos um upload, preserva uma nova selecao feita enquanto um envio esta pendente e direciona sessoes sem empresa para onboarding. O servidor aplica a orientacao EXIF antes de remover metadados; testes cobrem as oito orientacoes e um JPEG real.
