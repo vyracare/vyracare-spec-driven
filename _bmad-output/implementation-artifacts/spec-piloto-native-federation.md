@@ -64,3 +64,7 @@ Revisao manual: registrada como pendencia a API depreciada do loader nativo, o u
 ## Verification
 
 Node 24 em container: builds de desenvolvimento e producao, shell 129 testes e dashboard 37 testes. Chromium com viewport mobile, cinco areas e APIs simuladas, mais teste de indisponibilidade de remoto e manifesto; detalhes e limitacoes no relatorio. O piloto nao foi publicado em dev, hml ou prod.
+
+## Falha do manifesto do host
+
+O shell experimental `48c6148` exibe aviso e recarregamento quando a inicializacao do host falha. Chromium simulou indisponibilidade do manifesto e recuperacao para login em viewport mobile; build development e 149 testes unitarios passaram. CSP real, revisao e integracao continuam pendentes.

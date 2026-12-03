@@ -51,3 +51,9 @@ O shell utiliza a versão selecionada até o reinício da aplicação. No Chromi
 As configurações de ponteiro e origem de dev, hml e production permanecem vazias. Não mesclar nem implantar: continuam pendentes revisão de segurança, controle de escrita do ponteiro, releases e CDN versionados, integração com os clientes atuais, teste autenticado e rollback real antes da promoção dev → hml → prod.
 
 As compilações locais do shell experimental para development, dev, hml e production concluíram com Node 24. Os builds não foram publicados e a compilação não valida a integração com os serviços reais.
+
+## Falha do manifesto do próprio shell
+
+O shell experimental `48c61487c6bcb05da631af069ba2981810f53b3b` agora apresenta aviso acessível e botão de recarregamento se a inicialização de federação ou Angular falhar, em vez de deixar a página vazia. O fallback é independente de Angular porque o próprio bootstrap pode estar indisponível. Em Chromium, com viewport 375 × 812, a falha simulada de `remoteEntry.json` apresentou aviso sem overflow; após recuperação do recurso, o botão recarregou e o login apareceu. O build development em Node 24 e 149 testes unitários passaram.
+
+Não houve teste com CSP real, dispositivo instalado, autenticação real ou implantação. O CSS inline do fallback exige avaliação da CSP antes da promoção; a solução permanece na branch experimental e precisa de revisão de segurança, acessibilidade e integração.
