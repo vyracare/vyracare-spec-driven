@@ -45,3 +45,12 @@ O build experimental development e o build production passaram, assim como 152 t
 ## Troca local de releases do perfil — 04/12/2026
 
 O shell experimental `5b83dd3` serviu localmente duas releases distintas de dev produzidas pelos runs `47397214250` e `47397736629`. Em Chromium mobile, novas páginas carregaram a release antiga, a nova e novamente a antiga, confirmando a URL versionada solicitada; um ponteiro de origem não confiável foi rejeitado. APIs e rede externa foram simuladas ou bloqueadas. Os servidores locais foram encerrados. Isso não comprova troca condicional de ponteiro S3, CDN, sessão existente, autenticação real ou implantação.
+## Entrega isolada via CloudFront e sessão existente — 04/12/2026
+
+O experimento de infraestrutura `9849cf8` publicou em bucket e distribuição temporários os pacotes dev dos runs `47397214250` e `47397736629`. Um shell experimental apontado exclusivamente para essa distribuição carregou em Chromium mobile a release antiga, a nova e novamente a antiga; o ponteiro S3 foi alterado condicionalmente e uma atualização com ETag obsoleto foi rejeitada. A release antiga permaneceu acessível. O teste usou JWT sintético, respostas GET simuladas e bloqueio das demais chamadas externas.
+
+O teste local do shell `6e24884` manteve aberta a página antiga durante a mudança do ponteiro: após navegar para dashboard e voltar ao perfil, ela continuou na release anterior. Novas páginas carregaram a nova release e, após rollback, a antiga; origem não confiável foi rejeitada. Esse ensaio de sessão existente usou servidores locais, não a distribuição AWS.
+
+A distribuição isolada foi configurada sem cache, portanto o ensaio não prova invalidação, TTL ou comportamento de cache da CDN dos ambientes. Também não comprova autenticação, autorização, persistência, permissões IAM de deploy por OIDC ou aplicativo instalado. Recursos temporários entram em remoção após o ensaio; não houve alteração em dev, hml ou produção. Permanecem os gates de segurança e integração antes de qualquer promoção.
+
+A remoção terminou: Terraform informou seis recursos destruídos e estado vazio; consultas independentes confirmaram ausência da distribuição, do controle de origem, da política de resposta e do bucket temporários.
