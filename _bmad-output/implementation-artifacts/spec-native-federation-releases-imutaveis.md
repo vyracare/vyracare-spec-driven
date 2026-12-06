@@ -23,3 +23,9 @@ Veja [estratégia e limites](../../03-delivery/native-federation-estrategia-entr
 A [execução experimental no GitHub Actions](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/47128518686) concluiu com sucesso o build e os testes.
 
 O teste AWS isolado verificou dois pacotes, headers, hashes, resposta de arquivo ausente e troca/reversão do ponteiro sintético; detalhes e limites estão na estratégia de entrega.
+
+## Ciclo local nas três configurações — 06/12/2026
+
+A infraestrutura experimental `37c47de` adiciona um ensaio inteiramente em memória, sem chamadas de rede ou AWS. Com dois artefatos de CI do financeiro por ambiente, o teste simulou o upload de 63 arquivos por release e verificou, para dev, hml e production: recusa de promoção com upload incompleto, rejeição de conteúdo corrompido, promoção condicional, rejeição de ETag antigo, rollback e manutenção da entrada anterior. Os artefatos usados vieram dos runs `47652309065`, `47652309071`, `47652309079`, `47663294436`, `47663294373` e `47663294375`.
+
+O ensaio usa implementações simuladas de S3, CDN e ponteiro. Não comprova concorrência real, cache do CloudFront, autorização, imutabilidade efetiva, clientes em execução ou publicação nos ambientes. Os pilotos continuam restritos a buckets temporários e não estão ligados ao CD oficial.
