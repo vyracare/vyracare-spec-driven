@@ -99,3 +99,5 @@ A [esteira 47689861221](https://github.com/vyracare/vyracare-api-proceedings/act
 ## Inventário de componentes do ZIP — 06/12/2026
 
 O commit experimental `36b7236` acrescenta à esteira a extração do ZIP sintético recém-gerado e um SBOM CycloneDX Trivy do conteúdo extraído, retido separadamente do SBOM da imagem e do inventário de hashes. O resultado local preliminar detectou componentes NuGet, incluindo MongoDB.Driver, mas não detectou as bibliotecas ICU copiadas; não é inventário completo do runtime nem comprova licenças, vulnerabilidades ou procedência. A [esteira 47690621513](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/47690621513) deve ser conferida. A validação nativa do ICU e a retenção/verificação do próprio artefato permanecem pendentes.
+
+A [esteira 47690621513](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/47690621513) passou e reteve o SBOM do ZIP; o artefato baixado contém 32 componentes detectados, incluindo MongoDB.Driver e nenhum identificado como ICU. Não houve implantação.
