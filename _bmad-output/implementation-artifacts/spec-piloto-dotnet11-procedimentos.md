@@ -111,3 +111,5 @@ A [esteira 47691497872](https://github.com/vyracare/vyracare-api-proceedings/act
 ## Indisponibilidade e recuperação de Mongo sintético — 06/12/2026
 
 O commit experimental `8204e45` acrescenta ao CI um teste de leitura autenticada com Mongo sintético em contêiner: resposta 200 antes da parada, resposta 5xx durante indisponibilidade e nova resposta 200 após reiniciar o mesmo banco. O timeout de seleção é configurado em cinco segundos somente no ensaio. O teste não escreve registros e executa no runner isolado; não mede o Lambda, a rede real ou o tempo de recuperação em produção. A [esteira 47691997327](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/47691997327) deve ser conferida para conhecer o resultado.
+
+A [esteira 47691997327](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/47691997327) passou: a leitura retornou 200 antes da parada, 500 durante a indisponibilidade e 200 após o reinício do Mongo sintético. O comportamento foi observado no Kestrel em contêiner, não no Lambda AWS. Não houve implantação.
