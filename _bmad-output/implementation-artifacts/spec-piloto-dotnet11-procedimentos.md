@@ -105,3 +105,5 @@ A [esteira 47690621513](https://github.com/vyracare/vyracare-api-proceedings/act
 ## Evidência dos arquivos ICU — 06/12/2026
 
 O commit experimental `8a999e8` compara os hashes das três bibliotecas ICU incluídas no inventário do ZIP com os arquivos da imagem e registra os metadados RPM da imagem associados ao hash do ZIP; treze testes locais passaram. A [esteira 47691497872](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/47691497872) deve ser conferida. A correspondência prova igualdade com os arquivos da imagem examinada, não autenticidade da origem, assinatura, integridade do RPM instalado, revisão de licença ou ausência de vulnerabilidades. As licenças são apenas metadados informados pelo RPM; o ICU segue ausente do SBOM gerado automaticamente do ZIP.
+
+A [esteira 47691497872](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/47691497872) passou. O artefato conferido registra libicu 67.1-7.amzn2023.0.4 e a correspondência dos três arquivos ICU com a imagem. Não houve implantação.
