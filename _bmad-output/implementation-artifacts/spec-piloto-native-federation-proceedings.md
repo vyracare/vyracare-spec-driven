@@ -11,10 +11,11 @@ Preparar o MFE de procedimentos para Native Federation, preservando um build Web
 - A branch experimental `experiment/native-federation-proceedings`, commit `aa445fa`, expõe `./App` e `./Routes` no manifesto nativo e preserva o target `build-webpack`.
 - Com Node 24.15.0 passaram os 19 testes unitários existentes, os builds nativos `development`, `dev`, `hml` e `production`, e o build Webpack `development`. O builder Webpack registrou avisos de descontinuação e arquivos TypeScript não usados.
 - Os builds foram locais. A compilação das configurações não prova que cada pacote contém exclusivamente os endpoints corretos. Os testes unitários não comprovam integração ou persistência.
+- O commit `f1cd543` executou CI do pacote dual sem deploy para [dev](https://github.com/vyracare/vyracare-app-proceedings-mfe/actions/runs/47648097136), [homologação](https://github.com/vyracare/vyracare-app-proceedings-mfe/actions/runs/47648097078) e [produção](https://github.com/vyracare/vyracare-app-proceedings-mfe/actions/runs/47648097186). Os três passaram em build, verificação automatizada dos endpoints e testes. A verificação se limita aos padrões reconhecidos pelo script; os artefatos ainda não foram inspecionados separadamente nem integrados ao shell. A CI utilizou credenciais AWS para CodeArtifact, não OIDC de implantação. Foram emitidos avisos sobre actions com runtime Node 20.
 
 ## Critérios pendentes
 
-- [ ] Conferir URLs por ambiente e procedência dos artefatos dos dois formatos, e automatizar os builds e testes no CI sem deploy.
+- [ ] Inspecionar independentemente a procedência e os hashes dos artefatos de CI de ambos os formatos e verificar as URLs por ambiente.
 - [ ] Integrar o remoto ao shell experimental e testar rotas, navegação, formulários, falhas, autenticação e isolamento com dados sintéticos.
 - [ ] Validar segurança, CORS/CSP, cache, rollback, dispositivo Android e fluxos autenticados antes da promoção.
 - [ ] Promover somente após os gates, em dev, homologação e produção, e registrar versões e evidências.
