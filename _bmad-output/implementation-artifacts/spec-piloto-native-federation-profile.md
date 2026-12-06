@@ -58,3 +58,5 @@ A remoção terminou: Terraform informou seis recursos destruídos e estado vazi
 ## Recuperação após falha temporária — 06/12/2026
 
 O teste Chromium local do shell `de04e5b` confirmou que, após rejeitar um ponteiro com origem inválida, o botão “Tentar novamente” recarrega a página e o perfil abre quando o ponteiro volta a ser válido. O teste usa sessão sintética e APIs simuladas; a recuperação ocorre com recarregamento completo, e não comprova funcionamento dos ambientes nem recuperação sem recarregar. A revisão `1cf1cc4` corrigiu a codificação dos seletores do teste; a suíte foi executada novamente após essa correção.
+
+O teste local `10ea8f8` acrescentou `Cache-Control: public, max-age=3600` à resposta do ponteiro e verificou que cada página nova voltou ao servidor para obtê-lo, incluindo após rollback. As demais verificações de sessão, origem e recuperação passaram no Chromium mobile. O ensaio não comprova comportamento de cache do CloudFront ou de outros navegadores e não substitui a validação integrada.
