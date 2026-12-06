@@ -89,3 +89,7 @@ A [esteira 47688852620](https://github.com/vyracare/vyracare-api-proceedings/act
 O commit experimental `838db6f` fixa os timestamps das entradas do ZIP e mantém ordenação e permissões explícitas. Um teste cria dois pacotes com os mesmos arquivos após alterar seus timestamps e compara os bytes; os sete testes do empacotador passaram localmente. Essa evidência cobre somente o empacotamento com o mesmo conteúdo e ambiente de compressão: não demonstra build .NET reproduzível nem equivalência entre versões de ferramentas, sistemas ou bibliotecas de compressão. A esteira do commit deve ser conferida antes de sua promoção.
 
 A [esteira 47689317808](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/47689317808) passou nos testes, auditoria de dependências, varredura da imagem, validação do ZIP e retenção de SBOM. Não há implantação nessa esteira.
+
+## Inventário do ZIP sintético — 06/12/2026
+
+O commit experimental `cf0c853` adiciona inventário JSON de caminhos, tamanhos e SHA-256 dos arquivos internos e do próprio ZIP, com conferência do pacote antes de reter o inventário por sete dias na esteira. Dez testes locais passaram, incluindo alteração do pacote e nomes duplicados. A [esteira 47689861221](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/47689861221) deve ser conferida. O ZIP não é retido pela esteira: o inventário não oferece assinatura, atestação de origem, SBOM de licenças ou verificação futura do pacote sem uma cópia do mesmo ZIP. A validação de segredos e procedência dos binários permanece necessária.
