@@ -82,3 +82,7 @@ O shell `5b83dd3` testou localmente, em novas páginas Chromium, releases de per
 ## Perfil: CloudFront isolado e sessão aberta
 
 A infraestrutura experimental `9849cf8` validou em CloudFront/S3 temporários duas releases dev do perfil, troca condicional de ponteiro, rejeição de ETag obsoleto e rollback. O shell usou sessão sintética e APIs simuladas; a distribuição estava sem cache. O teste local `6e24884` confirmou separadamente que uma página antiga permaneceu na release anterior ao navegar enquanto novas páginas recebiam a nova release. Não foram validados cache real, autenticação, autorização, OIDC de deploy ou app instalado; nenhum ambiente foi alterado. Os detalhes estão na [spec do perfil](../_bmad-output/implementation-artifacts/spec-piloto-native-federation-profile.md).
+
+## Cinco remotos nativos em uma sessão local
+
+O shell experimental `30a8ae8` carregou dashboard, pacientes, funcionários, procedimentos e financeiro na mesma sessão Chromium mobile, retornando depois ao dashboard. Foram usados os artefatos dev de CI dos commits `a5c8421`, `a1a095d`, `2571941`, `f1cd543` e `7a6351c`, respectivamente; os pacotes tiveram hashes declarados, manifests e referências conferidos pelo planejador de release. O teste verificou navegação, erros JavaScript e largura da página, com JWT sintético, GETs simulados e outras chamadas externas bloqueadas. Não comprovou autenticação, permissões das APIs, persistência, CDN, cache ou aplicativo instalado. Nenhum ambiente foi alterado.
