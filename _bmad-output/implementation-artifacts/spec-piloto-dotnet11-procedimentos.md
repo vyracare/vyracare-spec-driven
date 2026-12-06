@@ -93,3 +93,5 @@ A [esteira 47689317808](https://github.com/vyracare/vyracare-api-proceedings/act
 ## Inventário do ZIP sintético — 06/12/2026
 
 O commit experimental `cf0c853` adiciona inventário JSON de caminhos, tamanhos e SHA-256 dos arquivos internos e do próprio ZIP, com conferência do pacote antes de reter o inventário por sete dias na esteira. Dez testes locais passaram, incluindo alteração do pacote e nomes duplicados. A [esteira 47689861221](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/47689861221) deve ser conferida. O ZIP não é retido pela esteira: o inventário não oferece assinatura, atestação de origem, SBOM de licenças ou verificação futura do pacote sem uma cópia do mesmo ZIP. A validação de segredos e procedência dos binários permanece necessária.
+
+A [esteira 47689861221](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/47689861221) passou; foram confirmados os artefatos separados dotnet11-pilot-zip-inventory e dotnet11-pilot-image-sbom. Não houve implantação.
