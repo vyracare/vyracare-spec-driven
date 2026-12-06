@@ -16,8 +16,14 @@ Preparar o MFE de procedimentos para Native Federation, preservando um build Web
 ## Critérios pendentes
 
 - [x] Inspecionar a procedência e os hashes declarados dos artefatos baixados de CI de ambos os formatos e repetir a verificação das URLs por ambiente.
-- [ ] Integrar o remoto ao shell experimental e testar rotas, navegação, formulários, falhas, autenticação e isolamento com dados sintéticos.
+- [ ] Ampliar a integração experimental para testar autenticação, permissões e isolamento reais; rotas, formulário e falha controlada já têm smoke local com dados sintéticos.
 - [ ] Validar segurança, CORS/CSP, cache, rollback, dispositivo Android e fluxos autenticados antes da promoção.
 - [ ] Promover somente após os gates, em dev, homologação e produção, e registrar versões e evidências.
 
 A esteira de publicação atual ainda não entrega o pacote dual. Não mesclar nem publicar esta branch antes da revisão integrada.
+
+## Integração local com shell — 06/12/2026
+
+O shell experimental `b62ab63` consulta um ponteiro local independente somente ao abrir procedimentos e mantém as URLs nativas de dev, hml e produção vazias. O build development e o build production passaram, assim como 152 testes existentes do shell. Em Chromium mobile, o artefato nativo dev do CI abriu listagem e formulário, enviou cadastro sintético interceptado, retornou à lista e apresentou erro controlado quando o remoto ficou indisponível, preservando o login. O dashboard não consultou o remoto antes da navegação. O commit `10ac63d` repetiu o fluxo com os artefatos de hml e produção, conferindo o host esperado do POST simulado. Os servidores foram encerrados.
+
+Todos os POSTs foram interceptados, as demais chamadas externas bloqueadas ou simuladas e o JWT foi sintético. Os ensaios não comprovam autenticação, autorização, isolamento, persistência ou funcionamento dos ambientes reais; também não validam CDN, CSP ou Android instalado. A integração é experimental e não foi publicada.
