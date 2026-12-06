@@ -81,3 +81,5 @@ O resultado não valida operações com banco, isolamento de dados, carga prolon
 ## Consistência do empacotador sintético — 06/12/2026
 
 O commit experimental `135edf2` alinhou verificações do gerador de ZIP com o pré-teste AWS: exige audience sintética e rejeita connection string Mongo e arquivos adicionais `appsettings.*.json`. Seis testes do empacotador passaram localmente em contêiner. A [esteira 47688852620](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/47688852620) precisa ser conferida antes de promover a alteração. Essas verificações são limitadas à configuração e não garantem ausência de segredos em todos os demais arquivos.
+
+A [esteira 47688852620](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/47688852620) concluiu com sucesso os testes, a varredura de segurança, a validação do ZIP e a retenção do SBOM, sem implantação.
