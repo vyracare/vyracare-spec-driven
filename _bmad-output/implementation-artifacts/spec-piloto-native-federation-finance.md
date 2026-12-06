@@ -19,7 +19,7 @@ Preparar o MFE financeiro para Native Federation, mantendo o build Webpack e as 
 ## Critérios pendentes
 
 - [x] Conferir CI dual, procedência, hashes declarados e endpoints reconhecidos dos pacotes das três configurações.
-- [ ] Integrar e validar a entrega dual nas esteiras oficiais. O resolvedor de saída do CI foi integrado separadamente à `main` pelo [PR 5](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/5) e testado com os builders nativo e Webpack; ele não implementa publicação dual nem modifica o CD.
+- [ ] Integrar e validar a publicação dual no CD. O CI opcional de pacote dual foi integrado à `main` pelo [PR 6](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/6) e testado nas três configurações e com Webpack padrão; ele não publica artefatos nos ambientes nem modifica o CD.
 - [ ] Testar autenticação e autorização das APIs, isolamento multi-tenant e fluxos financeiros com dados sintéticos, incluindo valores, concorrência e permissões.
 - [ ] Validar CDN, CSP, cache, rollback, Android e a entrega integrada antes de promover em dev, hml e produção.
 
