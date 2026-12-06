@@ -54,3 +54,7 @@ O teste local do shell `6e24884` manteve aberta a página antiga durante a mudan
 A distribuição isolada foi configurada sem cache, portanto o ensaio não prova invalidação, TTL ou comportamento de cache da CDN dos ambientes. Também não comprova autenticação, autorização, persistência, permissões IAM de deploy por OIDC ou aplicativo instalado. Recursos temporários entram em remoção após o ensaio; não houve alteração em dev, hml ou produção. Permanecem os gates de segurança e integração antes de qualquer promoção.
 
 A remoção terminou: Terraform informou seis recursos destruídos e estado vazio; consultas independentes confirmaram ausência da distribuição, do controle de origem, da política de resposta e do bucket temporários.
+
+## Recuperação após falha temporária — 06/12/2026
+
+O teste Chromium local do shell `de04e5b` confirmou que, após rejeitar um ponteiro com origem inválida, o botão “Tentar novamente” recarrega a página e o perfil abre quando o ponteiro volta a ser válido. O teste usa sessão sintética e APIs simuladas; a recuperação ocorre com recarregamento completo, e não comprova funcionamento dos ambientes nem recuperação sem recarregar. A revisão `1cf1cc4` corrigiu a codificação dos seletores do teste; a suíte foi executada novamente após essa correção.
