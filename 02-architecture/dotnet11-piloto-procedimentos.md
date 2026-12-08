@@ -89,3 +89,9 @@ O smoke local no commit `58efe85` verificou sequencialmente persistência de 0,0
 O teste `da8d024` executou 20 cadastros HTTP simultâneos, dez por empresa sintética, com Kestrel .NET 11 e MongoDB em rede Docker local. Verificou sucesso, identificadores distintos, valores e isolamento dos resultados; os recursos locais foram removidos. O commit `fdf3449` integrou o teste à CI experimental com imagens fixadas e limpeza dos contêineres. O [run 47192263345](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/47192263345) passou, e seu log registra as 20 criações; auditoria, scan da imagem, SBOM e pacote também passaram.
 
 Isso cobre concorrência limitada do servidor e banco em ambiente de teste. Não comprova concorrência de instâncias Lambda, capacidade sob carga, transações financeiras nem comportamento em dev, hml ou produção.
+
+## Limpeza da rede do piloto — 08/12/2026
+
+A interface `eni-017b7c140c282096c` ainda estava disponível, sem anexo, identificada com a descrição do piloto e vinculada somente ao grupo `sg-03e0285aabc08988c`. A identidade local continuava sem permissão de exclusão. Foi criado um papel OIDC temporário limitado à leitura dos recursos de rede e à exclusão desses dois identificadores. O [run 48118858095](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/48118858095) conferiu descrição, tipo, estado, vínculo e ausência de outras interfaces no grupo, removendo ambos com sucesso.
+
+O papel, sua política e a variável temporária de ativação foram removidos; consultas independentes confirmaram a ausência da interface, do grupo e do papel. O workflow de uso único foi removido da branch experimental no commit `d180180`. A limpeza não altera as conclusões funcionais ou os gates pendentes da migração .NET 11.
