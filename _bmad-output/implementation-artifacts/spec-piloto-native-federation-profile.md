@@ -55,6 +55,12 @@ A distribuição isolada foi configurada sem cache, portanto o ensaio não prova
 
 A remoção terminou: Terraform informou seis recursos destruídos e estado vazio; consultas independentes confirmaram ausência da distribuição, do controle de origem, da política de resposta e do bucket temporários.
 
+## Integração do build nativo opcional — 08/12/2026
+
+O [PR 50](https://github.com/vyracare/vyracare-app-profile-mfe/pull/50), commit `6661c8e`, acrescentou um target nativo opcional e validação de instalação limpa e build, sem substituir o build Webpack padrão nem configurar o shell. Em Linux, os builds nativo e Webpack dev e 30 testes passaram; o [CI nativo 48123882513](https://github.com/vyracare/vyracare-app-profile-mfe/actions/runs/48123882513) e o [CI padrão 48123882906](https://github.com/vyracare/vyracare-app-profile-mfe/actions/runs/48123882906) passaram. O build apresentou aviso de orçamento CSS do formulário de cadastro.
+
+O incremento foi integrado e publicado em ordem: [dev 48124428799](https://github.com/vyracare/vyracare-app-profile-mfe/actions/runs/48124428799), [homologação 48124869800](https://github.com/vyracare/vyracare-app-profile-mfe/actions/runs/48124869800) e [produção 48125602067](https://github.com/vyracare/vyracare-app-profile-mfe/actions/runs/48125602067). Os remotos `remoteEntry.js` Webpack dos três ambientes responderam HTTP 200 após as respectivas publicações. Essa verificação não comprova os fluxos autenticados, permissões, persistência ou funcionamento no app instalado. Os artefatos nativos não foram publicados nem ativados; a migração Native Federation continua pendente.
+
 ## Recuperação após falha temporária — 06/12/2026
 
 O teste Chromium local do shell `de04e5b` confirmou que, após rejeitar um ponteiro com origem inválida, o botão “Tentar novamente” recarrega a página e o perfil abre quando o ponteiro volta a ser válido. O teste usa sessão sintética e APIs simuladas; a recuperação ocorre com recarregamento completo, e não comprova funcionamento dos ambientes nem recuperação sem recarregar. A revisão `1cf1cc4` corrigiu a codificação dos seletores do teste; a suíte foi executada novamente após essa correção.
