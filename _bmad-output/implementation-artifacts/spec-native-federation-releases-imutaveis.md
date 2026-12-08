@@ -147,3 +147,13 @@ No [CI 48075505329](https://github.com/vyracare/vyracare-app-dashboard-mfe/actio
 Após verificar que as 66 versões pertenciam ao pacote e ao ponteiro sintéticos, a política do bucket temporário foi retirada para limpeza e as versões removidas. Os papéis e variáveis temporários foram removidos. A limpeza não representa o procedimento operacional de retenção de um ambiente real.
 
 O plano de remoção foi revisado e executado após a limpeza do bucket. O estado Terraform ficou vazio, e consultas independentes confirmaram a ausência do bucket, da distribuição, do controle de origem e da política de cabeçalhos temporários. Nenhum ambiente dev, homologação ou produção foi alterado.
+
+## Rollback integrado com OIDC e retenção — 08/12/2026
+
+Em um novo bucket e distribuição descartáveis, a segunda tentativa do [CI 48075505329](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/48075505329/attempts/2) publicou a release anterior `59ce907` e criou o ponteiro. Em seguida, o commit experimental vazio `1a6942d` iniciou o [CI 48085730206](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/48085730206), que gerou uma segunda release, atualizou o ponteiro usando o ETag observado e executou o rollback com o ETag produzido na promoção. Os jobs de build, testes, upload, promoção e rollback passaram, usando papéis OIDC distintos e o preflight de lifecycle.
+
+Uma leitura independente confirmou que o ponteiro voltou à release anterior; as duas releases permaneciam no bucket. O inventário apresentou 65 versões de cada release e três do ponteiro, sem chaves inesperadas ou marcadores. Após a conferência, as 133 versões sintéticas foram removidas, assim como os papéis e variáveis temporários. A política do bucket foi retirada para permitir essa limpeza isolada; isso não define o procedimento de retenção em ambientes reais.
+
+O ensaio valida o ciclo de entrega e rollback da infraestrutura experimental, sem testar uma sessão autenticada real nem publicar alterações em dev, homologação ou produção. Continuam pendentes a integração operacional e a implantação progressiva nesses ambientes.
+
+O plano de remoção dos seis recursos restantes foi revisado e executado. O estado Terraform ficou vazio; consultas independentes confirmaram a ausência do bucket, distribuição, controle de origem, política de cabeçalhos, papéis e variáveis temporários.
