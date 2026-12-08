@@ -24,3 +24,9 @@ Preparar o MFE financeiro para Native Federation, mantendo o build Webpack e as 
 - [ ] Validar CDN, CSP, cache, rollback, Android e a entrega integrada antes de promover em dev, hml e produção.
 
 As guardas de interface testadas não substituem autorização no servidor. Não mesclar nem publicar esta branch antes da revisão integrada.
+
+## Integração do build nativo opcional — 08/12/2026
+
+O [PR 10](https://github.com/vyracare/vyracare-app-finance-mfe/pull/10), commit `08f714c`, acrescentou um target nativo opcional e validação de instalação limpa e build, mantendo Webpack como build e deploy padrão. Os builds nativo e Webpack dev e 23 testes passaram localmente em Linux; o [CI nativo 48134089465](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/48134089465) usou a role OIDC existente e passou, assim como o [CI padrão 48134089876](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/48134089876). O build Webpack apresentou avisos de descontinuação e arquivos TypeScript não utilizados.
+
+O incremento foi integrado e publicado em ordem: [dev 48134543763](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/48134543763), [homologação 48134975693](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/48134975693) e [produção 48135780536](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/48135780536). Os remotos `remoteEntry.js` Webpack responderam HTTP 200 após as respectivas publicações. Isso não comprova fluxos autenticados, permissões, persistência ou funcionamento no aplicativo instalado. Os artefatos nativos não foram publicados nem ativados; a migração Native Federation continua pendente.
