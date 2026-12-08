@@ -32,3 +32,9 @@ Dado dashboard indisponivel, quando o usuario abre login, a pagina permanece dis
 ## Resultado e pendências
 
 A ponte e as configurações foram validadas em branches experimentais. Os endereços nativos de dev, hml e prod permanecem vazios até que existam artefatos publicados; essas branches não estão prontas para implantação. A estratégia de entrega foi documentada, mas o empacotamento duplo e sua execução no GitHub Actions ainda precisam ser implementados e validados. Persistem revisão técnica independente, testes autenticados, CDN e rollback. O registro detalhado está em [piloto](../../02-architecture/native-federation-piloto.md) e [estratégia de entrega](../../03-delivery/native-federation-estrategia-entrega.md).
+
+## Preparação do resolvedor no shell — 08/12/2026
+
+O [PR 132](https://github.com/vyracare/vyracare-app-shell/pull/132), commit `1ae3794`, adiciona o resolvedor de referências versionadas e seus testes, sem alterar rotas ou ativar remotos nativos. O build Webpack dev e 143 testes passaram localmente, e o [CI 48138142236](https://github.com/vyracare/vyracare-app-shell/actions/runs/48138142236) passou. O build emitiu aviso de arquivo ainda não utilizado; as actions existentes emitiram avisos de runtime Node 20.
+
+O PR aguarda revisão independente exigida pelo GitHub. Nenhum merge ou deploy ocorreu nesta etapa; a integração do resolvedor às rotas, a publicação nativa e os testes autenticados continuam pendentes.
