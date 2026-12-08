@@ -121,3 +121,11 @@ O experimento de infraestrutura `7628fe8` verifica que o ARN do papel de manuten
 A observação de ausência de lifecycle só é válida após resposta `NoSuchLifecycleConfiguration` da AWS; erros de acesso ou de consulta não provam ausência. A auditoria ainda não consulta a AWS nem integra o fluxo de entrega, portanto não impede alterações posteriores nem comprova a retenção efetiva. Permanecem necessárias a integração e validação da retenção e recuperação, a revisão das permissões e a implantação progressiva dev → homologação → produção.
 
 Os seis testes Terraform com provedor simulado e cinco testes da auditoria passaram localmente e no [CI 48060267060](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/48060267060). O CI emitiu aviso de compatibilidade da action `setup-terraform`, executada pelo runner em Node 24. Nenhum ambiente da aplicação foi alterado nesta etapa.
+
+## Consulta de retenção antes da entrega experimental — 08/12/2026
+
+No experimento `74a502a`, o preflight utilizado pelos workflows de upload e promoção do piloto dev consulta o lifecycle do bucket isolado antes de prosseguir. Resposta `NoSuchLifecycleConfiguration` é aceita; falhas de consulta ou acesso, respostas inválidas e regras ativas de expiração, transição ou ação desconhecida bloqueiam a entrega. Os papéis do piloto precisam de `s3:GetLifecycleConfiguration` no bucket específico; essa permissão ainda deve ser provisionada e validada para os papéis OIDC em um ensaio completo.
+
+Um bucket sintético temporário foi criado na AWS: a ausência de lifecycle e uma regra de limpeza multipart foram aceitas, e uma regra de expiração foi recusada. A consulta foi executada com a identidade local, sem dados da aplicação. O bucket foi verificado vazio e removido. Dez testes Node passaram localmente; os testes Node e Terraform também passaram no [CI 48061387588](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/48061387588).
+
+A verificação acontece antes da operação e não impede mudanças posteriores no lifecycle. O ensaio não comprova permissões OIDC, entrega completa, retenção contínua ou funcionamento nos ambientes reais; nenhuma publicação em dev, homologação ou produção ocorreu nesta etapa.
