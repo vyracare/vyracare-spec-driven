@@ -38,3 +38,9 @@ O piloto inicial local foi executado e preservado em branches experimentais; a c
 ## Progresso do piloto .NET 11
 
 A API de procedimentos foi testada em net11.0, inclusive no emulador Lambda com MongoDB e empresas sinteticas. A imagem base precisou de ICU. O resultado e local; permanecem pendentes ADR, Lambda real, pipelines, metricas e promocao. Detalhes: [relatorio do piloto .NET](../../02-architecture/dotnet11-piloto-procedimentos.md).
+
+## Proposta revisável da API de procedimentos — 08/12/2026
+
+O [PR de rascunho 32](https://github.com/vyracare/vyracare-api-proceedings/pull/32) reúne a branch experimental `8204e45`, que altera o SDK e o framework da API para .NET 11 e inclui a validação do pacote sintético. A [segunda tentativa do CI 47691997327](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/47691997327/attempts/2) passou nos testes .NET, testes do empacotador, auditoria NuGet, construção e análise da imagem, pacote e inventários do piloto.
+
+O PR permanece em rascunho: o CD existente e o runtime gerenciado implantado usam .NET 10. A adaptação operacional para .NET 11, manutenção das dependências nativas, rollback e validação autenticada e de isolamento nos ambientes ainda são necessários antes de integrá-lo. A execução não fez deploy nem demonstra funcionamento dos ambientes reais.
