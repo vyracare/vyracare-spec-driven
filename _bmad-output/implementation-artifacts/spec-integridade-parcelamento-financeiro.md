@@ -88,6 +88,13 @@ O PR foi integrado a develop e publicado em dev pela [esteira 48387537300](https
 
 ## Ensaio local do formulário no navegador
 
-O [PR rascunho 22](https://github.com/vyracare/vyracare-app-finance-mfe/pull/22), commit `e967345`, prepara um ensaio em cópia temporária do front, com opção segura ligada apenas nessa cópia, navegador em viewport móvel e servidor sintético no loopback; a rede externa é bloqueada. Ao interromper a resposta após uma confirmação simulada, o Chromium repetiu o POST sete vezes usando a mesma chave e conteúdo, enquanto o servidor simulado registrou uma operação. Após recarga, um 404 preservou a chave; uma consulta posterior recuperou o recibo sem novo POST. A execução local passou e a cópia temporária foi removida. O número de tentativas não é garantido em outros navegadores ou redes.
+O [PR 22](https://github.com/vyracare/vyracare-app-finance-mfe/pull/22), commit `e967345`, posteriormente integrado a develop, prepara um ensaio em cópia temporária do front, com opção segura ligada apenas nessa cópia, navegador em viewport móvel e servidor sintético no loopback; a rede externa é bloqueada. Ao interromper a resposta após uma confirmação simulada, o Chromium repetiu o POST sete vezes usando a mesma chave e conteúdo, enquanto o servidor simulado registrou uma operação. Após recarga, um 404 preservou a chave; uma consulta posterior recuperou o recibo sem novo POST. A execução local passou e a cópia temporária foi removida. O número de tentativas não é garantido em outros navegadores ou redes.
 
 O ensaio usa autenticação e servidor simulados: não valida AWS, CORS entre origens, Mongo real, concorrência real no servidor, confirmação transacional, WebView Android ou dados reais. A opção permanece desligada nos ambientes. A primeira esteira específica falhou antes do teste porque a instalação não usava `--legacy-peer-deps`; o comando foi alinhado à esteira oficial. O [CI 48388794054](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/48388794054), commit `49b02fc`, passou em Linux e também observou sete tentativas com uma operação simulada e duas consultas.
+
+
+## Ensaio integrado em preparação
+
+O [PR rascunho 24](https://github.com/vyracare/vyracare-app-finance-mfe/pull/24) prepara um teste em CI com Chromium, uma revisão fixa da API financeira, JWT sintético e MongoDB replica set descartável. O proxy de teste interrompe a resposta depois que a API retorna sucesso e consulta o recibo; a API é iniciada sem credenciais AWS e o navegador fica restrito ao loopback. O teste local com servidor simulado continua passando; o ensaio com Mongo depende do CI Linux e ainda precisa ser conferido.
+
+A primeira execução do CI integrado não iniciou o teste porque foi fornecido um token ausente para checkout; a API é pública e a segunda execução usa o token padrão. Não foram alteradas permissões de acesso ou ambientes reais. O ensaio não cobre CORS, AWS, WebView ou falha durante a confirmação transacional.
