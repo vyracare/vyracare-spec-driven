@@ -22,3 +22,9 @@ A criação de parcelas na API financeira grava cada documento separadamente. Um
 ## Situação
 
 Não há correção implantada. O teste de caracterização não é o comportamento desejado e deve ser substituído por testes de atomicidade e idempotência quando a solução for implementada. Não fazer alterações em dados reais como parte desta investigação.
+
+## Prova isolada de mecanismo
+
+O commit `28b1fe7` do [piloto financeiro](https://github.com/vyracare/vyracare-api-finance/pull/9) executou uma prova em MongoDB descartável configurado como replica set, sem usar a API ou dados reais. Uma falha sintética após a primeira inserção reverteu todas as parcelas e o registro de operação; uma repetição sequencial com a mesma chave e conteúdo retornou os mesmos identificadores, conteúdo diferente foi recusado e outra empresa pôde usar a mesma chave. O [CI 48345058514](https://github.com/vyracare/vyracare-api-finance/actions/runs/48345058514) passou.
+
+Esta prova demonstra apenas o mecanismo em um ambiente sintético. Ela não implementa a correção na API nem comprova concorrência pela mesma chave, falha de confirmação, compatibilidade da topologia dos ambientes ou segurança do contrato de repetição. Esses pontos e a atualização coordenada da interface continuam pendentes antes de promover qualquer alteração.
