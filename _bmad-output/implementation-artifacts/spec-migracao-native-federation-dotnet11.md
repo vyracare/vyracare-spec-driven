@@ -157,3 +157,10 @@ Na revisão da API financeira em `develop` (`eef2d4b`), a criação de parcelas 
 O teste de caracterização e os critérios para corrigir esse risco estão na [spec de integridade do parcelamento](spec-integridade-parcelamento-financeiro.md).
 
 O commit `85ab5f0` do piloto financeiro executou 20 criações simultâneas de lançamentos em duas empresas sintéticas. O [CI 48336339949](https://github.com/vyracare/vyracare-api-finance/actions/runs/48336339949) passou, verificando IDs distintos, dez lançamentos por empresa e soma de 55 centavos por empresa. O ensaio não cobre falha durante parcelamento, idempotência, transações ou carga de produção e não resolve o risco de parcelas parciais.
+
+
+## Conferência das pendências — 09/12/2026
+
+Nova consulta AWS listou as 18 funções correspondentes às seis APIs (`appointments`, `authentication`, `client`, `finance`, `proceedings` e `tenancy`) com configuração `dotnet10` nos três ambientes. A consulta da configuração da função não verifica versões publicadas ou aliases. A documentação oficial indica .NET 11 como versão STS disponível e .NET 10 como LTS suportada; ambas têm suporte indicado até novembro de 2028 ([Microsoft](https://learn.microsoft.com/en-us/dotnet/core/releases-and-support)). O [cronograma Angular](https://angular.dev/reference/releases) lista a versão 22 sob suporte ativo.
+
+Os PRs [shell 132](https://github.com/vyracare/vyracare-app-shell/pull/132), [dashboard 57](https://github.com/vyracare/vyracare-app-dashboard-mfe/pull/57), [procedimentos 33](https://github.com/vyracare/vyracare-api-proceedings/pull/33) e [template Angular 24](https://github.com/vyracare/templates-angular/pull/24) ainda constavam como aguardando revisão. Os PRs piloto .NET 11 e financeiro atômico seguem em rascunho. Conclusão depende das etapas descritas em “Situação e caminho para conclusão” e da [integridade do parcelamento](spec-integridade-parcelamento-financeiro.md); não há implantação Native Federation ou .NET 11 comprovada pela consulta.
