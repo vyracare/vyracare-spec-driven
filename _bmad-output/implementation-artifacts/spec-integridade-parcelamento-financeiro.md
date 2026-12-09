@@ -95,6 +95,9 @@ O ensaio usa autenticação e servidor simulados: não valida AWS, CORS entre or
 
 ## Ensaio integrado em preparação
 
-O [PR rascunho 24](https://github.com/vyracare/vyracare-app-finance-mfe/pull/24) prepara um teste em CI com Chromium, uma revisão fixa da API financeira, JWT sintético e MongoDB replica set descartável. O proxy de teste interrompe a resposta depois que a API retorna sucesso e consulta o recibo; a API é iniciada sem credenciais AWS e o navegador fica restrito ao loopback. O teste local com servidor simulado continua passando; o ensaio com Mongo depende do CI Linux e ainda precisa ser conferido.
+O [PR rascunho 24](https://github.com/vyracare/vyracare-app-finance-mfe/pull/24) prepara um teste em CI com Chromium, uma revisão fixa da API financeira, JWT sintético e MongoDB replica set descartável. O proxy de teste interrompe a resposta depois que a API retorna sucesso e consulta o recibo; a API é iniciada sem credenciais AWS e o navegador fica restrito ao loopback. O teste local com servidor simulado continua passando; o ensaio integrado passou no CI Linux, conforme evidência abaixo.
 
 A primeira execução do CI integrado não iniciou o teste porque foi fornecido um token ausente para checkout; a API é pública e a segunda execução usa o token padrão. Não foram alteradas permissões de acesso ou ambientes reais. O ensaio não cobre CORS, AWS, WebView ou falha durante a confirmação transacional.
+
+
+O [CI 48390380529](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/48390380529), commit `a991a72`, passou com a API financeira fixada em `cbcc0f8`, JWT sintético e MongoDB replica set descartável. O Chromium fez sete tentativas com a mesma chave e conteúdo após respostas interrompidas pelo proxy; a consulta autenticada ao banco via API encontrou **um** recebimento, e a consulta posterior recuperou o mesmo identificador. O primeiro 404 foi simulado pelo proxy para verificar que a chave permanece pendente. O resultado é limitado a esta execução sintética: não prova comportamento de todas as falhas de commit, topologia real, CORS, WebView ou dados de qualquer ambiente. O Mongo foi descartado ao término do job.
