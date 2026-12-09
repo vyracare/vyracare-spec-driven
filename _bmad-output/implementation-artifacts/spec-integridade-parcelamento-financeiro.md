@@ -49,3 +49,6 @@ O código não está conectado ao formulário nem à API e não foi publicado. F
 
 
 O experimento do cliente passou também em Chromium com Web Locks e localStorage reais: oito abas compartilharam a chave, uma recarga e o reinício de um perfil isolado preservaram a operação, conteúdo diferente foi recusado e a conclusão permitiu uma nova chave. O [CI 48368790401](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/48368790401) passou com o ensaio em Linux; a verificação TypeScript estrita também passou localmente. Os dados e o perfil eram sintéticos e temporários. O ensaio não valida WebView Android, chamadas HTTP, falha de confirmação, recuperação do conteúdo original ou integração do formulário. Em particular, como o conteúdo não é guardado, ainda é necessário definir uma recuperação utilizável para quem não conseguir reproduzi-lo. Nenhum ambiente foi alterado pelo experimento.
+
+
+O [CI 48369150354](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/48369150354), commit `359379d`, passou a checagem TypeScript 6 estrita e repetiu os ensaios Node e Chromium com reinício de perfil. A execução anterior identificou um comando incompatível com a presença de `tsconfig.json`; o novo comando isolado usa `--ignoreConfig`. Isso não substitui o build Angular completo nem altera os critérios pendentes acima.
