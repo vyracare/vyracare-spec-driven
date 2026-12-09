@@ -180,3 +180,6 @@ Os PRs de produção do shell e do dashboard foram integrados. As esteiras de pu
 
 
 A [esteira de homologação de procedimentos](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/48357306398) concluiu com sucesso; o endpoint `/health` respondeu HTTP 200 depois do deploy. Isso não valida autenticação nem operações com dados. O [PR 35 de produção](https://github.com/vyracare/vyracare-api-proceedings/pull/35) aguarda revisão independente. Essa entrega trata configuração de ambiente, não a migração para .NET 11.
+
+
+O [PR de procedimentos 35](https://github.com/vyracare/vyracare-api-proceedings/pull/35) foi integrado e a [esteira de produção 48366823830](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/48366823830) concluiu com sucesso. O endpoint `/health` respondeu HTTP 200; esse ensaio não valida autenticação ou operações reais. A alteração trata a configuração de ambiente e permanece em .NET 10.

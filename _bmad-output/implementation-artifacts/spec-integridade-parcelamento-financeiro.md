@@ -39,3 +39,10 @@ O [PR experimental 10](https://github.com/vyracare/vyracare-api-finance/pull/10)
 O caminho sem chave permanece disponível e vulnerável ao problema original. Nenhuma correção foi implantada. A interface ainda não envia a chave e os gateways financeiros de dev, hml e prod não a permitem em CORS. O [PR experimental 20 de infraestrutura](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/20) prepara a inclusão do cabeçalho no módulo compartilhado; ele afeta outras APIs quando aplicado e requer revisão. Seu [CI 48351035141](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/48351035141) passou sem implantação.
 
 Antes da promoção, falta validar a topologia e a capacidade transacional de cada ambiente, o comportamento perante falhas de confirmação, os clientes existentes, a persistência segura da chave na interface, a observabilidade, o rollback e a transição para eliminar o caminho vulnerável. O ensaio pontual de concorrência não prova ausência de corridas. A sequência continua sendo dev, homologação e produção, com evidências em cada etapa. Nenhum dado ou ambiente real foi alterado por estes protótipos.
+
+
+## Experimento de chave pendente no cliente
+
+O [PR rascunho 13](https://github.com/vyracare/vyracare-app-finance-mfe/pull/13) propõe um armazenamento de uma operação pendente por usuário e empresa. Mesma operação reutiliza a chave; conteúdo divergente é recusado até a resolução da operação anterior. O ensaio Node local e o [CI 48367259739](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/48367259739) passaram com locks simulados, oito chamadas concorrentes, retomada, conflito, isolamento e erros de armazenamento.
+
+O código não está conectado ao formulário nem à API e não foi publicado. Faltam revisão de privacidade, tipagem e build Angular, testes com Web Locks e armazenamento reais no navegador e WebView, falha de rede e reinício, além de uma experiência acessível para resolver operações incertas. Um hash não anonimiza dados. Essa proposta exige também CORS, suporte transacional e validação nos ambientes; não habilitar a solução até que o fluxo completo seja comprovado.
