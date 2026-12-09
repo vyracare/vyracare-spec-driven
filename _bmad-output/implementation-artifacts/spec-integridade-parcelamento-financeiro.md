@@ -123,3 +123,10 @@ A primeira execução de release `48394707217` usou o commit anterior criado com
 
 
 Após a publicação em produção, o preflight do endpoint financeiro a partir da origem web de produção retornou 204 e incluiu `idempotency-key`; `/health` respondeu 200 e o alias `live` apontava para a versão 3 no momento da consulta. Assim, o cabeçalho foi verificado em dev, homologação e produção nessa ordem. Essas consultas não validam login, escrita transacional, confirmação após falha ou dados reais. A opção do formulário permanece desligada e o fluxo legado continua sujeito a parcelas incompletas; não ativá-la antes de completar os critérios de segurança e operação descritos nesta spec.
+
+
+## Gravação transacional sintética em dev — 09/12/2026
+
+Duas execuções locais acessaram a base de desenvolvimento com a configuração protegida da API, criaram duas coleções sintéticas novas com nomes aleatórios e verificaram: (1) cancelamento de uma transação que inseria recibo e duas parcelas, sem persistência desses documentos; (2) confirmação de outra transação entre as duas coleções, com `writeConcern: majority`, verificando um recibo e duas parcelas. Em ambas, a limpeza removeu somente as coleções recém-criadas, após conferir nome, UUID e ausência de documentos externos; consultas posteriores confirmaram a remoção. Nenhum documento preexistente foi alterado, e credenciais e conteúdo real não foram registrados.
+
+O [PR rascunho 15](https://github.com/vyracare/vyracare-api-finance/pull/15) registra um diagnóstico reproduzível que exige opções explícitas e restringe conta, função e banco de desenvolvimento. Sua esteira valida apenas a proteção contra execução inadvertida, sem conectar à AWS. O ensaio real usou um cliente local e a credencial configurada para a base, não a função Lambda ou o formulário; não comprova idempotência na AWS, isolamento de tenants, falha de confirmação, CORS autenticado, WebView ou transações em homologação e produção. A opção segura permanece desligada.
