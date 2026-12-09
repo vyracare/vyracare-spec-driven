@@ -1,0 +1,24 @@
+---
+title: Integridade e repetição segura do parcelamento financeiro
+type: technical-spec
+status: investigation
+---
+
+## Problema e evidência
+
+A criação de parcelas na API financeira grava cada documento separadamente. Uma falha após a primeira gravação pode deixar um grupo incompleto; uma repetição da requisição pode criar outro grupo. O teste de caracterização `InvoiceFailureCanLeaveAnEarlierInstallmentPersisted` no [piloto .NET 11](https://github.com/vyracare/vyracare-api-finance/pull/9), commit `9cfe9d5`, injeta uma falha em repositório simulado e confirma que a primeira parcela continua registrada no simulador. O [CI 48342685934](https://github.com/vyracare/vyracare-api-finance/actions/runs/48342685934) passou com 12 testes. Esse teste demonstra o comportamento do serviço com a falha simulada; não prova ocorrência ou extensão em bases reais.
+
+## Critérios para a solução
+
+- Criar todas as parcelas de um pedido ou nenhuma, inclusive em falhas intermediárias, sem apagar ou modificar parcelas preexistentes.
+- Usar identificador de operação estável por empresa para repetição segura: a mesma chave e o mesmo conteúdo retornam o resultado original; a mesma chave com conteúdo diferente é recusada.
+- Isolar chaves e dados por tenant, inclusive em chamadas simultâneas e após falhas de rede ou reinício.
+- A interface deve manter a mesma chave ao repetir uma operação cujo resultado é incerto e criar nova chave para uma operação distinta; preservar validações e permissões atuais.
+- Planejar compatibilidade do contrato para clientes existentes e evolução de índices sem assumir que todos os clientes atualizem simultaneamente.
+- Validar a capacidade transacional e restrições da topologia Mongo de cada ambiente antes de escolher ou ativar o mecanismo; uma inserção em lote comum não deve ser tratada como garantia de atomicidade.
+- Testar com dados sintéticos: falha após gravação parcial, falha de confirmação, repetição, payload conflitante, concorrência com a mesma chave, isolamento por tenant, divisão em centavos e regressões de leitura e notificações.
+- Documentar migração, observabilidade, recuperação e rollback; promover dev, homologação e produção nessa ordem com evidências.
+
+## Situação
+
+Não há correção implantada. O teste de caracterização não é o comportamento desejado e deve ser substituído por testes de atomicidade e idempotência quando a solução for implementada. Não fazer alterações em dados reais como parte desta investigação.

@@ -154,4 +154,6 @@ O [PR de rascunho 9 da API financeira](https://github.com/vyracare/vyracare-api-
 
 Na revisão da API financeira em `develop` (`eef2d4b`), a criação de parcelas chama `AddInvoiceAsync` repetidamente e o repositório grava cada parcela com `InsertOneAsync`, sem transação abrangendo o grupo. Uma falha intermediária pode deixar parcelas parcialmente criadas e uma tentativa repetida pode duplicar registros. É um risco do código existente, independente da versão .NET; a inspeção não demonstra ocorrência em dados reais nem a revisão efetivamente em execução. Antes da promoção, definir uma solução atômica e idempotente compatível com a topologia Mongo e validar falhas, repetição e concorrência com dados sintéticos, preservando os dados existentes.
 
+O teste de caracterização e os critérios para corrigir esse risco estão na [spec de integridade do parcelamento](spec-integridade-parcelamento-financeiro.md).
+
 O commit `85ab5f0` do piloto financeiro executou 20 criações simultâneas de lançamentos em duas empresas sintéticas. O [CI 48336339949](https://github.com/vyracare/vyracare-api-finance/actions/runs/48336339949) passou, verificando IDs distintos, dez lançamentos por empresa e soma de 55 centavos por empresa. O ensaio não cobre falha durante parcelamento, idempotência, transações ou carga de produção e não resolve o risco de parcelas parciais.
