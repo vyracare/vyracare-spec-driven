@@ -52,3 +52,10 @@ O experimento do cliente passou também em Chromium com Web Locks e localStorage
 
 
 O [CI 48369150354](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/48369150354), commit `359379d`, passou a checagem TypeScript 6 estrita e repetiu os ensaios Node e Chromium com reinício de perfil. A execução anterior identificou um comando incompatível com a presença de `tsconfig.json`; o novo comando isolado usa `--ignoreConfig`. Isso não substitui o build Angular completo nem altera os critérios pendentes acima.
+
+
+## Recuperação de operação concluída
+
+O [PR experimental da API](https://github.com/vyracare/vyracare-api-finance/pull/10), commit `8ed9809`, acrescenta consulta ao recibo por chave, restrita à permissão financeira de gestão e ao tenant. Ela retorna o resultado originalmente registrado com `Cache-Control: no-store`. O [CI 48370952863](https://github.com/vyracare/vyracare-api-finance/actions/runs/48370952863) passou com Mongo descartável, incluindo recuperação, chave inválida, acesso anônimo, papel sem permissão e isolamento por empresa. Localmente, 13 testes passaram e três de integração Mongo foram ignorados por ausência da base local.
+
+O [PR experimental do cliente](https://github.com/vyracare/vyracare-app-finance-mfe/pull/13), commit `5dd4a2c`, permite obter a chave pendente sem reconstruir os dados originais; os testes locais Node e Chromium passaram. **Uma resposta 404 não prova que a operação falhou**, pois uma requisição anterior ainda pode ser confirmada: o cliente não deve descartar a chave ou criar outra automaticamente por causa dessa resposta. Os protótipos ainda não estão conectados entre si ou ao formulário. Faltam testes integrados com falhas de confirmação e tratamento de recuperação para resultado incerto, build Angular, WebView, topologia real, CORS e rollout. Nenhuma alteração foi implantada.
