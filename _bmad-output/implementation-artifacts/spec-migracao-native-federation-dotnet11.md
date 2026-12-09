@@ -177,3 +177,6 @@ As esteiras de homologação do shell e do dashboard concluíram com sucesso. A 
 
 
 Os PRs de produção do shell e do dashboard foram integrados. As esteiras de publicação [shell](https://github.com/vyracare/vyracare-app-shell/actions/runs/48356984307) e [dashboard](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/48357023993) concluíram com sucesso; o shell e o remoto Webpack do dashboard em produção responderam HTTP 200. A disponibilidade não prova sessão autenticada nem ativa Native Federation. A função de procedimentos dev estava ativa, com atualização concluída, e seu `/health` respondeu HTTP 200. O [PR de release 34](https://github.com/vyracare/vyracare-api-proceedings/pull/34) foi integrado e iniciou a [esteira de homologação](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/48357306398); conferir o resultado antes da promoção seguinte.
+
+
+A [esteira de homologação de procedimentos](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/48357306398) concluiu com sucesso; o endpoint `/health` respondeu HTTP 200 depois do deploy. Isso não valida autenticação nem operações com dados. O [PR 35 de produção](https://github.com/vyracare/vyracare-api-proceedings/pull/35) aguarda revisão independente. Essa entrega trata configuração de ambiente, não a migração para .NET 11.
