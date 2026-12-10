@@ -208,3 +208,10 @@ Uma transa??o explicitamente abortada n?o reproduz queda de energia, encerrament
 O PR experimental 29 foi integrado a `develop` em `57d5d8f`. O [PR experimental 31](https://github.com/vyracare/vyracare-app-finance-mfe/pull/31), commit `3145c16`, cria um perfil Chromium tempor?rio, grava uma chave sint?tica em IndexedDB e aguarda a conclus?o da transa??o com `durability: strict`. Em seguida solicita ao processo isolado o comando `Browser.crash`, confirma o fechamento do contexto, reabre o mesmo perfil e verifica a chave. O ensaio passou localmente no Chrome em Windows e no [CI Linux 48544657285](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/48544657285).
 
 A falha ? induzida ap?s confirma??o da transa??o. O ensaio n?o representa queda de energia, corrup??o ou limpeza de dados, nem interrup??o antes do commit, WebView Android ou fluxo real de API. N?o altera a aplica??o nem habilita o fluxo seguro.
+
+
+## Adaptador IndexedDB experimental ? 10/12/2026
+
+O PR experimental 31 foi integrado a `develop` em `e2dc579`. O [PR experimental 34](https://github.com/vyracare/vyracare-app-finance-mfe/pull/34), commit `f463962`, adapta o armazenamento existente para aceitar opera??es ass?ncronas e adiciona um adaptador IndexedDB que exige `durability: strict` para escrita e aguarda a conclus?o da transa??o. O teste com a implementa??o real verifica concorr?ncia de oito abas, rejei??o de conte?do diferente, conclus?o e nova opera??o. Localmente passaram esse teste, sete testes existentes e a verifica??o TypeScript. O [CI Linux 48545287476](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/48545287476) tamb?m passou.
+
+O adaptador ainda n?o ? utilizado pelo formul?rio nem foi promovido. O desenho de migra??o das chaves pendentes em localStorage, testes ponta a ponta com a API e suporte no Android WebView permanecem pendentes; n?o ? seguro presumir que a troca de armazenamento preserve automaticamente uma opera??o anterior. A op??o continua desativada.
