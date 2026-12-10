@@ -337,3 +337,10 @@ Isso n?o testa alias Lambda, revers?o de implanta??o AWS, transa??es financeiras
 O primeiro [CI 48559811812](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/48559811812) falhou antes do smoke: o cliente no host n?o conseguiu acessar cont?ineres em rede Docker interna. O commit `574333b` do PR 43 move o cliente para dentro da rede sint?tica, sem publicar portas no host nem permitir sa?da externa; o [CI 48560314779](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/48560314779) passou e registrou sucesso nas leituras, grava??es e isolamento sint?ticos. A falha anterior n?o demonstra incompatibilidade das APIs ou sucesso de rollback.
 
 O uso da vers?o 10.0.14 restringiu-se ao cont?iner de teste e n?o ? uma recomenda??o de retorno a um runtime afetado em produ??o. O resultado n?o cobre Lambda real ou alias.
+
+
+## Patch de seguran?a do piloto .NET 11 ? 10/12/2026
+
+A [Microsoft](https://github.com/dotnet/core/blob/main/release-notes/11.0/README.md) publicou o runtime 11.0.1; o 11.0.0 integra a faixa afetada pelo [GHSA-jhxf-6qff-p2jg](https://github.com/advisories/GHSA-jhxf-6qff-p2jg). O [PR experimental 45](https://github.com/vyracare/vyracare-api-proceedings/pull/45), sobre a branch piloto .NET 11, atualiza SDK para 11.0.101, JwtBearer e Bcl.Cryptography para 11.0.1 e exige pelo menos 11.0.1 no validador do ZIP. Localmente, 22 testes Python foram executados, um ignorado. A [esteira isolada 48561348527](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/48561348527) deve ser conferida.
+
+A altera??o ainda n?o est? no piloto principal ou nos ambientes. A esteira gen?rica reutiliz?vel e os outros pilotos .NET 11 ainda precisam ser atualizados e validados; n?o presumir que todos usem o patch corrigido. O ensaio AWS da API com runtime pr?prio e o rollback operacional permanecem pendentes.
