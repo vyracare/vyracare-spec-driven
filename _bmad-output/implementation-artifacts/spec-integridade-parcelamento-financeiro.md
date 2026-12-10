@@ -201,3 +201,10 @@ Os testes n?o comprovam recupera??o ap?s perda abrupta, Android WebView ou integ
 O PR 27 foi integrado a `develop` no commit `d697c99` e cont?m apenas testes. O [PR experimental 29](https://github.com/vyracare/vyracare-app-finance-mfe/pull/29), commit `7a347dc`, inclui uma tentativa de sobrescrever a chave pendente em transa??o IndexedDB explicitamente abortada. Em seguida, outra aba deve recuperar a chave original. O teste passou localmente no Chrome do Windows e no [CI Linux 48543668512](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/48543668512).
 
 Uma transa??o explicitamente abortada n?o reproduz queda de energia, encerramento for?ado do processo, corrup??o ou limpeza do armazenamento. O experimento n?o foi integrado ao formul?rio, e o fluxo seguro continua desligado.
+
+
+## Encerramento abrupto do navegador isolado ? 10/12/2026
+
+O PR experimental 29 foi integrado a `develop` em `57d5d8f`. O [PR experimental 31](https://github.com/vyracare/vyracare-app-finance-mfe/pull/31), commit `3145c16`, cria um perfil Chromium tempor?rio, grava uma chave sint?tica em IndexedDB e aguarda a conclus?o da transa??o com `durability: strict`. Em seguida solicita ao processo isolado o comando `Browser.crash`, confirma o fechamento do contexto, reabre o mesmo perfil e verifica a chave. O ensaio passou localmente no Chrome em Windows e no [CI Linux 48544657285](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/48544657285).
+
+A falha ? induzida ap?s confirma??o da transa??o. O ensaio n?o representa queda de energia, corrup??o ou limpeza de dados, nem interrup??o antes do commit, WebView Android ou fluxo real de API. N?o altera a aplica??o nem habilita o fluxo seguro.
