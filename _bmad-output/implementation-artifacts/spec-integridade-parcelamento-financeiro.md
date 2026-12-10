@@ -275,3 +275,10 @@ As publica??es de clientes `78166406` e procedimentos `f7a92b3a` em dev passaram
 As revis?es de homologa??o de atendimentos `3f4706d2`, empresas `da7d3bf7` e autentica??o `a10c478d` passaram nas respectivas esteiras. O `/health` de atendimentos respondeu 200; autentica??o e empresas n?o apresentaram `/health` nos endere?os consultados, mas `swagger/v1/swagger.json` respondeu 200. Isso comprova disponibilidade desses endpoints, n?o fluxos autenticados. Os PRs para produ??o foram integrados; acompanhar [atendimentos 48552654806](https://github.com/vyracare/vyracare-api-appointments/actions/runs/48552654806), SHA `9852afe2`; [empresas 48552656373](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/48552656373), SHA `aadb9600`; e [autentica??o 48552735217](https://github.com/vyracare/vyracare-api-authentication/actions/runs/48552735217), SHA `431edbc2`. Clientes e procedimentos ainda precisam concluir a homologa??o antes da promo??o.
 
 A homologa??o de clientes `bfba1953` passou na [esteira 48552201766](https://github.com/vyracare/vyracare-api-client/actions/runs/48552201766), e `/health` respondeu 200. O [PR de produ??o 46](https://github.com/vyracare/vyracare-api-client/pull/46) exige revis?o independente no GitHub e n?o foi integrado.
+
+
+## Publica??es e revis?o de procedimentos ? 10/12/2026
+
+As esteiras de produ??o de autentica??o `431edbc2`, atendimentos `9852afe2` e empresas `aadb9600` passaram. Em produ??o, o `/health` de atendimentos e os documentos Swagger de autentica??o e empresas responderam HTTP 200; n?o foram testadas opera??es autenticadas.
+
+A release de homologa??o de procedimentos `0856665d` passou na [esteira 48552288861](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/48552288861) e seu `/health` respondeu 200. O [PR 38 para produ??o](https://github.com/vyracare/vyracare-api-proceedings/pull/38) exige revis?o independente. O PR 46 de clientes foi integrado a `main` em `10a48294`; acompanhar a [esteira de produ??o 48553478113](https://github.com/vyracare/vyracare-api-client/actions/runs/48553478113).
