@@ -194,3 +194,10 @@ No [CI 48531564448](https://github.com/vyracare/vyracare-app-finance-mfe/actions
 O PR experimental 26 foi integrado a `develop` em `b328e5f`; cont?m apenas testes, sem ativar o fluxo financeiro. O [PR experimental 27](https://github.com/vyracare/vyracare-app-finance-mfe/pull/27), commit `53dd80b`, amplia o ensaio IndexedDB: depois de concluir uma opera??o em uma aba, oito abas criam e compartilham uma nova chave; ap?s rein?cio normal, recuperam essa nova opera??o. Tamb?m acrescenta ao teste anterior uma verifica??o expl?cita da visibilidade da remo??o do localStorage em ambas as abas, para ajudar a localizar eventual falha. Os dois testes passaram localmente no Windows e no [CI Linux 48543123289](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/48543123289). A falha anterior n?o se repetiu nessa execu??o.
 
 Os testes n?o comprovam recupera??o ap?s perda abrupta, Android WebView ou integra??o com API. Nenhuma altera??o funcional foi feita e a op??o segura permanece desativada.
+
+
+## Transa??o abortada no armazenamento experimental ? 10/12/2026
+
+O PR 27 foi integrado a `develop` no commit `d697c99` e cont?m apenas testes. O [PR experimental 29](https://github.com/vyracare/vyracare-app-finance-mfe/pull/29), commit `7a347dc`, inclui uma tentativa de sobrescrever a chave pendente em transa??o IndexedDB explicitamente abortada. Em seguida, outra aba deve recuperar a chave original. O teste passou localmente no Chrome do Windows e no [CI Linux 48543668512](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/48543668512).
+
+Uma transa??o explicitamente abortada n?o reproduz queda de energia, encerramento for?ado do processo, corrup??o ou limpeza do armazenamento. O experimento n?o foi integrado ao formul?rio, e o fluxo seguro continua desligado.
