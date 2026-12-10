@@ -302,3 +302,10 @@ O [GHSA-jhxf-6qff-p2jg](https://github.com/advisories/GHSA-jhxf-6qff-p2jg) lista
 Foi compilado um programa m?nimo sem dados de neg?cio para `linux-x64`, self-contained, com `Microsoft.NETCore.App` 10.0.16 e `Amazon.Lambda.RuntimeSupport`, e publicado como fun??o tempor?ria `provided.al2023`. A invoca??o sint?tica retornou `.NET 10.0.16`. A fun??o e seu grupo de logs foram removidos; consultas independentes n?o encontraram recursos com o prefixo tempor?rio. Nenhuma API ou base existente foi alterada.
 
 O programa usou globaliza??o invariante apenas para esta sondagem. A prova n?o valida cultura brasileira, ICU, APIs reais, JWT, MongoDB, API Gateway, desempenho, observabilidade, empacotamento de produ??o ou revers?o. Uma implanta??o self-contained exige manuten??o e atualiza??o pr?prias do runtime, conforme a [documenta??o AWS](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-update.html). Antes de mudar qualquer API, preparar piloto versionado com globaliza??o adequada, testes de contrato e isolamento, observabilidade e rollback, e comparar com a disponibilidade de uma atualiza??o gerenciada AWS. A sondagem n?o altera o achado anterior sobre runtime gerenciado 10.0.14.
+
+
+## Piloto da API de procedimentos no runtime corrigido ? 10/12/2026
+
+O [PR experimental 39](https://github.com/vyracare/vyracare-api-proceedings/pull/39), commit `6ddbc76`, prepara um teste isolado da API de procedimentos com publica??o self-contained `linux-x64`. A publica??o local declarou `Microsoft.NETCore.App` e `Microsoft.AspNetCore.App` 10.0.16, sem habilitar globaliza??o invariante. A [esteira experimental 48556849319](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/48556849319) passou ap?s verificar esse manifesto, executar testes e testar a API com JWT e Mongo sint?ticos, vinte cria??es simult?neas e isolamento entre duas empresas. N?o h? implanta??o na esteira.
+
+Esse piloto usa Kestrel em cont?iner isolado; n?o comprova a execu??o da API em Lambda, empacotamento e distribui??o de ICU para Lambda, fluxo de produ??o, persist?ncia financeira nem rollback. A vers?o gerenciada AWS observada anteriormente permanece pendente de corre??o.
