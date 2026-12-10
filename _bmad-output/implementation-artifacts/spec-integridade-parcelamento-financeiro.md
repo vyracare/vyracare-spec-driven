@@ -178,3 +178,12 @@ A esteira de homologa??o [48527557791](https://github.com/vyracare/vyracare-api-
 O teste de armazenamento e rein?cio do navegador foi executado dez vezes no Windows com Chrome instalado e Node 24.15.0; as dez execu??es passaram. Os arquivos do teste e do armazenamento s?o id?nticos aos da revis?o `2ea82a55` que apresentou uma falha em CI Linux. O resultado n?o explica a falha intermitente nem comprova durabilidade ap?s encerramento abrupto, nem no WebView; a op??o segura continua desativada.
 
 A [esteira de produ??o 48529228507](https://github.com/vyracare/vyracare-api-finance/actions/runs/48529228507), no SHA `c309f40`, terminou com sucesso, e o endpoint `/health` de produ??o respondeu HTTP 200. N?o foram exercitados sess?o autenticada ou lan?amentos reais.
+
+
+## Experimento de persist?ncia transacional no navegador ? 10/12/2026
+
+O [PR experimental 26](https://github.com/vyracare/vyracare-app-finance-mfe/pull/26), commit `9b3365a`, testa IndexedDB com transa??o solicitando `durability: strict`, confirma??o no evento `complete` e Web Locks para coordenar oito abas sint?ticas. O teste exige que todas reutilizem a mesma chave e que ela permane?a ap?s fechar e reabrir normalmente um perfil persistente. A execu??o local com Chrome no Windows passou. O [CI Linux](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/48531564448) deve ser consultado para o resultado.
+
+Este ? apenas um ensaio isolado, sem integra??o ao formul?rio ou altera??o de ambiente. N?o demonstra a causa da falha anterior, disponibilidade do recurso no Android WebView, resist?ncia a interrup??o abrupta, limpeza do armazenamento ou garantia absoluta contra perda de dados. A alternativa precisa de valida??o e desenho de recupera??o antes de substituir o armazenamento existente ou habilitar o fluxo seguro.
+
+No [CI 48531564448](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/48531564448), o novo teste IndexedDB passou no Chromium Linux, mas o job falhou porque o teste existente de localStorage observou a mesma chave em outra aba ap?s a conclus?o da opera??o. Essa segunda falha intermitente ocorre em ponto diferente da perda ap?s rein?cio e requer investiga??o; n?o est? demonstrado se a causa est? no navegador, no teste ou na implementa??o. O experimento n?o foi integrado ao fluxo de produ??o.
