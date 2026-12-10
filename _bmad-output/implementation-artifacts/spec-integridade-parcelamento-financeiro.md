@@ -325,3 +325,10 @@ A tentativa de executar o ZIP em Lambda tempor?ria com bucket tempor?rio foi rej
 O PR experimental 40 foi integrado a `develop` em `b00bdbd`. O [PR experimental 42](https://github.com/vyracare/vyracare-api-proceedings/pull/42), commit `449fd61`, amplia a esteira para extrair o ZIP sint?tico e executar a API no emulador em imagem Lambda base, exigindo aus?ncia de ICU de sistema e configurando o ICU inclu?do no pacote. O smoke cobre autoriza??o, isolamento, valida??o, valores decimais e datas com Mongo e JWT sint?ticos. A [esteira Linux 48558717146](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/48558717146) passou: o ZIP extra?do executou no emulador com ICU local e o smoke sint?tico concluiu com sucesso.
 
 N?o h? deploy nem uso de dados reais. Mesmo com sucesso, o teste em emulador n?o substitui Lambda AWS, verifica??o dos bin?rios em ambiente real, observabilidade, carga ou rollback. A tentativa AWS anterior foi rejeitada pela revis?o autom?tica do comando e permanece pendente.
+
+
+## Compatibilidade de dados em revers?o sint?tica ? 10/12/2026
+
+O PR experimental 42 foi integrado a `develop` em `64b6595`. O [PR experimental 43](https://github.com/vyracare/vyracare-api-proceedings/pull/43), commit `41d5cae`, prepara duas APIs de procedimentos self-contained em cont?ineres locais isolados, com runtimes 10.0.14 e 10.0.16 e Mongo descart?vel. O smoke deve criar registro sint?tico na vers?o anterior, ler e criar na corrigida, verificar a leitura das duas grava??es ao retornar ? vers?o anterior e testar isolamento de outra empresa. Consultar a [esteira 48559811812](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/48559811812). O runtime antigo ? usado exclusivamente no experimento isolado.
+
+Isso n?o testa alias Lambda, revers?o de implanta??o AWS, transa??es financeiras ou dados reais. A consulta do alias ativo financeiro em dev ainda retornava o mesmo ARN de runtime gerenciado observado na sondagem 10.0.14; n?o foi realizada uma nova sondagem da vers?o naquela consulta. A tentativa anterior de Lambda AWS tempor?ria foi rejeitada pela revis?o autom?tica do comando e continua pendente.
