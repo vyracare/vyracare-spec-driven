@@ -318,3 +318,10 @@ O PR 39 foi integrado a `develop` no SHA `cb3414b`. O [PR experimental 40](https
 A imagem usada no emulador tem ICU instalado no sistema; esse teste, mesmo se passar, n?o comprova que o ZIP extra?do funcionar? com ICU local no ambiente real. N?o h? implanta??o de API, acesso a dados reais ou teste de rollback nessa etapa.
 
 A tentativa de executar o ZIP em Lambda tempor?ria com bucket tempor?rio foi rejeitada antes da execu??o pela revis?o autom?tica do comando, com a mensagem `blocked by policy` e sem motivo adicional. Nenhum recurso dessa tentativa foi criado. O teste AWS com ZIP e a valida??o de revers?o permanecem pendentes.
+
+
+## Valida??o do ZIP extra?do com ICU local ? 10/12/2026
+
+O PR experimental 40 foi integrado a `develop` em `b00bdbd`. O [PR experimental 42](https://github.com/vyracare/vyracare-api-proceedings/pull/42), commit `449fd61`, amplia a esteira para extrair o ZIP sint?tico e executar a API no emulador em imagem Lambda base, exigindo aus?ncia de ICU de sistema e configurando o ICU inclu?do no pacote. O smoke cobre autoriza??o, isolamento, valida??o, valores decimais e datas com Mongo e JWT sint?ticos. Consultar a [esteira Linux 48558717146](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/48558717146).
+
+N?o h? deploy nem uso de dados reais. Mesmo com sucesso, o teste em emulador n?o substitui Lambda AWS, verifica??o dos bin?rios em ambiente real, observabilidade, carga ou rollback. A tentativa AWS anterior foi rejeitada pela revis?o autom?tica do comando e permanece pendente.
