@@ -238,3 +238,12 @@ O PR experimental 37 do MFE foi integrado em `develop`. O [PR experimental 25 da
 O cabe?alho ? apenas mecanismo de compatibilidade, n?o autentica??o ou autoriza??o e n?o comprova integridade do cliente. O MFE ainda n?o o envia, o CORS do API Gateway precisa permiti-lo e o comportamento de clientes antigos e de opera??es pendentes precisa ser validado ponta a ponta. Habilitar a op??o agora interromperia a cria??o para clientes atuais. N?o houve implanta??o nem ativa??o da barreira.
 
 O restore local tamb?m emitiu NU1903 para `Microsoft.Bcl.Cryptography` 10.0.2, associado ao [GHSA-jhxf-6qff-p2jg](https://github.com/advisories/GHSA-jhxf-6qff-p2jg); o arquivo de depend?ncias resolvidas indica que `Microsoft.IdentityModel.Tokens` 8.19.2 a referencia. ? necess?rio avaliar atualiza??o compat?vel antes de concluir a revis?o. O aviso por si s? n?o comprova explorabilidade no sistema.
+
+
+## Atualiza??o experimental do pacote criptogr?fico ? 10/12/2026
+
+O [GHSA-jhxf-6qff-p2jg](https://github.com/advisories/GHSA-jhxf-6qff-p2jg) informa corre??o em `Microsoft.Bcl.Cryptography` 10.0.16 e tamb?m lista pacotes de runtime afetados. Na branch `fix/crypto-advisory-2026` da API financeira, commit `f0466e3`, uma refer?ncia direta fixa `Microsoft.Bcl.Cryptography` em 10.0.16. O restore resolveu essa vers?o e `dotnet list package --vulnerable --include-transitive` n?o encontrou pacotes vulner?veis na API com as fontes consultadas. Localmente, usando SDK 10.0.301 apenas no teste, passaram 23 testes; cinco testes que exigem infraestrutura foram ignorados. O [CI principal 48548911522](https://github.com/vyracare/vyracare-api-finance/actions/runs/48548911522) passou; o [ensaio com MongoDB descart?vel 48549018864](https://github.com/vyracare/vyracare-api-finance/actions/runs/48549018864) deve ser conferido antes de promover o [PR 27](https://github.com/vyracare/vyracare-api-finance/pull/27).
+
+A corre??o do pacote n?o comprova a vers?o do runtime .NET gerenciado nas Lambdas. As outras cinco APIs tamb?m referenciam `Microsoft.AspNetCore.Authentication.JwtBearer` 10.0.15 em seus checkouts locais: ? necess?rio inspecionar suas depend?ncias resolvidas, corrigir onde aplic?vel e verificar o runtime em dev, homologa??o e produ??o, sem presumir que todos estejam afetados em execu??o.
+
+A consulta de configura??o do alias `live` da API financeira em dev informa runtime `dotnet10` e uma vers?o de runtime identificada por ARN; essa informa??o isolada n?o identifica o patch .NET e n?o prova corre??o do runtime.
