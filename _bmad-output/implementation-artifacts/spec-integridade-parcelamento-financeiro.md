@@ -351,3 +351,12 @@ O [CI 48561348527](https://github.com/vyracare/vyracare-api-proceedings/actions/
 O [PR experimental 47](https://github.com/vyracare/vyracare-api-proceedings/pull/47), commit `dbc7924`, aplica a mesma atualiza??o da release de constru??o ao piloto .NET 10 e adiciona varredura de imagem para achados altos ou cr?ticos. O [CI 48561898106](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/48561898106) passou com a varredura e os ensaios sint?ticos. Trata-se da imagem experimental de constru??o, n?o de atualiza??o do runtime gerenciado AWS.
 
 Em consulta aos PRs experimentais de clientes 43, atendimentos 9 e financeiro 9, os respectivos arquivos `global.json` ainda solicitavam SDK `11.0.100`. Devem ser atualizados e testados com o patch corrigido antes de qualquer promo??o; essa leitura n?o estabelece qual vers?o foi executada em um CI anterior.
+
+
+## Atualiza??o dos demais pilotos .NET 11 ? 10/12/2026
+
+O [PR experimental 21 da infraestrutura](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/21), SHA `e0075f2`, atualiza a esteira sint?tica para SDK 11.0.101 e a imagem de constru??o para a release Amazon Linux com corre??o do glibc; o validador rejeita frameworks abaixo de 11.0.1. Localmente foram executados 12 testes Python, com tr?s ignorados no Windows. A branch n?o altera a esteira principal nem faz deploy.
+
+Os PRs experimentais [clientes 47](https://github.com/vyracare/vyracare-api-client/pull/47), commit `74b1a52`, [atendimentos 13](https://github.com/vyracare/vyracare-api-appointments/pull/13), `9815a62`, e [financeiro 30](https://github.com/vyracare/vyracare-api-finance/pull/30), `5d6108d`, atualizam SDK e pacotes para 11.0.1 e chamam a revis?o exata `e0075f2` da infraestrutura experimental. As esteiras de [clientes 48564804107](https://github.com/vyracare/vyracare-api-client/actions/runs/48564804107), [atendimentos 48564804021](https://github.com/vyracare/vyracare-api-appointments/actions/runs/48564804021) e [financeiro 48564804187](https://github.com/vyracare/vyracare-api-finance/actions/runs/48564804187) passaram, incluindo pacotes sint?ticos, testes das APIs e prova transacional financeira. N?o h? deploy nessas esteiras.
+
+Os PRs visam branches piloto, n?o `develop`; a integra??o das altera??es, valida??o AWS e promo??o continuam pendentes. A revis?o exata da infraestrutura experimental precisa ser mantida coerente com os chamadores.
