@@ -392,3 +392,12 @@ O [PR 22 da infraestrutura](https://github.com/vyracare/vyracare-infra-pipes-dot
 O [PR 23 da infraestrutura](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/23), commit `17bde8c`, adiciona ao CI um ensaio sem deploy que gera aplicativos sint?ticos e verifica a trava com pacotes publicados: aceita `net10.0` framework-dependent e recusa `net11.0` e `net10.0` self-contained. Os checks passaram e o PR foi integrado a `main` em `e1c13b8`. O teste n?o substitui execu??o da trava no CD real e n?o verifica o patch do runtime gerenciado.
 
 A consulta do alias financeiro de dev continuou retornando o mesmo ARN de runtime da sondagem anterior que indicou .NET 10.0.14; n?o foi feita nova medi??o do patch, e a atualiza??o do runtime AWS permanece pendente.
+
+
+## Fluxos sint?ticos de autentica??o e empresas em .NET 11 ? 10/12/2026
+
+O [PR experimental 17 de empresas](https://github.com/vyracare/vyracare-api-tenancy/pull/17), commit `bcfbfc9`, adiciona ensaio HTTP usando Mongo descart?vel: rejei??o sem chave interna, provisionamento de duas empresas, owner, teste de 30 dias, repeti??o idempotente, v?nculo administrativo e isolamento de membros. A [esteira 48631737406](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/48631737406) passou e registrou os resultados.
+
+O [PR experimental 101 de autentica??o](https://github.com/vyracare/vyracare-api-authentication/pull/101), commit `9decbd3`, prepara teste HTTP de cadastro, claims de owner, duplicidade e login com Mongo descart?vel e servi?o de empresas **simulado** em loopback. A [esteira 48632062737](https://github.com/vyracare/vyracare-api-authentication/actions/runs/48632062737) passou e registrou o resultado do fluxo sint?tico. Esses PRs apontam para branches piloto e n?o executam deploy. O mock n?o comprova integra??o entre as APIs reais, e os testes n?o validam Lambda AWS ou ambientes.
+
+Os PRs 101 e 17 foram integrados ?s branches experimentais em `819f5f5` e `3758ad1`, respectivamente; n?o foram integrados a `develop`. Os novos runs [autentica??o 48632391933](https://github.com/vyracare/vyracare-api-authentication/actions/runs/48632391933) e [empresas 48632391369](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/48632391369) passaram. A publica??o para os ambientes continua condicionada ao runtime e CD compat?veis.
