@@ -364,3 +364,10 @@ Os PRs visam branches piloto, n?o `develop`; a integra??o das altera??es, valida
 Os PRs experimentais da infraestrutura 21, clientes 47, atendimentos 13 e financeiro 30 foram integrados ?s suas branches piloto, respectivamente em `181afbb0`, `6c92007e`, `dfe60487` e `67186bfc`. As execu??es dos commits integrados passaram: [clientes 48565195383](https://github.com/vyracare/vyracare-api-client/actions/runs/48565195383), [atendimentos 48565197868](https://github.com/vyracare/vyracare-api-appointments/actions/runs/48565197868) e [financeiro 48565199134](https://github.com/vyracare/vyracare-api-finance/actions/runs/48565199134). Elas n?o fazem deploy; a infraestrutura principal e os ambientes n?o foram atualizados por essas integra??es.
 
 Na consulta dos PRs abertos de autentica??o e empresas, n?o foram encontrados pilotos .NET 11 identificados como tais. ? necess?rio conferir branches e planejar ou preparar esses pilotos antes de concluir as seis APIs.
+
+
+## Pilotos .NET 11 de autentica??o e empresas ? 10/12/2026
+
+Foram criados os PRs experimentais [autentica??o 99](https://github.com/vyracare/vyracare-api-authentication/pull/99) e [empresas 14](https://github.com/vyracare/vyracare-api-tenancy/pull/14). Ambos mudam apenas as branches piloto para `net11.0`, SDK 11.0.101 e pacotes corrigidos 11.0.1. Suas esteiras auditam depend?ncias, executam testes, geram pacote sint?tico pela infraestrutura experimental `e0075f2` e verificam respostas HTTP de autoriza??o usando chave e banco Mongo descart?veis. No piloto de empresas, o teste inclui recusa de acesso entre empresas e de papel sem privil?gio.
+
+Os commits posteriores `866d6f6` (autentica??o) e `661d26e` (empresas) incluem Mongo descart?vel para o startup da aplica??o; conferir as execu??es correspondentes a esses SHAs, n?o apenas as primeiras execu??es. As esteiras n?o fazem deploy. Os testes HTTP s?o limitados a rejei??es e n?o comprovam login, provisionamento, convites completos ou funcionamento em Lambda.
