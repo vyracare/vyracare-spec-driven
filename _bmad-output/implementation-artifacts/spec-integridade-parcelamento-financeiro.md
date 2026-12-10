@@ -187,3 +187,10 @@ O [PR experimental 26](https://github.com/vyracare/vyracare-app-finance-mfe/pull
 Este ? apenas um ensaio isolado, sem integra??o ao formul?rio ou altera??o de ambiente. N?o demonstra a causa da falha anterior, disponibilidade do recurso no Android WebView, resist?ncia a interrup??o abrupta, limpeza do armazenamento ou garantia absoluta contra perda de dados. A alternativa precisa de valida??o e desenho de recupera??o antes de substituir o armazenamento existente ou habilitar o fluxo seguro.
 
 No [CI 48531564448](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/48531564448), o novo teste IndexedDB passou no Chromium Linux, mas o job falhou porque o teste existente de localStorage observou a mesma chave em outra aba ap?s a conclus?o da opera??o. Essa segunda falha intermitente ocorre em ponto diferente da perda ap?s rein?cio e requer investiga??o; n?o est? demonstrado se a causa est? no navegador, no teste ou na implementa??o. O experimento n?o foi integrado ao fluxo de produ??o.
+
+
+## Diagn?stico da remo??o entre abas ? 10/12/2026
+
+O PR experimental 26 foi integrado a `develop` em `b328e5f`; cont?m apenas testes, sem ativar o fluxo financeiro. O [PR experimental 27](https://github.com/vyracare/vyracare-app-finance-mfe/pull/27), commit `53dd80b`, amplia o ensaio IndexedDB: depois de concluir uma opera??o em uma aba, oito abas criam e compartilham uma nova chave; ap?s rein?cio normal, recuperam essa nova opera??o. Tamb?m acrescenta ao teste anterior uma verifica??o expl?cita da visibilidade da remo??o do localStorage em ambas as abas, para ajudar a localizar eventual falha. Os dois testes passaram localmente no Windows e no [CI Linux 48543123289](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/48543123289). A falha anterior n?o se repetiu nessa execu??o.
+
+Os testes n?o comprovam recupera??o ap?s perda abrupta, Android WebView ou integra??o com API. Nenhuma altera??o funcional foi feita e a op??o segura permanece desativada.
