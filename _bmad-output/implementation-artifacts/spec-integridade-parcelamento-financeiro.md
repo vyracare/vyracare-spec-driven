@@ -309,3 +309,10 @@ O programa usou globaliza??o invariante apenas para esta sondagem. A prova n?o v
 O [PR experimental 39](https://github.com/vyracare/vyracare-api-proceedings/pull/39), commit `6ddbc76`, prepara um teste isolado da API de procedimentos com publica??o self-contained `linux-x64`. A publica??o local declarou `Microsoft.NETCore.App` e `Microsoft.AspNetCore.App` 10.0.16, sem habilitar globaliza??o invariante. A [esteira experimental 48556849319](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/48556849319) passou ap?s verificar esse manifesto, executar testes e testar a API com JWT e Mongo sint?ticos, vinte cria??es simult?neas e isolamento entre duas empresas. N?o h? implanta??o na esteira.
 
 Esse piloto usa Kestrel em cont?iner isolado; n?o comprova a execu??o da API em Lambda, empacotamento e distribui??o de ICU para Lambda, fluxo de produ??o, persist?ncia financeira nem rollback. A vers?o gerenciada AWS observada anteriormente permanece pendente de corre??o.
+
+
+## Pacote experimental Lambda com ICU ? 10/12/2026
+
+O PR 39 foi integrado a `develop` no SHA `cb3414b`. O [PR experimental 40](https://github.com/vyracare/vyracare-api-proceedings/pull/40), commit `380c177`, prepara uma esteira sem deploy para publicar a API self-contained em .NET/ASP.NET Core 10.0.16, construir imagem Lambda com ICU, executar um smoke sint?tico no emulador e gerar ZIP tempor?rio com configura??o sint?tica, bibliotecas ICU e bootstrap execut?vel. A [esteira 48557616683](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/48557616683) deve ser conferida. O Docker local estava indispon?vel; essa etapa depende da execu??o Linux.
+
+A imagem usada no emulador tem ICU instalado no sistema; esse teste, mesmo se passar, n?o comprova que o ZIP extra?do funcionar? com ICU local no ambiente real. N?o h? implanta??o de API, acesso a dados reais ou teste de rollback nessa etapa.
