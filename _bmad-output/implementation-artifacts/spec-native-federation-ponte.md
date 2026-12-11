@@ -84,3 +84,5 @@ O [PR experimental 139](https://github.com/vyracare/vyracare-app-shell/pull/139)
 A [execução 48837572445](https://github.com/vyracare/vyracare-app-shell/actions/runs/48837572445) registra o resultado da instalação e do teste automatizado no Linux com Node 24. Esses ensaios não validam CORS/CSP reais, falhas de CDN, sessão autenticada real, dados ou aplicativo instalado; não houve publicação nos ambientes.
 
 A execução 48837572445 passou no Linux com Node 24, incluindo os dez cenários de indisponibilidade e referência inválida. O PR 139 foi integrado somente à branch experimental em `e9fbdb50`, iniciando a [execução pós-merge 48837941432](https://github.com/vyracare/vyracare-app-shell/actions/runs/48837941432). As limitações acima continuam aplicáveis; nenhum deploy ocorreu.
+
+A execução pós-merge 48837941432 também passou, confirmando os cenários na branch piloto integrada.
