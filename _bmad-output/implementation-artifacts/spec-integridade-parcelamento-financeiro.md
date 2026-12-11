@@ -430,3 +430,7 @@ O [PR experimental 18](https://github.com/vyracare/vyracare-api-tenancy/pull/18)
 A execução 48790064209 passou, confirmando os dois comportamentos no teste com repositório falso. Ela não valida transações, concorrência ou dados reais.
 
 O conflito do PR experimental 18 foi resolvido no commit `3cd635d`, incorporando a base `experiment/dotnet11-tenancy` e preservando os testes de ciclo de vida e os gatilhos das branches experimentais. A [execução 48791065312](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/48791065312) valida o merge; consultar o resultado. O PR permanece em rascunho: contém testes de caracterização de comportamento indesejado, não uma correção pronta para integração ou publicação.
+
+### Rejeição de convite com vínculo inativo — 11/12/2026
+
+O PR experimental 18 foi integrado à branch piloto de tenancy no commit `02013c0`, sem deploy. O [PR experimental 19](https://github.com/vyracare/vyracare-api-tenancy/pull/19), commit `5b92a9d`, altera o handler para recusar aceite quando o vínculo existente não estiver ativo, mantendo o convite pendente e sem reativar o vínculo; os testes de caracterização para suspenso e revogado foram atualizados para exigir rejeição. A [esteira 48792605477](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/48792605477) valida o piloto; conferir seu resultado. O PR não corrige a gravação parcial nem testa concorrência, e não representa entrega em dev, homologação ou produção.
