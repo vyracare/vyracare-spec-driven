@@ -42,3 +42,7 @@ O PR aguarda revisão independente exigida pelo GitHub. Nenhum merge ou deploy o
 ## Atualização de estado — 11/12/2026
 
 O PR 132 foi integrado em `ca514996` em 09/12/2026; as referências anteriores à espera de revisão descrevem aquele momento e não o estado atual. O incremento prepara o resolvedor e não ativa Native Federation nas rotas. A ativação, os testes autenticados, a publicação versionada e o rollback continuam pendentes conforme a [estratégia de entrega](../../03-delivery/native-federation-estrategia-entrega.md).
+
+## Limite de leitura da referência nativa — 11/12/2026
+
+O [PR experimental 135 do shell](https://github.com/vyracare/vyracare-app-shell/pull/135) limita a leitura do ponteiro a 4096 bytes durante o consumo do stream, rejeita `Content-Length` acima do limite, cancela a leitura excedente e interrompe a requisição em caso de erro. Os testes incluem conteúdo multibyte, limite por cabeçalho e cancelamento; a suíte local passou com 145 testes usando Node 25.2.1 e dependências da instalação local. A [esteira 48829145410](https://github.com/vyracare/vyracare-app-shell/actions/runs/48829145410) usa Node 24.15 e registra a validação limpa. O PR aponta para uma branch experimental e não ativa o resolvedor ou publica nos ambientes; não substitui os testes de CDN, rollback e autenticação.
