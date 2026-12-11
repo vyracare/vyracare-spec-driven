@@ -420,3 +420,5 @@ Na análise estática do repositório de tenancy, o vínculo é inserido e o est
 ### Investigação da falha parcial no aceite
 
 A branch isolada `experiment/dotnet11-invitation-failure` da API de tenancy contém um teste de caracterização que simula uma falha depois da criação do vínculo e antes da persistência do aceite. O teste verifica o comportamento do handler na repetição: retorno de sucesso com convite ainda pendente. A simulação utiliza repositório falso e não prova falha no MongoDB nem ocorrência em ambientes reais. A execução é rastreada na [esteira 48788936378](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/48788936378); consultar seu resultado antes de concluir a validação. A correção e testes com falhas e concorrência em banco real descartável continuam pendentes.
+
+A execução 48788936378 terminou com sucesso: a simulação confirmou que, quando o repositório falso falha após criar o vínculo, o handler retorna sucesso na nova tentativa sem solicitar a atualização do convite. O teste caracteriza o comportamento atual, não corrige o problema nem reproduz uma falha real do MongoDB.
