@@ -216,3 +216,5 @@ O [PR experimental 9 de infraestrutura Angular](https://github.com/vyracare/vyra
 Esses testes demonstram as restrições do protótipo, não permissões combinadas, custos, isolamento real ou capacidade de implantação. A proposta segue restrita a nomes de buckets de piloto e não está conectada ao CD real.
 
 A execução 48840680499 passou em Linux, e o PR 9 foi integrado exclusivamente à branch experimental em `c17579c1`. A [execução pós-merge 48840826596](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/48840826596) registra a validação do destino. Não houve alteração nos buckets ou distribuições existentes.
+
+A execução pós-merge 48840826596 também passou na branch experimental.
