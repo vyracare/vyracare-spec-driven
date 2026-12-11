@@ -500,3 +500,13 @@ A execução 48806507137 passou no replica set descartável: para a ordenação 
 ### Integração de convite para vínculo existente — 11/12/2026
 
 O PR experimental 25 de tenancy foi integrado somente à branch piloto em `970a4ba4`; a [esteira 48807706380](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/48807706380) passou. O [PR experimental 108 de autenticação](https://github.com/vyracare/vyracare-api-authentication/pull/108) fixa essa revisão e testa por HTTP aceite e repetição de convite para usuário já vinculado, verificando que um convite de administrador não eleva o vínculo existente de membro. A [execução 48807911450](https://github.com/vyracare/vyracare-api-authentication/actions/runs/48807911450) registra o resultado. Não testa suspensão concorrente na API nem altera ambientes.
+
+A execução 48807911450 passou. O PR 108 foi integrado à branch experimental em `cef8294f`; a confirmação da esteira pós-merge deve ser consultada. Os testes não comprovam segurança de todas as corridas.
+
+### Pendências para conclusão — 11/12/2026
+
+1. Finalizar segurança dos convites, incluindo corridas de suspensão e revogação, perda da confirmação Mongo já aplicada, revisão de autorização e execução autenticada com isolamento; verificar capacidade transacional e permissões das bases de tenancy antes de ativar.
+2. Concluir o fluxo financeiro atômico e idempotente, integrando cliente e servidor somente após verificar transações, recuperação, concorrência, CORS, WebView e rollback. O caminho legado permanece sujeito a gravação parcial.
+3. Concluir Native Federation no shell e nos cinco remotos: publicação de versões imutáveis, segurança de origem, cache e reversão; testar integração real antes de ativar. Os builds opcionais não comprovam ativação nos ambientes.
+4. Concluir a entrega .NET 11 das seis APIs: runtime compatível, pacote e CD, observabilidade e rollback; executar piloto real em Lambda antes de promover. A sonda anterior de recursos temporários foi rejeitada por política automática, e não deve ser contornada. A última medição conhecida do runtime gerenciado apontou .NET 10.0.14; verificar atualização e mitigação com evidência antes de liberação.
+5. Promover revisões validadas em dev, depois homologação e produção; conferir versões e aliases, testes autenticados e multi-tenant, integração com APIs e Android, reversão e documentação. Testes sintéticos e health checks não comprovam o funcionamento completo.
