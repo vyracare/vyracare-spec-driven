@@ -218,3 +218,9 @@ Esses testes demonstram as restrições do protótipo, não permissões combinad
 A execução 48840680499 passou em Linux, e o PR 9 foi integrado exclusivamente à branch experimental em `c17579c1`. A [execução pós-merge 48840826596](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/48840826596) registra a validação do destino. Não houve alteração nos buckets ou distribuições existentes.
 
 A execução pós-merge 48840826596 também passou na branch experimental.
+
+## Referência de release em homologação — 11/12/2026
+
+O desenho experimental IAM usava `refs/heads/release` para hml, enquanto as branches observadas são versionadas, como `refs/heads/release/v2026.12.09.13`. Isso impediria a correspondência exata proposta. O [PR experimental 10](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/10) passou a exigir explicitamente uma referência versionada completa para hml e mantém `StringEquals`; ausência, curingas e referências fora do padrão são recusadas. Dev e produção continuam usando suas referências próprias e rejeitam o parâmetro de release. Os testes locais e a [esteira 48841606169](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/48841606169) passaram; o PR foi integrado apenas à branch experimental em `b660953e`.
+
+Uma referência exata exige um procedimento seguro para atualizar a confiança a cada release. O desenho não cria papéis, não valida a política combinada no IAM Access Analyzer nem comprova OIDC de homologação real. A [execução pós-merge 48841744222](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/48841744222) registra a validação do destino; IAM e ambientes AWS não foram alterados.
