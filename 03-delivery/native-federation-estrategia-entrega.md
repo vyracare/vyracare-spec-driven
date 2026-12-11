@@ -234,3 +234,5 @@ O [PR experimental 11](https://github.com/vyracare/vyracare-infra-pipes-angular/
 A comparação estrita pode recusar documentos IAM semanticamente equivalentes e exige análise manual. O plano não demonstra permissões combinadas, não verifica concorrência com mudanças externas e não implementa revisão, aplicação ou rollback da confiança real. A validação de IAM Access Analyzer e o procedimento operacional continuam pendentes; nenhuma permissão ou ambiente AWS foi alterado.
 
 A execução 48842486570 passou. O PR 11 foi integrado somente à branch experimental em `73b81e2b`; a [execução pós-merge 48842670669](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/48842670669) registra a validação no destino. O planejador continua offline e não implementa aplicação de IAM.
+
+A execução pós-merge 48842670669 também passou.
