@@ -183,3 +183,7 @@ A [esteira de homologação de procedimentos](https://github.com/vyracare/vyraca
 
 
 O [PR de procedimentos 35](https://github.com/vyracare/vyracare-api-proceedings/pull/35) foi integrado e a [esteira de produção 48366823830](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/48366823830) concluiu com sucesso. O endpoint `/health` respondeu HTTP 200; esse ensaio não valida autenticação ou operações reais. A alteração trata a configuração de ambiente e permanece em .NET 10.
+
+## Conferência dos pilotos — 11/12/2026
+
+Consulta ao GitHub confirmou [infraestrutura 19](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/19) em rascunho com checks de validação anteriores bem-sucedidos, e [procedimentos 32](https://github.com/vyracare/vyracare-api-proceedings/pull/32) ainda em rascunho, direcionado a `develop`. Este último altera o alvo da API para .NET 11 enquanto o CD e os aliases seguem em .NET 10: não integrar nem promover antes de haver pacote, runtime, CD e rollback compatíveis e piloto AWS validado. A trava do CD atual impede pacote incompatível, mas não constitui prova de entrega .NET 11. A tentativa anterior de criar recursos temporários AWS foi rejeitada por política automática; nenhum novo recurso foi criado nesta conferência.

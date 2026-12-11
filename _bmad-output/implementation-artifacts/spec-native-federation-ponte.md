@@ -38,3 +38,7 @@ A ponte e as configurações foram validadas em branches experimentais. Os ender
 O [PR 132](https://github.com/vyracare/vyracare-app-shell/pull/132), commit `1ae3794`, adiciona o resolvedor de referências versionadas e seus testes, sem alterar rotas ou ativar remotos nativos. O build Webpack dev e 143 testes passaram localmente, e o [CI 48138142236](https://github.com/vyracare/vyracare-app-shell/actions/runs/48138142236) passou. O build emitiu aviso de arquivo ainda não utilizado; as actions existentes emitiram avisos de runtime Node 20.
 
 O PR aguarda revisão independente exigida pelo GitHub. Nenhum merge ou deploy ocorreu nesta etapa; a integração do resolvedor às rotas, a publicação nativa e os testes autenticados continuam pendentes.
+
+## Atualização de estado — 11/12/2026
+
+O PR 132 foi integrado em `ca514996` em 09/12/2026; as referências anteriores à espera de revisão descrevem aquele momento e não o estado atual. O incremento prepara o resolvedor e não ativa Native Federation nas rotas. A ativação, os testes autenticados, a publicação versionada e o rollback continuam pendentes conforme a [estratégia de entrega](../../03-delivery/native-federation-estrategia-entrega.md).
