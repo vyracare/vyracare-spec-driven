@@ -46,3 +46,5 @@ O PR 132 foi integrado em `ca514996` em 09/12/2026; as referências anteriores �
 ## Limite de leitura da referência nativa — 11/12/2026
 
 O [PR experimental 135 do shell](https://github.com/vyracare/vyracare-app-shell/pull/135) limita a leitura do ponteiro a 4096 bytes durante o consumo do stream, rejeita `Content-Length` acima do limite, cancela a leitura excedente e interrompe a requisição em caso de erro. Os testes incluem conteúdo multibyte, limite por cabeçalho e cancelamento; a suíte local passou com 145 testes usando Node 25.2.1 e dependências da instalação local. A [esteira 48829145410](https://github.com/vyracare/vyracare-app-shell/actions/runs/48829145410) usa Node 24.15 e registra a validação limpa. O PR aponta para uma branch experimental e não ativa o resolvedor ou publica nos ambientes; não substitui os testes de CDN, rollback e autenticação.
+
+A execução 48829145410 passou com build e testes em Linux. O PR 135 foi integrado exclusivamente à branch experimental `experiment/native-release-base` em `459782ac`; não houve merge em `develop` nem deploy. A ativação do resolvedor e a validação de entrega permanecem pendentes.
