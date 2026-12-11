@@ -426,3 +426,5 @@ A execução 48788936378 terminou com sucesso: a simulação confirmou que, quan
 ### Vínculo inativo e correção do aceite
 
 O [PR experimental 18](https://github.com/vyracare/vyracare-api-tenancy/pull/18) acrescenta testes de caracterização para vínculos suspensos ou revogados: o handler atual retorna sucesso e deixa o convite pendente sem reativar o vínculo. A execução [48790064209](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/48790064209) registra a validação; verificar o resultado antes de considerá-la concluída. Os testes descrevem comportamento indesejado e devem ser substituídos pelos testes da correção antes da integração. A solução deve preservar vínculos inativos, lidar com concorrência e revogação, e garantir consistência ou recuperação explícita das duas gravações. Transações exigem verificar suporte e configuração em cada ambiente; a arquitetura documenta MongoDB Atlas, mas a capacidade efetiva ainda não foi validada aqui. Não houve deploy ou alteração de dados.
+
+A execução 48790064209 passou, confirmando os dois comportamentos no teste com repositório falso. Ela não valida transações, concorrência ou dados reais.
