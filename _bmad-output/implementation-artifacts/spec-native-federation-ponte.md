@@ -76,3 +76,9 @@ A execução 48835974439 passou: os cinco runs e commits fixados foram conferido
 A execução 48836373073 passou na branch de teste do gatilho. O PR 138 foi integrado à branch piloto em `1c0fd7f4`, iniciando automaticamente a [execução 48836582113](https://github.com/vyracare/vyracare-app-shell/actions/runs/48836582113) no destino. A verificação automática continua usando artefatos de CI fixados e sujeitos à expiração; não publica artefatos nem comprova os fluxos reais.
 
 A execução automática pós-merge 48836582113 também passou na branch piloto, confirmando o gatilho e o fluxo sintético completo nessa revisão.
+
+## Isolamento de falhas dos remotos nativos — 11/12/2026
+
+O [PR experimental 139](https://github.com/vyracare/vyracare-app-shell/pull/139), commit `3b95d61`, acrescenta ao teste Chromium dois cenários para cada um dos cinco remotos: ponteiro indisponível e ponteiro que indica origem não autorizada. O teste verifica erro controlado, ausência de requisição à origem não autorizada, preservação do login e, para os remotos carregados sob demanda, acesso ao dashboard antes e depois da falha. Os dez cenários passaram localmente com pacotes dev previamente conferidos, sessão sintética e rede externa bloqueada ou simulada. O build local usou Node 25 e dependências reaproveitadas.
+
+A [execução 48837572445](https://github.com/vyracare/vyracare-app-shell/actions/runs/48837572445) registra o resultado da instalação e do teste automatizado no Linux com Node 24. Esses ensaios não validam CORS/CSP reais, falhas de CDN, sessão autenticada real, dados ou aplicativo instalado; não houve publicação nos ambientes.
