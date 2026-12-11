@@ -470,3 +470,7 @@ As execuções pós-merge [autenticação 48798528482](https://github.com/vyraca
 A primeira execução 48800345538 falhou no teste de confirmação: o erro sintético escolhido fez o driver considerar o servidor indisponível, impedindo a conclusão da verificação. O commit `7cb8494` troca o erro injetado e a [execução 48800633025](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/48800633025) registra a nova tentativa. Nenhum ambiente real foi envolvido.
 
 A execução 48800633025 passou: 14 testes normais e o teste separado de falha de confirmação. Nesse cenário sintético, o driver emitiu mais de um comando de confirmação e o banco registrou um único vínculo. O teste está no [PR experimental 22](https://github.com/vyracare/vyracare-api-tenancy/pull/22); os limites da simulação permanecem e não houve deploy.
+
+### Resposta HTTP perdida após aceite — 11/12/2026
+
+O PR experimental 22 de tenancy foi integrado à branch piloto em `9ba5ef63`, sem deploy. A branch `experiment/dotnet11-invite-response-loss` de autenticação, commit `9ec26ff`, prepara teste integrado com um proxy local que recebe o sucesso da API de tenancy e interrompe a conexão antes de devolver a resposta ao cliente. O ensaio repete o aceite e consulta os vínculos; a [execução 48802870207](https://github.com/vyracare/vyracare-api-authentication/actions/runs/48802870207) registra o resultado. Isso simula perda de resposta HTTP depois de a API concluir, não a perda de resposta do MongoDB após o commit, e não envolve ambientes reais.
