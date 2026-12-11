@@ -226,3 +226,9 @@ O desenho experimental IAM usava `refs/heads/release` para hml, enquanto as bran
 Uma referência exata exige um procedimento seguro para atualizar a confiança a cada release. O desenho não cria papéis, não valida a política combinada no IAM Access Analyzer nem comprova OIDC de homologação real. A [execução pós-merge 48841744222](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/48841744222) registra a validação do destino; IAM e ambientes AWS não foram alterados.
 
 A execução pós-merge 48841744222 também passou na branch experimental.
+
+## Planejamento offline da confiança HML — 11/12/2026
+
+O [PR experimental 11](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/11) adiciona um planejador que recebe duas políticas de confiança observadas, referências atual e seguinte e os parâmetros fixos do piloto. Ele exige que ambas correspondam exatamente ao desenho esperado para as roles de upload e promoção e produz somente as políticas propostas com a nova referência exata; não consulta nem altera IAM. Entradas inesperadas, declarações extras, principais ou claims modificados, referência anterior divergente, curingas e bucket fora do piloto são recusados. Os 19 testes Node locais passaram; a [execução 48842486570](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/48842486570) registra a validação Linux.
+
+A comparação estrita pode recusar documentos IAM semanticamente equivalentes e exige análise manual. O plano não demonstra permissões combinadas, não verifica concorrência com mudanças externas e não implementa revisão, aplicação ou rollback da confiança real. A validação de IAM Access Analyzer e o procedimento operacional continuam pendentes; nenhuma permissão ou ambiente AWS foi alterado.
