@@ -1,0 +1,7 @@
+# Publicação da preparação do transporte financeiro — 13/12/2026
+
+O [PR #40 do MFE financeiro](https://github.com/vyracare/vyracare-app-finance-mfe/pull/40) adicionou o cabeçalho de versão ao transporte atômico experimental e testes de falha e migração para os armazenamentos locais. O teste de contrato e as suítes de armazenamento passaram localmente; a suíte local registrou 57 testes e cobertura global de 84,61% de ramificações. A primeira esteira falhou por cobertura insuficiente; após acréscimo dos testes, a [execução 48855896663](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/48855896663) passou.
+
+A revisão foi publicada em sequência: [desenvolvimento 48856347923](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/48856347923), [homologação 49114987933](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/49114987933) e [produção 49115418555](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/49115418555). Os três arquivos `remoteEntry.js` responderam HTTP 200 e content-type JavaScript na verificação realizada após a respectiva publicação.
+
+Os arquivos de ambiente mantêm `invoiceSafeCreation: false`. Esta publicação não ativa o fluxo atômico nem comprova navegação autenticada, criação de recebimentos ou recuperação pelo aplicativo Android. Seguem pendentes a integração e ativação segura, migração de operações antigas, testes de concorrência, falhas e WebView e validação funcional dos ambientes.
