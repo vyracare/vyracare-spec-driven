@@ -1,0 +1,5 @@
+# Preservação de pendência financeira corrompida — 14/12/2026
+
+O [PR #55 do MFE financeiro](https://github.com/vyracare/vyracare-app-finance-mfe/pull/55), commit `ab081fb`, valida o registro completo de operação pendente antes de removê-lo após a confirmação do servidor. Se o registro tiver chave correspondente mas fingerprint inválido, a limpeza falha sem excluir o registro; o resultado confirmado mantém `cleanupPending: true`. O ensaio direcionado passou localmente com oito testes no Node 24.15.0. O teste novo simula corrupção depois de a API confirmar uma criação.
+
+O resultado não prova durabilidade em caso de queda, migração de localStorage para IndexedDB, coexistência de abas antigas, recuperação de dados corrompidos ou suporte no Android WebView. A opção `invoiceSafeCreation` e a barreira V2 permanecem desativadas; o PR não implica ativação nem implantação. Consulte a esteira do PR para validação adicional antes de sua integração.
