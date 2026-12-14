@@ -28,7 +28,8 @@
 
 - [ ] Concluir integração compatível do shell e cinco remotos, dependências compartilhadas, autenticação e falhas isoladas.
 - [ ] Implementar e comprovar entrega imutável com origem, cache, CORS/CSP, retenção de versões e rollback, preservando recursos de sessões antigas.
-- [ ] Validar políticas de confiança e permissões combinadas IAM/OIDC para cada ambiente, proteger o ponteiro e testar acesso real e auditoria. A consulta `access-analyzer:ValidatePolicy` retornou AccessDenied; nenhuma validação AWS foi concluída com ela.
+- [ ] Validar políticas de confiança e permissões combinadas IAM/OIDC reais para cada ambiente, proteger o ponteiro e testar acesso real e auditoria.
+  - [x] Access Analyzer executado para 12 políticas sintéticas; revisar avisos e sugestões. [Evidência](access-analyzer-validado-2026-12-14.md)
 - [ ] Executar testes autenticados entre microfrontends, isolamento de empresas e app Android; implantar de forma coordenada em dev → hml → prod e verificar rollback.
 
 ## 3. .NET 11 — bloqueio para adoção
@@ -54,7 +55,7 @@
 
 ## Bloqueios observados
 
-- IAM Access Analyzer negou a consulta de validação. É necessária autorização efetiva para `access-analyzer:ValidatePolicy`, seguida da revisão das políticas reais. A identidade e a política mínima foram simuladas sem alteração; [diagnóstico](desbloqueio-access-analyzer-e-cors-2026-12-14.md).
+- O acesso ao IAM Access Analyzer foi restabelecido para a identidade local; a revisão das políticas reais e dos avisos continua pendente. [Evidência](access-analyzer-validado-2026-12-14.md).
 - Tentativa anterior de criar recursos AWS temporários para o piloto Lambda foi rejeitada pela revisão automática com `blocked by policy`, sem detalhe adicional. Não contornar a rejeição.
 - Nenhum aparelho Android foi detectado pelo ADB. É necessário dispositivo autorizado ou emulador para evidência de WebView.
 
