@@ -1,0 +1,57 @@
+# Checklist de fechamento: Native Federation, .NET e ambientes
+
+Última atualização: 14/12/2026. Esta é a lista de acompanhamento do trabalho em andamento. Marcar um item somente com evidência vinculada; testes sintéticos, health checks e CI isolado não equivalem a validação funcional em ambiente real. Novas descobertas podem acrescentar tarefas. Ordem de promoção: desenvolvimento → homologação → produção. Apple/TestFlight está fora deste fechamento, conforme solicitação anterior.
+
+## Evidências já obtidas
+
+- [x] Preparar pilotos de Native Federation para shell e cinco remotos, com ensaios isolados. [Estratégia](../../03-delivery/native-federation-estrategia-entrega.md)
+- [x] Preparar pilotos .NET 11 e testes isolados para as APIs; isso não significa runtime implantado. [Estado e limites](status-migracao-e-revogacao-convite-2026-12-11.md)
+- [x] Restaurar compatibilidade de deploy .NET 10 nas APIs de clientes, atendimentos e financeiro após integração prematura dos pilotos e publicar as restaurações em dev. [Evidência](restauracao-deploy-dotnet10-2026-12-14.md)
+- [x] Verificar em dev login e leitura autenticada das três APIs com conta sintética, isolamento selecionado de leitura e edição e restrição financeira de perfis específicos. [Leitura](smoke-autenticado-conta-sintetica-dev-2026-12-14.md), [edição entre empresas](alteracao-entre-empresas-dev-2026-12-14.md), [perfis](perfis-financeiros-dev-2026-12-14.md)
+- [x] Verificar caminho normal de três parcelas em empresa sintética de dev, sem alegar atomicidade. [Evidência](parcelas-fluxo-atual-dev-2026-12-14.md)
+- [x] Corrigir preservação de pendência local corrompida e orientar usuário no fluxo experimental; publicar em dev sem habilitar a opção segura. [Orientação](orientacao-recuperacao-financeiro-2026-12-14.md)
+
+## 1. Financeiro — bloqueio para ativação segura
+
+- [ ] Integrar armazenamento durável ao formulário com migração de operações pendentes, sem perder a chave ou criar duplicidade.
+- [ ] Definir e testar convivência com abas, aplicativos e versões antigas; proteger o corte e definir reversão segura sem perder pendências.
+- [ ] Definir tratamento operacional para registros locais corrompidos e recuperação após limpeza indisponível; não excluir pendências sem confirmação.
+- [ ] Validar API e cliente juntos: atomicidade e idempotência, repetição, divergência de payload, concorrência, falhas parciais e confirmação perdida.
+- [ ] Testar permissões de leitura e escrita, isolamento multi-tenant, migração e rollback no navegador e no Android WebView.
+- [ ] Ativar gradualmente em dev, depois hml e prod somente após os critérios acima, observar e registrar plano de reversão. Até então `invoiceSafeCreation` e barreira V2 permanecem desativadas; o fluxo legado pode gravar parcelas parcialmente.
+
+## 2. Native Federation — bloqueio para ativação
+
+- [ ] Concluir integração compatível do shell e cinco remotos, dependências compartilhadas, autenticação e falhas isoladas.
+- [ ] Implementar e comprovar entrega imutável com origem, cache, CORS/CSP, retenção de versões e rollback, preservando recursos de sessões antigas.
+- [ ] Validar políticas de confiança e permissões combinadas IAM/OIDC para cada ambiente, proteger o ponteiro e testar acesso real e auditoria. A consulta `access-analyzer:ValidatePolicy` retornou AccessDenied; nenhuma validação AWS foi concluída com ela.
+- [ ] Executar testes autenticados entre microfrontends, isolamento de empresas e app Android; implantar de forma coordenada em dev → hml → prod e verificar rollback.
+
+## 3. .NET 11 — bloqueio para adoção
+
+- [ ] Validar runtime, empacotamento e dependências das seis APIs com piloto real em Lambda e dados sintéticos isolados.
+- [ ] Concluir CD, compatibilidade de runtime, observabilidade e procedimento comprovado de reversão para as seis APIs.
+- [ ] Testar endpoints e integrações autenticadas, autorização, tenant e falhas; promover cada revisão validada em dev → hml → prod.
+- [ ] Confirmar versão e integridade efetivamente implantadas, monitorar e registrar evidências em cada ambiente. O runtime gerenciado observado anteriormente era .NET 10; não presumir migração concluída.
+
+## 4. Empresas e convites
+
+- [ ] Revisar autorização e segurança da aceitação e repetição de convites, incluindo outros intercalamentos com suspensão e revogação.
+- [ ] Testar esgotamento das tentativas e falhas de commit do driver, permissões reais de transação em ambiente isolado e recuperação operacional.
+- [ ] Integrar correção, validar fluxo completo autenticado e isolamento em dev, hml e prod, com rollback.
+
+## 5. Fechamento e ambientes
+
+- [ ] Validar funcionalmente em dev os fluxos restantes de cadastro, edição, permissões, financeiro, notificações e integração entre serviços, com dados sintéticos.
+- [ ] Promover apenas versões validadas para hml e repetir testes autenticados, multi-tenant, compatibilidade e rollback.
+- [ ] Promover para produção após hml, repetir verificações apropriadas, monitorar e confirmar paridade de versões e configuração.
+- [ ] Testar o aplicativo Android instalado com WebView, autenticação, recuperação financeira, versões antigas e conexão; ADB não detectou aparelho na última consulta.
+- [ ] Consolidar documentação, evidências, inventário de dados sintéticos criados em dev, decisões, commits, pushes e pendências operacionais; confirmar estado dos PRs e das esteiras.
+
+## Bloqueios observados
+
+- IAM Access Analyzer negou a consulta de validação. É necessária autorização efetiva para `access-analyzer:ValidatePolicy`, seguida da revisão das políticas reais.
+- Tentativa anterior de criar recursos AWS temporários para o piloto Lambda foi rejeitada pela revisão automática com `blocked by policy`, sem detalhe adicional. Não contornar a rejeição.
+- Nenhum aparelho Android foi detectado pelo ADB. É necessário dispositivo autorizado ou emulador para evidência de WebView.
+
+O checklist não fixa prazo: duração depende da resolução dos bloqueios, das validações e de eventuais falhas encontradas.
