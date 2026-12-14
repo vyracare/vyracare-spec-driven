@@ -1,0 +1,7 @@
+# Parcelamento pelo fluxo atual em desenvolvimento — 14/12/2026
+
+Em dev, uma conta administradora de empresa sintética enviou uma única solicitação pelo fluxo atual para criar três parcelas de R$ 10,00 no total, com vencimentos mensais. A API retornou três identificadores distintos, um grupo comum, sequência 1 a 3, datas esperadas e valores que somam R$ 10,00. A consulta da empresa de origem retornou as três parcelas; uma segunda empresa sintética não encontrou parcelas do grupo.
+
+Na primeira tentativa, o script de verificação agrupou a resposta do PowerShell como um único item e interrompeu a análise após a solicitação. A segunda execução corrigiu a interpretação da resposta e passou. As quatro empresas e contas sintéticas das duas execuções e os registros criados permanecem identificados como teste na base de dev; nenhuma senha ou token foi documentado.
+
+O teste cobre o caminho sem falhas de criação e consulta entre empresas. Não testa repetição, concorrência, confirmação perdida, rollback, falha intermediária, integração do navegador ou WebView. Ele não comprova atomicidade nem idempotência do fluxo atual, que ainda pode produzir gravações parciais. A opção de criação segura e a barreira V2 permanecem desativadas; não houve publicação ou teste em homologação ou produção.
