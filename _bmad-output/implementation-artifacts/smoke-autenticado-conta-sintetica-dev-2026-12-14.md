@@ -1,0 +1,5 @@
+# Smoke autenticado das APIs em desenvolvimento — 14/12/2026
+
+Foi criada em dev uma identidade sintética com endereço no domínio reservado `example.invalid` e uma empresa identificada como teste automatizado. O cadastro retornou HTTP 201; o login retornou HTTP 200. A ferramenta `05-operations/smoke-autenticado-dev.ps1` usou a credencial gerada em memória e recebeu HTTP 200 nas consultas GET de atendimentos, pacientes e lançamentos financeiros. Senha e token não foram registrados neste documento nem gravados em arquivo.
+
+A conta e a empresa de teste permanecem na base de dev, identificadas como teste. As respostas comprovam cadastro, login e leituras autenticadas para essa identidade administrativa; não comprovam criação ou edição nas três APIs, isolamento entre empresas, permissões restritas, fluxos financeiros de gravação ou comportamento de homologação e produção. O fluxo financeiro transacional experimental continua desativado. A promoção depende das validações restantes, em ordem dev, homologação e produção.
