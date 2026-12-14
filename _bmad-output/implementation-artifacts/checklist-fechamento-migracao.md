@@ -25,7 +25,8 @@
   - [x] API implantada em dev: três pedidos simultâneos com a mesma chave retornaram os mesmos IDs; conflito de payload e isolamento de consulta foram verificados. [Evidência](idempotencia-concorrente-endpoint-dev-2026-12-14.md)
   - [x] Chrome na origem do shell de dev: criação e consulta autenticadas com cabeçalhos de idempotência funcionaram. [Evidência e ressalva CORS](cors-idempotencia-chrome-dev-2026-12-14.md)
   - [ ] Revisar o CORS amplo (origem *) observado em dev e validar a política necessária nos três ambientes.
-    - [x] Inventário inicial: preflights dos três ambientes retornaram origem ampla; preparado piloto para parametrizar o API Gateway. [Evidência](cors-api-gateway-parametros-2026-12-14.md)
+    - [x] Inventário inicial: preflights dos três ambientes retornaram origem ampla; preparado piloto para parametrizar o API Gateway.
+    - [x] Conferir configuração das APIs financeiras nos três ambientes: cabeçalhos de idempotência e versão presentes, mas origens continuam `*`; identificar origens web e WebView antes de restringir. [Evidência](cors-api-gateway-parametros-2026-12-14.md)
 - [ ] Testar permissões de leitura e escrita, isolamento multi-tenant, migração e rollback no navegador e no Android WebView.
 - [ ] Ativar gradualmente em dev, depois hml e prod somente após os critérios acima, observar e registrar plano de reversão. Até então `invoiceSafeCreation` e barreira V2 permanecem desativadas; o fluxo legado pode gravar parcelas parcialmente.
 
