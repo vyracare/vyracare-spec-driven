@@ -37,7 +37,7 @@
   - [x] Preparar workflow OIDC controlado para dev, sem registrar token ou assumir role. [Evidência](oidc-dev-workflow-preparado-2026-12-14.md)
   - [x] Integrar acionamento do dashboard e comprovar claims com token real em dev, no workflow de teste. [Evidência](oidc-token-real-dev-validado-2026-12-14.md)
   - [x] Preparar sessão STS de teste restrita e confiança específica, sem criar role. [Evidência](preparo-sts-restrito-dev-2026-12-14.md)
-  - [ ] Revisar role temporária sem permissões, executar troca STS controlada e confirmar a limpeza.
+  - [x] Revisar role temporária sem políticas, executar troca STS controlada e confirmar a limpeza. [Evidência](oidc-sts-dev-concluido-2026-12-14.md)
     - [x] Papel de teste criado e conferido sem políticas; [PR de acionamento](https://github.com/vyracare/vyracare-app-dashboard-mfe/pull/62) aguarda revisão. [Evidência](role-sts-dev-preparada-2026-12-14.md)
   - [ ] Definir revisão apropriada e validar regras organizacionais e claims OIDC reais antes de ativar a confiança.
 - [ ] Executar testes autenticados entre microfrontends, isolamento de empresas e app Android; implantar de forma coordenada em dev → hml → prod e verificar rollback.

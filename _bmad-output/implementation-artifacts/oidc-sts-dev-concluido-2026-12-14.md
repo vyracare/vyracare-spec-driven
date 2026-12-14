@@ -1,0 +1,9 @@
+# Ensaio OIDC para STS restrito em dev — 14/12/2026
+
+O [PR #62 do dashboard](https://github.com/vyracare/vyracare-app-dashboard-mfe/pull/62) foi integrado a develop no commit `acda6282b8b0d4870272cb5fea2e16db8c322372`. Na [execução 49328813525](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/49328813525), o GitHub obteve um token real, validou assinatura e claims, assumiu a sessão STS restrita e confirmou a identidade esperada. O workflow solicitou uma política de sessão com deny explícito para todas as ações. Nenhum token ou credencial foi registrado na documentação.
+
+Após o teste, a role temporária `vyracare-nf-oidc-pilot-b3c7978358f6` foi conferida novamente pelo RoleId `AROAXNTL57E3LOGEEMGYQ`, tag, confiança, ausência de políticas inline, políticas gerenciadas e instance profiles. A role foi removida e uma listagem posterior confirmou sua ausência. O workflow de ensaio permanece versionado no dashboard apontando para esse papel já removido; reexecutá-lo sem preparar novo piloto não é válido.
+
+Na consulta desta etapa, o job de deploy do dashboard em dev na [execução 49328813395](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/49328813395) havia terminado com sucesso; a execução ainda finalizava a abertura do PR de release. Não houve ativação do Native Federation nem modificação de homologação ou produção.
+
+O teste comprova a troca OIDC/STS com o workflow e role temporária de verificação, não os futuros papéis de upload/promoção, as permissões IAM combinadas, a configuração de outros environments, nem os requisitos de retenção e rollback. A sessão restringida não substitui a revisão da confiança e das permissões das roles finais.
