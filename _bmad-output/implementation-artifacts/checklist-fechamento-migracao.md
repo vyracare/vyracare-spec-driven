@@ -18,6 +18,8 @@
 - [ ] Definir tratamento operacional para registros locais corrompidos e recuperação após limpeza indisponível; não excluir pendências sem confirmação.
 - [ ] Validar API e cliente juntos: atomicidade e idempotência, repetição, divergência de payload, concorrência, falhas parciais e confirmação perdida.
   - [x] API implantada em dev: três pedidos simultâneos com a mesma chave retornaram os mesmos IDs; conflito de payload e isolamento de consulta foram verificados. [Evidência](idempotencia-concorrente-endpoint-dev-2026-12-14.md)
+  - [x] Chrome na origem do shell de dev: criação e consulta autenticadas com cabeçalhos de idempotência funcionaram. [Evidência e ressalva CORS](cors-idempotencia-chrome-dev-2026-12-14.md)
+  - [ ] Revisar o CORS amplo (origem *) observado em dev e validar a política necessária nos três ambientes.
 - [ ] Testar permissões de leitura e escrita, isolamento multi-tenant, migração e rollback no navegador e no Android WebView.
 - [ ] Ativar gradualmente em dev, depois hml e prod somente após os critérios acima, observar e registrar plano de reversão. Até então `invoiceSafeCreation` e barreira V2 permanecem desativadas; o fluxo legado pode gravar parcelas parcialmente.
 
