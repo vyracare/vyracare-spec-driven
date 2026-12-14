@@ -14,6 +14,7 @@
 ## 1. Financeiro — bloqueio para ativação segura
 
 - [ ] Integrar armazenamento durável ao formulário com migração de operações pendentes, sem perder a chave ou criar duplicidade.
+  - [x] Preparar e testar adaptador experimental de cópia e conclusão com interrupção e oito abas; ainda sem integração. [Evidência](migracao-financeira-conclusao-piloto-2026-12-14.md)
 - [ ] Definir e testar convivência com abas, aplicativos e versões antigas; proteger o corte e definir reversão segura sem perder pendências.
 - [ ] Definir tratamento operacional para registros locais corrompidos e recuperação após limpeza indisponível; não excluir pendências sem confirmação.
 - [ ] Validar API e cliente juntos: atomicidade e idempotência, repetição, divergência de payload, concorrência, falhas parciais e confirmação perdida.
