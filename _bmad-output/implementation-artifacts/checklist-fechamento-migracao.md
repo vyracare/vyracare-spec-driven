@@ -54,7 +54,7 @@
 
 ## Bloqueios observados
 
-- IAM Access Analyzer negou a consulta de validação. É necessária autorização efetiva para `access-analyzer:ValidatePolicy`, seguida da revisão das políticas reais.
+- IAM Access Analyzer negou a consulta de validação. É necessária autorização efetiva para `access-analyzer:ValidatePolicy`, seguida da revisão das políticas reais. A identidade e a política mínima foram simuladas sem alteração; [diagnóstico](desbloqueio-access-analyzer-e-cors-2026-12-14.md).
 - Tentativa anterior de criar recursos AWS temporários para o piloto Lambda foi rejeitada pela revisão automática com `blocked by policy`, sem detalhe adicional. Não contornar a rejeição.
 - Nenhum aparelho Android foi detectado pelo ADB. É necessário dispositivo autorizado ou emulador para evidência de WebView.
 
