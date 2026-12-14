@@ -31,6 +31,8 @@
 - [ ] Validar políticas de confiança e permissões combinadas IAM/OIDC reais para cada ambiente, proteger o ponteiro e testar acesso real e auditoria.
   - [x] Access Analyzer executado para 12 políticas sintéticas; revisar avisos e sugestões. [Evidência](access-analyzer-validado-2026-12-14.md)
   - [x] Simular as condições sintéticas S3 de upload e promoção nos três ambientes. [Evidência](simulacao-iam-condicional-s3-2026-12-14.md)
+  - [x] Simular claims de audiência e identificar configuração atual dos environments do dashboard. [Evidência](simulacao-oidc-e-environments-2026-12-14.md)
+  - [ ] Definir e proteger os environments GitHub necessários e validar claims reais antes de ativar a confiança OIDC.
 - [ ] Executar testes autenticados entre microfrontends, isolamento de empresas e app Android; implantar de forma coordenada em dev → hml → prod e verificar rollback.
 
 ## 3. .NET 11 — bloqueio para adoção
