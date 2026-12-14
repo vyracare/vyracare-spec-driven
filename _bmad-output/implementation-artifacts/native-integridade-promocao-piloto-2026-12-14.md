@@ -7,3 +7,5 @@ O [PR experimental #16](https://github.com/vyracare/vyracare-infra-pipes-angular
 A integração completa, controles de entrega, permissões efetivas, testes autenticados e rollback permanecem sujeitos ao checklist de fechamento.
 
 O [PR experimental #17](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/17), integrado na branch piloto, corrigiu uma segunda janela de concorrência no cálculo da identidade da entrega: o hash utiliza os mesmos bytes de proveniência validados. A regressão verificou que nenhuma publicação ocorre na troca concorrente. Foram executados 83 testes locais, todos aprovados. Nenhuma alteração na AWS foi realizada nessa etapa.
+
+O [PR experimental #18](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/18), integrado à branch piloto, verifica a proveniência relida pelo uploader contra a identidade do plano antes de gravar objetos. O teste de regressão reproduziu a falha; os 84 testes locais passaram. A validação AWS continua pendente.

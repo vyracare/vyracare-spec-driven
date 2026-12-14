@@ -14,6 +14,7 @@
 ## 1. Financeiro — bloqueio para ativação segura
 
 - [ ] Integrar armazenamento durável ao formulário com migração de operações pendentes, sem perder a chave ou criar duplicidade.
+  - [x] Verificar em testes unitários a barreira existente contra clientes antigos na API: 10 testes passaram com SDK 10.0.301; a barreira continua desativada e sem validação de convivência em ambiente.
   - [ ] Validar integração experimental do [PR #63](https://github.com/vyracare/vyracare-app-finance-mfe/pull/63), integrado à develop: testes direcionados passaram; build Angular limpo, barreira contra clientes antigos e comprovação de deploy continuam pendentes. A opção permanece desligada.
   - [x] Preparar e testar adaptador experimental de cópia e conclusão com interrupção e oito abas; [PR #61](https://github.com/vyracare/vyracare-app-finance-mfe/pull/61) integrado à develop, ainda sem conexão ao formulário. [Evidência](migracao-financeira-conclusao-piloto-2026-12-14.md)
 - [ ] Definir e testar convivência com abas, aplicativos e versões antigas; proteger o corte e definir reversão segura sem perder pendências.
@@ -30,7 +31,7 @@
 
 - [ ] Concluir integração compatível do shell e cinco remotos, dependências compartilhadas, autenticação e falhas isoladas.
 - [ ] Implementar e comprovar entrega imutável com origem, cache, CORS/CSP, retenção de versões e rollback, preservando recursos de sessões antigas.
-  - [x] Corrigir verificação de integridade na promoção e no planejamento experimental; 83 testes locais passaram. [Evidência](native-integridade-promocao-piloto-2026-12-14.md); execução real na AWS ainda pendente.
+  - [x] Corrigir verificações de integridade na promoção, no planejamento e no upload experimental; 84 testes locais passaram. [Evidência](native-integridade-promocao-piloto-2026-12-14.md); execução real na AWS ainda pendente.
 - [ ] Validar políticas de confiança e permissões combinadas IAM/OIDC reais para cada ambiente, proteger o ponteiro e testar acesso real e auditoria.
   - [x] Access Analyzer executado para 12 políticas sintéticas; revisar avisos e sugestões. [Evidência](access-analyzer-validado-2026-12-14.md)
   - [x] Simular as condições sintéticas S3 de upload e promoção nos três ambientes. [Evidência](simulacao-iam-condicional-s3-2026-12-14.md)
@@ -48,6 +49,7 @@
 ## 3. .NET 11 — bloqueio para adoção
 
 - [ ] Validar runtime, empacotamento e dependências das seis APIs com piloto real em Lambda e dados sintéticos isolados.
+  - [x] Gerar pacotes Linux autocontidos temporários com SDK 11.0.101 e validar estrutura e baseline no CI das seis APIs: [procedimentos](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/49352048537), [atendimentos](https://github.com/vyracare/vyracare-api-appointments/actions/runs/49353017306), [clientes](https://github.com/vyracare/vyracare-api-client/actions/runs/49353017598), [financeiro](https://github.com/vyracare/vyracare-api-finance/actions/runs/49353017124), [autenticação](https://github.com/vyracare/vyracare-api-authentication/actions/runs/49353018369) e [tenancy](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/49353017092). Isto não comprova execução no Lambda ou deploy.
   - [x] Gerar e verificar pacote Linux autocontido de procedimentos com SDK 11.0.101 e runtime 11.0.1 no [CI](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/49352048537). Pacote temporário; não comprova execução em Lambda. [PR experimental #52](https://github.com/vyracare/vyracare-api-proceedings/pull/52).
   - [ ] Validar em Lambda o [PR experimental #25](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/25), integrado à branch piloto: validação estrutural de ELF e CI Linux aprovados. Pacote local real com runtime 11.0.0 foi corretamente rejeitado pela baseline 11.0.1; execução no Lambda não foi comprovada.
 - [ ] Concluir CD, compatibilidade de runtime, observabilidade e procedimento comprovado de reversão para as seis APIs.
@@ -72,6 +74,7 @@
 
 - O acesso ao IAM Access Analyzer foi restabelecido para a identidade local; a revisão das políticas reais e dos avisos continua pendente. [Evidência](access-analyzer-validado-2026-12-14.md).
 - Tentativa anterior de criar recursos AWS temporários para o piloto Lambda foi rejeitada pela revisão automática com `blocked by policy`, sem detalhe adicional. Não contornar a rejeição.
+- CI limpo do financeiro [falhou antes da instalação](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/49351867389): a AWS negou `sts:AssumeRoleWithWebIdentity` no contexto do PR; testes Angular e build permanecem pendentes.
 - Nenhum aparelho Android foi detectado pelo ADB. É necessário dispositivo autorizado ou emulador para evidência de WebView.
 
 O checklist não fixa prazo: duração depende da resolução dos bloqueios, das validações e de eventuais falhas encontradas.
