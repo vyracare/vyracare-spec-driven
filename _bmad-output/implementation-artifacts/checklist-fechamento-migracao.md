@@ -33,6 +33,7 @@
   - [x] Simular as condições sintéticas S3 de upload e promoção nos três ambientes. [Evidência](simulacao-iam-condicional-s3-2026-12-14.md)
   - [x] Simular claims de audiência e identificar configuração atual dos environments do dashboard. [Evidência](simulacao-oidc-e-environments-2026-12-14.md)
   - [x] Criar environments do dashboard com restrições de branch dev, hml e production. [Evidência](environments-dashboard-oidc-2026-12-14.md)
+  - [x] Preparar verificador offline de assinatura e claims de entrega com testes sintéticos. [Evidência](verificador-oidc-entrega-2026-12-14.md)
   - [ ] Definir revisão apropriada e validar regras organizacionais e claims OIDC reais antes de ativar a confiança.
 - [ ] Executar testes autenticados entre microfrontends, isolamento de empresas e app Android; implantar de forma coordenada em dev → hml → prod e verificar rollback.
 
