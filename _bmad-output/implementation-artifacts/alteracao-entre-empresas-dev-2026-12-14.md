@@ -1,0 +1,5 @@
+# Teste de alteração entre empresas em desenvolvimento — 14/12/2026
+
+Foram criadas duas empresas sintéticas independentes com contas administradoras em dev. A empresa A criou um paciente, um atendimento e um lançamento financeiro planejado de R$ 1,00, todos identificados como teste. A empresa B tentou alterar o nome do paciente por PUT e os status do atendimento e do lançamento por PATCH. As três chamadas retornaram HTTP 404. Consultas posteriores pela empresa A confirmaram o nome do paciente e os status originais do atendimento e do lançamento.
+
+As contas, empresas e registros sintéticos permanecem na base de dev. Nenhuma senha ou token foi registrado. Este teste cobre apenas essas três operações com usuários administradores de empresas distintas; não comprova demais rotas, concorrência, permissões restritas, gravação parcelada nem comportamento em homologação ou produção. O fluxo financeiro transacional experimental continua desativado.
