@@ -15,6 +15,7 @@
 
 - [ ] Integrar armazenamento durável ao formulário com migração de operações pendentes, sem perder a chave ou criar duplicidade.
   - [x] Verificar em testes unitários a barreira existente contra clientes antigos na API: 10 testes passaram com SDK 10.0.301; a barreira continua desativada e sem validação de convivência em ambiente.
+  - [ ] Executar [teste integrado da migração preparado no PR #67](https://github.com/vyracare/vyracare-app-finance-mfe/pull/67); sintaxe verificada, execução depende da instalação Angular ainda bloqueada por OIDC.
   - [ ] Validar integração experimental do [PR #63](https://github.com/vyracare/vyracare-app-finance-mfe/pull/63), integrado à develop: testes direcionados passaram; build Angular limpo, barreira contra clientes antigos e comprovação de deploy continuam pendentes. A opção permanece desligada.
   - [x] Preparar e testar adaptador experimental de cópia e conclusão com interrupção e oito abas; [PR #61](https://github.com/vyracare/vyracare-app-finance-mfe/pull/61) integrado à develop, ainda sem conexão ao formulário. [Evidência](migracao-financeira-conclusao-piloto-2026-12-14.md)
 - [ ] Definir e testar convivência com abas, aplicativos e versões antigas; proteger o corte e definir reversão segura sem perder pendências.
@@ -31,6 +32,7 @@
 ## 2. Native Federation — bloqueio para ativação
 
 - [ ] Concluir integração compatível do shell e cinco remotos, dependências compartilhadas, autenticação e falhas isoladas.
+  - [x] Testar shell e cinco remotos no Chromium móvel, incluindo abertura direta e reload; [CI aprovado](https://github.com/vyracare/vyracare-app-shell/actions/runs/49356694921) e [PR #140 integrado no piloto](https://github.com/vyracare/vyracare-app-shell/pull/140). A autenticação e as APIs eram sintéticas.
 - [ ] Implementar e comprovar entrega imutável com origem, cache, CORS/CSP, retenção de versões e rollback, preservando recursos de sessões antigas.
   - [x] Corrigir verificações de integridade na promoção, no planejamento e no upload experimental; 84 testes locais passaram. [Evidência](native-integridade-promocao-piloto-2026-12-14.md); execução real na AWS ainda pendente.
 - [ ] Validar políticas de confiança e permissões combinadas IAM/OIDC reais para cada ambiente, proteger o ponteiro e testar acesso real e auditoria.
@@ -51,6 +53,7 @@
 ## 3. .NET 11 — bloqueio para adoção
 
 - [ ] Validar runtime, empacotamento e dependências das seis APIs com piloto real em Lambda e dados sintéticos isolados.
+  - [x] Executar bootstrap .NET 11 das seis APIs no emulador Lambda: [clientes](https://github.com/vyracare/vyracare-api-client/actions/runs/49356874507), [atendimentos](https://github.com/vyracare/vyracare-api-appointments/actions/runs/49356873574), [financeiro](https://github.com/vyracare/vyracare-api-finance/actions/runs/49356873380), [autenticação](https://github.com/vyracare/vyracare-api-authentication/actions/runs/49356872707) e [tenancy](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/49356872277) validaram inicialização e Swagger; procedimentos teve verificações funcionais adicionais. Não houve execução no Lambda AWS.
   - [x] Executar bootstrap .NET 11 de procedimentos em emulador Lambda com MongoDB sintético, verificando saúde, autenticação e isolamento; [CI aprovado](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/49355567793), [PR experimental #53](https://github.com/vyracare/vyracare-api-proceedings/pull/53). Não substitui execução no Lambda AWS nem nas outras APIs.
   - [x] Gerar pacotes Linux autocontidos temporários com SDK 11.0.101 e validar estrutura e baseline no CI das seis APIs: [procedimentos](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/49352048537), [atendimentos](https://github.com/vyracare/vyracare-api-appointments/actions/runs/49353017306), [clientes](https://github.com/vyracare/vyracare-api-client/actions/runs/49353017598), [financeiro](https://github.com/vyracare/vyracare-api-finance/actions/runs/49353017124), [autenticação](https://github.com/vyracare/vyracare-api-authentication/actions/runs/49353018369) e [tenancy](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/49353017092). Isto não comprova execução no Lambda ou deploy.
   - [x] Gerar e verificar pacote Linux autocontido de procedimentos com SDK 11.0.101 e runtime 11.0.1 no [CI](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/49352048537). Pacote temporário; não comprova execução em Lambda. [PR experimental #52](https://github.com/vyracare/vyracare-api-proceedings/pull/52).
