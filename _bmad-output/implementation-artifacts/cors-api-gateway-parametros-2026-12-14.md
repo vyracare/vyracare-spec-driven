@@ -1,0 +1,9 @@
+# Revisão e parametrização experimental do CORS da API — 14/12/2026
+
+Preflights da rota financeira de criação de recebimentos em dev, hml e produção retornaram HTTP 204 com `Access-Control-Allow-Origin: *` e aceitaram os cabeçalhos de autorização, conteúdo, idempotência e versão. Foram consultadas as origens do shell correspondente, `https://localhost`, `capacitor://localhost` e uma origem sintética externa. Respostas de preflight não comprovam execução do aplicativo móvel ou comportamento de outras rotas.
+
+No workflow compartilhado, `CORS_ALLOWED_ORIGINS` é enviado como variável de ambiente da Lambda; a variável Terraform `cors_allow_origins`, usada na configuração CORS do API Gateway, não era preenchida pelo workflow e adotava por padrão `*`. A configuração do repositório mobile declara `androidScheme: https` e não usa `server.url` em produção, mas a origem observada no dispositivo Android e a origem efetiva do iOS ainda precisam ser confirmadas. Restringir apenas à URL do shell poderia interromper o aplicativo.
+
+O [PR experimental #24](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/24), commit `79d3056`, acrescenta uma entrada JSON opcional para preencher `TF_VAR_cors_allow_origins`, mantendo `["*"]` por padrão. Cinco testes Terraform locais com provedores simulados passaram, incluindo lista explícita e compatibilidade do padrão; actionlint passou no workflow. Consulte a execução de CI do piloto. Nenhum ambiente ou política foi alterado; os chamadores ainda precisam informar listas específicas e a política da Lambda deve ser avaliada em conjunto.
+
+Antes de restringir, inventariar origens legítimas por ambiente e do app instalado, testar CORS autenticado e cabeçalhos necessários, revisar segurança e rollback, e implantar progressivamente dev → hml → prod. CORS não substitui autenticação, autorização ou isolamento entre empresas.
