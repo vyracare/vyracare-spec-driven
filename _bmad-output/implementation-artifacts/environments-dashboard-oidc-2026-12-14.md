@@ -1,0 +1,7 @@
+# Environments GitHub do dashboard — 14/12/2026
+
+No repositório `vyracare-app-dashboard-mfe`, foram criados os environments `dev`, `hml` e `production` com políticas personalizadas de branch. Consultas posteriores à API GitHub confirmaram, respectivamente, `develop`, `release/*` e `main`. A regra `release/*` permite uma família de branches de release; a política de confiança IAM experimental de homologação ainda exige uma ref de release exata, portanto ambas devem ser compatibilizadas a cada promoção.
+
+A configuração adiciona restrição de branch, mas não configura revisores obrigatórios nem prova execução de um workflow usando esses environments. Nenhum papel, confiança IAM, bucket, distribuição ou fluxo de deploy nativo foi alterado. O piloto existente `nf-oidc-pilot` foi mantido. Faltam determinar e configurar a revisão apropriada, verificar políticas e regras organizacionais, executar um teste controlado OIDC/STS com claims e environments reais sem expor tokens, e validar rollback antes da ativação.
+
+O ADB não identificou dispositivo nesta etapa. Uma tentativa anterior de criar recursos temporários para Lambda foi rejeitada pela revisão automática com `blocked by policy`, sem mais detalhes; isso é distinto das permissões do IAM Access Analyzer, já testadas com sucesso.
