@@ -7,3 +7,6 @@ Foram criados os PRs de restauração do SDK, alvo e dependências .NET 10 confo
 Os ensaios de CI são sintéticos e não comprovam o funcionamento das APIs implantadas ou do runtime .NET 11 em Lambda.
 
 O PR de atendimentos foi integrado e a [publicação em dev 49283355813](https://github.com/vyracare/vyracare-api-appointments/actions/runs/49283355813) concluiu com sucesso, incluindo verificação de runtime e atualização do alias. Ainda falta validação funcional autenticada. O PR de clientes permanece aguardando revisão independente.
+
+
+Em seguida, clientes foi integrado e a [publicação em dev 49283900170](https://github.com/vyracare/vyracare-api-client/actions/runs/49283900170) concluiu com sucesso. A API financeira apresentou o mesmo bloqueio de runtime após o merge do piloto; o [PR #39](https://github.com/vyracare/vyracare-api-finance/pull/39) restaurou a configuração .NET 10 preservando os testes adicionais e passou na [esteira 49284067659](https://github.com/vyracare/vyracare-api-finance/actions/runs/49284067659). Sua publicação em dev é acompanhada na [execução 49284402755](https://github.com/vyracare/vyracare-api-finance/actions/runs/49284402755). As três APIs ainda requerem validação funcional autenticada antes de qualquer promoção.
