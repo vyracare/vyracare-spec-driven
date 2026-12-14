@@ -14,6 +14,7 @@
 ## 1. Financeiro — bloqueio para ativação segura
 
 - [ ] Integrar armazenamento durável ao formulário com migração de operações pendentes, sem perder a chave ou criar duplicidade.
+  - [ ] Validar integração experimental no [PR #63](https://github.com/vyracare/vyracare-app-finance-mfe/pull/63): teste direcionado passou; build Angular limpo e barreira contra clientes antigos ainda pendentes. A opção permanece desligada.
   - [x] Preparar e testar adaptador experimental de cópia e conclusão com interrupção e oito abas; [PR #61](https://github.com/vyracare/vyracare-app-finance-mfe/pull/61) integrado à develop, ainda sem conexão ao formulário. [Evidência](migracao-financeira-conclusao-piloto-2026-12-14.md)
 - [ ] Definir e testar convivência com abas, aplicativos e versões antigas; proteger o corte e definir reversão segura sem perder pendências.
 - [ ] Definir tratamento operacional para registros locais corrompidos e recuperação após limpeza indisponível; não excluir pendências sem confirmação.
@@ -29,6 +30,7 @@
 
 - [ ] Concluir integração compatível do shell e cinco remotos, dependências compartilhadas, autenticação e falhas isoladas.
 - [ ] Implementar e comprovar entrega imutável com origem, cache, CORS/CSP, retenção de versões e rollback, preservando recursos de sessões antigas.
+  - [x] Corrigir verificação de integridade na promoção experimental; 41 testes locais passaram. [Evidência](native-integridade-promocao-piloto-2026-12-14.md); execução real na AWS ainda pendente.
 - [ ] Validar políticas de confiança e permissões combinadas IAM/OIDC reais para cada ambiente, proteger o ponteiro e testar acesso real e auditoria.
   - [x] Access Analyzer executado para 12 políticas sintéticas; revisar avisos e sugestões. [Evidência](access-analyzer-validado-2026-12-14.md)
   - [x] Simular as condições sintéticas S3 de upload e promoção nos três ambientes. [Evidência](simulacao-iam-condicional-s3-2026-12-14.md)
@@ -46,6 +48,7 @@
 ## 3. .NET 11 — bloqueio para adoção
 
 - [ ] Validar runtime, empacotamento e dependências das seis APIs com piloto real em Lambda e dados sintéticos isolados.
+  - [ ] Revisar [PR experimental #25](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/25): validação estrutural de ELF e CI Linux aprovados; execução de binários no Lambda ainda não comprovada.
 - [ ] Concluir CD, compatibilidade de runtime, observabilidade e procedimento comprovado de reversão para as seis APIs.
 - [ ] Testar endpoints e integrações autenticadas, autorização, tenant e falhas; promover cada revisão validada em dev → hml → prod.
 - [ ] Confirmar versão e integridade efetivamente implantadas, monitorar e registrar evidências em cada ambiente. O runtime gerenciado observado anteriormente era .NET 10; não presumir migração concluída.
