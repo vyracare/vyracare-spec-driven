@@ -1,0 +1,7 @@
+# Teste de isolamento entre empresas em desenvolvimento — 14/12/2026
+
+Foram criadas duas empresas sintéticas independentes e suas contas administrativas em dev. Na primeira tentativa, o cadastro do paciente retornou HTTP 400 porque faltavam propriedades obrigatórias; foram criadas duas empresas adicionais para repetir o teste com o contrato completo. As quatro empresas e contas estão identificadas como teste e permanecem na base de desenvolvimento.
+
+Na segunda tentativa, um paciente sintético foi criado na empresa A: sua consulta pela empresa A retornou HTTP 200, e pela empresa B retornou HTTP 404. Um lançamento financeiro sintético planejado de R$ 1,00 foi criado na empresa A: a consulta filtrada encontrou o lançamento na empresa A e não o retornou na empresa B. Ambos os registros permanecem identificados como teste na empresa sintética de dev; nenhuma credencial ou token foi registrado.
+
+O ensaio cobre acesso de leitura ao paciente por identificador e listagem do lançamento por duas contas administradoras. Não comprova edição entre empresas, perfis sem permissão, isolamento dos atendimentos, escrita atômica parcelada, concorrência nem funcionamento em homologação e produção. A barreira e o fluxo financeiro atômico experimental permanecem desativados.
