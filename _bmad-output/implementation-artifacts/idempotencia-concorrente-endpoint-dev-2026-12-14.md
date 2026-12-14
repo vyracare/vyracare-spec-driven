@@ -1,0 +1,5 @@
+# Idempotência concorrente no endpoint financeiro de dev — 14/12/2026
+
+Duas empresas e contas administradoras sintéticas foram criadas em dev. Na API financeira implantada, três solicitações simultâneas para criar três parcelas, com o mesmo payload, a mesma chave de idempotência e cabeçalho de cliente V2, retornaram HTTP 201 e os mesmos três identificadores distintos. A consulta da operação pela empresa A retornou HTTP 200 com os mesmos identificadores; a empresa B recebeu HTTP 404. Reutilizar a chave com payload diferente retornou HTTP 409.
+
+As duas empresas, contas e registros financeiros sintéticos permanecem identificados como teste em dev; nenhum token ou senha foi documentado. O teste usa o endpoint e a configuração de dev existentes, sem alterar flags ou infraestrutura. Ele cobre concorrência e conflito de chave nessa execução, mas não confirma quantidade de documentos diretamente no banco, falha de commit, perda de resposta, cliente no navegador ou WebView. A criação segura do formulário e a barreira V2 continuam desativadas; homologação e produção não foram testadas nesta etapa.
