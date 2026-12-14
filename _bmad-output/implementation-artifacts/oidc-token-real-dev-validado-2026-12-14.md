@@ -5,3 +5,5 @@ O [PR #60 do dashboard](https://github.com/vyracare/vyracare-app-dashboard-mfe/p
 O job de publicação do dashboard em dev da [execução 49325749459](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/49325749459) concluiu com sucesso; no momento desta consulta a etapa posterior de release ainda aguardava execução. Isso não habilita Native Federation nem comprova teste funcional autenticado do dashboard implantado.
 
 Este teste valida os claims do workflow específico de verificação, não os futuros workflows de upload ou promoção. Permanecem pendentes integração destes últimos, AssumeRoleWithWebIdentity real, permissões IAM combinadas, environments e claims de hml/prod, validação de retenção e rollback e Android. Uma consulta de leitura não encontrou role `vyracare-nf-oidc-pilot-*` existente na conta; nenhum recurso AWS foi criado ou alterado nesta etapa.
+
+Após a consulta inicial, a execução de publicação terminou integralmente com sucesso. O remoteEntry do dashboard em dev respondeu a HEAD com HTTP 200 e Content-Type text/javascript. Isso não substitui validação funcional autenticada.
