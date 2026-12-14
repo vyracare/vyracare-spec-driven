@@ -1,0 +1,7 @@
+# Verificador experimental de tokens OIDC de entrega — 14/12/2026
+
+O [PR #13](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/13) integrou à branch experimental `experiment/native-federation-output` um verificador offline para tokens OIDC de entrega. Ele valida assinatura RSA com JWKS fornecido pelo chamador e compara emissor, audiência, repositório, subject, environment, ref, workflow fixado, SHA e validade com as condições do desenho IAM experimental. Não adquire tokens, não imprime claims e não assume papéis AWS. O chamador futuro é responsável por obter as chaves de forma confiável.
+
+Os testes usam chaves e tokens sintéticos para dev, hml e production e papéis de upload e promoção. Exercitam assinatura adulterada, claims ausentes ou diferentes, troca de papel, expiração e ref de hml não exata. Passaram localmente e na [esteira 49318006253](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/49318006253); actionlint também passou localmente. A integração ocorreu somente na branch experimental, sem deploy.
+
+O verificador ainda não foi conectado a um workflow real dos environments de entrega, não obteve token GitHub nem executou STS. Também não substitui validação das permissões IAM combinadas, configuração de revisores, retenção, rollback ou Android. A origem confiável e atualização do JWKS precisam ser garantidas na integração real.
