@@ -1,0 +1,7 @@
+# Simulação IAM das condições S3 — 14/12/2026
+
+Após a liberação do Access Analyzer, a revisão do alerta `WILDCARD_WITHOUT_LIKE_OPERATOR` foi complementada com `iam simulate-custom-policy` usando exclusivamente as políticas sintéticas do piloto e ARNs fictícios. Em dev, hml e production, a política sintética de upload permitiu `s3:PutObject` no prefixo de releases quando o contexto `s3:if-none-match` era o valor literal `*`; sem o contexto ou com outro valor, a decisão foi `implicitDeny`.
+
+Nos mesmos três ambientes sintéticos, a política de promoção permitiu `PutObject` no ponteiro quando `s3:if-match` estava presente; sem o contexto, e ao tentar escrever no prefixo de releases, a decisão foi `implicitDeny`. O simulador testa somente as políticas e o contexto fornecidos: não faz requisições ao S3, não verifica se um ETag coincide nem considera automaticamente todas as políticas efetivas de um recurso. A confirmação real da concorrência depende do S3 e da revisão de políticas combinadas.
+
+O alerta sobre `*` é consistente com a necessidade de conferir se o caractere é literal ou padrão. A documentação do S3 descreve cabeçalhos condicionais para evitar sobrescritas e as respectivas condições: https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes-enforce.html. Permanecem pendentes a revisão do aviso de audiência, políticas reais, proteção de bucket e ponteiro, teste OIDC/STS real, retenção e rollback. Nenhum recurso ou permissão foi alterado.
