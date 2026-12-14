@@ -1,0 +1,7 @@
+# CORS e idempotência no Chrome em desenvolvimento — 14/12/2026
+
+O preflight OPTIONS da API financeira implantada em dev aceitou `authorization`, `content-type`, `idempotency-key` e `x-invoice-client-version`. Para a origem do shell de dev e uma origem sintética não pertencente à aplicação, respondeu HTTP 204 com `Access-Control-Allow-Origin: *`. O wildcard permite a leitura das respostas CORS por qualquer origem que consiga enviar a requisição; a autenticação e a autorização da API continuam necessárias. A política ampla deve ser avaliada na revisão de segurança e requisitos de clientes antes de ativar o fluxo, sem presumir por si só exposição de dados autenticados.
+
+Uma conta e uma empresa sintéticas identificadas como teste foram criadas em dev. No Chrome, a partir da origem real do shell de desenvolvimento, uma chamada autenticada `fetch` para criar três parcelas com chave de idempotência e versão de cliente V2 obteve sucesso; a consulta da operação retornou os mesmos três identificadores. A chamada foi executada diretamente pelo navegador, não pelo formulário financeiro. A conta, empresa e parcelas sintéticas permanecem em dev; senhas e tokens não foram documentados.
+
+Este ensaio valida CORS e caminho de criação/consulta sem falhas nessa sessão. Não valida a integração do formulário, recuperação de interrupção, outros navegadores, Android WebView, política CORS de hml/prod ou rollback. `invoiceSafeCreation` e a barreira V2 continuam desativadas; não houve implantação nesta etapa.
