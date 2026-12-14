@@ -48,6 +48,7 @@
 ## 3. .NET 11 — bloqueio para adoção
 
 - [ ] Validar runtime, empacotamento e dependências das seis APIs com piloto real em Lambda e dados sintéticos isolados.
+  - [x] Gerar e verificar pacote Linux autocontido de procedimentos com SDK 11.0.101 e runtime 11.0.1 no [CI](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/49352048537). Pacote temporário; não comprova execução em Lambda. [PR experimental #52](https://github.com/vyracare/vyracare-api-proceedings/pull/52).
   - [ ] Validar em Lambda o [PR experimental #25](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/25), integrado à branch piloto: validação estrutural de ELF e CI Linux aprovados. Pacote local real com runtime 11.0.0 foi corretamente rejeitado pela baseline 11.0.1; execução no Lambda não foi comprovada.
 - [ ] Concluir CD, compatibilidade de runtime, observabilidade e procedimento comprovado de reversão para as seis APIs.
 - [ ] Testar endpoints e integrações autenticadas, autorização, tenant e falhas; promover cada revisão validada em dev → hml → prod.
