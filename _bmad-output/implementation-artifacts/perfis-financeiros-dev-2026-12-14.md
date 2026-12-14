@@ -1,0 +1,5 @@
+# Permissões financeiras por perfil em dev — 14/12/2026
+
+Foi criada uma empresa sintética em desenvolvimento com um administrador e dois funcionários de nível Operacional. O funcionário com cargo Recepcionista recebeu HTTP 403 ao listar lançamentos e HTTP 403 ao tentar criar um lançamento. O funcionário com cargo Financeiro recebeu HTTP 200 na listagem e HTTP 201 ao criar um lançamento sintético planejado de R$ 1,00; o administrador da mesma empresa encontrou exatamente um lançamento com a descrição de teste.
+
+A empresa, as três contas e o lançamento permanecem identificados como teste em dev. Senhas e tokens não foram documentados. O teste cobre apenas essas combinações de cargo e nível, leitura e criação de lançamentos. Não valida todos os perfis, demais operações, parcelamento atômico, concorrência, interface, homologação ou produção. A criação segura experimental e a barreira V2 continuam desativadas: o ponto de integração ainda usa armazenamento legado e a migração para IndexedDB requer validação de coexistência e recuperação antes da ativação.
