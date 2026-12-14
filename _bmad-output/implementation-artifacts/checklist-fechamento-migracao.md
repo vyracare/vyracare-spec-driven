@@ -20,6 +20,7 @@
 - [ ] Definir e testar convivência com abas, aplicativos e versões antigas; proteger o corte e definir reversão segura sem perder pendências.
 - [ ] Definir tratamento operacional para registros locais corrompidos e recuperação após limpeza indisponível; não excluir pendências sem confirmação.
 - [ ] Validar API e cliente juntos: atomicidade e idempotência, repetição, divergência de payload, concorrência, falhas parciais e confirmação perdida.
+  - [x] Executar 29 cenários da API em execuções separadas com MongoDB sintético descartável, incluindo falha de confirmação e resposta perdida após commit. SDK 10.0.301; não substitui o teste integrado com frontend e ambiente real. [Evidência](financeiro-integracao-sintetica-29-cenarios-2026-12-14.md).
   - [x] API implantada em dev: três pedidos simultâneos com a mesma chave retornaram os mesmos IDs; conflito de payload e isolamento de consulta foram verificados. [Evidência](idempotencia-concorrente-endpoint-dev-2026-12-14.md)
   - [x] Chrome na origem do shell de dev: criação e consulta autenticadas com cabeçalhos de idempotência funcionaram. [Evidência e ressalva CORS](cors-idempotencia-chrome-dev-2026-12-14.md)
   - [ ] Revisar o CORS amplo (origem *) observado em dev e validar a política necessária nos três ambientes.
@@ -33,6 +34,7 @@
 - [ ] Implementar e comprovar entrega imutável com origem, cache, CORS/CSP, retenção de versões e rollback, preservando recursos de sessões antigas.
   - [x] Corrigir verificações de integridade na promoção, no planejamento e no upload experimental; 84 testes locais passaram. [Evidência](native-integridade-promocao-piloto-2026-12-14.md); execução real na AWS ainda pendente.
 - [ ] Validar políticas de confiança e permissões combinadas IAM/OIDC reais para cada ambiente, proteger o ponteiro e testar acesso real e auditoria.
+  - [x] Automatizar testes offline do piloto em Linux e Windows; [CI aprovado](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/49355368239) e [PR #19 integrado](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/19). Isso não valida a AWS.
   - [x] Access Analyzer executado para 12 políticas sintéticas; revisar avisos e sugestões. [Evidência](access-analyzer-validado-2026-12-14.md)
   - [x] Simular as condições sintéticas S3 de upload e promoção nos três ambientes. [Evidência](simulacao-iam-condicional-s3-2026-12-14.md)
   - [x] Simular claims de audiência e identificar configuração atual dos environments do dashboard. [Evidência](simulacao-oidc-e-environments-2026-12-14.md)
@@ -49,6 +51,7 @@
 ## 3. .NET 11 — bloqueio para adoção
 
 - [ ] Validar runtime, empacotamento e dependências das seis APIs com piloto real em Lambda e dados sintéticos isolados.
+  - [x] Executar bootstrap .NET 11 de procedimentos em emulador Lambda com MongoDB sintético, verificando saúde, autenticação e isolamento; [CI aprovado](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/49355567793), [PR experimental #53](https://github.com/vyracare/vyracare-api-proceedings/pull/53). Não substitui execução no Lambda AWS nem nas outras APIs.
   - [x] Gerar pacotes Linux autocontidos temporários com SDK 11.0.101 e validar estrutura e baseline no CI das seis APIs: [procedimentos](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/49352048537), [atendimentos](https://github.com/vyracare/vyracare-api-appointments/actions/runs/49353017306), [clientes](https://github.com/vyracare/vyracare-api-client/actions/runs/49353017598), [financeiro](https://github.com/vyracare/vyracare-api-finance/actions/runs/49353017124), [autenticação](https://github.com/vyracare/vyracare-api-authentication/actions/runs/49353018369) e [tenancy](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/49353017092). Isto não comprova execução no Lambda ou deploy.
   - [x] Gerar e verificar pacote Linux autocontido de procedimentos com SDK 11.0.101 e runtime 11.0.1 no [CI](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/49352048537). Pacote temporário; não comprova execução em Lambda. [PR experimental #52](https://github.com/vyracare/vyracare-api-proceedings/pull/52).
   - [ ] Validar em Lambda o [PR experimental #25](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/25), integrado à branch piloto: validação estrutural de ELF e CI Linux aprovados. Pacote local real com runtime 11.0.0 foi corretamente rejeitado pela baseline 11.0.1; execução no Lambda não foi comprovada.
