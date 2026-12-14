@@ -34,6 +34,8 @@
   - [x] Simular claims de audiência e identificar configuração atual dos environments do dashboard. [Evidência](simulacao-oidc-e-environments-2026-12-14.md)
   - [x] Criar environments do dashboard com restrições de branch dev, hml e production. [Evidência](environments-dashboard-oidc-2026-12-14.md)
   - [x] Preparar verificador offline de assinatura e claims de entrega com testes sintéticos. [Evidência](verificador-oidc-entrega-2026-12-14.md)
+  - [x] Preparar workflow OIDC controlado para dev, sem registrar token ou assumir role. [Evidência](oidc-dev-workflow-preparado-2026-12-14.md)
+  - [ ] Integrar acionamento do dashboard e comprovar claims com token real em dev.
   - [ ] Definir revisão apropriada e validar regras organizacionais e claims OIDC reais antes de ativar a confiança.
 - [ ] Executar testes autenticados entre microfrontends, isolamento de empresas e app Android; implantar de forma coordenada em dev → hml → prod e verificar rollback.
 
