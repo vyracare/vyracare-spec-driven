@@ -1,0 +1,7 @@
+# Acionamento preparado para teste OIDC real em dev — 14/12/2026
+
+O [PR #14 da infraestrutura Angular](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/14) integrou à branch experimental um workflow reutilizável fixado por SHA que executa somente no environment `dev` do dashboard, com a branch `develop`. Ele solicita um token OIDC, obtém as chaves públicas do emissor por HTTPS e verifica assinatura e claims; não imprime token ou claims e não assume papel AWS. O código verifica o repositório, a branch, o endpoint de emissão e o SHA fixado. Testes sintéticos de recusa de contexto e assinatura, actionlint local e a [esteira experimental](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/49324940741) passaram.
+
+O [PR #60 do dashboard](https://github.com/vyracare/vyracare-app-dashboard-mfe/pull/60) prepara o acionamento do verificador por commit fixo quando o arquivo de workflow entrar em `develop`. A execução real depende da integração do PR e da proteção de revisão do repositório. O merge também aciona o deploy normal do dashboard em dev, que deverá ser acompanhado. O teste não solicita credenciais AWS nem altera IAM, S3, CloudFront ou habilita Native Federation.
+
+Até a execução real concluir com sucesso, não considerar os claims do environment dev validados. A etapa cobre o reusable workflow de teste específico, não comprova o fluxo real de upload/promoção, role STS, permissões combinadas, demais ambientes, Android ou rollback.
