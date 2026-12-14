@@ -14,7 +14,7 @@
 ## 1. Financeiro — bloqueio para ativação segura
 
 - [ ] Integrar armazenamento durável ao formulário com migração de operações pendentes, sem perder a chave ou criar duplicidade.
-  - [x] Preparar e testar adaptador experimental de cópia e conclusão com interrupção e oito abas; ainda sem integração. [Evidência](migracao-financeira-conclusao-piloto-2026-12-14.md)
+  - [x] Preparar e testar adaptador experimental de cópia e conclusão com interrupção e oito abas; [PR #61](https://github.com/vyracare/vyracare-app-finance-mfe/pull/61) integrado à develop, ainda sem conexão ao formulário. [Evidência](migracao-financeira-conclusao-piloto-2026-12-14.md)
 - [ ] Definir e testar convivência com abas, aplicativos e versões antigas; proteger o corte e definir reversão segura sem perder pendências.
 - [ ] Definir tratamento operacional para registros locais corrompidos e recuperação após limpeza indisponível; não excluir pendências sem confirmação.
 - [ ] Validar API e cliente juntos: atomicidade e idempotência, repetição, divergência de payload, concorrência, falhas parciais e confirmação perdida.
@@ -39,7 +39,7 @@
   - [x] Integrar acionamento do dashboard e comprovar claims com token real em dev, no workflow de teste. [Evidência](oidc-token-real-dev-validado-2026-12-14.md)
   - [x] Preparar sessão STS de teste restrita e confiança específica, sem criar role. [Evidência](preparo-sts-restrito-dev-2026-12-14.md)
   - [x] Revisar role temporária sem políticas, executar troca STS controlada e confirmar a limpeza. [Evidência](oidc-sts-dev-concluido-2026-12-14.md)
-    - [x] Papel de teste criado e conferido sem políticas; [PR de acionamento](https://github.com/vyracare/vyracare-app-dashboard-mfe/pull/62) aguarda revisão. [Evidência](role-sts-dev-preparada-2026-12-14.md)
+    - [x] Papel de teste criado, conferido e removido após o [PR de acionamento](https://github.com/vyracare/vyracare-app-dashboard-mfe/pull/62) ter sido integrado. [Evidência](oidc-sts-dev-concluido-2026-12-14.md)
   - [ ] Definir revisão apropriada e validar regras organizacionais e claims OIDC reais antes de ativar a confiança.
 - [ ] Executar testes autenticados entre microfrontends, isolamento de empresas e app Android; implantar de forma coordenada em dev → hml → prod e verificar rollback.
 
