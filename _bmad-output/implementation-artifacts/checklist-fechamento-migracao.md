@@ -32,6 +32,7 @@
 ## 2. Native Federation — bloqueio para ativação
 
 - [ ] Concluir integração compatível do shell e cinco remotos, dependências compartilhadas, autenticação e falhas isoladas.
+  - [x] Validar interface de proprietário, leitura e membro no shell com os cinco remotos; [CI](https://github.com/vyracare/vyracare-app-shell/actions/runs/49361844296), [PR #142](https://github.com/vyracare/vyracare-app-shell/pull/142). Identidades e APIs simuladas; não valida autorização real do backend.
   - [x] Bloquear carregamento antecipado do remoto financeiro para visitante e membro sem permissão na branch piloto; [CI](https://github.com/vyracare/vyracare-app-shell/actions/runs/49360161660), [PR #141](https://github.com/vyracare/vyracare-app-shell/pull/141). Identidades e APIs sintéticas; autorização efetiva permanece no backend.
   - [x] Testar shell e cinco remotos no Chromium móvel, incluindo abertura direta e reload; [CI aprovado](https://github.com/vyracare/vyracare-app-shell/actions/runs/49356694921) e [PR #140 integrado no piloto](https://github.com/vyracare/vyracare-app-shell/pull/140). A autenticação e as APIs eram sintéticas.
 - [ ] Implementar e comprovar entrega imutável com origem, cache, CORS/CSP, retenção de versões e rollback, preservando recursos de sessões antigas.
@@ -54,6 +55,8 @@
 ## 3. .NET 11 — bloqueio para adoção
 
 - [ ] Validar runtime, empacotamento e dependências das seis APIs com piloto real em Lambda e dados sintéticos isolados.
+  - [x] Verificar criação e consulta entre empresas no emulador com dados sintéticos: [atendimentos](https://github.com/vyracare/vyracare-api-appointments/actions/runs/49362562953), [clientes](https://github.com/vyracare/vyracare-api-client/actions/runs/49362564404), [financeiro sequencial](https://github.com/vyracare/vyracare-api-finance/actions/runs/49362562374).
+  - [ ] Investigar a [falha sob 20 invocações simultâneas no emulador financeiro](https://github.com/vyracare/vyracare-api-finance/actions/runs/49362045165); conexões foram encerradas e a causa ainda não foi comprovada. O teste sequencial não valida concorrência.
   - [x] Verificar 401 sem credenciais e 403 com token sintético sem contexto/permissões em cinco APIs no emulador: [atendimentos](https://github.com/vyracare/vyracare-api-appointments/actions/runs/49359999703), [clientes](https://github.com/vyracare/vyracare-api-client/actions/runs/49360000781), [financeiro](https://github.com/vyracare/vyracare-api-finance/actions/runs/49360000244), [autenticação](https://github.com/vyracare/vyracare-api-authentication/actions/runs/49359997952), [tenancy](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/49359998498). Não comprova CRUD entre empresas nem execução AWS.
   - [x] Executar bootstrap .NET 11 das seis APIs no emulador Lambda: [clientes](https://github.com/vyracare/vyracare-api-client/actions/runs/49356874507), [atendimentos](https://github.com/vyracare/vyracare-api-appointments/actions/runs/49356873574), [financeiro](https://github.com/vyracare/vyracare-api-finance/actions/runs/49356873380), [autenticação](https://github.com/vyracare/vyracare-api-authentication/actions/runs/49356872707) e [tenancy](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/49356872277) validaram inicialização e Swagger; procedimentos teve verificações funcionais adicionais. Não houve execução no Lambda AWS.
   - [x] Executar bootstrap .NET 11 de procedimentos em emulador Lambda com MongoDB sintético, verificando saúde, autenticação e isolamento; [CI aprovado](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/49355567793), [PR experimental #53](https://github.com/vyracare/vyracare-api-proceedings/pull/53). Não substitui execução no Lambda AWS nem nas outras APIs.
@@ -83,6 +86,8 @@
 - O acesso ao IAM Access Analyzer foi restabelecido para a identidade local; a revisão das políticas reais e dos avisos continua pendente. [Evidência](access-analyzer-validado-2026-12-14.md).
 - Tentativa anterior de criar recursos AWS temporários para o piloto Lambda foi rejeitada pela revisão automática com `blocked by policy`, sem detalhe adicional. Não contornar a rejeição.
 - CI limpo do financeiro [falhou antes da instalação](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/49351867389): a AWS negou `sts:AssumeRoleWithWebIdentity` no contexto do PR; testes Angular e build permanecem pendentes.
+- A consulta local ao CloudTrail foi negada em `cloudtrail:LookupEvents`, impedindo confirmar a role e o subject exatos da falha OIDC financeira. Um administrador deve conferir o evento negado e a política de confiança antes de ajustá-la.
+- A revisão automática rejeitou a inicialização de smoke HTTP sintético financeiro antes da execução; o container preparado foi removido.
 - Nenhum aparelho Android foi detectado pelo ADB. É necessário dispositivo autorizado ou emulador para evidência de WebView.
 
 O checklist não fixa prazo: duração depende da resolução dos bloqueios, das validações e de eventuais falhas encontradas.
