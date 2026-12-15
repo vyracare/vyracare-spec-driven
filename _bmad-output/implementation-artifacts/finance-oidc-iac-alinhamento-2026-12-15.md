@@ -8,7 +8,7 @@ A configuração `vyracare-app-finance-mfe/infra/ci-oidc/main.tf` passa a inclui
 
 A alteração acompanha a trust policy lida na AWS. Mantém o subject imutável do repositório, a audiência `sts.amazonaws.com`, e os subjects atuais `feat/*`, `fix/*` e `feature/*`. Não adiciona subjects ou permissões. A policy CodeArtifact, os recursos e as roles de deploy não foram modificados.
 
-Commit da alteração: `814036a` na branch `fix/align-finance-ci-oidc-trust-20261215`. O [PR de código #76](https://github.com/vyracare/vyracare-app-finance-mfe/pull/76) foi aberto pelo fluxo automático após o [CI aprovado](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/49609523608).
+Commit da alteração: `814036a` na branch `fix/align-finance-ci-oidc-trust-20261215`. O [PR de código #76](https://github.com/vyracare/vyracare-app-finance-mfe/pull/76) foi integrado em `develop` no merge `3ae472b04bb3af9866e0623d6dd9ada907254120`, após o [CI aprovado](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/49609523608).
 
 ## Validação local
 
@@ -16,7 +16,7 @@ Commit da alteração: `814036a` na branch `fix/align-finance-ci-oidc-trust-2026
 - `terraform -chdir=infra/ci-oidc validate -no-color`: configuração válida com provider AWS 6.75.0.
 - Revisão do diff: somente uma entrada `release/*` na lista de subjects.
 
-Nenhum plano foi gerado e nenhum `terraform apply` foi executado. O README da pasta exige configurar backend seguro, importar os recursos existentes e revisar o plano antes de gerenciar as roles com Terraform.
+Nenhum plano foi gerado e nenhum `terraform apply` foi executado. O merge atualiza somente o código em `develop`. A role ativa na AWS não foi alterada. O README da pasta exige configurar backend seguro, importar os recursos existentes e revisar o plano antes de gerenciar as roles com Terraform.
 
 ## Limite da correção
 
