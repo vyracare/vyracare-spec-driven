@@ -8,7 +8,7 @@ A configuração `vyracare-app-finance-mfe/infra/ci-oidc/main.tf` passa a inclui
 
 A alteração acompanha a trust policy lida na AWS. Mantém o subject imutável do repositório, a audiência `sts.amazonaws.com`, e os subjects atuais `feat/*`, `fix/*` e `feature/*`. Não adiciona subjects ou permissões. A policy CodeArtifact, os recursos e as roles de deploy não foram modificados.
 
-Commit da alteração: `814036a` na branch `fix/align-finance-ci-oidc-trust-20261215`. O pull request de código será aberto pelo fluxo automático após CI aprovado.
+Commit da alteração: `814036a` na branch `fix/align-finance-ci-oidc-trust-20261215`. O [PR de código #76](https://github.com/vyracare/vyracare-app-finance-mfe/pull/76) foi aberto pelo fluxo automático após o [CI aprovado](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/49609523608).
 
 ## Validação local
 
