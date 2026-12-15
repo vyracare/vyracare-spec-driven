@@ -39,8 +39,12 @@ O workflow `recovery` concluiu com **sucesso** em 1m52s. Os logs registraram que
 
 Validações locais adicionais: `node --check` no script e `git diff --check` concluíram sem erro.
 
+### Integração experimental e verificação pós-merge
+
+O PR #53 foi integrado à branch experimental em `9e8551283936f25c019349c9619adb707f84b4eb`. O workflow pós-merge [49614231026](https://github.com/vyracare/vyracare-api-client/actions/runs/49614231026) também concluiu com **sucesso** (1m28s), repetindo as etapas de publicação e o cenário sintético de compatibilidade e recuperação.
+
 ## Limites e próximos passos
 
 Este resultado demonstra apenas interoperabilidade de leitura e recuperação de dados sintéticos entre os binários publicados e o bootstrap .NET 10 customizado sob o Runtime Interface Emulator. Ele **não** demonstra compatibilidade com o runtime Lambda gerenciado pela AWS, política IAM, integração de API Gateway, comportamento de cold start, rollback do serviço AWS ou recuperação de dados de produção. Não foi realizado deploy nem alterado nenhum ambiente.
 
-O PR #53 permanece sujeito ao fluxo normal de revisão e integração na branch experimental. O piloto não promove a API para homologação ou produção; a validação em Lambda gerenciado continua pendente e requer um procedimento de implantação separado, aprovado e controlado.
+O piloto está integrado somente à branch experimental e não promove a API para homologação ou produção. A validação em Lambda gerenciado continua pendente e requer um procedimento de implantação separado, aprovado e controlado.
