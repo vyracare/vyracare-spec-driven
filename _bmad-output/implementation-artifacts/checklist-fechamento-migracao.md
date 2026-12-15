@@ -16,7 +16,7 @@
 - [ ] Integrar armazenamento durável ao formulário com migração de operações pendentes, sem perder a chave ou criar duplicidade.
   - [x] Verificar em testes unitários a barreira existente contra clientes antigos na API: 10 testes passaram com SDK 10.0.301; a barreira continua desativada e sem validação de convivência em ambiente.
   - [x] Testar leitura pelo cliente anterior após cópia para IndexedDB e preservar a cópia durável quando a origem legada é corrompida; dois testes Chrome locais passaram no [PR #67](https://github.com/vyracare/vyracare-app-finance-mfe/pull/67), commit `042c86a`. Não comprova rollback em ambiente.
-  - [ ] Integrar [PR #69](https://github.com/vyracare/vyracare-app-finance-mfe/pull/69), que testa bloqueio de consulta, início e conclusão em conflito; testes locais passaram, teste integrado completo permanece pendente.
+  - [x] Integrar os testes experimentais do [PR #69](https://github.com/vyracare/vyracare-app-finance-mfe/pull/69). O teste em oito abas confirmou o reúso da chave original, e os testes de conflito passaram no CI de armazenamento. O teste integrado Angular/API permanece pendente.
   - [x] Testar conflito entre cópias válidas divergentes no Chrome: migração falha fechada e preserva ambas; [PR #67](https://github.com/vyracare/vyracare-app-finance-mfe/pull/67), commit `53a33bc`. Solução operacional e integração completa permanecem pendentes.
   - [x] Testar corrupção no IndexedDB em Chromium: após reload, migração preserva cópias e recupera operação após restauração sintética; [PR #67](https://github.com/vyracare/vyracare-app-finance-mfe/pull/67). Não há ferramenta operacional de reparo comprovada.
   - [ ] Executar [teste integrado da migração preparado no PR #67](https://github.com/vyracare/vyracare-app-finance-mfe/pull/67); sintaxe verificada, execução depende da instalação Angular ainda bloqueada por OIDC.
@@ -40,7 +40,8 @@
 - [ ] Concluir integração compatível do shell e cinco remotos, dependências compartilhadas, autenticação e falhas isoladas.
   - [x] Validar interface de proprietário, leitura e membro no shell com os cinco remotos; [CI](https://github.com/vyracare/vyracare-app-shell/actions/runs/49361844296), [PR #142](https://github.com/vyracare/vyracare-app-shell/pull/142). Identidades e APIs simuladas; não valida autorização real do backend.
   - [x] Integrar ao shell atual a proteção para não carregar financeiro antes dos guards; [PR #143](https://github.com/vyracare/vyracare-app-shell/pull/143) integrado. Dev e [hml](https://github.com/vyracare/vyracare-app-shell/actions/runs/49525988351) publicados; login HTTP 200. Não ativa Native Federation.
-  - [ ] Validar funcionalmente com conta autenticada em hml e revisar [PR de produção #145](https://github.com/vyracare/vyracare-app-shell/pull/145), antes de promover.
+  - [x] Confirmar publicação do shell em produção após integração do [PR #145](https://github.com/vyracare/vyracare-app-shell/pull/145) pelo autor, sem revisão registrada. O [deploy passou](https://github.com/vyracare/vyracare-app-shell/actions/runs/49528101592). Chromium móvel anônimo redirecionou para login em hml e produção, sem carregar o remoto financeiro.
+  - [ ] Validar acesso financeiro com conta de teste autenticada em hml e produção.
   - [x] Bloquear carregamento antecipado do remoto financeiro para visitante e membro sem permissão na branch piloto; [CI](https://github.com/vyracare/vyracare-app-shell/actions/runs/49360161660), [PR #141](https://github.com/vyracare/vyracare-app-shell/pull/141). Identidades e APIs sintéticas; autorização efetiva permanece no backend.
   - [x] Testar shell e cinco remotos no Chromium móvel, incluindo abertura direta e reload; [CI aprovado](https://github.com/vyracare/vyracare-app-shell/actions/runs/49356694921) e [PR #140 integrado no piloto](https://github.com/vyracare/vyracare-app-shell/pull/140). A autenticação e as APIs eram sintéticas.
 - [ ] Implementar e comprovar entrega imutável com origem, cache, CORS/CSP, retenção de versões e rollback, preservando recursos de sessões antigas.
@@ -67,6 +68,7 @@
 - [ ] Validar runtime, empacotamento e dependências das seis APIs com piloto real em Lambda e dados sintéticos isolados.
   - [x] Verificar criação e consulta entre empresas no emulador com dados sintéticos: [atendimentos](https://github.com/vyracare/vyracare-api-appointments/actions/runs/49362562953), [clientes](https://github.com/vyracare/vyracare-api-client/actions/runs/49362564404), [financeiro sequencial](https://github.com/vyracare/vyracare-api-finance/actions/runs/49362562374).
   - [x] Diagnosticar falha sob 20 invocações simultâneas em uma única instância: o emulador registrou `ReserveFailed: AlreadyReserved`. O [novo teste com quatro emuladores](https://github.com/vyracare/vyracare-api-finance/actions/runs/49414916338) passou, com até quatro invocações efetivamente simultâneas. Não comprova concorrência no Lambda AWS.
+  - [ ] Configurar credencial dedicada de leitura ao tenancy no [PR #112](https://github.com/vyracare/vyracare-api-authentication/pull/112). O CI confirmou que o fluxo interrompe o checkout se o segredo estiver ausente.
   - [x] Ampliar CI auth/tenancy: proprietário acessa funcionário próprio e recebe 404 no cruzamento entre empresas; [execução](https://github.com/vyracare/vyracare-api-authentication/actions/runs/49526171021). Credencial do checkout não persistiu na configuração Git; escopo do segredo organizacional segue sem confirmação.
   - [x] Executar integração auth e tenancy real em emuladores no [CI remoto](https://github.com/vyracare/vyracare-api-authentication/actions/runs/49524717431), dados sintéticos; [PR #111](https://github.com/vyracare/vyracare-api-authentication/pull/111) continua em rascunho. Checkout privado utilizou segredo organizacional existente com escopo não verificado; revisar acesso mínimo ou usar GitHub App de leitura limitada. Não houve deploy AWS.
   - [x] Executar integração local entre bootstraps reais auth e tenancy .NET 11.0.101 com Mongo sintético: duas empresas, Owner, login, duplicidade e isolamento da listagem passaram. Auth `a51e802`, tenancy `ac621782`, infra `047cdb3`; [PR experimental #111](https://github.com/vyracare/vyracare-api-authentication/pull/111). CI remoto permanece bloqueado por acesso ao repositório privado; não houve execução AWS.
@@ -95,6 +97,10 @@
 - [ ] Promover para produção após hml, repetir verificações apropriadas, monitorar e confirmar paridade de versões e configuração.
 - [ ] Testar o aplicativo Android instalado com WebView, autenticação, recuperação financeira, versões antigas e conexão; ADB não detectou aparelho na última consulta.
 - [ ] Consolidar documentação, evidências, inventário de dados sintéticos criados em dev, decisões, commits, pushes e pendências operacionais; confirmar estado dos PRs e das esteiras.
+
+## Revisão pelo GitHub
+
+- [ ] Cadastrar e instalar a App revisora, testar em branch isolada e verificar se a aprovação conta para a proteção. [Procedimento](../../05-operations/github-app-revisao-piloto.md).
 
 ## Bloqueios observados
 
