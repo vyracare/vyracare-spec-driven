@@ -8,6 +8,11 @@ Data: 15/12/2026
 - O [PR #73](https://github.com/vyracare/vyracare-app-finance-mfe/pull/73) usa a branch `experiment/native-finance-current-ci`. A [execução 49532401889](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/49532401889) também falha em `AssumeRoleWithWebIdentity`.
 - A instalação limpa precisa do pacote privado `@vyracare/design-system@2.0.1`, cujo `resolved` no `package-lock.json` aponta para o CodeArtifact privado. O workflow `invoice-durable-validation.yml` tenta obter acesso ao CodeArtifact por OIDC. O workflow de formulário também baixa dependências privadas e testa a migração com API simulada e MongoDB descartável.
 
+## Publicação automática em dev
+
+O merge do [PR financeiro #76](https://github.com/vyracare/vyracare-app-finance-mfe/pull/76), commit `3ae472b04bb3af9866e0623d6dd9ada907254120`, acionou o workflow [PR TO RELEASE, execução 49610214912](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/49610214912). O job `publish-dev / deploy` concluiu com sucesso e publicou a branch `develop` no CloudFront de dev em [d3o6c5c7jpe5f0.cloudfront.net](https://d3o6c5c7jpe5f0.cloudfront.net/). A mesma execução criou o [PR de release #77](https://github.com/vyracare/vyracare-app-finance-mfe/pull/77).
+
+O smoke público limitado confirmou HTTP 200 para o index, bundle JavaScript `main.2e19d1f93a88a0bb.js` e CSS `styles.a5c8bfa6f119a40b.css`. Não foram usados login, token, endpoints de API ou gravações. Isso confirma entrega dos arquivos estáticos, não validação funcional autenticada. Nenhuma promoção para homologação ou produção foi feita nesta ação.
 ## Conclusão
 
 Não há alteração somente de workflow que permita reproduzir a instalação limpa e o teste integrado usando esse pacote privado sem uma forma de autenticação ao repositório. Remover o passo OIDC faria a instalação falhar por falta de acesso ao CodeArtifact. Usar um pacote ou build previamente empacotado mudaria a validação para um artefato preexistente e não testaria a instalação das dependências do commit do PR.
