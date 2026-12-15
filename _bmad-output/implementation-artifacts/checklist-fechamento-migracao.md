@@ -100,6 +100,8 @@ Depois dessas confirmações, ativar e validar cada mudança em dev, depois em h
   - [x] Gerar e verificar pacote Linux autocontido de procedimentos com SDK 11.0.101 e runtime 11.0.1 no [CI](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/49352048537). Pacote temporário; não comprova execução em Lambda. [PR experimental #52](https://github.com/vyracare/vyracare-api-proceedings/pull/52).
   - [ ] Validar em Lambda o [PR experimental #25](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/25), integrado à branch piloto: validação estrutural de ELF e CI Linux aprovados. Pacote local real com runtime 11.0.0 foi corretamente rejeitado pela baseline 11.0.1; execução no Lambda não foi comprovada.
 - [ ] Concluir CD, compatibilidade de runtime, observabilidade e procedimento comprovado de reversão para as seis APIs.
+  - [x] Adicionar resposta de liveness a `GET /health` de tenancy. A rota do API Gateway existia nos três ambientes e devolvia 404 antes da correção. Build e testes passaram no [PR #34 integrado](https://github.com/vyracare/vyracare-api-tenancy/pull/34). A resposta indica que a aplicação está respondendo e não consulta o banco.
+  - [ ] Confirmar `GET /health` em dev, homologação e produção após publicar o PR #34.
 - [ ] Testar endpoints e integrações autenticadas, autorização, tenant e falhas; promover cada revisão validada em dev → hml → prod.
 - [ ] Confirmar versão e integridade efetivamente implantadas, monitorar e registrar evidências em cada ambiente. O runtime gerenciado observado anteriormente era .NET 10; não presumir migração concluída.
 
