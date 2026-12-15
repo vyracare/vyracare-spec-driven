@@ -25,7 +25,7 @@ O [PR #149 do shell](https://github.com/vyracare/vyracare-app-shell/pull/149), d
 - um auditor que compara o lock com os cinco refs privados de `develop`, verifica o formato dos SHAs e falha se algum ref mudar entre duas leituras;
 - testes unitários sem rede para commits atuais e históricos, resposta inválida, acesso negado e alteração concorrente do ref;
 - uma workflow de PR que executa apenas esses testes, sem segredo;
-- após integração na branch experimental, uma execução que captura o manifesto, registra a tabela no resumo e o armazena como artefato imutável do GitHub Actions com ID e SHA-256.
+- após integração na branch experimental, uma execução que usa `PAT_TOKEN` somente em chamadas `GET`, captura o manifesto, registra a tabela no resumo e o armazena como artefato imutável do GitHub Actions com ID e SHA-256.
 
 O artefato gerado pelo PR #149 é **somente um manifesto dos SHAs de origem** com retenção de 30 dias. Não contém nem gera os bundles dos MFEs e não substitui o lock de pacotes do piloto.
 
@@ -34,9 +34,10 @@ O artefato gerado pelo PR #149 é **somente um manifesto dos SHAs de origem** co
 - Node 25.2.1 local: os cinco testes unitários passaram; `node --check` e `git diff --check` passaram.
 - A CI do [PR #149](https://github.com/vyracare/vyracare-app-shell/pull/149) passou no run [49615112041](https://github.com/vyracare/vyracare-app-shell/actions/runs/49615112041). O job de testes passou; o job de auditoria com segredo foi pulado no evento de PR, como planejado.
 - A consulta read-only ao GitHub gerou o manifesto acima. Os cinco pacotes fixados aparecem como `historical-pin`.
+- O PR #149 foi integrado à branch experimental no merge `82f0b9fe676d025ef4a8d06e209d012aabf24f57`. A execução pós-merge [49615703113](https://github.com/vyracare/vyracare-app-shell/actions/runs/49615703113) passou no job de auditoria: capturou duas leituras estáveis dos cinco refs e armazenou o manifesto como artefato `16915912901`, SHA-256 `5c36c3ed249dfe3988c776bb74edbb18f0de8023265c7ffa161b51d4fb542666`. O JSON foi baixado e conferido; os cinco heads correspondem à tabela acima.
 - As workflows `native-build-validation.yml` dos cinco MFEs compilam o build Native Federation, mas não fazem upload do bundle como artefato. Seus builds usam a dependência privada `@vyracare/design-system` servida pelo AWS CodeArtifact.
 - Nenhum acesso AWS foi usado nesta etapa, e nenhum recurso ou ambiente foi publicado ou alterado.
-- O PR #149 continua aguardando revisão e integração. Após sua integração na branch experimental, o job de auditoria deve ser verificado separadamente; a branch experimental existente continuará executando o teste de browser com os pacotes históricos.
+- A auditoria pós-merge terminou com sucesso, mas a branch experimental continua executando o teste de browser com os pacotes históricos. A geração e validação dos bundles dos heads atuais permanece pendente.
 
 ## Trabalho restante para validar bundles atuais
 
