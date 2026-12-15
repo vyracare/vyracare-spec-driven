@@ -39,7 +39,8 @@
 ## 2. Native Federation — bloqueio para ativação
 
 - [ ] Concluir integração compatível do shell e cinco remotos, dependências compartilhadas, autenticação e falhas isoladas.
-  - [ ] Validar no shell um pacote nativo da revisão financeira atual. [PR #73](https://github.com/vyracare/vyracare-app-finance-mfe/pull/73) está em rascunho, pois o CI experimental foi negado no OIDC e a instalação local de dependências estava incompleta.
+  - [x] Compilar o pacote nativo financeiro da revisão atual localmente, com dependências isoladas do cache npm, e carregá-lo com os outros quatro remotos no shell experimental em Chromium. Os testes de navegação e de perfis financeiros passaram com sessão e APIs sintéticas. Os outros pacotes são históricos.
+  - [ ] Reproduzir o build nativo financeiro com instalação limpa em CI. A execução do [PR #73](https://github.com/vyracare/vyracare-app-finance-mfe/pull/73) falhou no OIDC. O PR segue em rascunho.
   - [x] Confirmar 15 entradas Webpack dos cinco MFEs nos três ambientes, com HTTP 200 e conteúdo JavaScript. O acesso anônimo a financeiro em dev também redirecionou ao login. Essa verificação cobre a entrega atual.
   - [x] Validar interface de proprietário, leitura e membro no shell com os cinco remotos; [CI](https://github.com/vyracare/vyracare-app-shell/actions/runs/49361844296), [PR #142](https://github.com/vyracare/vyracare-app-shell/pull/142). Identidades e APIs simuladas; não valida autorização real do backend.
   - [x] Integrar ao shell atual a proteção para não carregar financeiro antes dos guards; [PR #143](https://github.com/vyracare/vyracare-app-shell/pull/143) integrado. Dev e [hml](https://github.com/vyracare/vyracare-app-shell/actions/runs/49525988351) publicados; login HTTP 200. Não ativa Native Federation.
@@ -114,7 +115,7 @@
 - [x] Integrar os PRs de release após as publicações em dev. Este lote contém esteiras e testes do piloto, sem alteração de runtime. Homologação: [dashboard](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/49532617338), [clientes](https://github.com/vyracare/vyracare-api-client/actions/runs/49532617866), [atendimentos](https://github.com/vyracare/vyracare-api-appointments/actions/runs/49532618319) e [API financeira](https://github.com/vyracare/vyracare-api-finance/actions/runs/49532618328).
 - [x] Confirmar as quatro esteiras de homologação. A entrada Webpack do dashboard e os endpoints de saúde das três APIs responderam HTTP 200 após os deploys.
 - [x] Integrar os quatro PRs para produção após as verificações de homologação. Esteiras: [dashboard](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/49533290485), [clientes](https://github.com/vyracare/vyracare-api-client/actions/runs/49533292012), [atendimentos](https://github.com/vyracare/vyracare-api-appointments/actions/runs/49533291990) e [API financeira](https://github.com/vyracare/vyracare-api-finance/actions/runs/49533290294).
-- [ ] Confirmar o resultado das esteiras de produção e verificar os endpoints após a publicação.
+- [x] Confirmar o sucesso dos quatro deploys de produção. Depois da publicação, a entrada Webpack do dashboard e os endpoints de saúde das APIs de clientes, atendimentos e financeiro responderam HTTP 200. A validação autenticada permanece no checklist.
 
 - [x] Publicar a revisão financeira atual em dev. A release do frontend segue pendente porque a instalação limpa é recusada no OIDC. [PR #72](https://github.com/vyracare/vyracare-app-finance-mfe/pull/72).
 - [x] Reexecutar o CI de compatibilidade .NET 10 e 11 de procedimentos após a integração do gatilho à branch piloto. [PR #55](https://github.com/vyracare/vyracare-api-proceedings/pull/55) e [CI](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/49531230385).
