@@ -22,7 +22,7 @@ Aumentar a verificabilidade da CI experimental dos cinco remotos. Cada pacote co
 
 ## CI experimental
 
-A alteração está no [PR experimental #148](https://github.com/vyracare/vyracare-app-shell/pull/148), commit final `01d168e`. A primeira execução [49609954860](https://github.com/vyracare/vyracare-app-shell/actions/runs/49609954860) detectou 404 nas chamadas REST porque faltava o owner no caminho. O commit final corrigiu os dois caminhos. A [execução 49610379039](https://github.com/vyracare/vyracare-app-shell/actions/runs/49610379039) passou no build, na conferência dos cinco digests e no Chromium com sessão e APIs simuladas. O fluxo não publica em ambiente.
+O [PR experimental #148](https://github.com/vyracare/vyracare-app-shell/pull/148) foi integrado à branch `experiment/native-five-remote-ci` no merge `9bbcc20d3728a69020dda4077e13a6cd77ac0128`. O [CI do head revisado](https://github.com/vyracare/vyracare-app-shell/actions/runs/49610379039) passou no build, na conferência dos cinco digests e no Chromium com sessão e APIs simuladas. A execução [pós-merge 49610777221](https://github.com/vyracare/vyracare-app-shell/actions/runs/49610777221) está em andamento. A primeira execução [49609954860](https://github.com/vyracare/vyracare-app-shell/actions/runs/49609954860) detectou 404 nas chamadas REST por falta do owner no caminho. O commit `01d168e` corrigiu os dois caminhos. O fluxo não publica em ambiente.
 
 ## Limitações e continuação
 
