@@ -31,8 +31,21 @@ Este resultado confirma que os artefatos estáticos atualmente servidos pelo she
 - Para tentar a integração sintética sem mexer na trust, foi criada a branch temporária exata `fix/finance-integrated-ci-20261215`, do `develop` SHA `3ae472b04bb3af9866e0623d6dd9ada907254120`, commit `2296a79649f2f927bf9e271bd7ba3652e7b26980`. O commit só acrescentou essa branch aos filtros de `invoice-durable-validation.yml` e `invoice-form-browser.yml`. Os [runs 49659163464](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/49659163464), [49659163461](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/49659163461) e [49659163979](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/49659163979) foram encerrados sem iniciar runners. A annotation do GitHub informa falha de pagamentos recentes ou limite de gastos excedido. Não houve validação OIDC, instalação ou teste nessa tentativa.
 - O workflow `invoice-form-browser.yml` prepara backend sintético e MongoDB descartável com chave JWT sintética; o teste remove credenciais AWS do processo da API. Essa integração não precisa chamar a API nem o banco de produção. A instalação privada do Design System via CodeArtifact ocorre antes do teste e usa credenciais AWS. A tentativa em branch `fix/*` foi impedida pelo bloqueio de cobrança do Actions antes de chegar à etapa de autenticação ou instalação.
 
+### Tentativa local
+
+Em 15/12/2026, `npm test -- --runInBand` no checkout local terminou antes de iniciar o Jest: o shell reportou que `jest` não é reconhecido. Nenhum caso de teste foi executado. Este é um bloqueio de execução local, não um resultado de teste positivo ou negativo.
+
 ## Próxima validação
 
 1. Regularizar a cobrança ou o limite de gastos do GitHub Actions; então reexecutar os workflows da branch temporária exata e confirmar instalação, build, formulário no Chromium e integração com o backend/Mongo sintéticos. O fluxo deve continuar no subject de branch `fix/*` já autorizado, sem fazer merge para desenvolver a partir da branch de experimento.
 2. Se a instalação limpa continuar dependendo do CodeArtifact, reutilizar o CI central autorizado para leitura do pacote; não ampliar a trust OIDC nem introduzir credenciais de produção no teste.
 3. Executar smoke autenticado da interface e API em dev, depois HML e produção, com conta de teste aprovada e validação de permissões e isolamento por tenant.
+
+## Checklist financeiro
+
+- [ ] Executar `clean-install`, testes dos serviços e build do MFE no CI; as tentativas ainda estão bloqueadas por cobrança do GitHub Actions.
+- [ ] Executar formulário e integração com backend/Mongo sintéticos no CI; os jobs da branch temporária não iniciaram.
+- [ ] Validar o formulário com API Finance autenticada em Dev, HML e Prod.
+- [ ] Validar autorização e isolamento por empresa/tenant em cada ambiente.
+- [x] Confirmar que os artefatos estáticos publicados do shell apontam para o `remoteEntry.js` Finance correspondente em Dev, HML e Prod.
+- [x] Confirmar que `npm test -- --runInBand` local não iniciou casos por falta do executável `jest` no PATH.
