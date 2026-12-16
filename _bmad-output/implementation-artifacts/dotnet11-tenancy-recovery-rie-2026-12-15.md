@@ -29,16 +29,21 @@ Verificar leitura e recuperação de registros de tenancy entre binários public
 
 Resultado local: **passou**. O script registrou `Both emulators provisioned synthetic tenants; the candidate read and replayed baseline data.` e `Baseline emulator recovered .NET 11 tenant and membership writes after shutdown; tenant separation passed.`. A execução foi feita com imagens Docker SDK 10.0.404/11.0.101 e o mesmo Mongo, staging e imagens RIE/Node fixados no workflow.
 
-## Estado da CI remota
+## Estado da CI remota e integração
 
-A execução GitHub Actions [49659109818](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/49659109818) foi recusada antes de iniciar o runner: job sem etapas e anotação informando pagamentos recentes com falha ou limite de gastos do Actions. Portanto, essa execução **não avaliou o workflow nem o código**. Não houve novas tentativas após identificar o bloqueio. O PR #37 permanece aberto e não foi integrado; aguarda a restauração do Actions e CI verde.
+A execução inicial [49659109818](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/49659109818), em 15/12, foi recusada antes de iniciar o runner por bloqueio de cobrança do GitHub Actions; ela não avaliou workflow ou código.
+
+O PR [#37](https://github.com/vyracare/vyracare-api-tenancy/pull/37) foi integrado em 16/12/2026 às 08:23 BRT à branch experimental `experiment/dotnet11-rie-tenancy-flow`, no merge `546370e2e615d19064791a77df8c8424115ca41b`. Após a integração, os dois workflows foram executados no evento `push` desse merge e concluíram `completed / success`:
+
+- [Recovery .NET 10 → .NET 11 em emuladores](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/49785060763) — publicou os dois baselines, conferiu as versões e concluiu a preparação e execução do cenário sintético de recuperação.
+- [Pacote sintético .NET 11](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/49785061378) — compilou e validou o diretório do pacote sem etapa de deploy.
 
 ## Segurança e limites
 
 Os containers usaram apenas tenants, usuários, JWTs e chave interna sintéticos em rede Docker interna. O arquivo `appsettings.json` do baseline foi substituído antes da inicialização para remover nomes de parâmetros de produção do SSM; nenhuma credencial AWS foi configurada. O teste não consultou SSM, bases de ambientes, serviços AWS ou dados reais.
 
-O resultado local valida a interoperabilidade dos binários e a leitura após parada do processo candidato sob o RIE local. **Não** valida o runtime Lambda gerenciado, integração com API Gateway, IAM, deploy, rollback de infraestrutura, observabilidade ou recuperação de dados de produção.
+O cenário local e os dois workflows pós-merge validam os binários e o empacotamento no arranjo de emuladores/custom runtime com dados sintéticos. **Não** validam o runtime Lambda gerenciado, integração com API Gateway, IAM, deploy, rollback de infraestrutura, observabilidade ou recuperação de dados de produção. O tenancy real também não participou; o fluxo funcional usou o setup sintético descrito no workflow.
 
 ## Próximo passo
 
-Restaurar o acesso do GitHub Actions e executar o workflow do PR #37. Integrar à branch experimental somente depois do CI verde; então repetir a CI pós-merge e complementar esta evidência. A promoção para dev, homologação e produção continua fora do escopo deste piloto.
+Usar esse resultado como evidência de piloto experimental. A validação em Lambda gerenciado e qualquer promoção para dev, homologação e produção continuam pendentes e exigem confirmação própria; nenhuma promoção foi executada nesta etapa.
