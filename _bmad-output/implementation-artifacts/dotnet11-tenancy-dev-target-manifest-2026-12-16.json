@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "preparedAt": "2026-12-16",
+  "api": "vyracare-api-tenancy",
+  "artifact": {
+    "fileName": "vyracare-api-tenancy-dotnet11-synthetic-546370e2.zip",
+    "localPath": "%TEMP%\\vyracare-dotnet11-tenancy-candidate-20261216-artifact\\vyracare-api-tenancy-dotnet11-synthetic-546370e2.zip",
+    "sizeBytes": 67766628,
+    "sha256": "87d6857695f3d085c2b11f27f51c80c57e2ac2f52a890f769d73bc6fbf59dbfc",
+    "kind": "synthetic-no-deploy",
+    "deployable": false,
+    "containsSyntheticAppSettings": true,
+    "checks": {
+      "stagingStructure": "passed",
+      "zipBootstrapElfExecutable": "passed",
+      "syntheticJwtMongoConfiguration": "passed"
+    }
+  },
+  "source": {
+    "repository": "vyracare/vyracare-api-tenancy",
+    "branch": "experiment/dotnet11-rie-tenancy-flow",
+    "commit": "546370e2e615d19064791a77df8c8424115ca41b",
+    "project": "Vyracare.Tenancy.csproj",
+    "assembly": "Vyracare.Tenancy"
+  },
+  "build": {
+    "sdkImage": "mcr.microsoft.com/dotnet/sdk:11.0.101",
+    "runtime": "11.0.1",
+    "rid": "linux-x64",
+    "selfContained": true,
+    "infrastructureRepository": "vyracare/vyracare-infra-pipes-dot-net",
+    "infrastructureCommit": "328baeee9c9943c67fcc9ead26a86c91b6a0e277",
+    "stager": "stage_dotnet11_synthetic.py"
+  },
+  "targetCheck": {
+    "method": "read-only AWS Lambda configuration lookup",
+    "region": "us-east-1",
+    "functionName": "vyracare-api-tenancy-dev",
+    "runtime": "dotnet10",
+    "version": "$LATEST",
+    "state": "Active",
+    "lastUpdateStatus": "Successful",
+    "deployableToTarget": false,
+    "noIsolatedDotnet11PilotIdentifiedByTargetedFunctionNameQuery": true
+  },
+  "postMergeCi": [
+    {
+      "runId": 49785060763,
+      "workflow": "recovery",
+      "conclusion": "success",
+      "scope": "synthetic emulators; no managed Lambda deployment"
+    },
+    {
+      "runId": 49785061378,
+      "workflow": "package-synthetic",
+      "conclusion": "success",
+      "scope": "synthetic package validation; no artifact published and no deployment"
+    }
+  ],
+  "authTenancyCheckout": {
+    "requiredSecret": "TENANCY_READ_TOKEN",
+    "requiredScope": "read-only contents of vyracare-api-tenancy",
+    "availableRestrictedGithubAppCredential": false,
+    "localBroadTokenReused": false
+  },
+  "environmentChanges": false
+}
