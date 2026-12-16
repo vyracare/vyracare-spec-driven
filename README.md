@@ -53,6 +53,8 @@ O objetivo nao e substituir o codigo-fonte nem os READMEs dos repositorios. O ob
 - [Runbook de Recriacao por Ambiente](./05-operations/environment-rebuild-runbook.md)
 - [Runbook de Reconciliacao de Membership](./05-operations/tenant-membership-reconciliation.md)
 - [Runbook de Release Mobile](./05-operations/mobile-release-runbook.md)
+- [Smoke financeiro autenticado somente leitura em Dev](./05-operations/scripts/smoke-financeiro-dev-readonly.ps1)
+- [Evidencia de preparacao financeira Dev/Android (16/12/2026)](./_bmad-output/implementation-artifacts/financeiro-dev-android-validacao-preparada-2026-12-16.md)
 
 ### Reconstrucao
 - [Visao Zero to Platform](./06-rebuild/zero-to-platform.md)
