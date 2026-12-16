@@ -10,7 +10,7 @@ Na execução [#49825644621](https://github.com/vyracare/vyracare-app-shell/acti
 | Procedimentos | 65 |
 | Financeiro | 63 |
 
-O plano de cada remoto inclui o manifesto de proveniência. O smoke Chromium carregou os cinco remotes Native a partir desses mesmos pacotes, incluindo acesso direto, recarga e cenários de permissão financeira com identidades e APIs simuladas. A execução valida o conteúdo Webpack estruturalmente. O caminho Webpack ainda precisa de smoke no navegador usando os pacotes duplos.
+O plano de cada remoto inclui o manifesto de proveniência. O smoke Chromium carregou os cinco remotes Native a partir desses mesmos pacotes, incluindo acesso direto, recarga e cenários de permissão financeira com identidades e APIs simuladas. A execução valida o conteúdo Webpack estruturalmente. O [smoke posterior #49832179815](https://github.com/vyracare/vyracare-app-shell/actions/runs/49832179815) validou os cinco remotes em Webpack e Native no Chromium. [Evidência](financeiro-dev-webpack-native-validacao-2026-12-16.md).
 
 O [artefato #17014480585](https://github.com/vyracare/vyracare-app-shell/actions/runs/49825644621/artifacts/17014480585) está retido até 15/01/2027 e inclui os pacotes, planos e manifesto das fontes. SHA-256 do ZIP `aa2bf3b9222cf5cd8c4674797412cd695075322f14a6268ee756c2debc581cd1`. A conferência após o download validou o digest do ZIP, os hashes de 317 arquivos e a correspondência dos 322 objetos dos planos, incluindo os cinco manifestos de proveniência.
 
