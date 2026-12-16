@@ -20,7 +20,9 @@ O [release #49](https://github.com/vyracare/vyracare-api-finance/pull/49) foi pu
 
 Após a validação de HML, o [PR #50](https://github.com/vyracare/vyracare-api-finance/pull/50) foi publicado em Prod pelo [run 49864022660](https://github.com/vyracare/vyracare-api-finance/actions/runs/49864022660). O gateway retornou 200 no health check, 401 na listagem sem token e 204 nos preflights. O shell de Prod e `https://localhost` receberam os cabeçalhos esperados. A origem de Dev recebeu 204 sem permissão. O shell de produção também redirecionou o acesso anônimo ao Financeiro para o login. O teste autenticado de produção permanece pendente.
 
-Após as publicações, os aliases `live` do Financeiro apontavam para Dev 17, HML 25 e Prod 9, todos com runtime `dotnet10`.
+Após as publicações, os aliases `live` do Financeiro apontavam para Dev 17, HML 25 e Prod 9, todos com runtime `dotnet10`. A inspeção dos manifests dos três ZIPs ativos confirmou `Microsoft.Bcl.Cryptography` 10.0.16 em cada versão.
+
+Com a lista CORS ativa em HML, a [tentativa 2 do teste Android](https://github.com/vyracare/vyracare-app-mobile/actions/runs/49859521807/attempts/2) confirmou novamente a origem `https://localhost`, o login HTTP 200 e a listagem HTTP 200 pela WebView. Foi usado o APK de diagnóstico e o tenant sintético `smokefin-android-hml-49859521807-3461fdb7`. Nenhum lançamento foi criado.
 
 ## Perfis no Financeiro de HML
 
