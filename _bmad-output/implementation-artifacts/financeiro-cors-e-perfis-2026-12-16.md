@@ -1,0 +1,29 @@
+# CORS do Financeiro e permissões em HML — 16/12/2026
+
+A configuração mantém os cabeçalhos `authorization`, `content-type`, `idempotency-key` e `x-invoice-client-version`. A origem Android `https://localhost` foi medida na WebView em homologação. Cada API permite o shell web do mesmo ambiente e a origem Android.
+
+| Ambiente | Shell web permitido | API Gateway |
+| --- | --- | --- |
+| Dev | `https://dnhcnj7sdnfel.cloudfront.net` | `mspd7uj8ne` |
+| HML | `https://d2ukbrzje889m2.cloudfront.net` | `u93rhr9p30` |
+| Prod | `https://d13ugmrrfi5a31.cloudfront.net` | `e60pd8ki1b` |
+
+## Dev
+
+O [PR #46](https://github.com/vyracare/vyracare-api-finance/pull/46) foi publicado pelo [run 49861409993](https://github.com/vyracare/vyracare-api-finance/actions/runs/49861409993). O health check retornou 200. As origens permitidas receberam 204 no preflight com o cabeçalho de permissão e os cabeçalhos esperados. Para a origem de HML, o API Gateway retornou 204 sem o cabeçalho de permissão.
+
+O Chromium autenticou um Owner sintético no shell de Dev e carregou a lista financeira pela API real. A resposta foi 200, devolveu a origem exata do shell e mostrou a lista vazia. A conta e a empresa estão marcadas como `smokefin-cors-dev-696842482f61`. Nenhum lançamento foi criado. O [PR #48](https://github.com/vyracare/vyracare-api-finance/pull/48) integrou as listas de HML e Prod em develop, e o [run 49862539187](https://github.com/vyracare/vyracare-api-finance/actions/runs/49862539187) confirmou nova publicação em Dev.
+
+## HML e Prod
+
+O [release #49](https://github.com/vyracare/vyracare-api-finance/pull/49) foi publicado em HML pelo [run 49863204666](https://github.com/vyracare/vyracare-api-finance/actions/runs/49863204666). O gateway retornou 200 no health check e 204 nos preflights esperados. As duas origens autorizadas receberam o cabeçalho de permissão. A origem do shell de Prod recebeu 204 sem esse cabeçalho. O Chromium autenticou o Owner sintético `smokefin-cors-hml-586287aefa47` no shell publicado e listou lançamentos com HTTP 200. A resposta autorizou a origem de HML e a interface exibiu a lista vazia.
+
+Após a validação de HML, o [PR #50](https://github.com/vyracare/vyracare-api-finance/pull/50) foi publicado em Prod pelo [run 49864022660](https://github.com/vyracare/vyracare-api-finance/actions/runs/49864022660). O gateway retornou 200 no health check, 401 na listagem sem token e 204 nos preflights. O shell de Prod e `https://localhost` receberam os cabeçalhos esperados. A origem de Dev recebeu 204 sem permissão. O shell de produção também redirecionou o acesso anônimo ao Financeiro para o login. O teste autenticado de produção permanece pendente.
+
+Após as publicações, os aliases `live` do Financeiro apontavam para Dev 17, HML 25 e Prod 9, todos com runtime `dotnet10`.
+
+## Perfis no Financeiro de HML
+
+As contas sintéticas foram criadas no tenant `smokefin-perfis-hml-9a85692553e1`. O Financeiro com nível Leitura autenticou e consultou lançamentos com 200, e recebeu 403 ao tentar alterar o status de um lançamento inexistente. O Operacional clínico autenticou e recebeu 403 ao consultar lançamentos. O Owner recebeu 404 ao alterar o status do mesmo identificador inexistente. Nenhum lançamento foi criado. A quinta chamada concorrente, de listagem como Owner, não retornou um status registrado nessa execução. A consulta como Owner foi comprovada separadamente no [Android](android-hml-financeiro-autenticado-2026-12-16.md).
+
+A remoção integral de usuário, vínculo e empresa de teste permanece sem procedimento comprovado em HML.
