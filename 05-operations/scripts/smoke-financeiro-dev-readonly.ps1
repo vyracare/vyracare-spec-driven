@@ -34,6 +34,8 @@ function Invoke-DevRequest {
         Method = $Method
         UseBasicParsing = $true
         ErrorAction = 'Stop'
+        MaximumRedirection = 0
+        TimeoutSec = 30
     }
     if ($null -ne $Headers) { $request.Headers = $Headers }
     if ($Method -eq 'POST') {
@@ -48,20 +50,14 @@ function Invoke-DevRequest {
         }
     } catch {
         $webResponse = $_.Exception.Response
-        if ($null -eq $webResponse) {
-            return [pscustomobject]@{ StatusCode = 0; Content = '' }
-        }
         $statusCode = 0
-        try { $statusCode = [int]$webResponse.StatusCode } catch { }
-        $content = ''
-        try {
-            $reader = New-Object IO.StreamReader($webResponse.GetResponseStream())
-            $content = $reader.ReadToEnd()
-            $reader.Dispose()
-        } catch { }
+        if ($null -ne $webResponse) {
+            try { $statusCode = [int]$webResponse.StatusCode } catch { }
+            try { $webResponse.Close() } catch { }
+        }
         return [pscustomobject]@{
             StatusCode = $statusCode
-            Content = $content
+            Content = ''
         }
     }
 }
