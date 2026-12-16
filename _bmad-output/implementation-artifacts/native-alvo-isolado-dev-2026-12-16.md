@@ -14,4 +14,10 @@ As políticas das roles foram verificadas com o Access Analyzer. Restaram a suge
 
 O plano e o estado Terraform operacionais ficam no diretório local `.vyracare-runtime/native-dev-pilot-9c54b2e817ae`. Para alterações futuras, usar o estado existente e revisar o plano antes de aplicar. A topologia veio de `experiments/native-delivery-isolated`; as duas roles de entrega usam o gerador do [PR #23](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/23).
 
-O primeiro teste no alvo provisionado está na [execução 49921914697](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/49921914697). A confirmação do upload e da promoção será registrada após a CI.
+## Primeiro release no alvo isolado
+
+A [execução 49921914697](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/49921914697) compilou a revisão `0be1cff5b93404a8f296fb64686ae421e8ce6113` e assumiu as roles de upload e promoção. O job de upload gravou 65 objetos. A promoção conferiu os hashes e cabeçalhos dos arquivos pela CDN antes de criar o ponteiro com escrita condicional.
+
+O ponteiro `pointers/dev/current.json` respondeu HTTP 200 com MIME JSON e `Cache-Control: no-cache`. Seu `nativeEntry` aponta para a mesma revisão sob o digest `9b619f4e2c3dd4ff3633188061f1155d3236e5101a97585a7fca102649ca3f9f`. As entradas Webpack e Native responderam HTTP 200 com MIME JavaScript e JSON, respectivamente. Ambas retornaram `no-cache` e CORS para os artefatos públicos do piloto.
+
+Falta testar a promoção de uma segunda revisão, o rollback nesse alvo, as sessões autenticadas com o shell, Android e a validação dos demais ambientes.
