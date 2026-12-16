@@ -1,10 +1,10 @@
-# Native Federation: correção do harness Chromium — 15/12/2026
+# Native Federation: correção e smoke Chromium sintético — 16/12/2026
 
 ## Estado desta etapa
 
-Os cinco microfrontends foram compilados a partir de SHAs capturados dos respectivos ramos `develop`, e a provenance por arquivo foi gerada. A validação Chromium do run `49661879009` falhou antes de confirmar os remotes. A causa foi localizada no servidor estático do próprio piloto: o pacote tinha os arquivos sob `native/`, mas o harness removia esse segmento da URL e respondia como se o arquivo estivesse na raiz do pacote.
+Os cinco microfrontends foram compilados a partir de SHAs capturados dos respectivos ramos `develop`, e a provenance por arquivo foi gerada. A primeira validação Chromium, no run `49661879009`, falhou antes de confirmar os remotes porque o servidor estático do próprio piloto procurava os arquivos na raiz do pacote, embora estivessem sob `native/`. O harness foi corrigido e o smoke Chromium sintético pós-integração passou no run `49785866653`.
 
-A correção foi proposta no [PR #153 do shell](https://github.com/vyracare/vyracare-app-shell/pull/153), commit `52d8fb9`. A CI de PR [#49668179780](https://github.com/vyracare/vyracare-app-shell/actions/runs/49668179780) passou. A execução manual Chromium pós-integração continua pendente; por isso, os remotes atuais ainda não estão marcados como validados.
+A correção foi integrada pelo [PR #153 do shell](https://github.com/vyracare/vyracare-app-shell/pull/153), merge SHA `1493f38c9312cc1285b53d6f0db0fbde9de10c8f`. A CI do PR [#49668179780](https://github.com/vyracare/vyracare-app-shell/actions/runs/49668179780) passou e a execução manual pós-merge [#49785866653](https://github.com/vyracare/vyracare-app-shell/actions/runs/49785866653) passou nos cinco remotes e nos cenários sintéticos descritos abaixo.
 
 ## SHAs capturados e saída dos builds
 
@@ -16,7 +16,7 @@ A correção foi proposta no [PR #153 do shell](https://github.com/vyracare/vyra
 | Procedimentos | `a1b904ad33102ace4e6723bca7db29199830b583` | `vyracare-app-proceedings-mfe/dist/native-proceedings/browser` | `browser/remoteEntry.json` | `native/remoteEntry.json` |
 | Financeiro | `3ae472b04bb3af9866e0623d6dd9ada907254120` | `vyracare-app-finance-mfe/dist/native-finance/browser` | `browser/remoteEntry.json` | `native/remoteEntry.json` |
 
-O destino temporário de empacotamento no runner é `$RUNNER_TEMP/native-current-packages/<remote>`. A execução `49661879009` não persistiu esses diretórios após o job e não fez upload de artifact: `upload_artifact=false`.
+O destino temporário de empacotamento no runner é `$RUNNER_TEMP/native-current-packages/<remote>`. A execução `49785866653` não persistiu esses diretórios após o job e não fez upload de artifact: `upload_artifact=false`.
 
 ## Falha e causa
 
@@ -35,11 +35,23 @@ O PR #153:
 
 Validação local: 12 testes Node passaram; `node --check` do servidor, teste e smoke passou; `git diff --check` passou. A CI de PR #153 também passou no job `package-tests`; os jobs manuais que acessam secrets foram pulados no evento de PR.
 
+## Smoke pós-integração — execução `49785866653`
+
+A execução manual capturou novamente, em duas leituras estáveis, os mesmos cinco heads listados acima. Os builds e a verificação da provenance dos cinco pacotes passaram. O Chromium reportou:
+
+- `PASS` nas rotas `/dashboard`, `/pacientes`, `/cadastro/funcionarios`, `/cadastro/procedimentos` e `/financeiro` dentro de uma sessão sintética;
+- `PASS` em carregamento direto e reload de cada uma das cinco rotas;
+- `PASS` no bloqueio de acesso direto a `/financeiro` para visitante anônimo e perfil `Member`;
+- `PASS` no smoke financeiro de owner, leitura e acesso negado, usando claims sintéticas.
+
+**Conclusão marcada como feita:** o smoke sintético dos cinco remotes e as verificações sintéticas de navegação e permissão passaram nessa revisão dos heads. A CI confirmou que o harness consegue carregar esses bundles no browser isolado.
+
+**Fora do escopo e ainda não validado:** autenticação real e autorização com tokens de usuário, chamadas às APIs reais, CORS dos ambientes, uso no Android, promoção de ambientes e atualização/rollback em runtime. As APIs do browser smoke foram simuladas. O build leu o AWS CodeArtifact para obter as dependências privadas; não executou chamadas de negócio nem alterou recursos AWS. Não houve upload ou persistência dos bundles, deploy, ou promoção.
+
 ## Limites e próximo passo
 
-- Fazer a revisão e integração do PR #153 na branch experimental.
-- Executar novamente o workflow manual para os heads atuais com `upload_artifact=false` e confirmar o smoke dos cinco remotes e os cenários de permissão.
-- Se esse smoke passar, avaliar separadamente a persistência do artifact imutável. Nenhum artifact foi enviado nesta etapa.
-- Nenhum deploy ou promoção de ambiente ocorreu. O workflow só leu o CodeArtifact para dependências e construiu arquivos dentro do runner; não alterou IAM, S3 ou CDN.
+- Avaliar separadamente o upload persistente dos bundles imutáveis ao GitHub Actions; ele permaneceu desativado nesta execução.
+- Validar autenticação, APIs e CORS reais por ambiente, Android e promoção progressiva em outro fluxo autorizado.
+- Nenhum deploy ou promoção de ambiente ocorreu. O workflow usou o CodeArtifact somente para leitura das dependências privadas; não alterou IAM, S3 ou CDN.
 
-Este registro substitui, para a geração e validação dos bundles atuais, a pendência anterior em `native-current-head-artifact-generation-2026-12-15.md`. A conclusão de validação dos remotes depende do novo smoke Chromium pós-integração.
+Este registro atualiza a pendência anterior em `native-current-head-artifact-generation-2026-12-15.md`: a validação de browser sintética foi concluída; persistência de artifacts e validações de integração reais continuam pendentes.
