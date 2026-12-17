@@ -57,6 +57,7 @@ Depois dessas confirmações, ativar e validar cada mudança em dev, depois em h
     - [x] Em 16/12, conferir `GET /api/finance/entries` sem token (401) e `OPTIONS` com a origem web e `https://localhost` (204 com origem `*`) nos três ambientes. Validar a origem Android efetiva e a sessão real antes de restringir CORS. [Evidência](conferencia-migracao-2026-12-16.md)
 - [ ] Testar permissões de leitura e escrita, isolamento multi-tenant, migração e rollback no navegador e no Android WebView.
   - [x] Validar no APK assinado em HML a leitura de Caixa pelo perfil Financeiro Leitura sem o controle Novo lançamento e a ausência de Financeiro para Operacional Clínico. A API retornou 200 para Leitura e 403 para Clínico. [CI Android](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50045615278).
+  - [x] Validar a leitura por dois Owners de empresas sintéticas diferentes em HML. Cada sessão da API retornou um lançamento planejado próprio, e a WebView manteve o isolamento ao sair e entrar na outra conta. [CI Android](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50047271086).
   - [x] Criar dois lançamentos planejados em duas empresas sintéticas de Dev e confirmar pela API que cada empresa vê apenas o próprio marcador. No navegador, a sessão real no shell publicado carregou o Financeiro e exibiu o lançamento sintético de uma terceira empresa. [Evidência](financeiro-dev-webpack-native-validacao-2026-12-16.md).
 - [ ] Ativar gradualmente em dev, depois hml e prod somente após os critérios acima, observar e registrar plano de reversão. Até então `invoiceSafeCreation` e barreira V2 permanecem desativadas; o fluxo legado pode gravar parcelas parcialmente.
 
@@ -75,7 +76,7 @@ Depois dessas confirmações, ativar e validar cada mudança em dev, depois em h
   - [x] Confirmar publicação do shell em produção após integração do [PR #145](https://github.com/vyracare/vyracare-app-shell/pull/145) pelo autor, sem revisão registrada. O [deploy passou](https://github.com/vyracare/vyracare-app-shell/actions/runs/49528101592). Chromium móvel anônimo redirecionou para login em hml e produção, sem carregar o remoto financeiro.
   - [x] Validar acesso financeiro com uma conta Owner sintética no shell publicado de HML. O Chromium carregou o remoto e listou lançamentos pela API real. [Evidência](financeiro-hml-smoke-publicado-2026-12-16.md).
   - [x] Validar via API em HML o Financeiro Leitura (consulta 200, alteração 403), o Operacional clínico (consulta 403) e o Owner ao tentar alterar um identificador inexistente (404). [Evidência](financeiro-cors-e-perfis-2026-12-16.md).
-  - [ ] Validar acesso financeiro com conta de teste autenticada em produção. Em HML, validar o isolamento entre empresas na WebView e a recuperação financeira.
+  - [ ] Validar acesso financeiro com conta de teste autenticada em produção. Em HML, validar a recuperação financeira na WebView.
   - [x] Bloquear carregamento antecipado do remoto financeiro para visitante e membro sem permissão na branch piloto; [CI](https://github.com/vyracare/vyracare-app-shell/actions/runs/49360161660), [PR #141](https://github.com/vyracare/vyracare-app-shell/pull/141). Identidades e APIs sintéticas; autorização efetiva permanece no backend.
   - [x] Testar shell e cinco remotos no Chromium móvel, incluindo abertura direta e reload; [CI aprovado](https://github.com/vyracare/vyracare-app-shell/actions/runs/49356694921) e [PR #140 integrado no piloto](https://github.com/vyracare/vyracare-app-shell/pull/140). A autenticação e as APIs eram sintéticas.
   - [x] Ensaiar troca de versão e rollback financeiro no Chromium móvel com ponteiro local. A aba já aberta continuou funcionando, e os dois pacotes ficaram acessíveis. [PR experimental #146](https://github.com/vyracare/vyracare-app-shell/pull/146). A entrega AWS e o rollback real permanecem pendentes.
@@ -173,7 +174,8 @@ Depois dessas confirmações, ativar e validar cada mudança em dev, depois em h
 - [x] Repetir a instalação e a ativação do bundle OTA de homologação no APK assinado. Entrar como Owner sintético e encontrar a opção Financeiro na navegação autenticada. [CI Android](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50036119964).
 - [x] Abrir Financeiro → Caixa no APK assinado 1.0.3, build 4, após instalar o OTA e autenticar como Owner de uma empresa sintética de HML. O emulador exibiu a listagem vazia. [CI do APK de distribuição](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50043274563).
 - [x] Verificar perfis Financeiro Leitura e Operacional Clínico na WebView do APK assinado de HML. [Resultado](financeiro-cors-e-perfis-2026-12-16.md#perfis-restritos-no-apk-de-distribuição-em-17122026).
-- [ ] Validar no Android isolamento entre empresas, recuperação financeira, versões antigas e mudanças de conexão.
+- [x] Confirmar o isolamento de lançamentos em Caixa ao alternar duas empresas no APK assinado com o OTA de HML. [Evidência](financeiro-cors-e-perfis-2026-12-16.md#isolamento-entre-empresas-na-webview-em-17122026).
+- [ ] Validar no Android recuperação financeira, versões antigas e mudanças de conexão.
 - [ ] Consolidar documentação, evidências, inventário de dados sintéticos criados em dev, decisões, commits, pushes e pendências operacionais; confirmar estado dos PRs e das esteiras.
 
 ## Revisão pelo GitHub
