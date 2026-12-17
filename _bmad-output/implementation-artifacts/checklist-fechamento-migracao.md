@@ -7,7 +7,7 @@
 | Dependência | Próxima confirmação necessária | Trabalho que libera |
 | --- | --- | --- |
 | OIDC financeiro | Instalação limpa, build nativo e 29 testes de fatura confirmados por push em branch autorizada após o [PR #79](https://github.com/vyracare/vyracare-app-finance-mfe/pull/79). | CI de faturas com leitura do CodeArtifact pela relação de confiança existente. |
-| Pilotos na AWS | Cinco alvos Native isolados de Dev e suas roles foram provisionados e usados em upload e promoção. O deploy do shell e a promoção Native dos outros ambientes seguem pendentes. Falta disponibilizar o Lambda isolado. A revisão automática rejeitou a tentativa anterior de criar os recursos temporários do piloto Lambda. | Testar entrega federada e reversão na AWS. Validar .NET 11 com runtime próprio no Lambda isolado. |
+| Pilotos na AWS | Cinco alvos Native isolados de Dev e suas roles foram provisionados e usados em upload e promoção. O shell Native foi promovido em Dev e revertido com sucesso durante o ensaio, depois reativado. A esteira de corte e a promoção de HML e produção seguem pendentes. Falta disponibilizar o Lambda isolado. A revisão automática rejeitou a tentativa anterior de criar os recursos temporários do piloto Lambda. | Testar entrega federada e reversão na AWS. Validar .NET 11 com runtime próprio no Lambda isolado. |
 | Checkout privado de tenancy | Credencial dedicada configurada em Auth e validada pelo [CI de integração](https://github.com/vyracare/vyracare-api-authentication/actions/runs/49917849823/attempts/2). | Checkout e integração Auth e Tenancy em emuladores concluídos. |
 | Conta de teste e Android | Disponibilizar identidades de teste com perfis de acesso distintos em dev e hml e Android autorizado ou emulador. | Validar financeiro, isolamento entre empresas, convites e origens da WebView. Aplicar CORS após confirmar as origens reais. |
 
@@ -95,6 +95,7 @@ Depois dessas confirmações, ativar e validar cada mudança em dev, depois em h
   - [x] Testar shell e cinco remotos no Chromium móvel, incluindo abertura direta e reload; [CI aprovado](https://github.com/vyracare/vyracare-app-shell/actions/runs/49356694921) e [PR #140 integrado no piloto](https://github.com/vyracare/vyracare-app-shell/pull/140). A autenticação e as APIs eram sintéticas.
   - [x] Ensaiar troca de versão e rollback financeiro no Chromium móvel com ponteiro local. A aba já aberta continuou funcionando, e os dois pacotes ficaram acessíveis. [PR experimental #146](https://github.com/vyracare/vyracare-app-shell/pull/146). A entrega AWS e o rollback real permanecem pendentes.
 - [ ] Implementar e comprovar entrega imutável com origem, cache, CORS/CSP, retenção de versões e rollback, preservando recursos de sessões antigas.
+  - [x] Conferir os hashes dos 39 objetos imutáveis do shell de Dev pela CDN, manter acessíveis os arquivos de entrada Webpack e restaurar o índice anterior por ETag. A revisão Native foi reativada após a reversão. [Evidência](native-shell-versionado-webview-dev-2026-12-17.md).
   - [x] Provisionar quatro alvos adicionais de Dev e publicar Financeiro, Procedimentos, Perfil e Usuários. Os cinco ponteiros responderam HTTP 200 em seus CloudFronts isolados. [Evidência](native-cinco-cloudfront-shell-dev-2026-12-17.md).
   - [x] Provisionar o alvo S3/CloudFront e as roles OIDC do piloto do Dashboard em Dev. Terraform aplicou 13 criações em dois planos isolados. [Evidência](native-alvo-isolado-dev-2026-12-16.md).
   - [x] Publicar e promover o primeiro Dashboard no novo alvo isolado de Dev. A CI gravou 65 objetos e conferiu os hashes antes de criar o ponteiro. A CDN retornou HTTP 200 e os tipos corretos de conteúdo para o ponteiro e as duas entradas. [CI do piloto](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/49921914697).
@@ -126,6 +127,8 @@ Depois dessas confirmações, ativar e validar cada mudança em dev, depois em h
   - [x] Verificar assinatura e claims OIDC reais do Dashboard em dev, homologação e produção. [Evidência](native-federation-claims-oidc-e-artefatos-2026-12-17.md).
   - [ ] Definir revisão de promoção e validar permissões efetivas das roles de entrega e auditoria em cada ambiente.
 - [ ] Executar testes autenticados entre microfrontends, isolamento de empresas e app Android; implantar de forma coordenada em dev → hml → prod e verificar rollback.
+  - [x] Confirmar no emulador Android os cinco microfrontends do shell Dev, com APIs autenticadas e arquivos distribuídos pelo CloudFront. Teste em APK de diagnóstico com sessão Owner sintética e Android API 35. [Evidência](native-shell-versionado-webview-dev-2026-12-17.md).
+  - [x] Publicar o índice público do shell Native de Dev e abrir as cinco rotas diretamente no navegador autenticado, carregando o shell versionado e os cinco remotos do CloudFront. [Evidência](native-shell-versionado-webview-dev-2026-12-17.md).
 
 ## 3. .NET 11 — bloqueio para adoção
 
