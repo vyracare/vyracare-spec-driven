@@ -43,4 +43,10 @@ A [execução 50045615278](https://github.com/vyracare/vyracare-app-mobile/actio
 | Financeiro Leitura | HTTP 200 | Abriu Caixa e exibiu a lista vazia. O controle Novo lançamento estava ausente. |
 | Operacional Clínico | HTTP 403 | Autenticou e abriu a navegação, com a opção Financeiro ausente. |
 
-O teste saiu da conta de leitura pelo menu de perfil antes de autenticar como Operacional Clínico. A empresa, o Owner e os dois funcionários sintéticos permanecem em HML. Nenhum lançamento foi gravado. A troca entre empresas, a recuperação de recebimentos e a compatibilidade com versões antigas permanecem no checklist. O [PR mobile #5](https://github.com/vyracare/vyracare-app-mobile/pull/5) foi integrado à branch experimental em `d187e094`.
+O teste saiu da conta de leitura pelo menu de perfil antes de autenticar como Operacional Clínico. A empresa, o Owner e os dois funcionários sintéticos permanecem em HML. Nenhum lançamento foi gravado. A recuperação de recebimentos e a compatibilidade com versões antigas permanecem no checklist. O [PR mobile #5](https://github.com/vyracare/vyracare-app-mobile/pull/5) foi integrado à branch experimental em `d187e094`.
+
+## Isolamento entre empresas na WebView em 17/12/2026
+
+A [execução 50047271086](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50047271086) usou o APK assinado 1.0.3, build 4, com o bundle OTA de HML `b5477356e226-49525988351`. Duas contas de teste foram cadastradas como Owner em empresas distintas. O teste autenticou cada proprietário e registrou um lançamento planejado de R$ 1,00 na respectiva empresa. As duas consultas à API retornaram somente o identificador esperado para o próprio tenant.
+
+No mesmo emulador, o teste entrou como primeiro Owner, abriu Caixa e encontrou seu lançamento. Em seguida, saiu pelo menu de perfil, entrou como segundo Owner e encontrou somente o lançamento da segunda empresa. A WebView e a API confirmaram o isolamento no cenário exercitado. As duas empresas, os usuários Owner e os lançamentos planejados permanecem em HML com os marcadores `smokefin-release-apk-50047271086-d1389900` e `smokefin-release-apk-50047271086-b107e9de`. O [PR #6](https://github.com/vyracare/vyracare-app-mobile/pull/6) foi integrado à branch de diagnóstico em `cc6c49d3`.
