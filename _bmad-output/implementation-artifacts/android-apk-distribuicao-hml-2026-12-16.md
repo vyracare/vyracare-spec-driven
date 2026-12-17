@@ -8,4 +8,6 @@ O [run 49962579361](https://github.com/vyracare/vyracare-app-mobile/actions/runs
 
 A repetição do [run 49963339248](https://github.com/vyracare/vyracare-app-mobile/actions/runs/49963339248), que terminou em 17/12 no horário de Brasília, abriu o APK e cadastrou a empresa e o Owner sintéticos `smokefin-release-apk-49963339248-79b2c6f2`. A seleção OTA não foi observada dentro da janela do teste e a automação encontrou um controle de login fora da área visível. A confirmação OTA do run anterior permanece registrada e a repetibilidade segue em validação.
 
+Em 17/12, a [nova execução](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50036119964) repetiu o download, o reinício com o bundle selecionado e a abertura do login. O formulário recebeu as credenciais do Owner sintético `smokefin-release-apk-50036119964-cc753874`. Após o envio, o teste encontrou o menu da sessão autenticada e a opção Financeiro. A etapa de abrir Caixa excedeu o tempo de espera. Nenhum lançamento foi criado.
+
 O ensaio usa um emulador descartável. A revisão do script é experimental. O APK foi mantido como artefato privado de teste e a Play Store não recebeu uma versão nova.
