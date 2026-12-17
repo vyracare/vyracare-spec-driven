@@ -160,6 +160,7 @@ Depois dessas confirmações, ativar e validar cada mudança em dev, depois em h
 
 ## 5. Fechamento e ambientes
 
+- [x] Revalidar em 17/12 as seis rotas `/health` em dev, HML e produção e conferir o runtime pelo alias `live`. As 18 rotas devolveram 200 e as 18 versões consultadas usam `dotnet10`. [Evidência](health-runtime-api-tres-ambientes-2026-12-17.md).
 - [ ] Validar funcionalmente em dev os fluxos restantes de cadastro, edição, permissões, financeiro, notificações e integração entre serviços, com dados sintéticos.
 - [ ] Promover apenas versões validadas para hml e repetir testes autenticados, multi-tenant, compatibilidade e rollback.
 - [ ] Promover para produção após hml, repetir verificações apropriadas, monitorar e confirmar paridade de versões e configuração.
