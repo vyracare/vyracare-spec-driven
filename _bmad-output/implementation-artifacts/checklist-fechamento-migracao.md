@@ -89,7 +89,7 @@ Depois dessas confirmações, ativar e validar cada mudança em dev, depois em h
   - [x] Validar acesso financeiro com uma conta Owner sintética no shell publicado de HML. O Chromium carregou o remoto e listou lançamentos pela API real. [Evidência](financeiro-hml-smoke-publicado-2026-12-16.md).
   - [x] Validar via API em HML o Financeiro Leitura (consulta 200, alteração 403), o Operacional clínico (consulta 403) e o Owner ao tentar alterar um identificador inexistente (404). [Evidência](financeiro-cors-e-perfis-2026-12-16.md).
   - [x] Confirmar a recuperação do recibo na WebView de homologação, após reiniciar e retirar V2 com a pausa ativa. [Evidência](financeiro-reversao-android-hml-comprovada-2026-12-17.md).
-  - [ ] Validar acesso financeiro com conta de teste autenticada em produção.
+  - [x] Autenticar uma conta sintética no shell de produção e verificar a lista vazia de recebimentos, a política e a listagem de funcionários. [Evidência](convites-transacionais-dotnet10-validacao-dev-hml-2026-12-17.md#confirmação-em-produção).
   - [x] Bloquear carregamento antecipado do remoto financeiro para visitante e membro sem permissão na branch piloto; [CI](https://github.com/vyracare/vyracare-app-shell/actions/runs/49360161660), [PR #141](https://github.com/vyracare/vyracare-app-shell/pull/141). Identidades e APIs sintéticas; autorização efetiva permanece no backend.
   - [x] Testar shell e cinco remotos no Chromium móvel, incluindo abertura direta e reload; [CI aprovado](https://github.com/vyracare/vyracare-app-shell/actions/runs/49356694921) e [PR #140 integrado no piloto](https://github.com/vyracare/vyracare-app-shell/pull/140). A autenticação e as APIs eram sintéticas.
   - [x] Ensaiar troca de versão e rollback financeiro no Chromium móvel com ponteiro local. A aba já aberta continuou funcionando, e os dois pacotes ficaram acessíveis. [PR experimental #146](https://github.com/vyracare/vyracare-app-shell/pull/146). A entrega AWS e o rollback real permanecem pendentes.
@@ -120,7 +120,8 @@ Depois dessas confirmações, ativar e validar cada mudança em dev, depois em h
   - [x] Preparar sessão STS de teste restrita e confiança específica, sem criar role. [Evidência](preparo-sts-restrito-dev-2026-12-14.md)
   - [x] Revisar role temporária sem políticas, executar troca STS controlada e confirmar a limpeza. [Evidência](oidc-sts-dev-concluido-2026-12-14.md)
     - [x] Papel de teste criado, conferido e removido após o [PR de acionamento](https://github.com/vyracare/vyracare-app-dashboard-mfe/pull/62) ter sido integrado. [Evidência](oidc-sts-dev-concluido-2026-12-14.md)
-  - [ ] Definir revisão apropriada e validar regras organizacionais e claims OIDC reais antes de ativar a confiança.
+  - [x] Verificar assinatura e claims OIDC reais do Dashboard em dev, homologação e produção. [Evidência](native-federation-claims-oidc-e-artefatos-2026-12-17.md).
+  - [ ] Definir revisão de promoção e validar permissões efetivas das roles de entrega e auditoria em cada ambiente.
 - [ ] Executar testes autenticados entre microfrontends, isolamento de empresas e app Android; implantar de forma coordenada em dev → hml → prod e verificar rollback.
 
 ## 3. .NET 11 — bloqueio para adoção
@@ -170,9 +171,10 @@ Depois dessas confirmações, ativar e validar cada mudança em dev, depois em h
 
 - [x] Validar autorização, repetição do aceite, suspensão e revogação concorrentes no MongoDB isolado. Confirmar escopo de empresa e e-mail no fluxo autenticado de dev e HML. [Evidência](convites-transacionais-dotnet10-validacao-dev-hml-2026-12-17.md).
 - [x] Testar falha transitória de confirmação e commit incerto em MongoDB isolado. Confirmar que as transações funcionam para o fluxo autenticado em dev e HML. [Evidência](convites-transacionais-dotnet10-validacao-dev-hml-2026-12-17.md).
-- [ ] Confirmar esgotamento das tentativas do driver e ensaiar o procedimento operacional de recuperação e rollback.
+- [x] Confirmar esgotamento das tentativas de commit do driver sem gravar vínculo parcial e recuperar uma única associação após restabelecer o MongoDB. [Evidência](convites-transacionais-dotnet10-validacao-dev-hml-2026-12-17.md#confirmação-em-produção).
+- [ ] Ensaiar o procedimento operacional de recuperação e rollback de convites.
 - [x] Integrar a correção de convites no Tenancy em .NET 10 e validar aceite, repetição e isolamento em dev e homologação. [Evidência](convites-transacionais-dotnet10-validacao-dev-hml-2026-12-17.md).
-- [ ] Confirmar o fluxo autenticado em produção e o ensaio de rollback.
+- [x] Confirmar o fluxo autenticado em produção com aceite repetido, isolamento de empresa e validação do e-mail. [Evidência](convites-transacionais-dotnet10-validacao-dev-hml-2026-12-17.md#confirmação-em-produção).
 
 ## 5. Fechamento e ambientes
 
