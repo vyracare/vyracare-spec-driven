@@ -165,7 +165,7 @@ Depois dessas confirmações, ativar e validar cada mudança em dev, depois em h
 - [x] Instalar o APK de diagnóstico de HML e abrir o formulário de login no emulador Android API 35. A CI confirmou e-mail, senha e botão Entrar na WebView e gerou uma captura de tela. Separar o build e a execução liberou 7,9 GiB no runner do emulador depois de duas falhas de espaço. O teste usou o APK debug `1.0.3-hml-ci-smoke`, build `10304`. [PR mobile #3](https://github.com/vyracare/vyracare-app-mobile/pull/3) e [CI Android](https://github.com/vyracare/vyracare-app-mobile/actions/runs/49854506067).
 - [x] Autenticar como Owner no APK diagnóstico HML e navegar pelo menu Financeiro → Caixa. O emulador acessou a API real de HML e exibiu a lista vazia da empresa de teste. [Evidência](android-hml-financeiro-autenticado-2026-12-16.md).
 - [x] Instalar e abrir o APK assinado 1.0.3 build 4 em emulador Android API 35. Conferir a assinatura do bundle de HML com a chave pública do próprio APK, observar seu download e confirmar que a seleção permaneceu após reiniciar. [Evidência](android-apk-distribuicao-hml-2026-12-16.md).
-- [ ] Concluir a validação autenticada no APK de distribuição e testar perfis restritos, recuperação financeira, versões antigas e mudanças de conexão. Aparelho físico ainda não verificado.
+- [ ] Repetir a ativação OTA e concluir a validação autenticada no APK de distribuição. Testar perfis restritos, recuperação financeira, versões antigas e mudanças de conexão. Aparelho físico ainda não verificado.
 - [ ] Consolidar documentação, evidências, inventário de dados sintéticos criados em dev, decisões, commits, pushes e pendências operacionais; confirmar estado dos PRs e das esteiras.
 
 ## Revisão pelo GitHub
