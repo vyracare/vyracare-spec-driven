@@ -8,4 +8,10 @@ O [run 49962579361](https://github.com/vyracare/vyracare-app-mobile/actions/runs
 
 A repetição do [run 49963339248](https://github.com/vyracare/vyracare-app-mobile/actions/runs/49963339248), que terminou em 17/12 no horário de Brasília, abriu o APK e cadastrou a empresa e o Owner sintéticos `smokefin-release-apk-49963339248-79b2c6f2`. A seleção OTA não foi observada dentro da janela do teste e a automação encontrou um controle de login fora da área visível. A confirmação OTA do run anterior permanece registrada e a repetibilidade segue em validação.
 
+Em 17/12, a [nova execução](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50036119964) repetiu o download, o reinício com o bundle selecionado e a abertura do login. O formulário recebeu as credenciais do Owner sintético `smokefin-release-apk-50036119964-cc753874`. Após o envio, o teste encontrou o menu da sessão autenticada e a opção Financeiro. A etapa de abrir Caixa excedeu o tempo de espera. Nenhum lançamento foi criado.
+
+A [repetição seguinte](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50037683847) criou `smokefin-release-apk-50037683847-cab3d61f` e parou na conferência do e-mail digitado pelo ADB. Com a correção da entrada de texto, o [run 50038593134](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50038593134) autenticou o Owner sintético `smokefin-release-apk-50038593134-599cfbcb`, encontrou e acionou Caixa. A listagem esperada ficou pendente após o tempo de espera. Esses registros sintéticos continuam em HML.
+
+O [run 50039848669](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50039848669) confirmou novamente o OTA e o login com a conta sintética `smokefin-release-apk-50039848669-29c6a2be`. O menu continuou aberto após o toque em Caixa, antes de aparecer o título da tela. A próxima execução procura o controle clicável pelo nome acessível dentro do menu e confere se ele fecha ao acionar Caixa.
+
 O ensaio usa um emulador descartável. A revisão do script é experimental. O APK foi mantido como artefato privado de teste e a Play Store não recebeu uma versão nova.
