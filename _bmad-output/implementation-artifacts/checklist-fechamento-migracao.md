@@ -168,7 +168,7 @@ Depois dessas confirmações, ativar e validar cada mudança em dev, depois em h
 - [x] Autenticar como Owner no APK diagnóstico HML e navegar pelo menu Financeiro → Caixa. O emulador acessou a API real de HML e exibiu a lista vazia da empresa de teste. [Evidência](android-hml-financeiro-autenticado-2026-12-16.md).
 - [x] Instalar e abrir o APK assinado 1.0.3 build 4 em emulador Android API 35. Conferir a assinatura do bundle de HML com a chave pública do próprio APK, observar seu download e confirmar que a seleção permaneceu após reiniciar. [Evidência](android-apk-distribuicao-hml-2026-12-16.md).
 - [x] Repetir a instalação e a ativação do bundle OTA de homologação no APK assinado. Entrar como Owner sintético e encontrar a opção Financeiro na navegação autenticada. [CI Android](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50036119964).
-- [ ] Completar Financeiro → Caixa no APK de distribuição e testar perfis restritos, recuperação financeira, versões antigas e mudanças de conexão. Aparelho físico ainda não verificado.
+- [ ] Completar Financeiro → Caixa no APK de distribuição. O reteste por ADB chegou à navegação autenticada e excedeu o tempo ao procurar o controle clicável de Caixa. Validar também perfis restritos, recuperação, versões antigas e mudanças de conexão. [Reteste](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50041079407).
 - [ ] Consolidar documentação, evidências, inventário de dados sintéticos criados em dev, decisões, commits, pushes e pendências operacionais; confirmar estado dos PRs e das esteiras.
 
 ## Revisão pelo GitHub
