@@ -29,3 +29,7 @@ Com a lista CORS ativa em HML, a [tentativa 2 do teste Android](https://github.c
 As contas sintéticas foram criadas no tenant `smokefin-perfis-hml-9a85692553e1`. O Financeiro com nível Leitura autenticou e consultou lançamentos com 200, e recebeu 403 ao tentar alterar o status de um lançamento inexistente. O Operacional clínico autenticou e recebeu 403 ao consultar lançamentos. O Owner recebeu 404 ao alterar o status do mesmo identificador inexistente. Nenhum lançamento foi criado. A quinta chamada concorrente, de listagem como Owner, não retornou um status registrado nessa execução. A consulta como Owner foi comprovada separadamente no [Android](android-hml-financeiro-autenticado-2026-12-16.md).
 
 A remoção integral de usuário, vínculo e empresa de teste permanece sem procedimento comprovado em HML.
+
+## Revalidação em 17/12/2026
+
+O preflight de `GET /api/finance/entries` com o cabeçalho `Authorization` retornou HTTP 204 em dev, homologação e produção. Cada API retornou a origem web do próprio ambiente e `https://localhost` nos respectivos pedidos. A origem de teste fora da lista também recebeu 204, com o cabeçalho `Access-Control-Allow-Origin` ausente. Na consulta sem token, as três APIs retornaram 401. A matriz usa os endereços documentados de [Financeiro e shell](../../05-operations/environment-access-matrix.md). A autenticação e o carregamento da listagem no APK de distribuição são conferidos separadamente no [ensaio Android](android-apk-distribuicao-hml-2026-12-16.md).
