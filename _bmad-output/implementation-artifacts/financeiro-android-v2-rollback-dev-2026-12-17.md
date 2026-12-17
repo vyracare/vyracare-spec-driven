@@ -10,7 +10,7 @@ Na [primeira execução](https://github.com/vyracare/vyracare-app-mobile/actions
 
 A [quarta execução](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50116320943) abriu o login e parou na avaliação da autenticação pela WebView, antes de gravar. A reconciliação do recibo após reiniciar a WebView com a política retirada continua pendente. O [PR experimental #7](https://github.com/vyracare/vyracare-app-mobile/pull/7) preserva a automação e as evidências de falha.
 
-Os dois ensaios que chegaram à API deixaram seis recebimentos sintéticos em dev, distribuídos entre os marcadores `smokefin-dev-android-v2-6d667ae75e724bb9` e `smokefin-dev-android-v2-6d667ae75e724bb9-50114897955-1`. As variáveis temporárias e o segredo do teste foram retirados. A [tentativa 7 da esteira da API](https://github.com/vyracare/vyracare-api-finance/actions/runs/50053622253/attempts/7) repõe a configuração sem empresas inscritas.
+Os dois ensaios que chegaram à API deixaram seis recebimentos sintéticos em dev, distribuídos entre os marcadores `smokefin-dev-android-v2-6d667ae75e724bb9` e `smokefin-dev-android-v2-6d667ae75e724bb9-50114897955-1`. As variáveis temporárias e o segredo do teste foram retirados. A verificação do alias após a tentativa 7 encontrou a variável ainda ativa. A variável foi removida e a [tentativa 8 da esteira da API](https://github.com/vyracare/vyracare-api-finance/actions/runs/50053622253/attempts/8) publicou a versão `26` no alias `live`. A API respondeu `requiresClientV2: false` e confirmou que as seis parcelas permaneceram acessíveis. O arquivo local de credenciais do ensaio foi removido após a conferência.
 
 ## APK Android anterior
 
