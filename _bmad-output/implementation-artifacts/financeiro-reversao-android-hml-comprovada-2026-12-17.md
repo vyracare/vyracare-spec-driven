@@ -1,0 +1,13 @@
+# Reversão de recebimentos no Android de homologação
+
+O [teste Android](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50129368263) usou um emulador API 35, o shell de homologação e um APK de diagnóstico. A mesma sessão sintética emitida pela API de autenticação foi instalada na WebView antes e depois de reiniciar o processo. O login anônimo também foi verificado. O recebimento foi criado pelo formulário publicado. [PR do app](https://github.com/vyracare/vyracare-app-mobile/pull/9).
+
+| Etapa | Evidência |
+| --- | --- |
+| Preparar a política por empresa | Os [PRs da infraestrutura](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/34), [da API](https://github.com/vyracare/vyracare-api-finance/pull/58) e [do release do formulário](https://github.com/vyracare/vyracare-app-finance-mfe/pull/94) habilitaram a consulta da política em HML. A [primeira execução da API](https://github.com/vyracare/vyracare-api-finance/actions/runs/50128786941/attempts/1) ativou V2 somente na empresa sintética. |
+| Perder a confirmação e reiniciar o Android | A API aceitou um POST e confirmou três parcelas. A automação interrompeu a entrega da resposta à WebView, aguardou o formulário registrar a pendência e reiniciou o processo. |
+| Bloquear novas gravações | A [segunda execução da API](https://github.com/vyracare/vyracare-api-finance/actions/runs/50128786941/attempts/2) ativou a pausa e manteve V2. Uma chamada com o contrato anterior recebeu HTTP 503. |
+| Retirar V2 e recuperar o recibo | A [terceira execução da API](https://github.com/vyracare/vyracare-api-finance/actions/runs/50128786941/attempts/3) publicou a versão `33` com a pausa ainda ativa. A WebView exibiu o aviso e manteve o envio bloqueado. A consulta do recibo retornou HTTP 200 e as três parcelas originais foram verificadas pelos identificadores. O Android não repetiu o POST. |
+| Restabelecer o fluxo habitual | A [quarta execução da API](https://github.com/vyracare/vyracare-api-finance/actions/runs/50128786941/attempts/4) publicou a versão `34`. A configuração e a API confirmaram `requiresClientV2: false` e `creationPaused: false`. As três parcelas continuaram disponíveis com o marcador `smokefin-hml-fechamento-eb94bbebe2354ed9-50129368263-1`. |
+
+A empresa de teste mantém quatro parcelas sintéticas em homologação, incluindo a parcela do smoke web anterior. A credencial temporária saiu do GitHub e os parâmetros temporários foram retirados. O APK era de diagnóstico em emulador. A cobertura de versões antigas autenticadas, transições de rede adicionais e a ativação em produção continuam no checklist.
