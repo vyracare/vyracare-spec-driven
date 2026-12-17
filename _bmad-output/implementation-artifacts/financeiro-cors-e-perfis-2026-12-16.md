@@ -33,3 +33,14 @@ A remoção integral de usuário, vínculo e empresa de teste permanece sem proc
 ## Revalidação em 17/12/2026
 
 O preflight de `GET /api/finance/entries` com o cabeçalho `Authorization` retornou HTTP 204 em dev, homologação e produção. Cada API retornou a origem web do próprio ambiente e `https://localhost` nos respectivos pedidos. A origem de teste fora da lista também recebeu 204, com o cabeçalho `Access-Control-Allow-Origin` ausente. Na consulta sem token, as três APIs retornaram 401. A matriz usa os endereços documentados de [Financeiro e shell](../../05-operations/environment-access-matrix.md). A autenticação e o carregamento da listagem no APK de distribuição são conferidos separadamente no [ensaio Android](android-apk-distribuicao-hml-2026-12-16.md).
+
+## Perfis restritos no APK de distribuição em 17/12/2026
+
+A [execução 50045615278](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50045615278) instalou o APK assinado 1.0.3, build 4, e confirmou que o bundle OTA `b5477356e226-49525988351` continuou selecionado após reiniciar. O fluxo administrativo autenticado da API de HML criou os dois funcionários na empresa sintética `smokefin-release-apk-50045615278-7303ca48`, identificados pelos sufixos `-leitura` e `-clinico`.
+
+| Perfil | API de lançamentos | WebView Android |
+| --- | --- | --- |
+| Financeiro Leitura | HTTP 200 | Abriu Caixa e exibiu a lista vazia. O controle Novo lançamento estava ausente. |
+| Operacional Clínico | HTTP 403 | Autenticou e abriu a navegação, com a opção Financeiro ausente. |
+
+O teste saiu da conta de leitura pelo menu de perfil antes de autenticar como Operacional Clínico. A empresa, o Owner e os dois funcionários sintéticos permanecem em HML. Nenhum lançamento foi gravado. A troca entre empresas, a recuperação de recebimentos e a compatibilidade com versões antigas permanecem no checklist. O [PR mobile #5](https://github.com/vyracare/vyracare-app-mobile/pull/5) foi integrado à branch experimental em `d187e094`.
