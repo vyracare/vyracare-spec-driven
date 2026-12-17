@@ -50,7 +50,8 @@ Depois dessas confirmações, ativar e validar cada mudança em dev, depois em h
   - [x] Recuperar o recibo na WebView de dev após reiniciar o app e retirar a inscrição. O formulário bloqueou o caminho legado, consultou o recibo original e recuperou as três parcelas sem novo POST. [Evidência](financeiro-recuperacao-android-dev-confirmada-2026-12-17.md).
   - [x] Instalar o APK Android 1.0.1 build 2 em dev, abrir o login e confirmar a atualização web após reinício. A verificação do fluxo financeiro autenticado nesse APK continua pendente. [Evidência](financeiro-android-v2-rollback-dev-2026-12-17.md).
   - [x] Comprovar a pausa de gravação por empresa em dev. A API bloqueou cliente legado e V2, preservou consultas e isolou a empresa de controle. A reversão da pausa devolveu a gravação legada. [Evidência](financeiro-pausa-e-corrupcao-dev-hml-2026-12-17.md).
-  - [ ] Repetir a reversão com V2 e pendências em outros dispositivos e versões antigas antes das ativações em homologação e produção.
+  - [x] Validar em homologação a sequência de pausa → retirada de V2 → consulta do recibo após reiniciar o Android → retirada da pausa. [Evidência](financeiro-reversao-android-hml-comprovada-2026-12-17.md).
+  - [ ] Completar o ensaio com pendências em dispositivos diferentes e versões antigas e repetir a validação aplicável em produção.
 - [x] Definir tratamento operacional para registros locais corrompidos e recuperação após falha de limpeza. [Procedimento](financeiro-recebimentos-operacao-e-reversao.md).
   - [x] Ensaiar conciliação assistida em dev com duas cópias ilegíveis e uma referência independente. O formulário preservou as cópias e bloqueou o POST. [Evidência](financeiro-pausa-e-corrupcao-dev-hml-2026-12-17.md).
 - [ ] Validar API e cliente juntos: atomicidade e idempotência, repetição, divergência de payload, concorrência, falhas parciais e confirmação perdida.
@@ -87,7 +88,8 @@ Depois dessas confirmações, ativar e validar cada mudança em dev, depois em h
   - [x] Confirmar publicação do shell em produção após integração do [PR #145](https://github.com/vyracare/vyracare-app-shell/pull/145) pelo autor, sem revisão registrada. O [deploy passou](https://github.com/vyracare/vyracare-app-shell/actions/runs/49528101592). Chromium móvel anônimo redirecionou para login em hml e produção, sem carregar o remoto financeiro.
   - [x] Validar acesso financeiro com uma conta Owner sintética no shell publicado de HML. O Chromium carregou o remoto e listou lançamentos pela API real. [Evidência](financeiro-hml-smoke-publicado-2026-12-16.md).
   - [x] Validar via API em HML o Financeiro Leitura (consulta 200, alteração 403), o Operacional clínico (consulta 403) e o Owner ao tentar alterar um identificador inexistente (404). [Evidência](financeiro-cors-e-perfis-2026-12-16.md).
-  - [ ] Validar acesso financeiro com conta de teste autenticada em produção. Em HML, validar a recuperação financeira na WebView.
+  - [x] Confirmar a recuperação do recibo na WebView de homologação, após reiniciar e retirar V2 com a pausa ativa. [Evidência](financeiro-reversao-android-hml-comprovada-2026-12-17.md).
+  - [ ] Validar acesso financeiro com conta de teste autenticada em produção.
   - [x] Bloquear carregamento antecipado do remoto financeiro para visitante e membro sem permissão na branch piloto; [CI](https://github.com/vyracare/vyracare-app-shell/actions/runs/49360161660), [PR #141](https://github.com/vyracare/vyracare-app-shell/pull/141). Identidades e APIs sintéticas; autorização efetiva permanece no backend.
   - [x] Testar shell e cinco remotos no Chromium móvel, incluindo abertura direta e reload; [CI aprovado](https://github.com/vyracare/vyracare-app-shell/actions/runs/49356694921) e [PR #140 integrado no piloto](https://github.com/vyracare/vyracare-app-shell/pull/140). A autenticação e as APIs eram sintéticas.
   - [x] Ensaiar troca de versão e rollback financeiro no Chromium móvel com ponteiro local. A aba já aberta continuou funcionando, e os dois pacotes ficaram acessíveis. [PR experimental #146](https://github.com/vyracare/vyracare-app-shell/pull/146). A entrega AWS e o rollback real permanecem pendentes.
@@ -166,9 +168,11 @@ Depois dessas confirmações, ativar e validar cada mudança em dev, depois em h
 
 ## 4. Empresas e convites
 
-- [ ] Revisar autorização e segurança da aceitação e repetição de convites, incluindo outros intercalamentos com suspensão e revogação.
-- [ ] Testar esgotamento das tentativas e falhas de commit do driver, permissões reais de transação em ambiente isolado e recuperação operacional.
-- [ ] Integrar correção, validar fluxo completo autenticado e isolamento em dev, hml e prod, com rollback.
+- [x] Validar autorização, repetição do aceite, suspensão e revogação concorrentes no MongoDB isolado. Confirmar escopo de empresa e e-mail no fluxo autenticado de dev e HML. [Evidência](convites-transacionais-dotnet10-validacao-dev-hml-2026-12-17.md).
+- [x] Testar falha transitória de confirmação e commit incerto em MongoDB isolado. Confirmar que as transações funcionam para o fluxo autenticado em dev e HML. [Evidência](convites-transacionais-dotnet10-validacao-dev-hml-2026-12-17.md).
+- [ ] Confirmar esgotamento das tentativas do driver e ensaiar o procedimento operacional de recuperação e rollback.
+- [x] Integrar a correção de convites no Tenancy em .NET 10 e validar aceite, repetição e isolamento em dev e homologação. [Evidência](convites-transacionais-dotnet10-validacao-dev-hml-2026-12-17.md).
+- [ ] Confirmar o fluxo autenticado em produção e o ensaio de rollback.
 
 ## 5. Fechamento e ambientes
 
