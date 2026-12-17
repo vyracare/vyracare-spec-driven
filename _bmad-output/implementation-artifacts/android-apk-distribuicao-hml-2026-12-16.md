@@ -14,4 +14,6 @@ A [repetição seguinte](https://github.com/vyracare/vyracare-app-mobile/actions
 
 O [run 50039848669](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50039848669) confirmou novamente o OTA e o login com a conta sintética `smokefin-release-apk-50039848669-29c6a2be`. O menu continuou aberto após o toque em Caixa, antes de aparecer o título da tela. A próxima execução procura o controle clicável pelo nome acessível dentro do menu e confere se ele fecha ao acionar Caixa.
 
+O [run 50041079407](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50041079407) repetiu com sucesso a instalação, o download OTA, o reinício e a navegação autenticada com `smokefin-release-apk-50041079407-a165949f`. A automação por ADB atingiu o tempo limite ao procurar um controle clicável de Caixa no menu. O ensaio termina antes da listagem e o item permanece aberto. A CI padrão Android, iOS e contrato passou no [mesmo commit](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50041093012).
+
 O ensaio usa um emulador descartável. A revisão do script é experimental. O APK foi mantido como artefato privado de teste e a Play Store não recebeu uma versão nova.
