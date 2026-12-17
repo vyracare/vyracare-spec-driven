@@ -15,3 +15,10 @@ A empresa de teste manteve cinco parcelas sintéticas em dev. Três são da [rec
 ## Publicação e smoke em homologação
 
 O [deploy da API](https://github.com/vyracare/vyracare-api-finance/actions/runs/50125403395) e o [deploy do formulário](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50125391898) passaram. Uma sessão real de homologação consultou a listagem de funcionários com HTTP 200. O formulário do shell publicado enviou um único recebimento sintético e recebeu HTTP 201. A parcela apareceu na lista do navegador e na consulta da API, com o marcador `smokefin-hml-fechamento-eb94bbebe2354ed9-smoke-hml`. A política retornou `requiresClientV2: false` e `creationPaused: false`. A reversão com V2 ativo e com pendências de outros dispositivos continua no checklist.
+
+## Publicação e verificação em produção
+
+A promoção ocorreu após o smoke autenticado de homologação. Os deploys da [API](https://github.com/vyracare/vyracare-api-finance/actions/runs/50126511293) e do [frontend](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50126497473) concluíram com sucesso. A API financeira usa a versão `10` no alias `live`, no runtime `dotnet10`. A configuração foi conferida sem empresa inscrita no V2 e sem empresa pausada. O frontend de produção segue com as opções de ativação desligadas.
+
+O endpoint de saúde, a página de login e a entrada JavaScript do Financeiro responderam HTTP 200. Os preflights para criação de recebimentos retornaram HTTP 204 com as origens corretas para web e Android. Uma consulta anônima à política recebeu HTTP 401. Acesso autenticado, gravação e reconciliação em produção continuam pendentes.
+
