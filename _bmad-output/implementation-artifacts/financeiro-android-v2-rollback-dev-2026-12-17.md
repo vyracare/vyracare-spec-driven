@@ -1,5 +1,7 @@
 # Recuperação financeira na WebView Android em dev
 
+A reconciliação foi confirmada na execução posterior em dev. [Evidência](financeiro-recuperacao-android-dev-confirmada-2026-12-17.md).
+
 O [PR #87 do Financeiro](https://github.com/vyracare/vyracare-app-finance-mfe/pull/87) corrigiu o formulário de recebimentos quando a política deixa de exigir V2. O formulário consulta a pendência local mesmo com a política desativada. Enquanto existir pendência, oferece a consulta do recibo e bloqueia um novo cadastro pelo fluxo legado. A suíte passou com 64 testes e o commit `0ecb2e6d633246c1b130f45f79d6e84074cb4ecb` foi [publicado em dev](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50114481769).
 
 ## Validação com uma empresa sintética
