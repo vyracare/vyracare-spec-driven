@@ -214,6 +214,7 @@ Depois dessas confirmações, ativar e validar cada mudança em dev, depois em h
 - [x] Verificar perfis Financeiro Leitura e Operacional Clínico na WebView do APK assinado de HML. [Resultado](financeiro-cors-e-perfis-2026-12-16.md#perfis-restritos-no-apk-de-distribuição-em-17122026).
 - [x] Confirmar o isolamento de lançamentos em Caixa ao alternar duas empresas no APK assinado com o OTA de HML. [Evidência](financeiro-cors-e-perfis-2026-12-16.md#isolamento-entre-empresas-na-webview-em-17122026).
 - [ ] Completar a matriz Android de versões antigas, mudanças de conexão e recuperação financeira nos ambientes. Consultar a evidência de Dev na seção de Financeiro.
+  - [x] Repetir a instalação e a atualização OTA assinada no APK Android 1.0.1 build 2 de Dev. O ensaio parou ao aguardar o menu autenticado, e o fluxo financeiro desse APK segue pendente. [Evidência](android-legado-reteste-financeiro-dev-2026-12-18.md).
 - [ ] Consolidar documentação, evidências, inventário de dados sintéticos criados em dev, decisões, commits, pushes e pendências operacionais; confirmar estado dos PRs e das esteiras.
 
 ## Revisão pelo GitHub
