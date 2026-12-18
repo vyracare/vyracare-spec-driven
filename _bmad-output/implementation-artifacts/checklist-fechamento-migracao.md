@@ -24,7 +24,7 @@ Depois dessas confirmações, ativar e validar cada mudança em dev, depois em h
 
 ## 1. Financeiro — bloqueio para ativação segura
 
-- [ ] Integrar armazenamento durável ao formulário com migração de operações pendentes, sem perder a chave ou criar duplicidade.
+- [x] Integrar o armazenamento durável ao formulário e preservar a chave ao migrar a pendência. As três entregas Native do Financeiro usam a revisão `f4e40cf`. Dev recuperou o recibo com a chave original após perder a confirmação, e HML recuperou as mesmas três parcelas depois de reiniciar a WebView. [Dev](financeiro-recuperacao-api-dev-2026-12-17.md), [HML](financeiro-reversao-android-hml-comprovada-2026-12-17.md).
   - [x] Verificar em testes unitários a barreira existente contra clientes antigos na API: 10 testes passaram com SDK 10.0.301; a barreira continua desativada e sem validação de convivência em ambiente.
   - [x] Testar leitura pelo cliente anterior após cópia para IndexedDB e preservar a cópia durável quando a origem legada é corrompida; dois testes Chrome locais passaram no [PR #67](https://github.com/vyracare/vyracare-app-finance-mfe/pull/67), commit `042c86a`. Não comprova rollback em ambiente.
   - [x] Confirmar a execução histórica Angular/API/Mongo na revisão financeira `7b00631`. Sete tentativas de envio resultaram em uma fatura e duas consultas de recuperação. A execução precede a integração IndexedDB e não comprova a migração durável atual. [CI histórico](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/49277277554).
@@ -201,7 +201,7 @@ Depois dessas confirmações, ativar e validar cada mudança em dev, depois em h
 
 ## 5. Fechamento e ambientes
 
-- [x] Revalidar em 17/12 as seis rotas `/health` em dev, HML e produção e conferir o runtime pelo alias `live`. As 18 rotas devolveram 200 e as 18 versões consultadas usam `dotnet10`. [Evidência](health-runtime-api-tres-ambientes-2026-12-17.md).
+- [x] Revalidar em 17 e 18/12 as seis rotas `/health` em dev, HML e produção e conferir o runtime pelo alias `live`. As 18 rotas devolveram 200 e as 18 versões consultadas usam `dotnet10`. [Evidência](health-runtime-api-tres-ambientes-2026-12-17.md).
 - [ ] Validar funcionalmente em dev os fluxos restantes de cadastro, edição, permissões, financeiro, notificações e integração entre serviços, com dados sintéticos.
 - [ ] Promover apenas versões validadas para hml e repetir testes autenticados, multi-tenant, compatibilidade e rollback.
   - [x] Publicar o código financeiro validado em dev em homologação, com as opções de ativação desligadas, e provar login, consulta de funcionários e criação de um recebimento sintético pelo navegador. [Evidência](financeiro-pausa-e-corrupcao-dev-hml-2026-12-17.md).
@@ -219,7 +219,7 @@ Depois dessas confirmações, ativar e validar cada mudança em dev, depois em h
 - [x] Confirmar o isolamento de lançamentos em Caixa ao alternar duas empresas no APK assinado com o OTA de HML. [Evidência](financeiro-cors-e-perfis-2026-12-16.md#isolamento-entre-empresas-na-webview-em-17122026).
 - [ ] Completar a matriz Android de versões antigas, mudanças de conexão e recuperação financeira nos ambientes. Consultar a evidência de Dev na seção de Financeiro.
   - [x] Repetir a instalação e a atualização OTA assinada no APK Android 1.0.1 build 2 de Dev. O ensaio parou ao aguardar o menu autenticado, e o fluxo financeiro desse APK segue pendente. [Evidência](android-legado-reteste-financeiro-dev-2026-12-18.md).
-  - [x] Confirmar autenticação e navegação no menu do APK Android 1.0.1 build 2 após ativar o OTA de Dev. A rota Recebimentos exibiu o erro de carga no Android. O mesmo bundle assinado abriu o módulo e o recebimento sintético no Chromium. [Evidência](android-legado-reteste-financeiro-dev-2026-12-18.md).
+  - [x] Autenticar no APK Android 1.0.1 build 2 com o OTA de Dev e ler um recebimento sintético após reiniciar. A execução final abriu Recebimentos pela WebView. A matriz de gravação, falhas de conexão e reconciliação desse APK permanece pendente. [Evidência](android-legado-reteste-financeiro-dev-2026-12-18.md#leitura-confirmada-no-apk-original).
 - [ ] Consolidar documentação, evidências, inventário de dados sintéticos criados em dev, decisões, commits, pushes e pendências operacionais; confirmar estado dos PRs e das esteiras.
 
 ## Revisão pelo GitHub

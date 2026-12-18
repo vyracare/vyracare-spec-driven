@@ -14,3 +14,16 @@ A consulta ao Lambda pelo qualificador `live` retornou as seguintes versões pri
 | Tenancy | 7 | 9 | 4 |
 
 O teste foi somente leitura. O preflight dos seis pacotes .NET 11 continua registrado separadamente, com a execução real no Lambda isolado pendente. [Preflight .NET 11](dotnet11-preflight-seis-apis-2026-12-16.md).
+
+## Revalidação em 18/12/2026
+
+As seis rotas `/health` em cada ambiente devolveram HTTP 200 e `status=ok`. As 18 versões do alias `live` estavam ativas com runtime `dotnet10`.
+
+| API | Dev | Homologação | Produção |
+| --- | ---: | ---: | ---: |
+| Atendimentos | 5 | 8 | 4 |
+| Autenticação | 26 | 18 | 19 |
+| Clientes | 28 | 12 | 13 |
+| Financeiro | 31 | 34 | 10 |
+| Procedimentos | 25 | 16 | 12 |
+| Tenancy | 9 | 12 | 5 |
