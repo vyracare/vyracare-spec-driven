@@ -1,13 +1,13 @@
 # Checklist de fechamento: Native Federation, .NET e ambientes
 
-Última atualização: 17/12/2026. Esta é a lista de acompanhamento do trabalho em andamento. Marcar um item somente com evidência vinculada; testes sintéticos, health checks e CI isolado não equivalem a validação funcional em ambiente real. Novas descobertas podem acrescentar tarefas. Ordem de promoção: desenvolvimento → homologação → produção. Apple/TestFlight está fora deste fechamento, conforme solicitação anterior.
+Última atualização: 18/12/2026. Esta é a lista de acompanhamento do trabalho em andamento. Marcar um item somente com evidência vinculada; testes sintéticos, health checks e CI isolado não equivalem a validação funcional em ambiente real. Novas descobertas podem acrescentar tarefas. Ordem de promoção: desenvolvimento → homologação → produção. Apple/TestFlight está fora deste fechamento, conforme solicitação anterior.
 
 ## O que libera o fechamento
 
 | Dependência | Próxima confirmação necessária | Trabalho que libera |
 | --- | --- | --- |
 | OIDC financeiro | Instalação limpa, build nativo e 29 testes de fatura confirmados por push em branch autorizada após o [PR #79](https://github.com/vyracare/vyracare-app-finance-mfe/pull/79). | CI de faturas com leitura do CodeArtifact pela relação de confiança existente. |
-| Pilotos na AWS | Cinco alvos Native isolados de Dev e suas roles foram provisionados e usados em upload e promoção. O shell Native foi promovido e revertido com sucesso nos ensaios de Dev e HML. Está ativo nos dois ambientes. A esteira de corte do shell, a distribuição mobile e a promoção de produção seguem pendentes. Falta disponibilizar o Lambda isolado. A revisão automática rejeitou a tentativa anterior de criar os recursos temporários do piloto Lambda. | Testar entrega federada e reversão na AWS. Validar .NET 11 com runtime próprio no Lambda isolado. |
+| Pilotos na AWS | Cinco alvos Native isolados de Dev e suas roles foram provisionados e usados em upload e promoção. O shell Native foi publicado e testado em Dev, HML e produção, com reversão e reativação em cada ambiente. Estão pendentes a esteira de corte, a política de retenção e a distribuição mobile. Falta disponibilizar o Lambda isolado. A revisão automática rejeitou a tentativa anterior de criar os recursos temporários do piloto Lambda. | Testar entrega federada e reversão na AWS. Validar .NET 11 com runtime próprio no Lambda isolado. |
 | Checkout privado de tenancy | Credencial dedicada configurada em Auth e validada pelo [CI de integração](https://github.com/vyracare/vyracare-api-authentication/actions/runs/49917849823/attempts/2). | Checkout e integração Auth e Tenancy em emuladores concluídos. |
 | Conta de teste e Android | Disponibilizar identidades de teste com perfis de acesso distintos em dev e hml e Android autorizado ou emulador. | Validar financeiro, isolamento entre empresas, convites e origens da WebView. Aplicar CORS após confirmar as origens reais. |
 
@@ -108,6 +108,7 @@ Depois dessas confirmações, ativar e validar cada mudança em dev, depois em h
   - [x] Ensaiar upload idempotente, promoção e reversão dos cinco pares de pacotes duais de Dev com S3 e CDN em memória. Conferir as URLs reais dos planos e dos ponteiros nos CDNs atuais: todas respondem HTML em vez de JSON. [Evidência](native-dev-reversao-e-topologia-2026-12-16.md). O piloto isolado na AWS segue pendente.
   - [x] Corrigir verificações de integridade na promoção, no planejamento e no upload experimental; 84 testes locais passaram. [Evidência](native-integridade-promocao-piloto-2026-12-14.md); execução real na AWS ainda pendente.
 - [ ] Validar políticas de confiança e permissões combinadas IAM/OIDC reais para cada ambiente, proteger o ponteiro e testar acesso real e auditoria.
+  - [x] Provisionar e validar a entrega real dos cinco remotos em produção com um par de roles por repositório, workflows fixados por SHA e ponteiros condicionais. [Evidência](native-promocao-producao-2026-12-18.md).
   - [x] Provisionar cinco destinos isolados de HML e comprovar upload e promoção através de dez roles dedicadas. As cinco esteiras terminaram com sucesso. [Evidência](native-promocao-rollback-webview-hml-2026-12-17.md).
   - [x] Confirmar upload e promoção reais com roles OIDC dedicadas para Financeiro, Procedimentos, Perfil e Usuários. Cada esteira usou o environment piloto, a branch autorizada e workflows reutilizáveis fixados por SHA. [Evidência](native-cinco-cloudfront-shell-dev-2026-12-17.md).
   - [x] Preparar as políticas de upload e promoção para a branch `experiment/native-federation-dashboard` e o environment `nf-oidc-pilot`. Os workflows reutilizáveis ficam fixados por SHA. CI Linux e Windows passaram. O Access Analyzer conferiu as quatro políticas sintéticas sem erros ou alertas de segurança. O alvo e as roles ainda precisam ser provisionados. [PR Native #23](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/23).
@@ -128,12 +129,17 @@ Depois dessas confirmações, ativar e validar cada mudança em dev, depois em h
   - [x] Verificar assinatura e claims OIDC reais do Dashboard em dev, homologação e produção. [Evidência](native-federation-claims-oidc-e-artefatos-2026-12-17.md).
   - [ ] Definir revisão de promoção e validar permissões efetivas das roles de entrega e auditoria em cada ambiente.
 - [ ] Executar testes autenticados entre microfrontends, isolamento de empresas e app Android; implantar de forma coordenada em dev → hml → prod e verificar rollback.
+  - [x] Promover o índice público de produção após Dev e HML. Validar as cinco rotas autenticadas, o retorno ao Webpack, a reativação do Native e a convivência das versões. Confirmar os três ambientes públicos na revisão Native. [Evidência](native-promocao-producao-2026-12-18.md).
+  - [x] Exercitar no navegador de produção a falha simulada no ponteiro de Perfil e confirmar Dashboard e Pacientes na mesma sessão. Verificar o redirecionamento anônimo do Financeiro antes de carregar o remoto. [Evidência](native-promocao-producao-2026-12-18.md).
+  - [x] Abrir os cinco microfrontends autenticados de produção na WebView de um APK de diagnóstico, em Android API 35. [Evidência](native-promocao-producao-2026-12-18.md).
   - [x] Publicar o shell Native em HML, conferir os 39 objetos e confirmar os cinco remotos autenticados no navegador. Restaurar o Webpack durante o ensaio, reativar o Native e repetir as cinco rotas. [Evidência](native-promocao-rollback-webview-hml-2026-12-17.md).
   - [x] Testar as cinco rotas autenticadas de HML na WebView Android API 35 em APK de diagnóstico compilado para o ambiente. [Evidência](native-promocao-rollback-webview-hml-2026-12-17.md).
   - [x] Confirmar no emulador Android os cinco microfrontends do shell Dev, com APIs autenticadas e arquivos distribuídos pelo CloudFront. Teste em APK de diagnóstico com sessão Owner sintética e Android API 35. [Evidência](native-shell-versionado-webview-dev-2026-12-17.md).
   - [x] Publicar o índice público do shell Native de Dev e abrir as cinco rotas diretamente no navegador autenticado, carregando o shell versionado e os cinco remotos do CloudFront. [Evidência](native-shell-versionado-webview-dev-2026-12-17.md).
 
 ## 3. .NET 11 — bloqueio para adoção
+
+- [x] Conferir as seis APIs em Dev, HML e produção pela configuração de seus aliases `live`. Os 18 aliases estavam ativos no runtime `dotnet10`. Também passaram os nove endpoints públicos de saúde das APIs que os expõem. [Evidência](native-promocao-producao-2026-12-18.md).
 
 - [ ] Validar runtime, empacotamento e dependências das seis APIs com piloto real em Lambda e dados sintéticos isolados. Usar .NET 11 com runtime próprio. A AWS oferece `dotnet10` como a versão gerenciada mais recente. [Runtimes do Lambda](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html)
   - [x] Confirmar em 16/12 os runtimes implantados: 18 funções, seis por ambiente, usam `dotnet10` com pacote ZIP em `us-east-1`. [Evidência](conferencia-migracao-2026-12-16.md)
