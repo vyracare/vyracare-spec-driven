@@ -191,7 +191,7 @@ Depois dessas confirmações, ativar e validar cada mudança em dev, depois em h
 - [x] Validar autorização, repetição do aceite, suspensão e revogação concorrentes no MongoDB isolado. Confirmar escopo de empresa e e-mail no fluxo autenticado de dev e HML. [Evidência](convites-transacionais-dotnet10-validacao-dev-hml-2026-12-17.md).
 - [x] Testar falha transitória de confirmação e commit incerto em MongoDB isolado. Confirmar que as transações funcionam para o fluxo autenticado em dev e HML. [Evidência](convites-transacionais-dotnet10-validacao-dev-hml-2026-12-17.md).
 - [x] Confirmar esgotamento das tentativas de commit do driver sem gravar vínculo parcial e recuperar uma única associação após restabelecer o MongoDB. [Evidência](convites-transacionais-dotnet10-validacao-dev-hml-2026-12-17.md#confirmação-em-produção).
-- [ ] Ensaiar o procedimento operacional de recuperação e rollback de convites.
+- [x] Ensaiar a recuperação e o rollback de convites em Dev. O alias Tenancy passou de 9 para 8 e voltou a 9. O mesmo aceite autenticado retornou HTTP 200 e a mesma associação nas três chamadas. [Evidência](convites-rollback-operacional-dev-2026-12-18.md).
 - [x] Integrar a correção de convites no Tenancy em .NET 10 e validar aceite, repetição e isolamento em dev e homologação. [Evidência](convites-transacionais-dotnet10-validacao-dev-hml-2026-12-17.md).
 - [x] Confirmar o fluxo autenticado em produção com aceite repetido, isolamento de empresa e validação do e-mail. [Evidência](convites-transacionais-dotnet10-validacao-dev-hml-2026-12-17.md#confirmação-em-produção).
 
