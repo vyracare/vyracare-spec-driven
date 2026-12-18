@@ -6,3 +6,8 @@ O ensaio tentou autenticação pela interface com uma conta sintética. A automa
 
 O [ensaio anterior](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50290723326) abriu o login e confirmou a atualização na primeira tentativa, que terminou por erro de formato da entrada de teste. A segunda terminou por timeout na abertura inicial. A sequência mais recente incorporou nova tentativa de abrir a WebView no caso de inicialização lenta.
 
+## Autenticação e diagnóstico da rota
+
+A automação de login passou a conferir o e-mail digitado, dispensar o teclado somente quando aberto e aguardar a habilitação do botão Entrar. Dois novos ensaios instalaram o APK original, ativaram o OTA de Dev e confirmaram a navegação autenticada. No segundo, ao entrar em Recebimentos pelo menu, a WebView exibiu o erro de carregamento do módulo antes de renderizar a lista. [Primeiro reteste](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50344870209), [diagnóstico da tela](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50346270490).
+
+Em Chromium, o ZIP do mesmo OTA conferiu com a assinatura RSA e o checksum do manifesto. Servido em `https://localhost` para a conta sintética, abriu o recebimento conhecido pelo link direto e pelo caminho Dashboard → Menu → Financeiro → Recebimentos. A entrada Webpack e a API Financeiro responderam HTTP 200. A evidência comprova o bundle e o endpoint no Chromium. A causa da falha no APK continua em investigação. Os segredos temporários dos dois ensaios concluídos foram removidos e a ausência foi conferida.
