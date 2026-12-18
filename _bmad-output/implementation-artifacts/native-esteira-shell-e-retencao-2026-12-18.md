@@ -22,7 +22,7 @@ Em Dev, uma consulta independente ao CloudFront confirmou o HTML Webpack durante
 
 Foi exercitada em Chromium uma política candidata aplicada localmente aos documentos carregados dos três CloudFronts. Os arquivos e as APIs permaneceram reais. Em Dev, a primeira política em modo de relatório apontou um script inline. O HTML continha as opções do es-module-shims e o script do Angular que ativa as folhas de estilo. O segundo ensaio autorizou apenas os hashes dos scripts inline de cada índice. Foram permitidos os domínios dos remotos, os gateways e as origens de fontes usados naquele ambiente.
 
-Com a política efetivamente aplicada pelo Chromium, Dashboard, Pacientes, Funcionários, Procedimentos e Financeiro passaram em Dev, HML e produção, com APIs autenticadas e sem eventos de violação observados. Em produção, o acesso anônimo ao Financeiro também foi redirecionado ao login. A evidência cobre o HTML Native atualmente publicado. A aplicação do cabeçalho no CloudFront, a atualização dos hashes a cada release e a convivência com o HTML de rollback ainda precisam ser incorporadas à entrega.
+Com a política efetivamente aplicada pelo Chromium, Dashboard, Pacientes, Funcionários, Procedimentos e Financeiro passaram em Dev, HML e produção, com APIs autenticadas e sem eventos de violação observados. Em produção, o acesso anônimo ao Financeiro também foi redirecionado ao login. A evidência cobre o HTML Native atualmente publicado. O cabeçalho foi aplicado depois nos três CloudFronts. A esteira verifica a compatibilidade dos índices com os hashes permitidos, e Dev passou pelo rollback Webpack com a política ativa. [Implantação e testes](native-edge-csp-2026-12-18.md).
 
 ## Retenção
 
