@@ -18,6 +18,12 @@ As três roles OIDC limitam a escrita ao índice e aos prefixos de release e rec
 
 Em Dev, uma consulta independente ao CloudFront confirmou o HTML Webpack durante o rollback e o HTML Native após a republicação. O Chromium abriu novamente as cinco rotas autenticadas de Dev usando os remotos e as APIs reais. As republicações em HML e produção fizeram a conferência de objetos existentes e a invalidação com o mesmo SHA do índice ativo. Os ensaios anteriores de mudança efetiva em HML e produção foram executados diretamente com a mesma estratégia de ETag e recuperação registrada nos respectivos documentos.
 
+## Ensaio da política CSP
+
+Foi exercitada em Chromium uma política candidata aplicada localmente aos documentos carregados dos três CloudFronts. Os arquivos e as APIs permaneceram reais. Em Dev, a primeira política em modo de relatório apontou um script inline. O HTML continha as opções do es-module-shims e o script do Angular que ativa as folhas de estilo. O segundo ensaio autorizou apenas os hashes dos scripts inline de cada índice. Foram permitidos os domínios dos remotos, os gateways e as origens de fontes usados naquele ambiente.
+
+Com a política efetivamente aplicada pelo Chromium, Dashboard, Pacientes, Funcionários, Procedimentos e Financeiro passaram em Dev, HML e produção, com APIs autenticadas e sem eventos de violação observados. Em produção, o acesso anônimo ao Financeiro também foi redirecionado ao login. A evidência cobre o HTML Native atualmente publicado. A aplicação do cabeçalho no CloudFront, a atualização dos hashes a cada release e a convivência com o HTML de rollback ainda precisam ser incorporadas à entrega.
+
 ## Retenção
 
 A consulta de lifecycle aos 15 buckets privados dos microfrontends e aos dois buckets do shell retornou `NoSuchLifecycleConfiguration`. Assim, os objetos versionados e os índices de recuperação atualmente não expiram por lifecycle. As roles de publicação do shell não excluem objetos, e a limpeza do CD Webpack só considera diretórios de build com timestamp. A política operacional de retenção e a validação de sessões mais antigas continuam no checklist. [Proteção dos prefixos](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/29), [checklist](checklist-fechamento-migracao.md).
