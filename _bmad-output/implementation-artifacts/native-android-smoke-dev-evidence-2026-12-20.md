@@ -12,13 +12,15 @@
 
 O APK continha o shell do artefato `native-dev-versioned-web-17b4e736deff3d99ef2d9b1218a3c637c6eaea82`, produzido pelo [run do shell #50679872948](https://github.com/vyracare/vyracare-app-shell/actions/runs/50679872948). Seu `remoteEntry.json` declara `@angular/core` versão `22.3.4`, `strictVersion: true` e singleton.
 
-Os cinco CloudFront de Dev servem `pointers/dev/current.json` com HTTP 200. Os ponteiros resolvem para `remoteEntry.json` em diretórios versionados, que também respondem HTTP 200. Os cinco remotes declaram `@angular/core` `22.3.0`. Essa divergência é incompatível com a versão exata exigida pelo singleton estrito do shell. O log do smoke não capturou uma exceção de versão; portanto, a incompatibilidade é um bloqueio confirmado de composição, mas ainda precisa ser demonstrada como causa única do formulário ausente.
+Na inspeção anterior, os cinco CloudFront de Dev serviam `pointers/dev/current.json` e entries versionadas, mas os remotes publicados declaravam `@angular/core` `22.3.0`, diferente do singleton estrito `22.3.4` do shell. O log do smoke não capturou uma exceção de versão; portanto, essa divergência era um bloqueio confirmado de composição, mas não estava demonstrada como causa única do formulário ausente.
+
+O novo [run #50687505976](https://github.com/vyracare/vyracare-app-shell/actions/runs/50687505976) construiu cinco bundles correntes em SHAs imutáveis, passou o smoke Native em Chromium e gerou entries que declaram `@angular/core` `22.3.4`. Ainda não houve publicação AWS; os pointers de Dev não foram atualizados por esse workflow. Consulte [a evidência detalhada do build](native-five-current-bundles-build-2026-12-20.md).
 
 O caminho sem versão `https://<remote>/native/remoteEntry.json` responde 403 porque não é o endereço publicado pelo modelo atual. O caminho válido é primeiro consultar `pointers/dev/current.json` e, então, carregar o campo `nativeEntry` versionado. Não se deve corrigir esse 403 adicionando objetos mutáveis na raiz.
 
 ## Próximos gates
 
-1. Gerar e validar bundles Native dos cinco MFEs com versões compartilhadas compatíveis com o shell `22.3.4`.
+1. Atualizar as esteiras Native de Dev para consumir o novo artefato validado #50687505976, incluindo criar a esteira ausente do alvo Dashboard.
 2. Publicar os remotes em Dev pela esteira versionada e confirmar novamente os cinco pointers e entries.
 3. Reexecutar o smoke autenticado Android Dev e verificar cinco rotas, chamadas somente de leitura e resposta da API.
 4. Cadastrar o secret `NATIVE_HML_TEST_JWT` diretamente em `vyracare-app-mobile` → Settings → Environments → `native-hml-webview`, sem compartilhar o JWT no chat; depois executar o mesmo smoke com o artefato HML exato.
