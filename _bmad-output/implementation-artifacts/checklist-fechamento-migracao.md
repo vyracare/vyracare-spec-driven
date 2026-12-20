@@ -369,3 +369,13 @@ O checklist n?o fixa prazo: dura??o depende da resolu??o dos bloqueios, das vali
 
 - [x] Integrar PR #35 da esteira Angular para preferir OIDC sempre que houver role ARN.
 - [ ] Validar a role IAM real ap?s configurar ARN/claims por reposit?rio; a altera??o de pipeline n?o resolveu o trust mismatch do Finance MFE nem a aus?ncia de AWS_ROLE_ARN no shell.
+
+
+## Atualização do PR Native Shell #176 — 20/12/2026
+
+- [x] Separar a validação do PR da operação com credenciais: o head 48046cca3835226eb493b5a15eb2c2f906abfea8 passou no check estático do [run 50661243614](https://github.com/vyracare/vyracare-app-shell/actions/runs/50661243614).
+- [x] Confirmar no registry npm e atualizar package/lock do Native Federation para 22.3.2; seu peer @angular/build ~22.3.0 é compatível com o 22.3.2 do shell.
+- [x] Repetir o build apenas no push confiável. O job do [run 50661238014](https://github.com/vyracare/vyracare-app-shell/actions/runs/50661238014) parou em credenciais AWS, antes do CodeArtifact, com “Could not load credentials from any providers”; build e Jest continuam sem validação.
+- [ ] Aplicar administrativamente a role restrita do [PR IaC #36](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/36) e configurar AWS_ROLE_ARN; nenhuma mudança IAM ou secret foi realizada neste trabalho.
+- [ ] Reexecutar o build e Jest, configurar/confirmar pointers de release e validar os remotes com autenticação. HML/produção ainda têm pointers e fallbacks Native vazios.
+- [ ] Após revisão/merge, promover e confirmar Dev → HML → produção com smoke autenticado e rollback. Nenhuma publicação ambiental ocorreu neste PR. Detalhes: [evidência do PR #176](native-shell-pr-176-credential-free-check-2026-12-20.md).
