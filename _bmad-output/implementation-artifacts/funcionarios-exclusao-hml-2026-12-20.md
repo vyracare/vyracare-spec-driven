@@ -22,6 +22,17 @@ Foi criado um atendimento sintético ligado ao funcionário `6b273892e351575c624
 
 As senhas e os tokens não foram gravados. As empresas de teste e o funcionário compartilhado permanecem na base HML; os funcionários excluídos e o atendimento histórico foram preservados conforme os resultados acima. Os proprietários sintéticos têm credenciais efêmeras que não foram registradas, portanto o inventário e a limpeza operacional desses fixtures continuam pendentes. A fixture anterior de Dev `6b2723de3012de3e5eefa796` também ainda precisa ser reconciliada.
 
-## Limites e bloqueio
+## Simulação de resposta perdida no CI
 
-A recuperação após perda de resposta ainda não foi validada. A tentativa de iniciar uma falha de transporte local para descartar a resposta da API foi rejeitada pela revisão automática com `blocked by policy`; não houve nova tentativa nem contorno. Também não foi feita promoção em produção. O próximo passo é validar a estratégia de recuperação/rollback por um método autorizado e, somente depois, promover e repetir o smoke em produção.
+Os testes de Auth no [PR #119](https://github.com/vyracare/vyracare-api-authentication/pull/119) simulam a perda da resposta depois do commit de Tenancy (`Deve_confirmar_remocao_quando_a_resposta_do_tenancy_se_perde`) e depois do commit de Auth (`Deve_confirmar_exclusao_quando_a_resposta_do_auth_se_perde`). Também simulam falha da exclusão global e verificam restauração do vínculo. A CI de testes do PR [#50557105724](https://github.com/vyracare/vyracare-api-authentication/actions/runs/50557105724) e a CI do release [#50567746896](https://github.com/vyracare/vyracare-api-authentication/actions/runs/50567746896) passaram. Isso exercita a ambiguidade de commit com doubles; não reproduz uma conexão HTTP real interrompida. A tentativa de criar um proxy local para descartar a resposta foi rejeitada pela revisão automática com `blocked by policy`; não houve contorno.
+
+## Produção
+
+- Tenancy [PR #46](https://github.com/vyracare/vyracare-api-tenancy/pull/46), merge `190d2d31b4460dcfe253a117fdecfd374cd2467c`, workflow [#50569163708](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/50569163708) concluído com sucesso; alias `live` versão 6.
+- Auth [PR #121](https://github.com/vyracare/vyracare-api-authentication/pull/121), merge `907f8779608b45b980d9006a04a7f8018f96e41c`, workflow [#50569477889](https://github.com/vyracare/vyracare-api-authentication/actions/runs/50569477889) concluído com sucesso; alias `live` versão 21.
+- Auth e Tenancy responderam 200 em health e Swagger. Swagger expõe `DELETE /api/auth/employees/{id}` e DELETE sem token retornou 401.
+- Não houve smoke autenticado nem escrita de dados em produção. Falta uma identidade de teste autorizada para validar exclusão e rollback sem criar dados não aprovados.
+
+## Pendências operacionais
+
+As empresas sintéticas e o funcionário compartilhado permanecem na base HML; os proprietários sintéticos têm credenciais efêmeras não registradas. É necessário inventariar e limpar esses fixtures por um fluxo operacional seguro. A fixture anterior de Dev `6b2723de3012de3e5eefa796` também ainda precisa ser reconciliada.
