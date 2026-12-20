@@ -54,7 +54,7 @@ Na branch `develop`, os cinco `pointerUrl`/`allowedOrigin` do shell HML foram co
 
 ## Próximos passos
 
-1. Armazenar temporariamente NATIVE_DEV_TEST_JWT no environment Dev do app-mobile e repetir o diagnóstico Android; a attempt 2 do #50681519127 compilou o APK, mas o smoke de emulador falhou por variável vazia. A attempt 1 falhou antes dos steps do emulador. A policy Dev/HML agora permite main e mantém a branch experimental autorizada.
+1. Armazenar temporariamente NATIVE_DEV_TEST_JWT no environment Dev do app-mobile e repetir o diagnóstico Android; a attempt 2 do #50681519127 compilou o APK, mas o smoke de emulador falhou por variável vazia. A attempt 1 falhou antes dos steps do emulador. As policies agora permitem main; Dev preserva experiment/native-dev-webview-20261217 e HML preserva experiment/native-hml-webview-20261217. O PR mobile #14 (merge a770b7b338f652781a21f3dffa08537715099128, CI #50682289450 verde) adicionou preflight JWT antes do emulador.
 2. Disponibilizar NATIVE_HML_TEST_JWT diretamente no environment HML do app-mobile, executar smoke autenticado e validar recuperação/rollback; o job HML do diagnóstico foi pulado.
 3. Depois do smoke autenticado HML, promover produção e confirmar smoke autenticado e rollback; #181 já integrou a configuração/build, mas ainda não houve release Native de produção.
 4. Avaliar a integração do artefato Native ao `Publish Web Update` do app mobile. Não publicar OTA HML/produção com o bundle Native até executar smoke em emulador Android; esta passagem não acessou chave privada de assinatura.
