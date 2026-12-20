@@ -52,7 +52,7 @@ A consulta das 18 funções e aliases live confirmou runtime dotnet10. As versõ
 | Proceedings | 26 | 17 | 13 |
 | Tenancy | 11 | 16 | 7 |
 
-Em 20/12, os seis endpoints /health e os seis Swagger de HML e produção responderam HTTP 200. O mesmo ocorreu com os seis /health de Dev. Sem credenciais, GET /api/auth/employees/manage?limit=1, GET /api/finance/notifications/unread e GET /api/appointments/notifications/unread devolveram 401 em HML e produção. Esta checagem prova liveness e bloqueio anônimo, mas não substitui o teste autenticado de cadastro, edição, tenant, financeiro, integração e rollback.
+Em 20/12, os seis endpoints /health e os seis Swagger de Dev, HML e produção responderam HTTP 200. Sem credenciais, GET /api/auth/employees/manage?limit=1, GET /api/finance/notifications/unread e GET /api/appointments/notifications/unread devolveram 401 em cada ambiente (nove respostas). Esta checagem prova liveness e bloqueio anônimo, mas não substitui o teste autenticado de cadastro, edição, tenant, financeiro, integração e rollback.
 
 ## Limites ainda abertos
 
