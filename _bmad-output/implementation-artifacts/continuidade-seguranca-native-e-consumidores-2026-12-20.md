@@ -23,8 +23,8 @@ Data: 20/12/2026. Este registro contém apenas verificações de leitura e alter
 ## Estado remoto de PRs observado
 
 - Sem PR aberto: shell, Financeiro MFE, API Financeira e Mobile.
-- A infraestrutura .NET mantém o PR #19 como rascunho para preparar runtime próprio .NET 11.
-- O teste de revisão da App #77 permanece aberto e exige uma identidade revisora elegível; o autor não pode aprovar o próprio PR.
+- A infraestrutura .NET mantém o PR #19 como rascunho para preparar runtime próprio .NET 11. Os dois checks `validate` observados passaram, mas o PR não contém piloto em Lambda nem está pronto para integração.
+- O teste de revisão da App #77 permanece aberto com `reviewDecision: REVIEW_REQUIRED`. A App registrou um review `APPROVED`, mas isso não satisfez a regra; é necessária uma identidade revisora elegível. O autor não pode aprovar o próprio PR.
 - Os inventários anteriores continuam indicando 18 Lambdas das seis APIs em `dotnet10`; este passe não executou chamadas AWS nem alterou runtime.
 
 ## Próximos passos bloqueados e ordem
