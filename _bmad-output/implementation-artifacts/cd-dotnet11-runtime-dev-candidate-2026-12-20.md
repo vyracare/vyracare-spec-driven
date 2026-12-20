@@ -1,4 +1,4 @@
-﻿# .NET 11 Dev candidate release path — 20/12/2026
+# .NET 11 Dev candidate release path — 20/12/2026
 
 ## Escopo e estado
 
@@ -25,6 +25,9 @@ Os callers das APIs ainda precisam optar explicitamente pelo modo custom e forne
 
 A execução AWS ainda precisa confirmar: build da imagem de extração de ICU usando o digest/NEVRA fixados, upload S3 e retorno de `VersionId`/checksum, atualização de `$LATEST`, criação do alias candidato, resposta HTTP 200 do `GET /health` e que o alias `live` permaneceu no número de versão anterior. Um teste real negativo também deve verificar que o alias piloto volta à versão anterior (ou é removido no primeiro uso). O S3 e Terraform remoto introduzem estado operacional; qualquer rollback precisa reconciliar o state no próximo run.
 
+## Observação da primeira execução CI
+
+A primeira execução do workflow de validação falhou no `terraform test` com Terraform 1.9.2: `filesize` não é uma função disponível nessa versão, e o teste de runtime gerenciado avaliava `fileexists("")` mesmo com o runtime custom desativado. A correção removeu a checagem de tamanho de Terraform (o gate Python já inspeciona ZIP expandido e comprimido) e tornou a validação local do ZIP condicional ao runtime custom. O comando Python da CI também foi ajustado para rodar no diretório `infra-generic`. Esta correção está aguardando a nova execução remota; ainda não há resultado CI verde posterior.
 ## Limites e decisão
 
 O código é um release path experimental para Dev, não autorização de promoção nem evidência de produção. Não houve `terraform apply`, upload, invocação Lambda, alteração de role, deploy ou promoção de ambiente nesta rodada. O workflow ainda precisa passar CI remota e revisão independente. Antes de ativar o primeiro piloto, revisar a role OIDC, IAM mínimo, política de retenção do bucket, SBOM/scan do ZIP e compatibilidade da API real. HML e produção permanecem no runtime managed .NET 10 até decisão posterior e validações próprias.
