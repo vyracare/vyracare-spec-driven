@@ -308,3 +308,17 @@ A branch [`experiment/native-five-remote-ci`](https://github.com/vyracare/vyraca
 - O ADB local não detectou aparelho físico. A evidência obtida até aqui usa emulador Android API 35.
 
 O checklist não fixa prazo: duração depende da resolução dos bloqueios, das validações e de eventuais falhas encontradas.
+
+## Atualização deste passe — 20/12/2026
+
+- [x] Auditar o estado real da persistência financeira, migração de pendências, falhas e cobertura. A auditoria identificou o que está protegido por transação e os limites do caminho legado; nenhuma execução autenticada cliente+API+Mongo foi feita neste passe. [Relatório](auditoria-continuacao-fechamento-2026-12-20.md#financeiro-auditoria-do-código-atual).
+- [x] Mapear o corte mínimo Native para o shell atual sem alterar o bootstrap Webpack e registrar riscos do branch experimental divergente. [Relatório](auditoria-continuacao-fechamento-2026-12-20.md#native-federation-passo-incremental-e-limite-atual).
+- [x] Implementar localmente o loader dos cinco remotos sobre o alvo aditivo, preservar guards e o caminho Webpack. Commit `f36b4b9`; `git diff --check` passou e foram adicionados testes unitários.
+- [ ] Rodar Jest e build Angular, integrar via PR após a revisão e publicar/testar os cinco remotos atuais em Dev. O worktree não possui dependências instaladas; ainda não há build nem smoke autenticado.
+- [x] Retargetar e validar localmente os seis heads de `origin/develop`: restore, testes (144 pass, 5 skips, 0 falhas) e publish self-contained para `linux-x64` com .NET 11.0.1; criar seis commits locais em worktrees limpos.
+- [ ] Publicar/revisar os seis commits e executar CI remoto.
+- [ ] Integrar infra/runtime customizado .NET 11, piloto Lambda, observabilidade, rollback e promoções sequenciais.
+- [ ] Integrar OIDC no CI Angular. O [PR #35](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/35) está aberto, sem checks e sem revisão; aguarda validação independente.
+- [ ] Neutralizar/revogar e remover a credencial temporária de CodeArtifact antes de retomar instalações autenticadas ou operações AWS. [Procedimento e status](auditoria-continuacao-fechamento-2026-12-20.md#bloqueio-de-credencial-e-operações-remotas).
+
+- [ ] Fechar os itens remanescentes de operação: smoke/rollback autenticado da exclusão definitiva em produção, inventário de fixtures sintéticos Dev/HML e matriz Android de conexão/versões/recuperação. [Detalhes](auditoria-continuacao-fechamento-2026-12-20.md#checklist-atualizado).
