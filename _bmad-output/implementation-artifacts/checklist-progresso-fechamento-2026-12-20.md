@@ -1,0 +1,29 @@
+# Atualização do checklist de fechamento — 20/12/2026
+
+Esta atualização registra somente resultados verificáveis deste passe. Testes isolados não são tratados como implantação ou validação autenticada em ambiente.
+
+## Financeiro
+
+- O [run #50616574392](https://github.com/vyracare/vyracare-api-finance/actions/runs/50616574392) passou no `main` em `304bb3e`, com MongoDB descartável: persistência atômica, gate V2, transações indisponíveis sem escrita parcial, retry de commit ambíguo e resposta perdida após commit.
+- Não houve deploy, nem validação do cliente Angular contra a API real neste run.
+- Continuam pendentes os cenários integrados autenticados, a matriz de versões/dispositivos e conexão, reversão e observabilidade em cada ambiente, além da ativação gradual Dev → HML → produção.
+
+## Design System e Native Federation
+
+- O [PR #9](https://github.com/vyracare/vyracare-design-system/pull/9) foi integrado em `e52ec10`. O [workflow de produção #50617243059](https://github.com/vyracare/vyracare-design-system/actions/runs/50617243059) terminou com sucesso: publicou `@vyracare/design-system@2.2.1`, fez deploy de Storybook e Playground, invalidou os caches e integrou o bump automatizado `d21e391`.
+- O PR antigo [#5](https://github.com/vyracare/vyracare-design-system/pull/5) foi encerrado como superado pelo #9. A publicação do pacote está comprovada e os domínios públicos responderam HTTP 200 depois da invalidação: [Storybook](https://d2pws2zjq41jau.cloudfront.net), [Playground](https://dvgk2zjit84dn.cloudfront.net). A adoção pelos seis consumidores ainda precisa ser verificada.
+- O shell `develop` permanece em Webpack (`95af0f2`). A branch experimental Native não é candidata segura como está: contém 40 arquivos alterados, está 34 commits à frente e 2 atrás de `develop`, e inclui pins de Angular 22.3.0/Node 24 inferiores ao baseline atual.
+- O [run sintético #50609280832](https://github.com/vyracare/vyracare-app-shell/actions/runs/50609280832) validou em Chromium cinco bundles Native e cinco Webpack atuais, com proveniência e hashes; não publicou artefatos nem alterou runtime.
+- Os cinco pointers Native de Dev respondem HTTP 200, mas apontam para SHAs antigos. Há mecanismo de artefato imutável e promoção condicional por ETag, porém falta um workflow revisado nos branches padrão que publique os cinco bundles atuais coordenadamente. Não foi executado deploy.
+- Próximo corte seguro: integrar Native ao shell atual sem regressão, preparar/publicar os cinco artefatos de Dev, testar autenticação e rollback em Dev; só então promover HML e produção.
+
+## .NET 11
+
+- O teste sintético de compatibilidade .NET 10 → 11 passou na [tentativa 2 do run #49594044960](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/49594044960/attempts/2).
+- A validação sintética de pacote passou na [tentativa 2 do run #49352048537](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/49352048537/attempts/2).
+- O inventário somente leitura encontrou as 18 funções das seis APIs nos três ambientes ainda em `dotnet10`. O piloto real do runtime próprio, CI/CD, observabilidade, rollback e promoção seguem pendentes.
+
+## Bloqueios de acesso observados
+
+- A identidade AWS local `local_aws_user` continua sem leitura do IAM Access Analyzer (`access-analyzer:ListAnalyzers`) conforme documentado em [iam-access-analyzer-bloqueio-2026-12-20.md](iam-access-analyzer-bloqueio-2026-12-20.md). Nenhum IAM foi alterado.
+- Esta atualização não muda credenciais nem as regras temporárias de aprovação do GitHub. A restauração de uma aprovação nas oito regras permanece pendente até confirmar uma identidade revisora elegível.
