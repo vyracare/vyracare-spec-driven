@@ -113,6 +113,20 @@ Este documento consolida as validacoes minimas para afirmar que a reconstrucao d
 
 A evidência detalhada está em [_bmad-output/implementation-artifacts/financeiro-promocao-sequencial-dev-hml-prod-2026-12-20.md](_bmad-output/implementation-artifacts/financeiro-promocao-sequencial-dev-hml-prod-2026-12-20.md). HTTP 200 do artefato remoto não substitui validação autenticada.
 
+## Checklist Native Federation Dev — 2026-12-20
+
+- [x] Fontes correntes dos cinco remotes capturadas e bundles construídos pelo [run #50687505976](https://github.com/vyracare/vyracare-app-shell/actions/runs/50687505976), com hashes, provenance e smoke isolado
+- [x] [PR #40](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/40) integrado; cache versionado limitado a `/releases/dev/*` e função aprovada
+- [x] Pré-checagem de leitura aprovada nas cinco distribuições e lifecycle dos buckets
+- [ ] Adaptar pacote corrente para incluir os arquivos legados exigidos pelo verificador dual
+- [ ] Atualizar os quatro workflows para usar o reusable workflow vigente, provenance corrente e promoção condicional por ETag; criar o workflow Dashboard
+- [ ] Atualizar trust OIDC de upload e promoção com os SHA exatos e condições de repository/ref/environment
+- [ ] Publicar os cinco pointers em Dev e validar as URLs efetivas
+- [ ] Executar smoke autenticado Android Dev; cadastrar `NATIVE_HML_TEST_JWT` e executar smoke HML
+- [ ] Reconciliar o drift Terraform da cache policy/função sem remover a configuração ativa
+
+Detalhes, evidências e passos para cadastrar o secret HML estão em [_bmad-output/implementation-artifacts/native-five-current-bundles-build-2026-12-20.md](_bmad-output/implementation-artifacts/native-five-current-bundles-build-2026-12-20.md). Os bundles foram construídos, mas ainda não publicados nos pointers.
+
 ## Checklist funcional minimo
 
 - cadastro na autenticacao funciona
