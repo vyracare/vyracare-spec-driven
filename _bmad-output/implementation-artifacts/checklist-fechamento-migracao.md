@@ -376,7 +376,7 @@ O checklist n?o fixa prazo: dura??o depende da resolu??o dos bloqueios, das vali
 - [x] Separar a validação do PR da operação com credenciais: o head 48046cca3835226eb493b5a15eb2c2f906abfea8 passou no check estático do [run 50661243614](https://github.com/vyracare/vyracare-app-shell/actions/runs/50661243614).
 - [x] Confirmar no registry npm e atualizar package/lock do Native Federation para 22.3.2; seu peer @angular/build ~22.3.0 é compatível com o 22.3.2 do shell.
 - [x] Repetir o build apenas no push confiável. O job do [run 50661238014](https://github.com/vyracare/vyracare-app-shell/actions/runs/50661238014) parou em credenciais AWS, antes do CodeArtifact, com “Could not load credentials from any providers”; build e Jest continuam sem validação.
-- [ ] Aplicar administrativamente a role restrita do [PR IaC #36](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/36) e configurar AWS_ROLE_ARN; nenhuma mudança IAM ou secret foi realizada neste trabalho.
+- [ ] Administrador aplicar a role OIDC integrada no [PR IaC #36](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/36) e criar/configurar `AWS_ROLE_ARN` no shell; o merge de IaC não aplicou a role nem criou secret.
 - [ ] Reexecutar o build e Jest, configurar/confirmar pointers de release e validar os remotes com autenticação. A configuração versionada de HML/produção mantém pointers/fallbacks Native vazios; os caminhos candidatos consultados respondem HTML da SPA, não JSON de pointer.
 - [ ] Após revisão/merge, promover e confirmar Dev → HML → produção com smoke autenticado e rollback. Nenhuma publicação ambiental ocorreu neste PR. Detalhes: [evidência do PR #176](native-shell-pr-176-credential-free-check-2026-12-20.md).
 
@@ -386,5 +386,12 @@ O checklist n?o fixa prazo: dura??o depende da resolu??o dos bloqueios, das vali
 - [x] Confirmar os cinco MFEs com Native 22.3.2, targets Native e entries Dev HTTP 200 expondo ./Routes; revisões/pointers estão na [auditoria](native-runtime-audit-2026-12-20.md).
 - [x] Confirmar que shell develop ainda seleciona Webpack (loadRemoteModule; sem loadRemoteRoutes).
 - [x] Verificar em leitura HTTP que os dez caminhos candidatos de HML/produção retornam text/html com fallback SPA, não JSON Native.
-- [ ] Integrar/publicar shell #176 em Dev após liberar IAM #36; configurar pointers HML e produção antes de cada promoção.
-- [ ] Revisar/aplicar administrativamente a role do [IaC #36](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/36) e AWS_ROLE_ARN; reexecutar build/Jest, atualmente bloqueados antes de CodeArtifact.
+- [ ] Integrar/publicar shell #176 em Dev após o apply da role #36 e configuração de `AWS_ROLE_ARN`; configurar pointers HML e produção antes de cada promoção.
+- [x] Confirmar merge do IaC #36 em `bdaf8f16`; não houve revisão formal e o commit não tem check runs/statuses. O apply e o secret continuam pendentes.
+
+## Atualização pós-merge da role do shell — 20/12/2026
+
+- [x] Confirmar o merge de [IaC PR #36](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/36) no commit `bdaf8f16ccb331ccd45dd045996a6d306e3fda4b`. A API do GitHub não registra review formal, checks nem statuses no merge commit.
+- [x] Registrar o estado confirmado pelo responsável: nenhuma role foi aplicada na AWS e nenhum secret `AWS_ROLE_ARN` foi criado/configurado.
+- [ ] Executar o apply protegido da role e configurar o secret no repositório do shell; esses são os bloqueios operacionais restantes para acessar CodeArtifact.
+- [ ] Reexecutar build Native e Jest do shell #176; depois validar integração e promoções Dev → HML → produção.

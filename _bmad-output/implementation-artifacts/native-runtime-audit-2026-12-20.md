@@ -31,13 +31,17 @@ No shell candidato, todos os cinco `pointerUrl`, `allowedOrigin` e `fallbackEntr
 ## PRs, CI e bloqueios
 
 - [Shell PR #176](https://github.com/vyracare/vyracare-app-shell/pull/176), head `48046cca3835226eb493b5a15eb2c2f906abfea8`, está aberto. O [run 50661243614](https://github.com/vyracare/vyracare-app-shell/actions/runs/50661243614) passou no check estático do evento de PR. O [run 50661238014](https://github.com/vyracare/vyracare-app-shell/actions/runs/50661238014) falhou no push confiável no passo `configure-aws-credentials` com `Could not load credentials from any providers`, antes de CodeArtifact, `npm ci`, build ou Jest.
-- [Infra PR #36](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/36), head `4c3382ea68684574b6a5de4a4185caa862957909`, permanece aberto. A API do GitHub reporta nenhum check para a branch. Ainda requer revisão/aplicação administrativa da role e configuração de `AWS_ROLE_ARN`; nada foi aplicado nesta auditoria.
+- [Infra PR #36](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/36), head `4c3382ea68684574b6a5de4a4185caa862957909`, foi integrado em `bdaf8f16ccb331ccd45dd045996a6d306e3fda4b` às 18:46:42Z de 20/12/2026. Não há revisão formal registrada: `reviewDecision` está vazio e a lista de reviews está vazia. O merge commit tem zero check runs e zero statuses; não há checks pós-merge reportados. O merge integrou IaC, mas a role não foi aplicada na AWS e o secret `AWS_ROLE_ARN` não foi criado/configurado, conforme estado confirmado pelo responsável.
 - O PR documental anterior [spec-driven #191](https://github.com/vyracare/vyracare-spec-driven/pull/191) está integrado em `main` pelo merge `0255d31ef9a017e39608aaed89eb79f961a50bc3`.
 
 ## Próximos passos
 
-1. Resolver e aprovar/aplicar a role OIDC restrita do #36 e configurar `AWS_ROLE_ARN` para que o build de #176 possa executar dependências privadas, build e Jest.
+1. Fazer o apply protegido da role OIDC já integrada pelo #36 e configurar `AWS_ROLE_ARN` no repositório do shell. Esses dois passos operacionais ainda bloqueiam o build que lê CodeArtifact; depois deles, repetir build e Jest.
 2. Integrar e publicar o shell com Native loader primeiro em Dev; validar autenticação, guards, isolamento e os cinco remotes reais.
 3. Configurar e publicar pointers JSON imutáveis em HML, validar o shell e os cinco remotes; repetir depois em produção com smoke e rollback.
 
 Até esses passos, a classificação correta é: **5/5 MFEs com artefato Native servido em Dev; 0/5 consumidos por Native pelo shell `develop`; nenhum pointer Native HML/produção confirmado.**
+
+## Estado operacional pós-merge da role do shell
+
+O #36 não executou `terraform apply`, não configurou secret no repositório do shell e não disparou por si só uma nova execução do workflow #176. A execução mais recente desse branch continua sendo o [run 50661243614](https://github.com/vyracare/vyracare-app-shell/actions/runs/50661243614), check estático de PR com sucesso, e o [run 50661238014](https://github.com/vyracare/vyracare-app-shell/actions/runs/50661238014), push que falhou em `configure-aws-credentials` antes do CodeArtifact. Portanto, o bloqueio atual do caminho de build privado é operacional: apply da role e configuração do ARN secreto. O build real, os testes e a promoção ainda não foram validados.
