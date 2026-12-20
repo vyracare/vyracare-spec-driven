@@ -57,3 +57,6 @@ Em 20/12, os seis endpoints /health e os seis Swagger de HML e produção respon
 ## Limites ainda abertos
 
 O servicing .NET 10 está publicado nos três ambientes; isso não fecha o piloto .NET 11. O runtime próprio .NET 11 no Lambda continua bloqueado pela revisão automática anterior, e as validações com RIE/Mongo local são sintéticas. Também permanecem pendentes a observabilidade/alarmes dedicados, teste de rollback de publicação em Lambda, smoke autenticado de negócio em cada ambiente e identidade de revisão independente no GitHub.
+### CORS transversal das APIs
+
+Em 20/12, foram executados preflights OPTIONS para cada uma das seis APIs em Dev, HML e produção, usando a origem CloudFront do Shell daquele ambiente e https://localhost para o cliente Android. Os 36 pedidos responderam HTTP 204 e devolveram Access-Control-Allow-Origin igual à origem solicitante. Este teste de preflight não autentica uma sessão nem prova o fluxo financeiro completo da WebView.
