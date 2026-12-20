@@ -139,3 +139,7 @@ Foram disparados builds sem deploy para cobrir os dois PRs que n?o tinham check:
 - O PR de alinhamento DS do shell [#177](https://github.com/vyracare/vyracare-app-shell/pull/177) continua sem check reportado.
 
 A a??o necess?ria ? administrativa na AWS: conferir/criar o provedor OIDC do GitHub, configurar a trust policy do role de build com aud=sts.amazonaws.com e um sub restrito ao reposit?rio e ambiente/branch de valida??o, depois disponibilizar o ARN do role de leitura do CodeArtifact ao shell. A role deve ter somente sts:AssumeRoleWithWebIdentity e leitura do dom?nio/reposit?rio/pacote necess?rio. N?o usar as access keys organizacionais como substituto para obter um build verde. Reexecutar os dois workflows ap?s essa corre??o.
+
+## Alinhamento Design System dos MFEs em develop ? 20/12/2026
+
+Passaram o check Native build e foram integrados por squash em develop os PRs Dashboard #72 (8c156422d77f9db83ebf00aff1b8854f767b592a), Proceedings #51 (33cc00684ea43b035d7a00bfd59b5f550a708d7b), Profile #56 (e789e3286b3af198ee5ee82ec07c1065ca31ef4f) e User #63 (abb0fce539021a736d2a624925d53727e7752f51). O Finance MFE #99 segue aberto sem build v?lido por bloqueio OIDC; o shell Native #176 teve uma tentativa de build que parou por falta de AWS_ROLE_ARN, e o shell Design System #177 ainda est? sem check. Nenhum deploy foi acionado, pois os workflows PUBLISH consultados usam push em main.

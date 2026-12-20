@@ -352,3 +352,8 @@ O checklist n?o fixa prazo: dura??o depende da resolu??o dos bloqueios, das vali
 - [ ] Disponibilizar ao shell um ARN de role restrito para build e leitura do CodeArtifact; o run 50639478889 n?o recebeu AWS_ROLE_ARN e parou antes do build.
 - [ ] Ap?s o administrador da AWS corrigir provider/trust/claims e o secret de role, repetir os builds sem deploy do shell #176 e Finance MFE #99, e executar build para o shell DS #177.
 - [ ] N?o promover os PRs Native pendentes para HML/produ??o at? a CI e o smoke autenticado passarem; nenhuma mudan?a AWS foi feita nesta tentativa.
+
+## Atualiza??o de alinhamento Design System ? 20/12/2026
+
+- [x] Integrar em develop os alinhamentos DS/Native build verde de Dashboard #72, Proceedings #51, Profile #56 e User #63.
+- [ ] Resolver IAM/OIDC e validar Finance MFE #99, shell Native #176 e shell DS #177. Os merges de quatro MFEs n?o publicaram em AWS; promo??o ambiental continua pendente.
