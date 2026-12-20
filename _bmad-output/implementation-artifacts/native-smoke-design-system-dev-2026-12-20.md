@@ -23,3 +23,6 @@ A causa foi no harness isolado: os primeiros URLs `localhost` não correspondiam
 - Native Federation: os cinco remotos carregaram no Chromium em três execuções após alinhar Angular `22.3.4`.
 - Native Federation e Webpack: os cinco remotos passaram no smoke sintético de navegador no workflow #50609280832.
 - Os workflows de smoke não fazem publicação de ambiente. HML e produção não foram promovidos por estas execuções; promoção depende da validação completa em Dev e das gates autenticadas descritas no checklist.
+## Android WebView nos ambientes publicados
+
+Os workflows de Android [Dev #50176879533](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50176879533), [HML #50202383904](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50202383904) e [produção #50283155253](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50283155253) abriram os cinco MFEs reais com APK de diagnóstico no emulador Android API 35. Cada script exigiu uma sessão JWT efêmera, observou o manifesto CloudFront e respostas HTTP 200 de chamadas autenticadas de leitura nas APIs. O ensaio aceitou apenas `GET`/`OPTIONS`; não exercitou escrita nem isolamento cruzado entre empresas. Esta evidência cobre leitura autenticada por ambiente, não libera o feature flag financeiro de escrita nem substitui testes atuais de tenant, versões e rollback.
