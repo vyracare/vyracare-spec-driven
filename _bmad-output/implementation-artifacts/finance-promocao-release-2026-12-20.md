@@ -26,6 +26,6 @@ Os candidatos mais recentes de Financeiro foram promovidos na ordem de release: 
 - A configuração HML agora consulta a política por empresa, mas ainda falta validar o fluxo com uma identidade autenticada e uma empresa autorizada após essa publicação.
 - `invoiceSafeCreation` segue desativada em HML e a criação segura não foi ativada em Dev, HML ou produção. Não fazer o corte enquanto faltarem os testes integrados de cliente e API, compatibilidade, falhas parciais e rollback listados no checklist principal.
 - Não foi executado smoke autenticado novo em produção; os checks acima são de disponibilidade, autenticação anônima e CORS, não validam uma sessão de usuário.
-- No momento da consulta, o MFE financeiro não tinha PRs abertos; a API financeira tinha 10 PRs automáticos antigos de `develop` para branches `release/*`. Não foram integrados em lote. É necessário reconciliar individualmente a fila antes de encerrar a revisão de releases.
+- Na consulta inicial, o MFE financeiro tinha 0 PRs abertos e a API tinha 10 PRs automáticos antigos. Os 10 foram encerrados depois de comparar cada branch com a release posterior já integrada em `main`; nenhuma branch foi apagada. [Reconciliação global](reconciliacao-prs-release-2026-12-20.md).
 - A promoção confirma .NET 10. O piloto .NET 11 nas seis APIs Lambda continua pendente.
 
