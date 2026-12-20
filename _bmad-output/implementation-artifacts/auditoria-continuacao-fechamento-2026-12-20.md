@@ -75,6 +75,7 @@ As branches abaixo foram publicadas sem force push. O `.npmrc` preexistente dos 
 | Frente | PR | Estado observado |
 | --- | --- | --- |
 | Shell Native Federation | [#176](https://github.com/vyracare/vyracare-app-shell/pull/176) | Aberto; nenhum check reportado |
+| Shell / Design System | [#177](https://github.com/vyracare/vyracare-app-shell/pull/177) | Aberto; nenhum check reportado |
 | Dashboard / Design System | [#72](https://github.com/vyracare/vyracare-app-dashboard-mfe/pull/72) | Aberto; 1 check verde |
 | Finance MFE / Design System | [#99](https://github.com/vyracare/vyracare-app-finance-mfe/pull/99) | Aberto; nenhum check reportado |
 | Proceedings MFE / Design System | [#51](https://github.com/vyracare/vyracare-app-proceedings-mfe/pull/51) | Aberto; 1 check verde |
@@ -98,7 +99,7 @@ As branches abaixo foram publicadas sem force push. O `.npmrc` preexistente dos 
 - [ ] Remover/revogar a credencial CodeArtifact temporária e confirmar o npmrc ausente.
 - [x] Preparar commits locais que alinham os manifests e locks de seis consumidores ao Design System 2.2.1; `git diff --check` passou nos seis.
 - [x] Testar builds Native dos seis projetos e 340 testes Jest com pacote-fonte local 2.2.1; testar também o build Webpack do shell. O tarball CodeArtifact exato ainda não foi validado.
-- [ ] Validar instalação limpa, build e testes dos seis consumidores com o tarball 2.2.1 do CodeArtifact, integrar via CI e promover. PRs abertos: shell [#176](https://github.com/vyracare/vyracare-app-shell/pull/176), dashboard [#72](https://github.com/vyracare/vyracare-app-dashboard-mfe/pull/72), financeiro [#99](https://github.com/vyracare/vyracare-app-finance-mfe/pull/99), procedimentos [#51](https://github.com/vyracare/vyracare-app-proceedings-mfe/pull/51), perfil [#56](https://github.com/vyracare/vyracare-app-profile-mfe/pull/56) e usuários [#63](https://github.com/vyracare/vyracare-app-user-mfe/pull/63).
+- [ ] Validar instalação limpa, build e testes dos seis consumidores com o tarball 2.2.1 do CodeArtifact, integrar via CI e promover. PRs de Design System abertos: shell [#177](https://github.com/vyracare/vyracare-app-shell/pull/177), dashboard [#72](https://github.com/vyracare/vyracare-app-dashboard-mfe/pull/72), financeiro [#99](https://github.com/vyracare/vyracare-app-finance-mfe/pull/99), procedimentos [#51](https://github.com/vyracare/vyracare-app-proceedings-mfe/pull/51), perfil [#56](https://github.com/vyracare/vyracare-app-profile-mfe/pull/56) e usuários [#63](https://github.com/vyracare/vyracare-app-user-mfe/pull/63). O PR Native do shell é separado: [#176](https://github.com/vyracare/vyracare-app-shell/pull/176).
 - [x] Validar localmente o loader e as configurações de compilação Native/Webpack: build Native, build Webpack e 150 testes Jest passaram; entradas Native são type-checkadas no alvo Native.
 - [ ] Integrar o commit Native incremental por PR, executar CI em Node suportado e publicar/testar os cinco remotos atuais em Dev.
 - [ ] Validar financeiro cliente+API+Mongo autenticado com V2 efetivo, versões antigas, resposta perdida, recuperação e rollback em Dev; depois HML e produção.
