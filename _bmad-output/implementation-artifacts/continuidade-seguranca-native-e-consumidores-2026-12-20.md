@@ -4,7 +4,7 @@ Data: 20/12/2026. Este registro contém apenas verificações de leitura e alter
 
 ## Segurança da autenticação de pacote
 
-- A configuração npm temporária de CodeArtifact ainda existe em `C:\Users\lenin\AppData\Local\Temp\vyracare-codeartifact-npm-auth-20261220\npmrc`. A verificação leu somente existência, tamanho e data do arquivo; o conteúdo e o token não foram lidos nem reproduzidos.
+- A configuração npm temporária de CodeArtifact ainda existe em `%LOCALAPPDATA%\Temp\vyracare-codeartifact-npm-auth-20261220\npmrc`. A verificação leu somente existência, tamanho e data do arquivo; o conteúdo e o token não foram lidos nem reproduzidos.
 - O prazo de expiração informado pelo AWS CLI em uma execução anterior é 20/12/2026 20:32 (-03:00). Na verificação deste passe, a expiração ainda era futura.
 - Nenhuma chamada AWS, remoção de arquivo, commit, push ou publicação foi feita neste passe. A tentativa anterior de remoção foi bloqueada pela revisão automática e não foi contornada.
 - Antes de qualquer escrita remota, um administrador AWS deve negar/revogar o acesso CodeArtifact da identidade que emitiu o token, e o arquivo temporário deve ser removido pelo usuário ou administrador da máquina. Depois disso, conferir que o arquivo não existe e emitir uma nova credencial somente se necessária, com duração e escopo mínimos.
