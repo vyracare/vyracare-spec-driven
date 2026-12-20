@@ -39,7 +39,7 @@ Portanto, HTTP 200 confirma disponibilidade dos ponteiros, não atualização pa
 
 - Sem PR aberto: shell, Financeiro MFE, API Financeira e Mobile.
 - A infraestrutura .NET mantém o PR #19 como rascunho para preparar runtime próprio .NET 11. Os dois checks `validate` observados passaram, mas o PR não contém piloto em Lambda nem está pronto para integração.
-- O teste de revisão da App #77 permanece aberto com `reviewDecision: REVIEW_REQUIRED`. A App registrou um review `APPROVED`, mas isso não satisfez a regra; é necessária uma identidade revisora elegível. O autor não pode aprovar o próprio PR.
+- O teste de revisão da App #77 permanece aberto com `reviewDecision: REVIEW_REQUIRED`. A App registrou um review `APPROVED`, mas isso não satisfez a regra; é necessária uma identidade revisora elegível. O autor não pode aprovar o próprio PR, e as aprovações que contam precisam vir de pessoas com acesso write/admin. [Regras de revisão do GitHub](https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/reviewing-proposed-changes-in-a-pull-request).
 - Os inventários anteriores continuam indicando 18 Lambdas das seis APIs em `dotnet10`; este passe não executou chamadas AWS nem alterou runtime.
 - A consulta à lista de membros da organização encontrou apenas `lenin123`; os PRs #19 e #77 também foram abertos por `lenin123`. Hoje não há uma segunda identidade humana na organização para aprovar o trabalho do proprietário. Restaurar uma aprovação exige convidar um revisor independente ou confirmar que outra conta existente, fora desta listagem, terá acesso de escrita aos repositórios.
 
