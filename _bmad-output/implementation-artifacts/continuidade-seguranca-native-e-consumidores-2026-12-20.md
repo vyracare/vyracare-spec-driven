@@ -27,6 +27,7 @@ Data: 20/12/2026. Este registro contém apenas verificações de leitura e alter
 - A infraestrutura .NET mantém o PR #19 como rascunho para preparar runtime próprio .NET 11. Os dois checks `validate` observados passaram, mas o PR não contém piloto em Lambda nem está pronto para integração.
 - O teste de revisão da App #77 permanece aberto com `reviewDecision: REVIEW_REQUIRED`. A App registrou um review `APPROVED`, mas isso não satisfez a regra; é necessária uma identidade revisora elegível. O autor não pode aprovar o próprio PR.
 - Os inventários anteriores continuam indicando 18 Lambdas das seis APIs em `dotnet10`; este passe não executou chamadas AWS nem alterou runtime.
+- A consulta à lista de membros da organização encontrou apenas `lenin123`; os PRs #19 e #77 também foram abertos por `lenin123`. Hoje não há uma segunda identidade humana na organização para aprovar o trabalho do proprietário. Restaurar uma aprovação exige convidar um revisor independente ou confirmar que outra conta existente, fora desta listagem, terá acesso de escrita aos repositórios.
 
 ## Regras temporárias de aprovação
 
