@@ -1,7 +1,7 @@
 ---
 title: Falha parcial de lote parcelado e recuperacao integrada do Financeiro
 type: implementation-evidence
-status: awaiting-ci-validation
+status: validated-synthetic-ci
 date: 2026-12-20
 ---
 
@@ -23,7 +23,7 @@ Esta alteração prepara uma prova integrada de rollback e repetição no formul
 
 ## Estado da validação
 
-O cenário foi implementado no worktree do MFE. `node --check` passou para `form-backend.test.cjs` e `run-form-browser.cjs`. A execução completa ainda não foi possível nesta máquina: Node instalado é `25.2.1` (o workflow usa `26.15.1`), as dependências/Jest/Playwright do MFE não estão instaladas no worktree, e o API local requer SDK `10.0.405`, ausente da máquina. Nenhuma suite integrada foi declarada aprovada neste incremento.
+A checagem local node --check passou para form-backend.test.cjs e run-form-browser.cjs. A máquina não tem Node 26.15.1, dependências do MFE no worktree nem SDK 10.0.405 da API, então a execução integrada foi validada no GitHub Actions.
 
 Primeira execução CI: [run 50647531270](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50647531270). Os asserts anteriores ao retry passaram: a API retornou 500 quando Mongo rejeitou a parcela 2/3, o lote e o recibo estavam ausentes e a consulta da chave retornou 404. O teste falhou depois porque esperava exatamente dois POSTs; o log mostrou um POST rejeitado e dois POSTs com resposta 201 no retry path, cada replay da mesma chave idempotente. A primeira execução ainda não comparou os IDs retornados nesses dois 201. O teste foi ajustado para aceitar replays repetidos somente se todos usarem a mesma chave e payload, devolverem os mesmos três IDs e deixarem exatamente três faturas e um recibo.
 
@@ -31,4 +31,6 @@ Segunda execução CI: [run 50648318555](https://github.com/vyracare/vyracare-ap
 
 Terceira execução CI: [run 50660841048](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50660841048). A verificação posterior ao reload avançou após sincronizar a migração. O teste parou porque duas notificações “Resultado nao confirmado” estavam visíveis e o locator exigia unicidade. O locator foi alterado para aguardar a primeira notificação; isso não reduz os asserts de chave, payload, lote, recibo nem IndexedDB.
 
-Próximo passo: executar novamente o workflow de navegador com Mongo descartável para a branch feature/invoice-partial-batch-recovery, confirmar todos os asserts do lote e da migração e registrar o run. Se passar, revisar e integrar o ensaio; a ativação por ambiente continua uma etapa separada e condicionada a validações autenticadas e Android.
+Resultado final: [run 50661235081](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50661235081) passou com os jobs browser e integrated-mongo. O log registrou POSTs sintéticos 500,201,201, exatamente três faturas e um recibo; os asserts confirmaram chave e payload constantes, mesmos três IDs em cada replay, rollback sem documentos parciais, consulta 404 antes do retry e migração/recuperação de IndexedDB após reload. Os checks da PR #104 também passaram, inclusive open-pr-develop.
+
+Próximo passo: revisão e integração da PR #104 em develop. Esta evidência não ativa feature gates nem promove para homologação ou produção; a sequência dev → HML → prod deve ocorrer nas etapas próprias.
