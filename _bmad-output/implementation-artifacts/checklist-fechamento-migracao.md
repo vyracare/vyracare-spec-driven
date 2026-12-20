@@ -248,8 +248,10 @@ Depois dessas confirmações, ativar e validar cada mudança em dev, depois em h
   - [x] Repetir a instalação e a atualização OTA assinada no APK Android 1.0.1 build 2 de Dev. O ensaio parou ao aguardar o menu autenticado, e o fluxo financeiro desse APK segue pendente. [Evidência](android-legado-reteste-financeiro-dev-2026-12-18.md).
   - [x] Autenticar no APK Android 1.0.1 build 2 com o OTA de Dev e ler um recebimento sintético após reiniciar. A execução final abriu Recebimentos pela WebView. A matriz de gravação, falhas de conexão e reconciliação desse APK permanece pendente. [Evidência](android-legado-reteste-financeiro-dev-2026-12-18.md#leitura-confirmada-no-apk-original).
 - [ ] Consolidar documentação, evidências, inventário de dados sintéticos criados em dev, decisões, commits, pushes e pendências operacionais; confirmar estado dos PRs e das esteiras.
-  - [x] Registrar o estado da fila de release: 34 PRs abertos no MFE financeiro e 11 na API financeira. Os candidatos #95 e #60 passaram os checks e deploys de HML; permanecem abertos enquanto a política configurada e a fila de branches antigos são revisadas. [Evidência](android-recovery-and-pr-queue-2026-12-20.md#fila-de-prs-de-release).
-  - [ ] Validar a mudança `invoiceTenantPolicy=true` de HML e reconciliar a fila de PRs antiga; não integrar em lote.
+  - [x] Integrar os candidatos mais recentes de release do Financeiro: MFE #93 para a branch de release, MFE #95 para `main` e API #60 para `main`. Build, testes e publicação HML passaram; as publicações do MFE e da API em produção também passaram. [Evidência](finance-promocao-release-2026-12-20.md).
+  - [x] Fazer verificações públicas seguras após a promoção da API financeira de produção: Swagger 200, rota financeira sem token 401, CORS da origem de produção permitido e origem externa sem `Access-Control-Allow-Origin`. A função permanece `dotnet10`, alias `live` versão 11. [Evidência](finance-promocao-release-2026-12-20.md#verificações-de-produção).
+  - [ ] Validar a publicação HML com sessão autenticada e empresa autorizada. O PR #95 publicou `invoiceTenantPolicy=true` somente em HML; `invoiceSafeCreation` continua `false`.
+  - [ ] Reconciliar individualmente a fila antiga da API financeira antes de encerrar os releases: 0 PRs abertos no MFE e 10 PRs antigos `develop` → `release/*` na API, conforme consulta de 20/12/2026. Não integrar em lote.
 
 ## Revisão pelo GitHub
 
