@@ -1,6 +1,6 @@
 # Checklist de fechamento: Native Federation, .NET e ambientes
 
-Última atualização: 19/12/2026. Esta é a lista de acompanhamento do trabalho em andamento. Marcar um item somente com evidência vinculada; testes sintéticos, health checks e CI isolado não equivalem a validação funcional em ambiente real. Novas descobertas podem acrescentar tarefas. Ordem de promoção: desenvolvimento → homologação → produção. Apple/TestFlight está fora deste fechamento, conforme solicitação anterior.
+Última atualização: 20/12/2026. Esta é a lista de acompanhamento do trabalho em andamento. Marcar um item somente com evidência vinculada; testes sintéticos, health checks e CI isolado não equivalem a validação funcional em ambiente real. Novas descobertas podem acrescentar tarefas. Ordem de promoção: desenvolvimento → homologação → produção. Apple/TestFlight está fora deste fechamento, conforme solicitação anterior.
 
 ## O que libera o fechamento
 
@@ -210,8 +210,11 @@ Depois dessas confirmações, ativar e validar cada mudança em dev, depois em h
   - [x] Conferir o sino sem contador quando as duas APIs retornam listas vazias nos três ambientes. Em Dev, gerar uma notificação sintética, confirmar contador 1, marcar como lida e confirmar contador zerado e HTTP 204. [Evidência](funcionarios-e-notificacoes-validacao-2026-12-18.md#notificações).
   - [x] Publicar a correção de escopo do status rápido de funcionários e validar a rota PATCH em Dev → HML → produção. Os aliases ativos e as verificações funcionais estão registrados na [evidência da rota](funcionarios-status-rapido-tres-ambientes-2026-12-19.md). [Auth #116](https://github.com/vyracare/vyracare-api-authentication/pull/116), [release #118](https://github.com/vyracare/vyracare-api-authentication/pull/118), [infraestrutura #35](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/35).
   - [ ] Integrar e validar a exclusão definitiva de funcionários em ambiente, incluindo contas compartilhadas, referências relacionadas e recuperação segura.
-    - [x] Corrigir o escopo de tenant, proteger Owner e autoexclusão, remover membership por comparação atômica e confirmar/compensar respostas perdidas. Os builds e jobs de teste passaram nos [PRs Auth #119](https://github.com/vyracare/vyracare-api-authentication/pull/119) e [Tenancy #43](https://github.com/vyracare/vyracare-api-tenancy/pull/43). A conta compartilhada com outro tenant é preservada; a remoção apenas do membership ainda não existe. [Evidência](funcionarios-exclusao-tenant-2026-12-19.md).
-    - [ ] Integrar os PRs, validar as referências históricas e executar a operação autenticada em dev → hml → produção, com rollback.
+    - [x] Integrar os PRs de código e publicar a correção em Dev: Auth #119 e Tenancy #43. Auth alias `live` está na versão 28; Tenancy `live`, na versão 10. Health e Swagger retornaram 200. [Evidência](funcionarios-exclusao-tenant-2026-12-19.md).
+    - [x] Corrigir a rota faltante no API Gateway de Dev. O [PR de infraestrutura #36](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/36) foi integrado; após o deploy, a rota DELETE existe, health e Swagger retornam 200, e DELETE sem token retorna 401. [Evidência](funcionarios-exclusao-tenant-2026-12-19.md).
+    - [x] Confirmar em Dev com dados sintéticos a proteção de autoexclusão do Owner (400), o cadastro do funcionário (201), exclusão (204) e ausência posterior (404). [Evidência](funcionarios-exclusao-tenant-2026-12-19.md).
+    - [ ] Validar conta compartilhada com outro tenant, referências históricas relacionadas e recuperação após resposta perdida. Localizar e reconciliar a fixture sintética `6b2723de3012de3e5eefa796`, cujo primeiro smoke não confirmou a exclusão do funcionário.
+    - [ ] Depois desses testes, promover a exclusão em HML e produção com os fluxos autenticados e rollback.
 - [ ] Promover apenas versões validadas para hml e repetir testes autenticados, multi-tenant, compatibilidade e rollback.
   - [x] Publicar o código financeiro validado em dev em homologação, com as opções de ativação desligadas, e provar login, consulta de funcionários e criação de um recebimento sintético pelo navegador. [Evidência](financeiro-pausa-e-corrupcao-dev-hml-2026-12-17.md).
 - [ ] Promover para produção após hml, repetir verificações apropriadas, monitorar e confirmar paridade de versões e configuração.
