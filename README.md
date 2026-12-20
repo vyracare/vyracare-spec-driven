@@ -33,6 +33,7 @@ O objetivo nao e substituir o codigo-fonte nem os READMEs dos repositorios. O ob
 - [Aplicativo Mobile](./02-architecture/mobile-application.md)
 - [Modernizacao de Runtimes e Frameworks](./02-architecture/runtime-modernization.md)
 - [Suporte .NET e runtimes AWS Lambda (20/12/2026)](./_bmad-output/implementation-artifacts/dotnet-support-and-lambda-runtime-2026-12-20.md)
+- [Auditoria do piloto isolado .NET 11 em Dev (20/12/2026)](./_bmad-output/implementation-artifacts/dotnet11-dev-pilot-isolation-audit-2026-12-20.md)
 - [Plano Native Federation, .NET e Mobile](./02-architecture/plano-native-federation-dotnet-mobile.md)
 
 ### Entrega
