@@ -15,6 +15,9 @@ Depois dessas confirmações, ativar e validar cada mudança em dev, depois em h
 
 ## Evidências já obtidas
 
+- [x] Atualizar e validar localmente Angular 22.3.4, CLI/tooling 22.3.2, Native Federation 22.3.2 e Node.js 26.15.1 LTS nos seis frontends e no Design System: instalação limpa, 107 suites/498 testes, builds do Shell e Design System e targets Native dos cinco remotes em dev, hml e production passaram. Os sete PRs foram abertos, mas ainda não integrados nem promovidos. [Versões, resultados e PRs](angular22-node26-prs-2026-12-20.md).
+- [ ] Integrar as PRs de toolchain após revisão e checks finais; publicar/consumir a versão do Design System quando aplicável; promover e verificar em dev → hml → produção. Os builds Native dos remotes são opcionais e o shell ainda usa Module Federation/Webpack no fluxo padrão. [Limites e PRs](angular22-node26-prs-2026-12-20.md).
+
 - [x] Preparar pilotos de Native Federation para shell e cinco remotos, com ensaios isolados. [Estratégia](../../03-delivery/native-federation-estrategia-entrega.md)
 - [x] Preparar pilotos .NET 11 e testes isolados para as APIs; isso não significa runtime implantado. [Estado e limites](status-migracao-e-revogacao-convite-2026-12-11.md)
 - [x] Restaurar compatibilidade de deploy .NET 10 nas APIs de clientes, atendimentos e financeiro após integração prematura dos pilotos e publicar as restaurações em dev. [Evidência](restauracao-deploy-dotnet10-2026-12-14.md)
