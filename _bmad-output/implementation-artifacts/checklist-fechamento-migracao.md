@@ -87,6 +87,14 @@ Depois dessas confirmações, ativar e validar cada mudança em dev, depois em h
 
 ## 2. Native Federation — bloqueio para ativação
 
+### Estado atual após a promoção Angular 22 de 20/12
+
+Os itens históricos abaixo registram o piloto e as promoções Native Federation anteriores; eles não significam que o shell atualmente publicado esteja usando Native Federation. A release mais recente do shell em `main`, PR [#161](https://github.com/vyracare/vyracare-app-shell/pull/161), está no commit `60fb80f`: `src/app/app.routes.ts` importa `loadRemoteModule` de `@angular-architects/module-federation`, e o `package.json` não inclui `@angular-architects/native-federation`. Portanto, o shell servido atualmente continua no loader Webpack.
+
+A branch [`experiment/native-five-remote-ci`](https://github.com/vyracare/vyracare-app-shell/tree/experiment/native-five-remote-ci), no commit `546e52a`, contém o piloto de integração Native. Seu README declara `NÃO PUBLICAR`; os ponteiros Native de HML e produção estão vazios, e os workflows disponíveis constroem/validam artefatos, mas não os publicam nem promovem. A execução [#50609280832](https://github.com/vyracare/vyracare-app-shell/actions/runs/50609280832) comprova build e smoke isolado, não uma release pública. A comparação feita em 20/12 mostrou 67 commits exclusivos e dois commits recentes de `develop` ausentes na branch experimental, com alterações em 60 arquivos. Não é uma candidata pronta para merge ou publicação. [Evidência detalhada](native-runtime-current-status-2026-12-20.md).
+
+- [ ] Atualizar e reduzir o piloto Native contra o `develop` atual; acrescentar publicação e rollback por ambiente com revisão e permissões reais; ativar em Dev e validar shell + cinco remotos e Android; somente depois promover e repetir em HML e produção. Até essa conclusão, registrar o shell Webpack como runtime vigente.
+
 - [x] Integrar o shell e os cinco remotos com autenticação e Angular core 22.3.0 compartilhado nos três ambientes. A falha isolada do ponteiro de Perfil foi exercitada em produção. [Integração](native-promocao-producao-2026-12-18.md), [checagem dos manifestos](native-edge-csp-2026-12-18.md).
   - [x] Compilar o shell com a configuração real de Dev e os cinco ponteiros CloudFront no Actions. O artefato compilado, sem ajustes no JavaScript, carregou cada manifesto remoto e consultou as APIs reais com uma conta Owner sintética. O navegador serviu localmente apenas o shell. [Evidência](native-cinco-cloudfront-shell-dev-2026-12-17.md).
   - [x] Carregar cinco remotos com sessão Owner real e chamadas autenticadas de dev. O Dashboard veio do CloudFront isolado e o shell e demais remotos vieram dos artefatos em um perfil de teste. [Evidência](native-cinco-remotos-autenticados-dev-2026-12-17.md).
