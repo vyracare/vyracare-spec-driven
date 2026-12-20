@@ -26,3 +26,8 @@ A causa foi no harness isolado: os primeiros URLs `localhost` não correspondiam
 ## Android WebView nos ambientes publicados
 
 Os workflows de Android [Dev #50176879533](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50176879533), [HML #50202383904](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50202383904) e [produção #50283155253](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50283155253) abriram os cinco MFEs reais com APK de diagnóstico no emulador Android API 35. Cada script exigiu uma sessão JWT efêmera, observou o manifesto CloudFront e respostas HTTP 200 de chamadas autenticadas de leitura nas APIs. O ensaio aceitou apenas `GET`/`OPTIONS`; não exercitou escrita nem isolamento cruzado entre empresas. Esta evidência cobre leitura autenticada por ambiente, não libera o feature flag financeiro de escrita nem substitui testes atuais de tenant, versões e rollback.
+## Promoção do Design System para HML
+
+Depois de Dev validar Native e Webpack, a branch `release/v2.2.0-hml.2` foi publicada no canal HML. O workflow [#50610751651](https://github.com/vyracare/vyracare-design-system/actions/runs/50610751651) concluiu validação, publicação imutável `@vyracare/design-system@2.2.0-hml.8.1`, deploy dos prefixos HML e HTTP 200 em [Storybook](https://d2pws2zjq41jau.cloudfront.net/hml/index.html) e [Playground](https://dvgk2zjit84dn.cloudfront.net/hml/index.html).
+
+Esta promoção atualiza o pacote e as páginas do Design System em HML. Os cinco MFEs e o shell do ambiente ainda precisam ser reconstruídos/publicados contra a versão HML para a equalização ponta a ponta; produção não foi tocada.
