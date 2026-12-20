@@ -1,0 +1,37 @@
+# Continuidade do fechamento — segurança, Native Federation e consumidores
+
+Data: 20/12/2026. Este registro contém apenas verificações de leitura e alterações locais ainda não publicadas.
+
+## Segurança da autenticação de pacote
+
+- A configuração npm temporária de CodeArtifact ainda existe em `C:\Users\lenin\AppData\Local\Temp\vyracare-codeartifact-npm-auth-20261220\npmrc`. A verificação leu somente existência, tamanho e data do arquivo; o conteúdo e o token não foram lidos nem reproduzidos.
+- O prazo de expiração informado pelo AWS CLI em uma execução anterior é 20/12/2026 20:32 (-03:00). Na verificação deste passe, a expiração ainda era futura.
+- Nenhuma chamada AWS, remoção de arquivo, commit, push ou publicação foi feita neste passe. A tentativa anterior de remoção foi bloqueada pela revisão automática e não foi contornada.
+- Antes de qualquer escrita remota, um administrador AWS deve negar/revogar o acesso CodeArtifact da identidade que emitiu o token, e o arquivo temporário deve ser removido pelo usuário ou administrador da máquina. Depois disso, conferir que o arquivo não existe e emitir uma nova credencial somente se necessária, com duração e escopo mínimos.
+
+## Native Federation
+
+- A comparação remota atual de `experiment/native-five-remote-ci` contra `develop` (`95af0f2765af2f3f1fcff07f8b9c9fb2fad0bf10`) confirmou que a experiência (`546e52a9d3db28a308c564c9dccd4d10f7f1f5a7`) está 67 commits à frente, 2 atrás e diverge em 60 arquivos. Não existe PR aberto do shell para integrar essa branch.
+- O manifesto atual da experiência declara Node `>=26.15.1 <27`, Angular `22.3.4`, Native Federation `^22.3.0` e `@module-federation/enhanced` `^2.9.5`. A versão de Angular/Node deixou de ser o motivo para rejeitá-la; o tamanho e a divergência continuam impedindo uma integração integral segura.
+- O shell em `develop` continua usando Webpack. O smoke dinâmico anterior `#50609280832` compilou os cinco remotos nos dois formatos e passou em Chromium, mas não publicou artefatos nem mudou ambiente. O caminho pendente segue sendo um alvo Native aditivo, preservação do build Webpack e promoção isolada com proveniência/ETag.
+
+## Design System
+
+- Seis clones limpos temporários (shell, dashboard, user, profile, proceedings e finance) têm somente `package.json` e `package-lock.json` alterados para `@vyracare/design-system@^2.2.1`; cada diff tem 5 inserções/5 remoções e `git diff --check` passou.
+- Nenhuma instalação limpa foi executada depois do incidente de autenticação, nenhum consumidor foi compilado contra o pacote 2.2.1 e nenhuma alteração foi commitada ou enviada. A adoção e a validação em ambiente continuam pendentes.
+
+## Estado remoto de PRs observado
+
+- Sem PR aberto: shell, Financeiro MFE, API Financeira e Mobile.
+- A infraestrutura .NET mantém o PR #19 como rascunho para preparar runtime próprio .NET 11.
+- O teste de revisão da App #77 permanece aberto e exige uma identidade revisora elegível; o autor não pode aprovar o próprio PR.
+- Os inventários anteriores continuam indicando 18 Lambdas das seis APIs em `dotnet10`; este passe não executou chamadas AWS nem alterou runtime.
+
+## Próximos passos bloqueados e ordem
+
+1. Neutralizar a credencial temporária e confirmar que o arquivo npmrc foi removido.
+2. Revalidar a instalação limpa de `@vyracare/design-system@2.2.1`, criar PRs pequenos para os seis consumidores e validar builds/CI.
+3. Integrar Native Federation incrementalmente no shell, publicar artefatos atuais somente em Dev, testar autenticação e reversão e então promover Dev → HML → produção.
+4. Disponibilizar um SDK .NET 11 reproduzível e runtime próprio isolado sem alterar os deployments .NET 10 atuais; validar piloto, observabilidade e rollback antes de qualquer promoção.
+5. Concluir fluxos financeiros integrados e a matriz Android, com fixtures sintéticos e aprovação de cada ambiente.
+6. Disponibilizar uma pessoa revisora independente e restaurar uma aprovação nas oito regras temporárias do GitHub.
