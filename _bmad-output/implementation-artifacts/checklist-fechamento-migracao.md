@@ -379,7 +379,7 @@ O checklist n?o fixa prazo: dura??o depende da resolu??o dos bloqueios, das vali
 - [x] Snapshot histórico: a role do build ainda não estava aplicada naquele momento. A role de CodeArtifact foi aplicada/configurada depois; as roles de release foram atualizadas pelo PR #39 e apply confirmado abaixo.
 - [x] Reexecutar build/Jest e validar o artefato pelo run 50668258805.
 - [x] Confirmar que os pointers HML/produção existem nos domínios Native dedicados; as respostas SPA eram dos domínios legados. Ainda falta o shell HML/produção apontar para os Native domains e executar releases.
-- [ ] O shell #176 não realizou release Native. O único publish Dev está registrado na atualização abaixo; HML/produção seguem sem dispatch.
+- [x] O shell #176 foi integrado; releases Native públicos de Dev e HML foram executados. Dev voltou ao Webpack pelo CD #50681130249 e precisa ser reativado com o artefato Native candidato; HML segue Native ativo. Smokes autenticados permanecem pendentes.
 
 
 ## Auditoria read-only dos cinco MFEs e pointers — 20/12/2026
@@ -402,17 +402,26 @@ O checklist n?o fixa prazo: dura??o depende da resolu??o dos bloqueios, das vali
 - [x] Integrar/aplicar o PR #39: plano remoto 0 add, 6 change, 0 destroy, sem drift; as três trusts e três policies foram lidas de volta e confirmadas. Nenhum apply adicional é necessário.
 - [x] Confirmar sucesso do publish Native Dev #50673438268; distribuição `Deployed`, `OriginPath=/20261220192010`, index público SHA-256 `f0c0e4afffe3fad8ab9ba8838eef3f9a242c66ceb1f0e1c01d669e09cb8a0d7b` em `/`, `/login` e `/dashboard`.
 - [x] Confirmar os cinco pointers Dev e os cinco `nativeEntry` versionados com HTTP 200; cada manifest tem nome esperado e expõe `./App` e `./Routes`, e os 149 assets referenciados responderam HTTP 200. GET em `/remoteEntry.json` na raiz dá 403 porque não é o caminho publicado pelo pointer.
-- [ ] Executar smoke autenticado no Dev com token/sessão de usuário válida; não havia credencial de sessão disponível para este passe.
+- [ ] Executar smoke autenticado no Dev com sessão/token válido. O run Android #50681519127 attempt 2 autorizou main e compilou o APK, mas o job de emulador falhou porque NATIVE_DEV_TEST_JWT está vazio; a primeira tentativa falhou antes dos steps do emulador. O segredo precisa ser cadastrado no environment Dev do app-mobile, sem enviar o JWT em chat ou logs.
 - [x] Confirmar os pointers/entries HML/Prod Native dedicados e 298/298 assets; não é necessário reprovisionar os cinco remotes.
 - [x] Integrar PR shell #179 em `develop` (merge `8ae97e5876a4917b878e1008904d669cfe6bebc7`); a config e o build Native HML ficaram integrados. Trusted HML run #50676234279 e check #50676355333 passaram; artefato ID 17386556387, digest `sha256:113723cace0238cd58e5b09728443e1ffd847296d32bf3e2ce02c305b8343d90`.
 - [x] Confirmar que merge #179 acionou o CD Webpack Dev #50676851981; CloudFront `Deployed`, root originPath `/20261220203750`.
 - [x] Republicar shell Native Dev pelo run #50677318548 usando artifact build #50676234251 (ID 17385974252, digest `sha256:f26509fc236cb3b2c4a12044ae30a59a0766b1358f36b769aafe44b7ff1b9c85`). Active index SHA `5e34c1abee1e1f2877ef3fdfcef40659be5102548673be904076adff2e425500`; public `/`, `/login`, `/dashboard` retornaram 200 com esse hash; cinco pointers/entries Dev continuam 200.
 - [ ] Executar smoke autenticado no Dev com sessão/token válido; a verificação feita foi pública e não autenticada.
-- [x] Publicar shell Native HML pelo run #50677677329; active SHA 0967313a306ebfe29ae9fe52e135397628f791495b353ad94d1f59a3aa094e1b, invalidação I49BBBBZEVL58WH0UACF3XAR2A, distribuição E21HSV0KJOY9DD Deployed, OriginPath=/blue/20261220065111; /, /login, /dashboard HTTP 200 com o hash ativo.
+- [x] Publicar shell Native HML: run #50680848787 deixou SHA 08259e199beddf68d5498cd96d3c54860e0d563e096e87a13b5c5d44618c0c3e ativo, invalidação IEQTUTNYIV67CZ95U657ADC1TF; distribuição E21HSV0KJOY9DD Deployed, OriginPath=/blue/20261220065111. /, /login e /dashboard HTTP 200 com hash atual; 5/5 pointers/entries foram revalidados.
 - [x] Confirmar os cinco pointers HML e manifests atuais HTTP 200, environment=hml, ./App/./Routes e os nomes esperados: dashboard vyracare-app-dashboard-mfe, user vyracare-app-user-mfe, profile vyracare-app-profile-mfe, proceedings vyracare-app-proceedings-mfe, finance vyracare-app-finance-mfe.
-- [ ] Executar smoke autenticado e validar rollback em HML; o teste pós-publicação foi público, sem sessão/token de usuário.
-- [ ] Preparar em PR separado config/build/workflow imutável Native de produção para o shell; validar CI/artefato antes de qualquer dispatch.
-- [ ] Depois de smoke HML e revisão do PR de produção, despachar shell Native para produção e confirmar smoke autenticado e rollback.
+- [ ] Executar smoke autenticado e validar rollback em HML. O diagnóstico Android HML ainda não foi executado; requer o segredo temporário NATIVE_HML_TEST_JWT no environment HML do app-mobile.
+- [x] Integrar a configuração/build/workflow imutável Native de produção pelo shell #181; CI e artefato passaram. Nenhum dispatch Native de produção ocorreu.
+- [x] Integrar o candidato Production em [shell PR #181](https://github.com/vyracare/vyracare-app-shell/pull/181), merge `4c0428cb3d4460d64bde3bee72ca0fcc8935a521`; cinco production pointers, target Angular e workflow de artefato imutável estão em develop. Build/Jest/packager/upload passaram no run #50679872984; artifact ID `17387389397`, digest `sha256:cb91bd183c8388a016f41765cc9d294dadae89b546a99df78119cfd8f7b43d10`. Dev/HML #50679872948/#50679872879 e PR check #50679925590 também passaram. Não houve dispatch/release Native de produção.
+- [x] Verificar CD Webpack após #181 e #183: #50681130249 terminou com sucesso, OriginPath=/20261220211820, index público SHA-256 d940ecbdd4c46e7a3f2a0e77d7304894f078d7f2551fe11d93fcd5a4929db55b; ele sobrescreveu a recuperação Native #506806. O OTA #50681260487 usou o artifact Webpack, não Native. O artifact Native Dev elegível para recuperação é #50680888805, ID 17388102628, digest sha256:6dc09caa6696da3a7efeac9e341a68641702b6b727e723c5256f742fe76f5488.
+- [ ] Depois do smoke autenticado HML, despachar shell Native para produção e confirmar index, remotes, smoke autenticado e rollback. A config #181 já está integrada; não houve release Native de produção.
+
+## Diferença entre release Native Web e OTA Android
+
+- [x] Registrar a cadeia OTA atual: o shell #183 (merge 9494c21ba5cc4ff347749f9a7ab2e1233c12b9ab) acrescentou mobile-shell-dist aos builds Native Dev/HML/Production. IDs Native Dev/HML/Prod: 17388431565, 17388201502, 17388745207. O OTA run #50681260487 publicou Webpack Dev do #50681130249 (bundle 9494c21ba5cc-50681130249), não consumiu Native.
+- [x] Registrar os identificadores OTA reportados: Dev `8ae97e...-50676851981`, HML `7019e426010a-50593020070`, produção `60fb80f65d4c-50614112870`; Android min build 1/max 4. O bundle Android não está alinhado ao Native shell de Dev/HML.
+- [x] Integrar o compartilhamento do artefato Native versionado mobile-shell-dist pelo shell #183. A execução mobile continua manual/independente; nenhum OTA Native foi publicado e nenhuma chave privada foi acessada.
+- [ ] Não publicar OTA HML/produção com Native antes de smoke em emulador Android com o bundle federado.
 
 
 ## Bloqueio de proteção e revisão no GitHub (20/12/2026)
@@ -420,3 +429,13 @@ O checklist n?o fixa prazo: dura??o depende da resolu??o dos bloqueios, das vali
 - [ ] A API /orgs/vyracare/rulesets retornou HTTP 403 com Upgrade to GitHub Team. A leitura das proteções de branch em 21 repositórios encontrou quatro proteções legadas de main com approvals=0, uma em templates-angular com uma aprovação obrigatória; os demais não expõem proteção legada ou a leitura não foi possível. Os rulesets acessíveis no nível dos repositórios retornaram zero.
 - [ ] A configuração dos repositórios privados finance-mfe, api-tenancy, app-mobile e infra-mobile ficou bloqueada pelo plano atual. Os oito nomes/alvos originais das regras temporárias não foram recuperados nesta leitura; não criar regras com base em uma lista inferida e não alterar políticas até confirmar os alvos e o plano/licença.
 - [ ] A organização tem um único membro, lenin123, que é a identidade do token atual. Um PR aberto por essa identidade não pode receber autoaprovação; para exigir review, é necessário um segundo colaborador/revisor com permissão de escrita. A documentação do GitHub indica que rulesets por repositório estão disponíveis no Free para repositórios públicos, enquanto rulesets organizacionais exigem Team. Nenhuma regra foi criada ou modificada nesta auditoria.
+
+
+## Status transversal confirmado — financeiro e .NET 11 (20/12/2026)
+
+- **Financeiro:** o [PR API #65](https://github.com/vyracare/vyracare-api-finance/pull/65) foi integrado em develop no merge 248f6dfc62ab71bb01779d082145c5390db1690c, com persistência atômica de lotes de faturas. Testes de atomicidade/transação e perda de resposta passaram em CI/local, mas o deploy parou antes do Terraform porque o release gerenciado ainda exige net10.0 e develop do Finance está em net11.0. No cliente, IndexedDB offline ainda não tem criptografia, migração de schema e rollback validados; as flags permanecem desligadas. Próximos passos: alinhar/revisar a esteira de release compatível com o framework alvo e, antes de ativar flags, validar proteção de dados, schema, corrupção, rollback, cliente antigo e falhas parciais em Dev.
+- **.NET 11:** o [PR #19 de infraestrutura .NET](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/19) foi integrado em main como scaffold de piloto sem deploy (47388850d5187e797c0481048c2b855eb9fec361). Inventário informado: seis APIs em main usam net10.0; em develop, as seis usam net11.0. Nenhum runtime .NET 11 foi promovido nem houve piloto real em Lambda. O piloto está bloqueado por AccessDenied para SSM e ausência de bucket/backend versionado confirmado para os artefatos. Próximos passos: resolver acesso SSM com role mínima revisada, confirmar/provisionar state e bucket por IaC, concluir esteira/artefato reproduzível e observabilidade/rollback, então testar uma API em Dev antes de ampliar para as seis. O merge do scaffold não é evidência de runtime implantado.
+
+## Paridade de branches Native (20/12/2026)
+
+Os cinco MFE package.json em main/develop declaram Angular Core 22.3.4, CLI 22.3.2 e Native Federation 22.3.2; porém o Finance MFE não tem branch develop. O shell main tem Angular 22.3.4/CLI 22.3.2 e não declara Native Federation; develop contém o loader Native. Portanto, targets existentes e remotes publicados não provam que o código está promovido em todos os branches/ambientes. Próxima ação: alinhar branch develop ausente do Finance MFE, revisar portabilidade do loader no shell main e só então completar a promoção sequencial Dev, HML e produção com smoke autenticado e rollback.
