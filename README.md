@@ -1,4 +1,4 @@
-﻿# Vyracare Spec-Driven
+# Vyracare Spec-Driven
 
 Esta pasta consolida o estado atual da arquitetura, do processo de entrega e das convencoes operacionais do ecossistema Vyracare.
 
