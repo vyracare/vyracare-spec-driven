@@ -375,10 +375,11 @@ O checklist n?o fixa prazo: dura??o depende da resolu??o dos bloqueios, das vali
 
 - [x] Separar a validação do PR da operação com credenciais: o head 48046cca3835226eb493b5a15eb2c2f906abfea8 passou no check estático do [run 50661243614](https://github.com/vyracare/vyracare-app-shell/actions/runs/50661243614).
 - [x] Confirmar no registry npm e atualizar package/lock do Native Federation para 22.3.2; seu peer @angular/build ~22.3.0 é compatível com o 22.3.2 do shell.
-- [x] Repetir o build apenas no push confiável. O job do [run 50661238014](https://github.com/vyracare/vyracare-app-shell/actions/runs/50661238014) parou em credenciais AWS, antes do CodeArtifact, com “Could not load credentials from any providers”; build e Jest continuam sem validação.
-- [ ] Aplicar administrativamente a role restrita do [PR IaC #36](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/36) e configurar AWS_ROLE_ARN; nenhuma mudança IAM ou secret foi realizada neste trabalho.
-- [ ] Reexecutar o build e Jest, configurar/confirmar pointers de release e validar os remotes com autenticação. A configuração versionada de HML/produção mantém pointers/fallbacks Native vazios; os caminhos candidatos consultados respondem HTML da SPA, não JSON de pointer.
-- [ ] Após revisão/merge, promover e confirmar Dev → HML → produção com smoke autenticado e rollback. Nenhuma publicação ambiental ocorreu neste PR. Detalhes: [evidência do PR #176](native-shell-pr-176-credential-free-check-2026-12-20.md).
+- [x] Snapshot histórico: o run 50661238014 falhou antes de CodeArtifact; o resultado foi superado pelo run confiável 50668258805, com build, Jest e upload do artefato aprovados.
+- [x] Snapshot histórico: a role do build ainda não estava aplicada naquele momento. A role de CodeArtifact foi aplicada/configurada depois; as roles de release foram atualizadas pelo PR #39 e apply confirmado abaixo.
+- [x] Reexecutar build/Jest e validar o artefato pelo run 50668258805.
+- [ ] Confirmar/instalar pointers HML/produção; os caminhos Native antes consultados retornavam fallback HTML da SPA.
+- [ ] O shell #176 não realizou release Native. O único publish Dev está registrado na atualização abaixo; HML/produção seguem sem dispatch.
 
 
 ## Auditoria read-only dos cinco MFEs e pointers — 20/12/2026
@@ -386,17 +387,21 @@ O checklist n?o fixa prazo: dura??o depende da resolu??o dos bloqueios, das vali
 - [x] Confirmar os cinco MFEs com Native 22.3.2, targets Native e entries Dev HTTP 200 expondo ./Routes; revisões/pointers estão na [auditoria](native-runtime-audit-2026-12-20.md).
 - [x] Confirmar que shell develop ainda seleciona Webpack (loadRemoteModule; sem loadRemoteRoutes).
 - [x] Verificar em leitura HTTP que os dez caminhos candidatos de HML/produção retornam text/html com fallback SPA, não JSON Native.
-- [ ] Integrar/publicar shell #176 em Dev após liberar IAM #36; configurar pointers HML e produção antes de cada promoção.
-- [ ] Revisar/aplicar administrativamente a role do [IaC #36](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/36) e AWS_ROLE_ARN; reexecutar build/Jest, atualmente bloqueados antes de CodeArtifact.
+- [x] Integrar o shell #176 em develop; o build confiável, artefato e release Native em Dev foram validados. A atualização abaixo registra o hash ativo e a disponibilidade dos cinco remoteEntry.
+- [x] Aplicar a role #36 do CI de build e configurar AWS_ROLE_ARN para CodeArtifact; build/Jest/artefato passaram. As roles Native de release são recursos distintos e foram ajustadas no PR #39.
 
 
 ## Atualização Native: artefato Dev e originPath dinâmico — 20/12/2026
 
-- [x] Confirmar que a role OIDC foi aplicada e AWS_ROLE_ARN configurado; valor do secret omitido.
+- [x] Confirmar aplicação da role OIDC de build CodeArtifact e configuração de AWS_ROLE_ARN; esse estado não substitui as roles Native de release.
 - [x] Confirmar merge do shell #176 (7c80c0934a9c7936a7d5ac79fd14a352b05f0c6e), trusted workflow verde e artefato validado: ID 17383271672, SHA-256 2fb8d8433b585a670edc3a5b04b02a99fe4f8b4a61f15e3de44670eedff48883. [Detalhes](native-shell-dev-artifact-originpath-2026-12-20.md).
 - [x] Identificar que o CD Webpack padrão de Dev mudou OriginPath para /20261220192010; o release Native #50668724395 parou antes de qualquer escrita devido ao timestamp antigo hardcoded.
 - [x] Integrar o PR infra #37 (merge 27dea56945a10bb322e870193bb2d2af755c86b0); seus checks de PR e pós-merge passaram.
 - [x] Integrar o dispatcher PR #38 (merge 991cc5d89d2d14bdf47fcbe07d9f341842b32686); o workflow passou no run 50671619358.
-- [x] Executar o release Dev #50671541480: validação do artefato passou, mas a etapa de release foi bloqueada por sts:AssumeRoleWithWebIdentity; nenhuma escrita ou publicação ocorreu.
-- [ ] Ajustar por IaC revisada a trust OIDC da role vyracare-native-shell-dev para o caller vyracare-infra-pipes-angular em main e repetir o release Dev.
-- [ ] Depois do release Dev concluído, fazer smoke autenticado dos cinco remotes; promover HML e produção com pointers e rollback em sequência.
+- [x] O run #50671541480 validou artefato e parou na trust antiga; após o apply de #39, um único publish Dev foi iniciado no run #50673438268.
+- [x] Integrar/aplicar o PR #39: plano remoto 0 add, 6 change, 0 destroy, sem drift; as três trusts e três policies foram lidas de volta e confirmadas. Nenhum apply adicional é necessário.
+- [x] Confirmar sucesso do publish Native Dev #50673438268; distribuição `Deployed`, `OriginPath=/20261220192010`, index público SHA-256 `f0c0e4afffe3fad8ab9ba8838eef3f9a242c66ceb1f0e1c01d669e09cb8a0d7b` em `/`, `/login` e `/dashboard`.
+- [x] Confirmar os cinco pointers Dev e os cinco `nativeEntry` versionados com HTTP 200; cada manifest tem nome esperado e expõe `./App` e `./Routes`. GET em `/remoteEntry.json` na raiz dá 403 porque não é o caminho publicado pelo pointer.
+- [ ] Executar smoke autenticado no Dev com token/sessão de usuário válida; não havia credencial de sessão disponível para este passe.
+- [ ] Confirmar/configurar pointers Native HML e testar HML; HML e produção ainda não receberam dispatch Native.
+- [ ] Depois de HML, promover a produção e confirmar smoke autenticado e rollback; não foi feito dispatch para produção.
