@@ -81,12 +81,12 @@ As branches abaixo foram publicadas sem force push. O `.npmrc` preexistente dos 
 | Proceedings MFE / Design System | [#51](https://github.com/vyracare/vyracare-app-proceedings-mfe/pull/51) | Aberto; 1 check verde |
 | Profile MFE / Design System | [#56](https://github.com/vyracare/vyracare-app-profile-mfe/pull/56) | Aberto; 1 check verde |
 | User MFE / Design System | [#63](https://github.com/vyracare/vyracare-app-user-mfe/pull/63) | Aberto; 1 check verde |
-| Appointments API / .NET 11 | [#23](https://github.com/vyracare/vyracare-api-appointments/pull/23) | Aberto; nenhum check reportado |
-| Authentication API / .NET 11 | [#125](https://github.com/vyracare/vyracare-api-authentication/pull/125) | Aberto; nenhum check reportado |
-| Client API / .NET 11 | [#57](https://github.com/vyracare/vyracare-api-client/pull/57) | Aberto; nenhum check reportado |
-| Finance API / .NET 11 | [#64](https://github.com/vyracare/vyracare-api-finance/pull/64) | Aberto; nenhum check reportado |
-| Proceedings API / .NET 11 | [#62](https://github.com/vyracare/vyracare-api-proceedings/pull/62) | Aberto; nenhum check reportado |
-| Tenancy API / .NET 11 | [#50](https://github.com/vyracare/vyracare-api-tenancy/pull/50) | Aberto; nenhum check reportado |
+| Appointments API / .NET 11 | [#23](https://github.com/vyracare/vyracare-api-appointments/pull/23) | Aberto; run [50636155118](https://github.com/vyracare/vyracare-api-appointments/actions/runs/50636155118) passou em testes, isolamento/notificações com Mongo sintético e empacotamento, sem deploy |
+| Authentication API / .NET 11 | [#125](https://github.com/vyracare/vyracare-api-authentication/pull/125) | Aberto; workflow sem deploy adicionado no PR, mas ainda sem check; dispatch retorna 404 até o arquivo existir na branch padrão |
+| Client API / .NET 11 | [#57](https://github.com/vyracare/vyracare-api-client/pull/57) | Aberto; run [50636159713](https://github.com/vyracare/vyracare-api-client/actions/runs/50636159713) passou em testes, isolamento autenticado com Mongo sintético e empacotamento, sem deploy |
+| Finance API / .NET 11 | [#64](https://github.com/vyracare/vyracare-api-finance/pull/64) | Aberto; run [50635737306](https://github.com/vyracare/vyracare-api-finance/actions/runs/50635737306) passou em testes, isolamento, transação sintética e empacotamento, sem deploy |
+| Proceedings API / .NET 11 | [#62](https://github.com/vyracare/vyracare-api-proceedings/pull/62) | Aberto; workflow sem deploy adicionado no PR, mas ainda sem check; dispatch retorna 404 até o arquivo existir na branch padrão |
+| Tenancy API / .NET 11 | [#50](https://github.com/vyracare/vyracare-api-tenancy/pull/50) | Aberto; workflow sem deploy adicionado no PR, mas ainda sem check; dispatch retorna 404 até o arquivo existir na branch padrão |
 | Documentação | [#185](https://github.com/vyracare/vyracare-spec-driven/pull/185) | Aberto; nenhum check reportado |
 
 ## Bloqueio de credencial e operações remotas
@@ -104,7 +104,10 @@ As branches abaixo foram publicadas sem force push. O `.npmrc` preexistente dos 
 - [ ] Integrar o commit Native incremental por PR, executar CI em Node suportado e publicar/testar os cinco remotos atuais em Dev.
 - [ ] Validar financeiro cliente+API+Mongo autenticado com V2 efetivo, versões antigas, resposta perdida, recuperação e rollback em Dev; depois HML e produção.
 - [x] Retargetar os seis heads de `origin/develop`, rodar restore/test/publish com runtime .NET 11.0.1 e criar commits locais (144 pass, 5 skips, 0 falhas). [Commits e resultados](auditoria-continuacao-fechamento-2026-12-20.md#net-11-validação-local-dos-seis-heads-de-dev).
-- [ ] Publicar/revisar os seis commits e executar CI remoto, depois pilotar runtime customizado no Lambda e promover Dev → HML → produção com observabilidade e rollback.
+- [x] Adicionar validação remota .NET 11 sem deploy aos seis PRs: appointments/client/finance usam seus pilotos sintéticos, e authentication/proceedings/tenancy incluem workflow read-only de restore/test/publish.
+- [x] Executar os pilotos remotos sem deploy de appointments, client e finance: runs [#50636155118](https://github.com/vyracare/vyracare-api-appointments/actions/runs/50636155118), [#50636159713](https://github.com/vyracare/vyracare-api-client/actions/runs/50636159713) e [#50635737306](https://github.com/vyracare/vyracare-api-finance/actions/runs/50635737306) concluíram com sucesso.
+- [ ] Executar CI remoto dos PRs authentication [#125](https://github.com/vyracare/vyracare-api-authentication/pull/125), proceedings [#62](https://github.com/vyracare/vyracare-api-proceedings/pull/62) e tenancy [#50](https://github.com/vyracare/vyracare-api-tenancy/pull/50) após integrar os respectivos workflows na branch padrão; o dispatch atual retorna 404 porque o workflow só existe no head do PR.
+- [ ] Revisar/integrar os seis PRs e executar o piloto de runtime customizado no Lambda; depois promover Dev → HML → produção com observabilidade e rollback.
 - [ ] Fazer revisão independente e CI do PR #35; integrar OIDC somente depois de verificação.
 - [ ] Concluir Native e .NET 11 nos ambientes em ordem Dev → HML → produção, com observabilidade, versões e rollback comprovados.
 - [ ] Restaurar uma aprovação obrigatória nas oito regras após definir uma identidade revisora elegível.
