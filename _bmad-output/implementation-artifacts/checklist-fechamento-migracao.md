@@ -357,3 +357,10 @@ O checklist n?o fixa prazo: dura??o depende da resolu??o dos bloqueios, das vali
 
 - [x] Integrar em develop os alinhamentos DS/Native build verde de Dashboard #72, Proceedings #51, Profile #56 e User #63.
 - [ ] Resolver IAM/OIDC e validar Finance MFE #99, shell Native #176 e shell DS #177. Os merges de quatro MFEs n?o publicaram em AWS; promo??o ambiental continua pendente.
+
+## Bloqueio de escrita IAM ? evid?ncia de 20/12/2026
+
+- [x] Confirmar por leitura que o provedor OIDC existe e que a role Finance CI tem permiss?o somente de leitura do CodeArtifact.
+- [x] Identificar a causa: a trust policy n?o inclui o branch codex do Finance MFE; o shell n?o tem AWS_ROLE_ARN configurado.
+- [ ] Administrador AWS atualizar trust subjects e configurar o ARN de build do shell; a tentativa automatizada de escrita foi bloqueada pelo controle de execu??o, ent?o n?o houve altera??o IAM nem secret.
+- [ ] Reexecutar CI ap?s a corre??o e confirmar os builds Native antes de qualquer promo??o.
