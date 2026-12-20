@@ -7,7 +7,7 @@ date: 2026-12-20
 
 # Promoção do Finance MFE
 
-Esta evidência registra a integração e publicação sequencial do Finance MFE. As aprovações e merges seguiram develop → release → main; as publicações seguiram Dev → HML → Prod.
+Esta evidência registra a integração e publicação sequencial do Finance MFE. Os merges foram realizados com autorização prévia e checks verdes, na sequência develop → release → main. Esta evidência não comprova revisão formal de aprovador; as regras de aprovação obrigatória continuam pendentes. As publicações seguiram Dev → HML → Prod.
 
 ## Promoções concluídas
 
@@ -17,7 +17,7 @@ Esta evidência registra a integração e publicação sequencial do Finance MFE
 
 ## Verificação dos remotos
 
-Em 2026-12-20, um GET público para cada artefato remoteEntry.js retornou HTTP 200 e 7.823 bytes:
+Em 2026-12-20, uma solicitação HEAD pública para cada artefato remoteEntry.js retornou HTTP 200. Não foi medida a quantidade de bytes do corpo.
 
 - Dev: [remoteEntry.js](https://d3o6c5c7jpe5f0.cloudfront.net/remoteEntry.js)
 - HML: [remoteEntry.js](https://dfbztyfkhd77y.cloudfront.net/remoteEntry.js)
@@ -29,4 +29,4 @@ A suíte de integração sintética do lote de três parcelas também passou na 
 
 Os PRs #104, #105 e #106 alteraram/transportaram o teste e o workflow de validação; não alteraram feature gates nem ativaram a nova criação segura em nenhum ambiente. O HTTP 200 confirma que os arquivos remotos estão acessíveis; não valida autenticação, operações reais de cadastro, isolamento por empresa nem APIs autenticadas.
 
-Ainda não foram executados smoke tests autenticados em Dev, HML ou Prod, nem a validação do aplicativo Android/WebView. Esses itens permanecem pendentes no checklist central.
+Não foi comprovada revisão formal de aprovador nas PRs; as regras de aprovação obrigatória continuam pendentes. Ainda não foram executados smoke tests autenticados em Dev, HML ou Prod, nem a validação do aplicativo Android/WebView. Esses itens permanecem pendentes no checklist central.

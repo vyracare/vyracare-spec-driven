@@ -105,8 +105,9 @@ Este documento consolida as validacoes minimas para afirmar que a reconstrucao d
 - [x] Dev publicado pela [run #50661823396](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50661823396)
 - [x] [PR #105](https://github.com/vyracare/vyracare-app-finance-mfe/pull/105) promoveu develop para release/v2026.12.20.46; HML publicado pela [run #50662096938](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50662096938)
 - [x] [PR #106](https://github.com/vyracare/vyracare-app-finance-mfe/pull/106) promoveu a release para main; Prod publicado pela [run #50662631065](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50662631065)
-- [x] GET de remoteEntry.js retorna HTTP 200 em [Dev](https://d3o6c5c7jpe5f0.cloudfront.net/remoteEntry.js), [HML](https://dfbztyfkhd77y.cloudfront.net/remoteEntry.js) e [Prod](https://d13ueuillnqp0s.cloudfront.net/remoteEntry.js)
+- [x] HEAD de remoteEntry.js retorna HTTP 200 em [Dev](https://d3o6c5c7jpe5f0.cloudfront.net/remoteEntry.js), [HML](https://dfbztyfkhd77y.cloudfront.net/remoteEntry.js) e [Prod](https://d13ueuillnqp0s.cloudfront.net/remoteEntry.js)
 - [x] Publicação limitada ao conteúdo de teste/workflow; feature gates permanecem sem alteração
+- [ ] Regras de aprovação obrigatória configuradas e revisão formal de aprovador verificada
 - [ ] Smoke test autenticado em Dev, HML e Prod
 - [ ] Validar os fluxos autenticados no app Android/WebView
 
