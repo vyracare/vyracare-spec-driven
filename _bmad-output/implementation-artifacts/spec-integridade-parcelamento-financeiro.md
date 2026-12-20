@@ -516,3 +516,14 @@ A execução 48807911450 passou. O PR 108 foi integrado à branch experimental e
 Consulta somente de leitura em `us-east-1` confirmou as 18 funções das seis APIs com configuração `dotnet10`. Também foram consultados os 18 aliases `live` de dev, homologação e produção: todos estavam `Active`, com runtime `dotnet10` e o mesmo identificador de versão gerenciada, sufixo `11475236114e8ef0dec97b975d6a8107bcfe7363ea86e3e58f192783036578ca`. Os aliases retornaram as seguintes versões, na ordem dev/hml/prod: agenda 4/6/3; autenticação 25/17/18; clientes 27/11/12; financeiro 11/15/5; procedimentos 24/15/11; tenancy 6/7/3.
 
 A inspeção dos aliases é evidência da configuração consultada, não da versão de patch .NET efetivamente carregada, da correção de vulnerabilidades ou do funcionamento autenticado. O identificador corresponde ao mesmo valor registrado anteriormente para o financeiro dev; não houve nova medição de patch. As execuções pós-merge [autenticação 48808136290](https://github.com/vyracare/vyracare-api-authentication/actions/runs/48808136290) e [integração 48808137227](https://github.com/vyracare/vyracare-api-authentication/actions/runs/48808137227) passaram nas branches experimentais. Nenhum recurso AWS foi criado ou alterado nesta conferência.
+
+## Checklist Finance — preflight CORS por origem — 20/12/2026
+
+- [x] Executar 36 preflights sem token ou dados de negócio: três rotas (`POST /invoices`, `POST /entries`, `GET /notifications/unread`) nas APIs de Dev, HML e produção, cruzadas com os três origins web e `https://localhost`. Todos retornaram `HTTP 204`.
+- [x] Confirmar que cada API permite apenas o origin web do próprio ambiente e `https://localhost`; os preflights dos origins web de outros ambientes não incluem cabeçalhos CORS, então o browser os bloqueia.
+- [x] Confirmar `Access-Control-Allow-Headers` com `authorization`, `content-type`, `idempotency-key` e `x-invoice-client-version`, e `Access-Control-Allow-Methods: DELETE,GET,OPTIONS,PATCH,POST,PUT`.
+- [ ] Validar requisições autenticadas e fluxos completos cliente + API + persistência; preflight não demonstra execução da Lambda, autorização, CRUD ou isolamento multi-tenant.
+- [ ] Validar a origem no WebView Android em dispositivo instalado; `https://localhost` foi inferida de `androidScheme: https`, sem teste real de dispositivo.
+- [ ] Corrigir e validar `financeRemoteEntry` do shell em HML e produção: os valores em `environments.hml.ts` e `environments.prod.ts` estão vazios. O CORS da API não prova que esses shells carreguem o MFE financeiro.
+
+Evidência detalhada: [36 preflights CORS por origem](financeiro-preflight-cors-origens-2026-12-20.md).
