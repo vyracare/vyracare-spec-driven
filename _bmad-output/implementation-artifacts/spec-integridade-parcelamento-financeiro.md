@@ -527,3 +527,12 @@ A inspeção dos aliases é evidência da configuração consultada, não da ver
 - [ ] Corrigir e validar `financeRemoteEntry` do shell em HML e produção: os valores em `environments.hml.ts` e `environments.prod.ts` estão vazios. O CORS da API não prova que esses shells carreguem o MFE financeiro.
 
 Evidência detalhada: [36 preflights CORS por origem](financeiro-preflight-cors-origens-2026-12-20.md).
+
+## Auditoria dos 403 em notificações — 20/12/2026
+
+- [x] Registrar a regra de leitura: Finance notifications exige `Finance.Read`; tenant administrator, `access_level` Administrador/Gestor ou `job_role` Financeiro permite a leitura. O middleware também retorna 403 para sessão autenticada sem `tenant_id`, `membership_id` ou `tenant_role`.
+- [x] Confirmar que Atendimentos não usa `Finance.Read`, mas exige autenticação global e aplica o mesmo requisito de contexto de tenant. O shell converte erros das duas consultas em `[]`, ocultando 403 como ausência de notificações.
+- [x] Executar testes unitários locais com `--no-restore`: Finance 7 aprovados; middleware de Atendimentos 2 aprovados. São testes sintéticos/offline; não exercitam o request real nem AWS.
+- [ ] Determinar a causa do 403 reportado em HML. Sem request ID/corpo e claims relevantes, não é possível distinguir autorização esperada, contexto de tenant incompleto ou recusa do API Gateway. Nenhum token foi lido; não alterar permissões com base apenas no status.
+
+Detalhes, comandos e fontes: [auditoria dos 403 de notificações](financeiro-403-notificacoes-2026-12-20.md).
