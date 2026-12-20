@@ -388,3 +388,12 @@ O checklist n?o fixa prazo: dura??o depende da resolu??o dos bloqueios, das vali
 - [x] Verificar em leitura HTTP que os dez caminhos candidatos de HML/produção retornam text/html com fallback SPA, não JSON Native.
 - [ ] Integrar/publicar shell #176 em Dev após liberar IAM #36; configurar pointers HML e produção antes de cada promoção.
 - [ ] Revisar/aplicar administrativamente a role do [IaC #36](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/36) e AWS_ROLE_ARN; reexecutar build/Jest, atualmente bloqueados antes de CodeArtifact.
+
+
+## Atualização Native: artefato Dev e originPath dinâmico — 20/12/2026
+
+- [x] Confirmar que a role OIDC foi aplicada e AWS_ROLE_ARN configurado; valor do secret omitido.
+- [x] Confirmar merge do shell #176 (7c80c0934a9c7936a7d5ac79fd14a352b05f0c6e), trusted workflow verde e artefato validado: ID 17383271672, SHA-256 2fb8d8433b585a670edc3a5b04b02a99fe4f8b4a61f15e3de44670eedff48883. [Detalhes](native-shell-dev-artifact-originpath-2026-12-20.md).
+- [x] Identificar que o CD Webpack padrão de Dev mudou OriginPath para /20261220192010; o release Native #50668724395 parou antes de qualquer escrita devido ao timestamp antigo hardcoded.
+- [x] Integrar o PR infra #37 (merge 27dea56945a10bb322e870193bb2d2af755c86b0); seus checks de PR e pós-merge passaram.
+- [ ] Concluir checks/revisão/merge do dispatcher PR #38, que agora chama o workflow #37 e tem validação estática de pin e inputs; no registro, o run manual 50671455450 passou. Depois verificar o Native em Dev e completar smoke dos cinco remotes; promover HML e produção com pointers e rollback em sequência.
