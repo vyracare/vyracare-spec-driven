@@ -378,15 +378,15 @@ O checklist n?o fixa prazo: dura??o depende da resolu??o dos bloqueios, das vali
 - [x] Snapshot histórico: o run 50661238014 falhou antes de CodeArtifact; o resultado foi superado pelo run confiável 50668258805, com build, Jest e upload do artefato aprovados.
 - [x] Snapshot histórico: a role do build ainda não estava aplicada naquele momento. A role de CodeArtifact foi aplicada/configurada depois; as roles de release foram atualizadas pelo PR #39 e apply confirmado abaixo.
 - [x] Reexecutar build/Jest e validar o artefato pelo run 50668258805.
-- [ ] Confirmar/instalar pointers HML/produção; os caminhos Native antes consultados retornavam fallback HTML da SPA.
+- [x] Confirmar que os pointers HML/produção existem nos domínios Native dedicados; as respostas SPA eram dos domínios legados. Ainda falta o shell HML/produção apontar para os Native domains e executar releases.
 - [ ] O shell #176 não realizou release Native. O único publish Dev está registrado na atualização abaixo; HML/produção seguem sem dispatch.
 
 
 ## Auditoria read-only dos cinco MFEs e pointers — 20/12/2026
 
 - [x] Confirmar os cinco MFEs com Native 22.3.2, targets Native e entries Dev HTTP 200 expondo ./Routes; revisões/pointers estão na [auditoria](native-runtime-audit-2026-12-20.md).
-- [x] Confirmar que shell develop ainda seleciona Webpack (loadRemoteModule; sem loadRemoteRoutes).
-- [x] Verificar em leitura HTTP que os dez caminhos candidatos de HML/produção retornam text/html com fallback SPA, não JSON Native.
+- [x] Confirmar que shell `develop` tem loader Native com runtime token e fallback Webpack; a seleção Native exige config de pointers por ambiente.
+- [x] Reconciliar os domínios: dez hosts legacy HML/produção retornam fallback SPA, enquanto os dez domínios Native dedicados retornam pointer/entry JSON HTTP 200 e seus 298 assets retornam HTTP 200 com CORS.
 - [x] Integrar o shell #176 em develop; o build confiável, artefato e release Native em Dev foram validados. A atualização abaixo registra o hash ativo e a disponibilidade dos cinco remoteEntry.
 - [x] Aplicar a role #36 do CI de build e configurar AWS_ROLE_ARN para CodeArtifact; build/Jest/artefato passaram. As roles Native de release são recursos distintos e foram ajustadas no PR #39.
 
@@ -401,7 +401,10 @@ O checklist n?o fixa prazo: dura??o depende da resolu??o dos bloqueios, das vali
 - [x] O run #50671541480 validou artefato e parou na trust antiga; após o apply de #39, um único publish Dev foi iniciado no run #50673438268.
 - [x] Integrar/aplicar o PR #39: plano remoto 0 add, 6 change, 0 destroy, sem drift; as três trusts e três policies foram lidas de volta e confirmadas. Nenhum apply adicional é necessário.
 - [x] Confirmar sucesso do publish Native Dev #50673438268; distribuição `Deployed`, `OriginPath=/20261220192010`, index público SHA-256 `f0c0e4afffe3fad8ab9ba8838eef3f9a242c66ceb1f0e1c01d669e09cb8a0d7b` em `/`, `/login` e `/dashboard`.
-- [x] Confirmar os cinco pointers Dev e os cinco `nativeEntry` versionados com HTTP 200; cada manifest tem nome esperado e expõe `./App` e `./Routes`. GET em `/remoteEntry.json` na raiz dá 403 porque não é o caminho publicado pelo pointer.
+- [x] Confirmar os cinco pointers Dev e os cinco `nativeEntry` versionados com HTTP 200; cada manifest tem nome esperado e expõe `./App` e `./Routes`, e os 149 assets referenciados responderam HTTP 200. GET em `/remoteEntry.json` na raiz dá 403 porque não é o caminho publicado pelo pointer.
 - [ ] Executar smoke autenticado no Dev com token/sessão de usuário válida; não havia credencial de sessão disponível para este passe.
-- [ ] Confirmar/configurar pointers Native HML e testar HML; HML e produção ainda não receberam dispatch Native.
+- [x] Confirmar os pointers/entries HML/Prod Native dedicados e 298/298 assets; não é necessário reprovisionar os cinco remotes.
+- [x] Preparar PR shell #179 com cinco pointers HML, `application-native:hml`, `build:native:hml`, empacotamento HML e workflow confiável sem deploy. Trusted HML run #50676234279 e check de PR #50676355333 passaram; artefato ID 17386556387, digest `sha256:113723cace0238cd58e5b09728443e1ffd847296d32bf3e2ce02c305b8343d90`. PR segue aberto.
+- [ ] Revisar/integrar #179; merge em `develop` aciona CD Webpack Dev e pode sobrescrever o index Native Dev. Planejar republish/recovery Dev antes do merge; não publicar HML neste passo.
+- [ ] Depois da revisão, publicar HML e executar smoke autenticado/rollback; nenhum dispatch Native HML foi feito.
 - [ ] Depois de HML, promover a produção e confirmar smoke autenticado e rollback; não foi feito dispatch para produção.
