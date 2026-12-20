@@ -57,7 +57,7 @@ Data: 20/12/2026. Este documento separa fatos do repositório, testes locais iso
 | Proceedings | Webpack + Native | 19/19 | avisos do builder/arquivos sem uso no Webpack |
 | Finance | Webpack + Native | 66/66 | avisos do builder/arquivos sem uso no Webpack |
 
-- Os commits abaixo estão limpos e não foram enviados:
+- Os seis commits de consumidores foram enviados em branches remotas limpas. Os respectivos PRs estão abertos para revisão:
 
 | Consumidor | Commit local |
 | --- | --- |
@@ -68,17 +68,37 @@ Data: 20/12/2026. Este documento separa fatos do repositório, testes locais iso
 | Proceedings | `8d2fe39` |
 | Finance | `81cfece` |
 
+## PRs abertos para integração — 20/12/2026
+
+As branches abaixo foram publicadas sem force push. O `.npmrc` preexistente dos repositórios Angular não foi alterado por esses commits. Na última leitura do GitHub, quatro PRs de MFE exibiam um check verde cada; os demais ainda não reportavam checks. Ausência de checks não é aprovação.
+
+| Frente | PR | Estado observado |
+| --- | --- | --- |
+| Shell Native Federation | [#176](https://github.com/vyracare/vyracare-app-shell/pull/176) | Aberto; nenhum check reportado |
+| Dashboard / Design System | [#72](https://github.com/vyracare/vyracare-app-dashboard-mfe/pull/72) | Aberto; 1 check verde |
+| Finance MFE / Design System | [#99](https://github.com/vyracare/vyracare-app-finance-mfe/pull/99) | Aberto; nenhum check reportado |
+| Proceedings MFE / Design System | [#51](https://github.com/vyracare/vyracare-app-proceedings-mfe/pull/51) | Aberto; 1 check verde |
+| Profile MFE / Design System | [#56](https://github.com/vyracare/vyracare-app-profile-mfe/pull/56) | Aberto; 1 check verde |
+| User MFE / Design System | [#63](https://github.com/vyracare/vyracare-app-user-mfe/pull/63) | Aberto; 1 check verde |
+| Appointments API / .NET 11 | [#23](https://github.com/vyracare/vyracare-api-appointments/pull/23) | Aberto; nenhum check reportado |
+| Authentication API / .NET 11 | [#125](https://github.com/vyracare/vyracare-api-authentication/pull/125) | Aberto; nenhum check reportado |
+| Client API / .NET 11 | [#57](https://github.com/vyracare/vyracare-api-client/pull/57) | Aberto; nenhum check reportado |
+| Finance API / .NET 11 | [#64](https://github.com/vyracare/vyracare-api-finance/pull/64) | Aberto; nenhum check reportado |
+| Proceedings API / .NET 11 | [#62](https://github.com/vyracare/vyracare-api-proceedings/pull/62) | Aberto; nenhum check reportado |
+| Tenancy API / .NET 11 | [#50](https://github.com/vyracare/vyracare-api-tenancy/pull/50) | Aberto; nenhum check reportado |
+| Documentação | [#185](https://github.com/vyracare/vyracare-spec-driven/pull/185) | Aberto; nenhum check reportado |
+
 ## Bloqueio de credencial e operações remotas
 
 - O arquivo temporário do CodeArtifact continua presente em `C:\Users\lenin\AppData\Local\Temp\vyracare-codeartifact-npm-auth-20261220\npmrc` (1.442 bytes; última gravação 20/12/2026 11:32:55 UTC). Seu conteúdo não foi lido. A expiração registrada anteriormente ainda era futura na última verificação; não houve tentativa de usar o token, removê-lo por outro caminho ou chamar AWS.
-- As escritas remotas e instalações autenticadas ficam pausadas até um administrador AWS negar o acesso CodeArtifact da identidade emissora e o arquivo ser removido manualmente. A AWS explica que tokens não têm logout no npm; para cortar um token antes da expiração, atualiza-se uma política IAM para negar acesso (ou altera-se a política da IAM user, se o token veio de credenciais long-lived). Depois, confirmar a ausência sem ler o conteúdo e retomar instalações limpas/CI. Não contornar a rejeição automática anterior. [Tokens e revogação](https://docs.aws.amazon.com/codeartifact/latest/ug/tokens-authentication.html), [comandos npm](https://docs.aws.amazon.com/codeartifact/latest/ug/npm-commands.html).
+- Instalações autenticadas do CodeArtifact e operações AWS continuam pausadas até um administrador negar o acesso da identidade emissora e o arquivo ser removido manualmente. Os pushes Git acima não contêm o `.npmrc` temporário nem alteram `.npmrc` rastreado; a credencial não foi usada. A AWS explica que tokens não têm logout no npm; para cortar um token antes da expiração, atualiza-se uma política IAM para negar acesso (ou altera-se a política da IAM user, se o token veio de credenciais long-lived). Depois, confirmar a ausência sem ler o conteúdo e retomar instalações limpas/CI. [Tokens e revogação](https://docs.aws.amazon.com/codeartifact/latest/ug/tokens-authentication.html), [comandos npm](https://docs.aws.amazon.com/codeartifact/latest/ug/npm-commands.html).
 
 ## Checklist atualizado
 
 - [ ] Remover/revogar a credencial CodeArtifact temporária e confirmar o npmrc ausente.
 - [x] Preparar commits locais que alinham os manifests e locks de seis consumidores ao Design System 2.2.1; `git diff --check` passou nos seis.
 - [x] Testar builds Native dos seis projetos e 340 testes Jest com pacote-fonte local 2.2.1; testar também o build Webpack do shell. O tarball CodeArtifact exato ainda não foi validado.
-- [ ] Validar instalação limpa, build e testes dos seis consumidores com o tarball 2.2.1 do CodeArtifact, integrar via CI e promover.
+- [ ] Validar instalação limpa, build e testes dos seis consumidores com o tarball 2.2.1 do CodeArtifact, integrar via CI e promover. PRs abertos: shell [#176](https://github.com/vyracare/vyracare-app-shell/pull/176), dashboard [#72](https://github.com/vyracare/vyracare-app-dashboard-mfe/pull/72), financeiro [#99](https://github.com/vyracare/vyracare-app-finance-mfe/pull/99), procedimentos [#51](https://github.com/vyracare/vyracare-app-proceedings-mfe/pull/51), perfil [#56](https://github.com/vyracare/vyracare-app-profile-mfe/pull/56) e usuários [#63](https://github.com/vyracare/vyracare-app-user-mfe/pull/63).
 - [x] Validar localmente o loader e as configurações de compilação Native/Webpack: build Native, build Webpack e 150 testes Jest passaram; entradas Native são type-checkadas no alvo Native.
 - [ ] Integrar o commit Native incremental por PR, executar CI em Node suportado e publicar/testar os cinco remotos atuais em Dev.
 - [ ] Validar financeiro cliente+API+Mongo autenticado com V2 efetivo, versões antigas, resposta perdida, recuperação e rollback em Dev; depois HML e produção.
