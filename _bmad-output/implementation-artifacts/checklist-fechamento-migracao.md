@@ -377,5 +377,14 @@ O checklist n?o fixa prazo: dura??o depende da resolu??o dos bloqueios, das vali
 - [x] Confirmar no registry npm e atualizar package/lock do Native Federation para 22.3.2; seu peer @angular/build ~22.3.0 é compatível com o 22.3.2 do shell.
 - [x] Repetir o build apenas no push confiável. O job do [run 50661238014](https://github.com/vyracare/vyracare-app-shell/actions/runs/50661238014) parou em credenciais AWS, antes do CodeArtifact, com “Could not load credentials from any providers”; build e Jest continuam sem validação.
 - [ ] Aplicar administrativamente a role restrita do [PR IaC #36](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/36) e configurar AWS_ROLE_ARN; nenhuma mudança IAM ou secret foi realizada neste trabalho.
-- [ ] Reexecutar o build e Jest, configurar/confirmar pointers de release e validar os remotes com autenticação. HML/produção ainda têm pointers e fallbacks Native vazios.
+- [ ] Reexecutar o build e Jest, configurar/confirmar pointers de release e validar os remotes com autenticação. A configuração versionada de HML/produção mantém pointers/fallbacks Native vazios; os caminhos candidatos consultados respondem HTML da SPA, não JSON de pointer.
 - [ ] Após revisão/merge, promover e confirmar Dev → HML → produção com smoke autenticado e rollback. Nenhuma publicação ambiental ocorreu neste PR. Detalhes: [evidência do PR #176](native-shell-pr-176-credential-free-check-2026-12-20.md).
+
+
+## Auditoria read-only dos cinco MFEs e pointers — 20/12/2026
+
+- [x] Confirmar os cinco MFEs com Native 22.3.2, targets Native e entries Dev HTTP 200 expondo ./Routes; revisões/pointers estão na [auditoria](native-runtime-audit-2026-12-20.md).
+- [x] Confirmar que shell develop ainda seleciona Webpack (loadRemoteModule; sem loadRemoteRoutes).
+- [x] Verificar em leitura HTTP que os dez caminhos candidatos de HML/produção retornam text/html com fallback SPA, não JSON Native.
+- [ ] Integrar/publicar shell #176 em Dev após liberar IAM #36; configurar pointers HML e produção antes de cada promoção.
+- [ ] Revisar/aplicar administrativamente a role do [IaC #36](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/36) e AWS_ROLE_ARN; reexecutar build/Jest, atualmente bloqueados antes de CodeArtifact.
