@@ -26,20 +26,26 @@ O build Native dos cinco remotes é um target opcional. O builder padrão dos re
 
 | Repositório | PR | Base | Estado observado |
 | --- | --- | --- | --- |
-| [Shell](https://github.com/vyracare/vyracare-app-shell/pull/159) | #159 | `develop` | Aberto, sem conflito reportado; sem check associado na consulta |
-| [Dashboard](https://github.com/vyracare/vyracare-app-dashboard-mfe/pull/69) | #69 | `develop` | Check `native-build` aprovado |
-| [User](https://github.com/vyracare/vyracare-app-user-mfe/pull/60) | #60 | `develop` | Check `native-build` aprovado |
-| [Proceedings](https://github.com/vyracare/vyracare-app-proceedings-mfe/pull/48) | #48 | `develop` | Check `native-build` aprovado |
-| [Profile](https://github.com/vyracare/vyracare-app-profile-mfe/pull/53) | #53 | `develop` | Check `native-build` aprovado |
-| [Finance](https://github.com/vyracare/vyracare-app-finance-mfe/pull/96) | #96 | `main` | Aberto; checks `operation-store` e `browser-store` na fila |
-| [Design System](https://github.com/vyracare/vyracare-design-system/pull/5) | #5 | `main` | `ci-lib` aprovado; publicação ignorada no contexto de PR |
+| [Shell](https://github.com/vyracare/vyracare-app-shell/pull/159) | #159 | develop | Integrado; esteira Dev passou |
+| [Dashboard](https://github.com/vyracare/vyracare-app-dashboard-mfe/pull/69) | #69 | develop | Integrado; build Native e esteira Dev passaram |
+| [User](https://github.com/vyracare/vyracare-app-user-mfe/pull/60) | #60 | develop | Integrado; build Native e esteira Dev passaram |
+| [Proceedings](https://github.com/vyracare/vyracare-app-proceedings-mfe/pull/48) | #48 | develop | Integrado; build Native e esteira Dev passaram |
+| [Profile](https://github.com/vyracare/vyracare-app-profile-mfe/pull/53) | #53 | develop | Integrado; build Native e esteira Dev passaram |
+| [Finance](https://github.com/vyracare/vyracare-app-finance-mfe/pull/96) | #96 | main | Aberto; browser-store e operation-store passaram |
+| [Design System](https://github.com/vyracare/vyracare-design-system/pull/5) | #5 | main | Aberto; ci-lib passou, publicação ignorada no PR |
 
-O Finance MFE não possui branch remota `develop`; por isso o PR #96 foi aberto contra `main`. A PR anterior para a referência local obsoleta foi substituída. Nenhuma destas PRs foi integrada ou promovida por esta evidência. Os checks remotos e o estado de aprovação devem ser conferidos novamente antes da integração.
+O Finance MFE não possui branch remota develop; por isso o PR #96 foi aberto contra main. A PR anterior para a referência local obsoleta foi substituída. Os cinco PRs de aplicação para develop foram integrados e publicados em Dev; Finance #96 e Design System #5 continuam abertos em main. O Design System publica a partir de main, então os dois PRs não foram promovidos para evitar publicação direta em produção.
 
 ## Itens que continuam pendentes
 
-- Integrar as PRs após checks, revisão e ordem adequada de dependências, começando pelo Design System e seguindo o fluxo de cada repositório.
+- Integrar os PRs restantes Finance #96 e Design System #5 por um caminho que preserve a promoção dev → HML → produção; depois validar o pacote publicado e os aplicativos consumidores.
 - Publicar e consumir a versão atualizada do Design System por uma esteira autorizada, se os manifests dos aplicativos dependerem dessa publicação.
 - Fazer a migração efetiva do shell e dos cinco remotes para Native Federation no builder padrão, provar manifests/pointers, cache, segurança, rollback e upload/promoção real.
 - Promover as revisões em dev → homologação → produção e verificar os artefatos efetivamente servidos em cada ambiente.
-- A atualização Angular/Node não altera os runtimes .NET. As seis APIs continuam no runtime .NET 10; piloto .NET 11, permissões AWS e promoção permanecem pendentes em seus itens próprios.
+- O servicing .NET 10 está publicado nos três ambientes. O piloto .NET 11, permissões AWS e smoke autenticado de negócio permanecem pendentes em seus itens próprios.
+
+## Atualização após integração em Dev — 20/12/2026
+
+Os cinco PRs de aplicação foram integrados em develop. Os workflows de Dev passaram: [Shell 50589316793](https://github.com/vyracare/vyracare-app-shell/actions/runs/50589316793), [Dashboard 50589316046](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/50589316046), [User 50589316660](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/50589316660), [Proceedings 50589316628](https://github.com/vyracare/vyracare-app-proceedings-mfe/actions/runs/50589316628) e [Profile 50589316437](https://github.com/vyracare/vyracare-app-profile-mfe/actions/runs/50589316437). As entradas CloudFront Dev de Shell, Dashboard, User, Proceedings e Profile responderam HTTP 200.
+
+A esteira criou PRs de promoção que ainda estão abertos: Shell #160, Dashboard #70, User #61, Proceedings #49 e Profile #54. A promoção para HML e produção não foi feita. Finance #96 e Design System #5 permanecem abertos em main. O corte do Shell continua apontando para Module Federation/Webpack no fluxo padrão; os builds Native que passaram no CI continuam opcionais. Portanto, esta rodada atualizou e publicou Angular/Node parcialmente em Dev, mas não concluiu a migração para Native Federation nem equalizou todos os ambientes.

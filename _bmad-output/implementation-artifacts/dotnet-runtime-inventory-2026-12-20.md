@@ -38,3 +38,9 @@ O SDK 10.0.404 precisa ser disponibilizado no ambiente de desenvolvimento para r
 - [Política de suporte do .NET](https://dotnet.microsoft.com/en-us/platform/support/policy), consultada em 20/12/2026.
 - [Downloads do .NET 11](https://dotnet.microsoft.com/en-us/download/dotnet/11.0), SDK 11.0.101 / runtime 11.0.1.
 - [Runtimes do AWS Lambda](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html), tabela de runtimes gerenciados.
+
+## Rechecagem do SDK local em 20/12/2026
+
+Depois do inventário inicial, o SDK oficial .NET 10.0.405 foi instalado em diretório temporário. O checksum SHA-512 foi conferido contra os metadados oficiais da Microsoft. As seis APIs compilaram e os testes locais passaram com essa versão. Não foi necessário reduzir os global.json; os seis PRs de servicing foram publicados em Dev, HML e produção.
+
+A tentativa de instalar o SDK .NET 11.0.101 foi bloqueada pela revisão automática do ambiente. Portanto, a pendência local agora se limita à validação do piloto .NET 11/runtime próprio. Não confundir esse bloqueio com a disponibilidade do SDK .NET 10 usado no build reproduzível desta atualização.

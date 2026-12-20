@@ -39,3 +39,7 @@ aws accessanalyzer list-findings-v2 --analyzer-arn <ARN_DO_ANALISADOR> --region 
 
 O segundo comando deve ser executado para os analyzers relevantes, sem modificar findings. A auditoria só pode ser marcada como concluída após obter e revisar os resultados.
 
+
+## Rechecagem em 20/12/2026
+
+O comando de leitura aws accessanalyzer list-analyzers foi repetido com a identidade local_aws_user depois das alterações de billing do GitHub. A AWS manteve AccessDenied: falta access-analyzer:ListAnalyzers em uma identity-based policy. Não foi feita alteração IAM nesta rechecagem. A permissão mínima documentada continua pendente de conceder por um administrador AWS.
