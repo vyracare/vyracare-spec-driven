@@ -46,16 +46,16 @@ Data: 20/12/2026. Este documento separa fatos do repositório, testes locais iso
 ## Design System 2.2.1: preparação local dos consumidores
 
 - Os seis consumidores têm branches locais `codex/design-system-2.2.1-align-20261220`; cada `package.json` e `package-lock.json` foi atualizado para `@vyracare/design-system` 2.2.1 e passou `git diff --check` antes do commit.
-- O tarball publicado 2.2.1 não está no cache npm. Há um pacote-fonte 2.2.1 local vindo da release, mas seu SHA-512 não coincide com a integridade gravada nos locks publicados. Foi usado somente em diretórios temporários, com resolução local de pacote e `npm ci --offline --ignore-scripts`; `.npmrc` e credenciais não foram copiados. Os builds Native passaram nos seis projetos e Jest passou em todos (340 testes no total). O shell passou também no build Webpack. Isso verifica compatibilidade com a fonte local de 2.2.1, mas não substitui a validação do tarball exato do CodeArtifact.
+- O tarball publicado 2.2.1 não está no cache npm. Há um pacote-fonte 2.2.1 local vindo da release, mas seu SHA-512 não coincide com a integridade gravada nos locks publicados. Foi usado somente em diretórios temporários, com resolução local de pacote e `npm ci --offline --ignore-scripts`; `.npmrc` e credenciais não foram copiados. Os builds Native e Webpack passaram nos seis projetos e Jest passou em todos (340 testes no total). Os builds Webpack ainda emitem avisos do builder legado depreciado e sobre arquivos compilados sem uso. Isso verifica compatibilidade com a fonte local de 2.2.1, mas não substitui a validação do tarball exato do CodeArtifact.
 
 | Projeto | Build local | Testes | Aviso de compilação |
 | --- | --- | ---: | --- |
 | Shell | Webpack + Native | 150/150 | Webpack legado depreciado; três arquivos de ambiente não usados |
-| Dashboard | Native | 37/37 | fonte CSS acima do orçamento por 3,66 kB |
-| User | Native | 38/38 | SCSS acima do orçamento por 615 bytes |
-| Profile | Native | 30/30 | SCSS acima do orçamento por 774 bytes |
-| Proceedings | Native | 19/19 | nenhum no build observado |
-| Finance | Native | 66/66 | nenhum no build observado |
+| Dashboard | Webpack + Native | 37/37 | fonte CSS acima do orçamento por 3,66 kB no Native; avisos do builder/arquivos sem uso no Webpack |
+| User | Webpack + Native | 38/38 | SCSS acima do orçamento por 615 bytes no Native; avisos do builder/arquivos sem uso no Webpack |
+| Profile | Webpack + Native | 30/30 | SCSS acima do orçamento por 774 bytes no Native; avisos do builder/arquivos sem uso no Webpack |
+| Proceedings | Webpack + Native | 19/19 | avisos do builder/arquivos sem uso no Webpack |
+| Finance | Webpack + Native | 66/66 | avisos do builder/arquivos sem uso no Webpack |
 
 - Os commits abaixo estão limpos e não foram enviados:
 
