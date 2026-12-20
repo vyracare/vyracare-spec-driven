@@ -46,7 +46,18 @@ Data: 20/12/2026. Este documento separa fatos do repositório, testes locais iso
 ## Design System 2.2.1: preparação local dos consumidores
 
 - Os seis consumidores têm branches locais `codex/design-system-2.2.1-align-20261220`; cada `package.json` e `package-lock.json` foi atualizado para `@vyracare/design-system` 2.2.1 e passou `git diff --check` antes do commit.
-- Os tarballs CodeArtifact versionados até 2.2.0 aparecem no cache npm local; o tarball 2.2.1 não está em cache. Por isso ainda não foi possível fazer `npm ci`, build ou testes dos seis consumidores sem autenticação remota. Os commits abaixo estão limpos e não foram enviados:
+- O tarball publicado 2.2.1 não está no cache npm. Há um pacote-fonte 2.2.1 local vindo da release, mas seu SHA-512 não coincide com a integridade gravada nos locks publicados. Foi usado somente em diretórios temporários, com resolução local de pacote e `npm ci --offline --ignore-scripts`; `.npmrc` e credenciais não foram copiados. Os builds Native passaram nos seis projetos e Jest passou em todos (340 testes no total). O shell passou também no build Webpack. Isso verifica compatibilidade com a fonte local de 2.2.1, mas não substitui a validação do tarball exato do CodeArtifact.
+
+| Projeto | Build local | Testes | Aviso de compilação |
+| --- | --- | ---: | --- |
+| Shell | Webpack + Native | 150/150 | Webpack legado depreciado; três arquivos de ambiente não usados |
+| Dashboard | Native | 37/37 | fonte CSS acima do orçamento por 3,66 kB |
+| User | Native | 38/38 | SCSS acima do orçamento por 615 bytes |
+| Profile | Native | 30/30 | SCSS acima do orçamento por 774 bytes |
+| Proceedings | Native | 19/19 | nenhum no build observado |
+| Finance | Native | 66/66 | nenhum no build observado |
+
+- Os commits abaixo estão limpos e não foram enviados:
 
 | Consumidor | Commit local |
 | --- | --- |
@@ -66,7 +77,8 @@ Data: 20/12/2026. Este documento separa fatos do repositório, testes locais iso
 
 - [ ] Remover/revogar a credencial CodeArtifact temporária e confirmar o npmrc ausente.
 - [x] Preparar commits locais que alinham os manifests e locks de seis consumidores ao Design System 2.2.1; `git diff --check` passou nos seis.
-- [ ] Validar instalação limpa, build e testes dos seis consumidores com o tarball 2.2.1, integrar via CI e promover.
+- [x] Testar builds Native dos seis projetos e 340 testes Jest com pacote-fonte local 2.2.1; testar também o build Webpack do shell. O tarball CodeArtifact exato ainda não foi validado.
+- [ ] Validar instalação limpa, build e testes dos seis consumidores com o tarball 2.2.1 do CodeArtifact, integrar via CI e promover.
 - [x] Validar localmente o loader e as configurações de compilação Native/Webpack: build Native, build Webpack e 150 testes Jest passaram; entradas Native são type-checkadas no alvo Native.
 - [ ] Integrar o commit Native incremental por PR, executar CI em Node suportado e publicar/testar os cinco remotos atuais em Dev.
 - [ ] Validar financeiro cliente+API+Mongo autenticado com V2 efetivo, versões antigas, resposta perdida, recuperação e rollback em Dev; depois HML e produção.
