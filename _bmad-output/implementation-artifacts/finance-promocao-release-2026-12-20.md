@@ -13,12 +13,17 @@ Os candidatos mais recentes de Financeiro foram promovidos na ordem de release: 
 - A publicação do MFE em produção [#50577276838](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50577276838) passou no commit `bc3973c`.
 - A esteira da API no PR #60 passou build, testes e deploy HML no run [#50128786941](https://github.com/vyracare/vyracare-api-finance/actions/runs/50128786941). A publicação de produção [#50577261531](https://github.com/vyracare/vyracare-api-finance/actions/runs/50577261531) concluiu com sucesso no commit `90bb7a3`.
 
-## Verificações de produção
+## Verificações HTTP e CORS nos três ambientes
 
-- API Gateway: `https://e60pd8ki1b.execute-api.us-east-1.amazonaws.com`; Swagger retornou HTTP 200.
-- `GET /api/finance/entries` sem credenciais retornou HTTP 401, confirmando que a rota exige autenticação.
-- Preflight da origem `https://d13ugmrrfi5a31.cloudfront.net` retornou HTTP 204 com `Access-Control-Allow-Origin` exatamente igual à origem permitida.
-- Preflight de `https://example.invalid` retornou HTTP 204 sem `Access-Control-Allow-Origin`.
+As chamadas read-only de 20/12 retornaram Swagger HTTP 200, `GET /api/finance/entries` sem token HTTP 401 e preflight HTTP 204 em todos os ambientes.
+
+| Ambiente | API Gateway | Origem web validada |
+| --- | --- | --- |
+| Dev | `https://mspd7uj8ne.execute-api.us-east-1.amazonaws.com` | `https://dnhcnj7sdnfel.cloudfront.net` |
+| HML | `https://u93rhr9p30.execute-api.us-east-1.amazonaws.com` | `https://d2ukbrzje889m2.cloudfront.net` |
+| Produção | `https://e60pd8ki1b.execute-api.us-east-1.amazonaws.com` | `https://d13ugmrrfi5a31.cloudfront.net` |
+
+Em cada API, o preflight para a origem web correspondente e para `https://localhost` retornou `Access-Control-Allow-Origin` exatamente igual à origem solicitada. O preflight para `https://example.invalid` retornou HTTP 204 sem `Access-Control-Allow-Origin` nos três ambientes. Isso confirma os headers CORS, não autenticação de usuário ou os fluxos financeiros ponta a ponta.
 - A função `vyracare-api-finance` executa em `dotnet10`; o alias `live` aponta para a versão Lambda 11. Os aliases observados no mesmo momento foram Dev 31 e HML 34.
 
 ## Pendências que permanecem
