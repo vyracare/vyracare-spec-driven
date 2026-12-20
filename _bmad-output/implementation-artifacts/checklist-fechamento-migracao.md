@@ -344,3 +344,11 @@ O checklist n?o fixa prazo: dura??o depende da resolu??o dos bloqueios, das vali
 - [ ] Revogar/neutralizar o token tempor?rio de CodeArtifact via administrador AWS e confirmar a remo??o manual do arquivo, sem ler seu conte?do.
 - [ ] Fazer smoke autenticado e rollback da exclus?o definitiva em produ??o, reconciliar fixtures sint?ticos e concluir a matriz Android de vers?es antigas/rede.
 - [ ] S? depois dos itens acima, promover para homologa??o e produ??o e confirmar runtime, endpoints, permiss?es e rollback nos tr?s ambientes.
+
+## Atualiza??o Native Federation ? bloqueio IAM comprovado (20/12/2026)
+
+- [x] Executar tentativa de build sem deploy para o shell Native e Finance MFE; registrar o resultado real em vez de marcar a valida??o como ausente.
+- [ ] Corrigir o role OIDC do Finance MFE: o run 50639294716 foi recusado em sts:AssumeRoleWithWebIdentity antes de autenticar no CodeArtifact.
+- [ ] Disponibilizar ao shell um ARN de role restrito para build e leitura do CodeArtifact; o run 50639478889 n?o recebeu AWS_ROLE_ARN e parou antes do build.
+- [ ] Ap?s o administrador da AWS corrigir provider/trust/claims e o secret de role, repetir os builds sem deploy do shell #176 e Finance MFE #99, e executar build para o shell DS #177.
+- [ ] N?o promover os PRs Native pendentes para HML/produ??o at? a CI e o smoke autenticado passarem; nenhuma mudan?a AWS foi feita nesta tentativa.

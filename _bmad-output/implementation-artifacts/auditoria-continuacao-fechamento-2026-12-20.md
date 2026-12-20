@@ -128,3 +128,14 @@ Os PRs anteriores de appointments #23, authentication #125, client #57, proceedi
 | Tenancy | [#51](https://github.com/vyracare/vyracare-api-tenancy/pull/51) ? d9bb87fd42ad7cc9f381f78ec778d9b2c1157ed1 | [run 50638480022](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/50638480022) ? restore auditado, testes e publish Linux self-contained passaram |
 
 A integra??o atualizou os branches de c?digo develop. Os workflows PUBLISH consultados para essas APIs e frontends disparam apenas em main; estes merges n?o publicaram mudan?as na AWS, homologa??o ou produ??o. Permanecem pendentes o piloto real do runtime .NET 11 no Lambda, observabilidade e rollback, seguidos de promo??es controladas.
+
+## Native Federation: valida??o de acesso e bloqueio IAM ? 20/12/2026
+
+Foram disparados builds sem deploy para cobrir os dois PRs que n?o tinham check:
+
+- Shell Native [PR #176](https://github.com/vyracare/vyracare-app-shell/pull/176), commit dcfd867c485c859c7719c2abf09d103f788749ee: o workflow [50639478889](https://github.com/vyracare/vyracare-app-shell/actions/runs/50639478889) parou em configure-aws-credentials; AWS_ROLE_ARN foi resolvido como vazio (Could not load credentials from any providers). N?o iniciou npm install nem build. A listagem de secrets do reposit?rio n?o cont?m esse nome e a organiza??o n?o publica um role ARN como secret compartilhado.
+- Finance MFE [PR #99](https://github.com/vyracare/vyracare-app-finance-mfe/pull/99), commit 8ffdb6098017eac487a9b8456203f1e2cbdc83e8: o workflow [50639294716](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50639294716) alcan?ou a etapa de credenciais e foi recusado por Not authorized to perform sts:AssumeRoleWithWebIdentity. O login CodeArtifact, npm ci e build n?o executaram; nenhum deploy ocorreu.
+- Os builds Native de dashboard, proceedings, profile e user passaram: [dashboard #72](https://github.com/vyracare/vyracare-app-dashboard-mfe/pull/72), [proceedings #51](https://github.com/vyracare/vyracare-app-proceedings-mfe/pull/51), [profile #56](https://github.com/vyracare/vyracare-app-profile-mfe/pull/56) e [user #63](https://github.com/vyracare/vyracare-app-user-mfe/pull/63).
+- O PR de alinhamento DS do shell [#177](https://github.com/vyracare/vyracare-app-shell/pull/177) continua sem check reportado.
+
+A a??o necess?ria ? administrativa na AWS: conferir/criar o provedor OIDC do GitHub, configurar a trust policy do role de build com aud=sts.amazonaws.com e um sub restrito ao reposit?rio e ambiente/branch de valida??o, depois disponibilizar o ARN do role de leitura do CodeArtifact ao shell. A role deve ter somente sts:AssumeRoleWithWebIdentity e leitura do dom?nio/reposit?rio/pacote necess?rio. N?o usar as access keys organizacionais como substituto para obter um build verde. Reexecutar os dois workflows ap?s essa corre??o.
