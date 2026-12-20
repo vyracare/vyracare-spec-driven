@@ -43,6 +43,20 @@ Data: 20/12/2026. Este documento separa fatos do repositório, testes locais iso
 - Na consulta de 20/12, o PR #35 estava aberto, sem checks e sem review. Não foi integrado; por mudar a seleção de credenciais, precisa de revisão independente e CI antes do merge.
 - A revisão automatizada do PR #77 não satisfez a regra de GitHub. As oito proteções temporárias permanecem com zero aprovações; restaurar uma aprovação exige revisor humano elegível. A organização listava somente `lenin123`, então o autor não tem outra identidade humana disponível para aprovar seus próprios PRs.
 
+## Design System 2.2.1: preparação local dos consumidores
+
+- Os seis consumidores têm branches locais `codex/design-system-2.2.1-align-20261220`; cada `package.json` e `package-lock.json` foi atualizado para `@vyracare/design-system` 2.2.1 e passou `git diff --check` antes do commit.
+- Os tarballs CodeArtifact versionados até 2.2.0 aparecem no cache npm local; o tarball 2.2.1 não está em cache. Por isso ainda não foi possível fazer `npm ci`, build ou testes dos seis consumidores sem autenticação remota. Os commits abaixo estão limpos e não foram enviados:
+
+| Consumidor | Commit local |
+| --- | --- |
+| Shell | `62ecb22` |
+| Dashboard | `945c0d4` |
+| User | `9d3d1a9` |
+| Profile | `5b4e6e5` |
+| Proceedings | `8d2fe39` |
+| Finance | `81cfece` |
+
 ## Bloqueio de credencial e operações remotas
 
 - O arquivo temporário do CodeArtifact continua presente em `C:\Users\lenin\AppData\Local\Temp\vyracare-codeartifact-npm-auth-20261220\npmrc` (1.442 bytes; última gravação 20/12/2026 11:32:55 UTC). Seu conteúdo não foi lido. A expiração registrada anteriormente ainda era futura na última verificação; não houve tentativa de usar o token, removê-lo por outro caminho ou chamar AWS.
@@ -51,7 +65,8 @@ Data: 20/12/2026. Este documento separa fatos do repositório, testes locais iso
 ## Checklist atualizado
 
 - [ ] Remover/revogar a credencial CodeArtifact temporária e confirmar o npmrc ausente.
-- [ ] Validar a instalação limpa do Design System 2.2.1 e alinhar os seis consumidores.
+- [x] Preparar commits locais que alinham os manifests e locks de seis consumidores ao Design System 2.2.1; `git diff --check` passou nos seis.
+- [ ] Validar instalação limpa, build e testes dos seis consumidores com o tarball 2.2.1, integrar via CI e promover.
 - [x] Validar localmente o loader e as configurações de compilação Native/Webpack: build Native, build Webpack e 150 testes Jest passaram; entradas Native são type-checkadas no alvo Native.
 - [ ] Integrar o commit Native incremental por PR, executar CI em Node suportado e publicar/testar os cinco remotos atuais em Dev.
 - [ ] Validar financeiro cliente+API+Mongo autenticado com V2 efetivo, versões antigas, resposta perdida, recuperação e rollback em Dev; depois HML e produção.
