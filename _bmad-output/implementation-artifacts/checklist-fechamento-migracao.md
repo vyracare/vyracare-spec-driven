@@ -364,3 +364,8 @@ O checklist n?o fixa prazo: dura??o depende da resolu??o dos bloqueios, das vali
 - [x] Identificar a causa: a trust policy n?o inclui o branch codex do Finance MFE; o shell n?o tem AWS_ROLE_ARN configurado.
 - [ ] Administrador AWS atualizar trust subjects e configurar o ARN de build do shell; a tentativa automatizada de escrita foi bloqueada pelo controle de execu??o, ent?o n?o houve altera??o IAM nem secret.
 - [ ] Reexecutar CI ap?s a corre??o e confirmar os builds Native antes de qualquer promo??o.
+
+## OIDC compartilhado ? 20/12/2026
+
+- [x] Integrar PR #35 da esteira Angular para preferir OIDC sempre que houver role ARN.
+- [ ] Validar a role IAM real ap?s configurar ARN/claims por reposit?rio; a altera??o de pipeline n?o resolveu o trust mismatch do Finance MFE nem a aus?ncia de AWS_ROLE_ARN no shell.
