@@ -1,4 +1,4 @@
-# Vyracare Spec-Driven
+﻿# Vyracare Spec-Driven
 
 Esta pasta consolida o estado atual da arquitetura, do processo de entrega e das convencoes operacionais do ecossistema Vyracare.
 
@@ -54,6 +54,7 @@ O objetivo nao e substituir o codigo-fonte nem os READMEs dos repositorios. O ob
 - [Runbook de Reconciliacao de Membership](./05-operations/tenant-membership-reconciliation.md)
 - [Runbook de Release Mobile](./05-operations/mobile-release-runbook.md)
 - [Smoke financeiro autenticado somente leitura em Dev](./05-operations/scripts/smoke-financeiro-dev-readonly.ps1)
+- [Caminho candidato .NET 11 para Dev (20/12/2026)](./_bmad-output/implementation-artifacts/cd-dotnet11-runtime-dev-candidate-2026-12-20.md)
 - [Evidencia de preparacao financeira Dev/Android (16/12/2026)](./_bmad-output/implementation-artifacts/financeiro-dev-android-validacao-preparada-2026-12-16.md)
 
 ### Reconstrucao
