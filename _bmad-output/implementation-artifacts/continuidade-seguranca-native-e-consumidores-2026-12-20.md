@@ -28,6 +28,10 @@ Data: 20/12/2026. Este registro contém apenas verificações de leitura e alter
 - O teste de revisão da App #77 permanece aberto com `reviewDecision: REVIEW_REQUIRED`. A App registrou um review `APPROVED`, mas isso não satisfez a regra; é necessária uma identidade revisora elegível. O autor não pode aprovar o próprio PR.
 - Os inventários anteriores continuam indicando 18 Lambdas das seis APIs em `dotnet10`; este passe não executou chamadas AWS nem alterou runtime.
 
+## Regras temporárias de aprovação
+
+- A consulta somente leitura ao endpoint de proteção de branch confirmou `required_approving_review_count: 0` em `develop` e `main` de shell, dashboard, API client e API proceedings (oito regras). Ainda não foi feita a restauração para uma aprovação.
+
 ## Próximos passos bloqueados e ordem
 
 1. Neutralizar a credencial temporária e confirmar que o arquivo npmrc foi removido.

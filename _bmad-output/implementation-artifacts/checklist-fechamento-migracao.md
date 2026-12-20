@@ -282,7 +282,7 @@ A branch [`experiment/native-five-remote-ci`](https://github.com/vyracare/vyraca
 - [x] Instalar a App revisora e testar em branch isolada. O GitHub registrou o review e manteve o requisito de aprovação pendente. [Resultado](../../05-operations/github-app-revisao-piloto.md).
 - [ ] Disponibilizar uma identidade revisora elegível nos repositórios em que a proteção exige aprovação.
 - [x] Aplicar a janela temporária de zero aprovações nas regras de `develop` e `main` de shell, dashboard, clientes e procedimentos. A configuração anterior exigia uma aprovação em cada branch. A comparação antes e depois confirmou que só o número de aprovações mudou.
-- [x] Conferir as oito regras de revisão temporárias. Shell, dashboard, API client e API proceedings em develop e main continuam exigindo zero aprovações. Restaurar uma aprovação após concluir o fechamento.
+- [x] Conferir novamente, em 20/12, as oito regras temporárias via GitHub API somente leitura. Shell, dashboard, API client e API proceedings em develop e main continuam exigindo zero aprovações. Restaurar uma aprovação após concluir o fechamento. [Resultado da conferência](continuidade-seguranca-native-e-consumidores-2026-12-20.md#regras-temporárias-de-aprovação).
 - [ ] Ao concluir as três frentes, restaurar uma aprovação nas oito regras. `lenin123` pode revisar PRs de outros autores quando elegível. Para PRs da própria conta, o GitHub exige outra identidade para registrar a aprovação.
 
 ## Promoções das esteiras e testes
