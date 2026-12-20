@@ -18,7 +18,7 @@ Data: 20/12/2026. Este registro contém apenas verificações de leitura e alter
 ## Design System
 
 - Seis clones limpos temporários (shell, dashboard, user, profile, proceedings e finance) têm somente `package.json` e `package-lock.json` alterados para `@vyracare/design-system@^2.2.1`; cada diff tem 5 inserções/5 remoções e `git diff --check` passou.
-- Nenhuma instalação limpa foi executada depois do incidente de autenticação, nenhum consumidor foi compilado contra o pacote 2.2.1 e nenhuma alteração foi commitada ou enviada. A adoção e a validação em ambiente continuam pendentes.
+- Foi tentada uma instalação limpa offline do shell com Node 26.15.1, npm 11.6.2 e um arquivo de configuração vazio; ela falhou com `ENOTCACHED` porque o tarball 2.2.1 não está no cache local. A chamada não usou rede nem a credencial pendente. Nenhum consumidor foi compilado contra o pacote 2.2.1 e nenhuma alteração de consumidor foi commitada ou enviada. A adoção e a validação em ambiente continuam pendentes.
 
 ## Estado remoto de PRs observado
 
