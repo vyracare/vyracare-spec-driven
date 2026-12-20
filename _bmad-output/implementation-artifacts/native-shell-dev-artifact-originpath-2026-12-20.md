@@ -12,12 +12,14 @@
 
 O PR [#37](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/37) foi integrado em `main` no commit `27dea56945a10bb322e870193bb2d2af755c86b0`. O check de PR [run #50670795323](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/50670795323) e o check após o merge [run #50670964056](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/50670964056) passaram. O código valida o formato do `OriginPath` por ambiente e deriva o `indexKey` da configuração retornada pela distribuição. A verificação repetida antes de substituir o index exige que o caminho continue igual ao inicial, para abortar com segurança se outro CD trocar o origin durante a operação.
 
-O PR [#38](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/38) atualiza o dispatcher para chamar a revisão integrada do reusable workflow e inclui um check estático do pin e dos inputs. A branch atual passa localmente 59/59 testes. O workflow manual de validação [run #50671455450](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/50671455450) concluiu com sucesso. Nenhuma distribuição, objeto S3, role ou secret foi alterado por #37 ou #38. Não houve dispatch Native de Dev, HML ou produção.
+O PR [#38](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/38) foi integrado em `main` no commit `991cc5d89d2d14bdf47fcbe07d9f341842b32686`. O dispatcher agora chama #37 em `27dea56945a10bb322e870193bb2d2af755c86b0`; o check [run #50671619358](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/50671619358) passou. A suíte no head do PR passou 59/59 localmente e o workflow manual [run #50671455450](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/50671455450) também passou.
+
+O release Dev [run #50671541480](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/50671541480) confirmou com sucesso o run/ID/digest do artefato e preparou os bytes verificados. A etapa de release falhou ao assumir OIDC: `Not authorized to perform sts:AssumeRoleWithWebIdentity`. A etapa que faria a operação ficou `skipped`; portanto não houve escrita em S3, publicação Native nem invalidação CloudFront. O bloqueio atual é a trust policy da role `vyracare-native-shell-dev` para o caller dispatcher do repositório `vyracare-infra-pipes-angular` em `main`.
 
 ## Pendências
 
-1. Concluir o CI e a revisão/integração do PR #38.
-2. Depois do merge, validar o caller e verificar o index Native em Dev; publicar o artefato aprovado somente se os bytes/caminhos esperados coincidirem. Completar smoke autenticado dos cinco remotes.
+1. Corrigir administrativamente, via IaC revisada, a trust OIDC da role `vyracare-native-shell-dev` para o subject do caller e repetir a etapa `verify`/`publish` Dev após os checks necessários.
+2. Confirmar o index Native Dev e completar smoke autenticado dos cinco remotes após o release efetivamente concluir.
 3. Confirmar/instalar pointers Native para HML e produção, promover em ordem Dev → HML → produção e comprovar rollback antes de concluir a migração.
 
 O PR documental #196 contém um retrato anterior e incorreto sobre role, secret e CI; esta nota o substitui.

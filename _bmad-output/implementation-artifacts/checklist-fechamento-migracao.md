@@ -396,4 +396,7 @@ O checklist n?o fixa prazo: dura??o depende da resolu??o dos bloqueios, das vali
 - [x] Confirmar merge do shell #176 (7c80c0934a9c7936a7d5ac79fd14a352b05f0c6e), trusted workflow verde e artefato validado: ID 17383271672, SHA-256 2fb8d8433b585a670edc3a5b04b02a99fe4f8b4a61f15e3de44670eedff48883. [Detalhes](native-shell-dev-artifact-originpath-2026-12-20.md).
 - [x] Identificar que o CD Webpack padrão de Dev mudou OriginPath para /20261220192010; o release Native #50668724395 parou antes de qualquer escrita devido ao timestamp antigo hardcoded.
 - [x] Integrar o PR infra #37 (merge 27dea56945a10bb322e870193bb2d2af755c86b0); seus checks de PR e pós-merge passaram.
-- [ ] Concluir checks/revisão/merge do dispatcher PR #38, que agora chama o workflow #37 e tem validação estática de pin e inputs; no registro, o run manual 50671455450 passou. Depois verificar o Native em Dev e completar smoke dos cinco remotes; promover HML e produção com pointers e rollback em sequência.
+- [x] Integrar o dispatcher PR #38 (merge 991cc5d89d2d14bdf47fcbe07d9f341842b32686); o workflow passou no run 50671619358.
+- [x] Executar o release Dev #50671541480: validação do artefato passou, mas a etapa de release foi bloqueada por sts:AssumeRoleWithWebIdentity; nenhuma escrita ou publicação ocorreu.
+- [ ] Ajustar por IaC revisada a trust OIDC da role vyracare-native-shell-dev para o caller vyracare-infra-pipes-angular em main e repetir o release Dev.
+- [ ] Depois do release Dev concluído, fazer smoke autenticado dos cinco remotes; promover HML e produção com pointers e rollback em sequência.
