@@ -251,7 +251,8 @@ Depois dessas confirmações, ativar e validar cada mudança em dev, depois em h
   - [x] Integrar os candidatos mais recentes de release do Financeiro: MFE #93 para a branch de release, MFE #95 para `main` e API #60 para `main`. Build, testes e publicação HML passaram; as publicações do MFE e da API em produção também passaram. [Evidência](finance-promocao-release-2026-12-20.md).
   - [x] Fazer verificações públicas seguras após a promoção da API financeira de produção: Swagger 200, rota financeira sem token 401, CORS da origem de produção permitido e origem externa sem `Access-Control-Allow-Origin`. A função permanece `dotnet10`, alias `live` versão 11. [Evidência](finance-promocao-release-2026-12-20.md#verificações-de-produção).
   - [ ] Validar a publicação HML com sessão autenticada e empresa autorizada. O PR #95 publicou `invoiceTenantPolicy=true` somente em HML; `invoiceSafeCreation` continua `false`.
-  - [ ] Reconciliar individualmente a fila antiga da API financeira antes de encerrar os releases: 0 PRs abertos no MFE e 10 PRs antigos `develop` → `release/*` na API, conforme consulta de 20/12/2026. Não integrar em lote.
+  - [x] Reconciliar a fila antiga de releases: encerrados 48 PRs automáticos cujas branches eram anteriores a releases já integradas em `main`; as branches foram preservadas. O Financeiro ficou com 0 PRs abertos. [Inventário global](reconciliacao-prs-release-2026-12-20.md).
+  - [ ] Concluir o piloto .NET 11 e a revisão independente do GitHub; os PRs #19 da infraestrutura e #77 de teste da App revisora permanecem abertos por esses motivos.
 
 ## Revisão pelo GitHub
 
