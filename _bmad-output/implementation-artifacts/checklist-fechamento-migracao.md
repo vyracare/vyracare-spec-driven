@@ -7,7 +7,8 @@
 - [x] Reexecutar o workflow [Native Federation Android WebView diagnostic, run #50738860874](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50738860874). O build do APK passou; o smoke Dev parou no preflight porque `NATIVE_DEV_TEST_JWT` estava expirado ou expiraria em menos de 30 segundos. O smoke HML foi ignorado por depender do sucesso de Dev. Nenhum smoke autenticado foi concluído.
 - [x] Confirmar por metadados que os secrets `NATIVE_DEV_TEST_JWT` e `NATIVE_HML_TEST_JWT` existem nos environments correspondentes. Os valores não foram acessados nem registrados; o secret de Dev continuou inválido no preflight.
 - [x] Confirmar que os cinco PRs de promoção continuam abertos e que os checks de geração/publicação Dev estão verdes: Shell #190, Dashboard #73, Proceedings #52, Profile #57 e User #64. Ainda não foram integrados; HML e produção seguem bloqueados pelo gate autenticado.
-- [ ] Renovar os JWTs de teste de Dev e HML imediatamente antes do próximo workflow, atualizar os dois secrets sem enviar valores pelo chat e repetir o run. Depois disso, continuar as promoções somente na ordem Dev → HML → produção.
+- [x] Substituir a renovação manual recorrente por login de teste durante o workflow, integrado no app-mobile PR #21. O smoke autenticado real ainda não foi executado com essa mudança.
+- [ ] Configurar os secrets `NATIVE_DEV_TEST_EMAIL`/`NATIVE_DEV_TEST_PASSWORD` no environment `native-dev-webview` e `NATIVE_HML_TEST_EMAIL`/`NATIVE_HML_TEST_PASSWORD` em `native-hml-webview`; depois despachar o workflow primeiro para Dev e, após sucesso, para HML.
 
 Esta atualização prevalece sobre qualquer nota anterior que sugeria que os PRs de promoção já tinham sido integrados ou que o smoke autenticado estava concluído. Detalhes do run em [native-android-dev-jwt-rerun-2026-12-21.md](native-android-dev-jwt-rerun-2026-12-21.md).
 
@@ -18,6 +19,17 @@ Esta atualização prevalece sobre qualquer nota anterior que sugeria que os PRs
 - [ ] Adicionar um segundo colaborador confiável com escrita para revisar o template Angular #26 e habilitar revisão independente; depois documentar a política de uma aprovação nos alvos confirmados, sem inventar os oito alvos ainda desconhecidos.
 
 Evidência: [runtime e bloqueio de revisão](dotnet11-runtime-review-recheck-2026-12-21.md).
+
+## Emissão automática de sessão para smoke Android — 21/12/2026 07:04 UTC
+
+- [x] Integrar o app-mobile PR #21 (`8ac8b25031f7f56c564075e683008ae06d41d008`). O workflow agora pode autenticar uma conta de teste no ambiente e gerar o JWT na hora; os secrets JWT existentes continuam como fallback. O token é validado, mascarado e entregue ao emulador pela variável efêmera do runner.
+- [x] Validar localmente `npm run check` (18/18), `npm run build` e os três checks do PR (Android, iOS, contract), com Node 24.15.0.
+- [x] Integrar a PR mobile #22 (`5c385f469328988a544e8c6233d823256df9b0d6`). O preflight agora usa `GET /api/auth/employees/manage?limit=1`, sem depender de foto; Android, iOS e contract passaram.
+- [ ] Configurar `NATIVE_DEV_TEST_EMAIL`/`NATIVE_DEV_TEST_PASSWORD` em `native-dev-webview` e `NATIVE_HML_TEST_EMAIL`/`NATIVE_HML_TEST_PASSWORD` em `native-hml-webview`. A leitura de metadados confirmou que só os JWT antigos estão cadastrados. Usar contas não produtivas com membership ativa e perfil Administrador.
+- [ ] Depois de integrar #22 e configurar as quatro credenciais, despachar o diagnóstico Android para Dev; somente depois de passar, despachar para HML. Esta automação ainda não comprovou o fluxo autenticado real dos ambientes.
+- [ ] A auditoria npm do app-mobile, após `npm audit fix` sem `--force`, deixou 3 vulnerabilidades transitivas de ferramentas de desenvolvimento (2 moderadas e 1 alta); dependências de produção reportaram zero. Planejar atualização dos pais/compatibilidade antes de forçar majors.
+
+Detalhes e nomes dos secrets em [native-smoke-auth-secret-setup-2026-12-21.md](native-smoke-auth-secret-setup-2026-12-21.md).
 
 ## Revalidação dos endpoints financeiros — 21/12/2026 06:44 UTC
 
