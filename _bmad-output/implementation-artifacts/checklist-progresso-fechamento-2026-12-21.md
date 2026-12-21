@@ -207,3 +207,33 @@ Esta seção atualiza os estados antigos acima quando houver conflito.
 - [ ] A execução de tenancy no head atual [#50822194615](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/50822194615) está em andamento; aguardar CI antes de marcar a validação atualizada.
 - [ ] API GitHub para branch protection de repositório privado devolveu 403 com exigência de upgrade para GitHub Pro ou tornar o repo público; API de rulesets da organização devolveu 403 com upgrade para GitHub Team. A revisão obrigatória não pode ser restaurada sob a conta/plano atual. É necessário habilitar o plano compatível e adicionar um revisor independente elegível; não tentarei autoaprovação.
 - [ ] PR de documentação #254 permanece aberto. Após fechar ou registrar como bloqueadas as execuções acima, revisar o checklist supersedido, integrar o documento e confirmar commit/push.
+
+### Atualização de fechamento — diagnóstico e bloqueios atuais (21/12/2026)
+
+#### Native Federation
+
+- [x] O smoke Android Dev #50821015730 terminou em falha reproduzível no bootstrap. O artifact importava loadRemoteModule do módulo legado @angular-architects/module-federation, que não exportava esse nome no contexto Native. O smoke HML #50821015663 também terminou em falha: Profile não montou, apesar de os assets responderem 200. Os dois jobs haviam iniciado com proveniência e preflight autenticado válidos.
+- [x] A correção de código c77de839bc9c648f7080398ade974a8b241fa5fa moveu o loader legado para o bootstrap Webpack e o injeta por token; as rotas não importam mais a implementação Webpack. O teste estático local e os testes de empacotamento passaram. Uma leitura do artifact Native Dev compilado não encontrou import nomeado de loadRemoteModule do pacote legado.
+- [x] Builds e Jest do shell Native Dev, HML e produção passaram no commit c77de839bc9c648f7080398ade974a8b241fa5fa, nos runs [Dev #50825985025](https://github.com/vyracare/vyracare-app-shell/actions/runs/50825985025), [HML #50825985014](https://github.com/vyracare/vyracare-app-shell/actions/runs/50825985014) e [produção #50825985064](https://github.com/vyracare/vyracare-app-shell/actions/runs/50825985064). São builds sem deploy.
+- [x] A matriz HML foi atualizada para os heads atuais e Node 26.15.1. O primeiro run #50826742559 falhou somente no Dashboard por alvos Angular incorretos. O mapeamento foi corrigido e o run [#50827075792](https://github.com/vyracare/vyracare-app-shell/actions/runs/50827075792) passou nas cinco aplicações: Dashboard, User, Profile, Proceedings e Financeiro. Os manifests foram conferidos para Angular 22.3.4. Nenhum bundle foi publicado ou apontado por CloudFront.
+- [x] O PR shell [#194](https://github.com/vyracare/vyracare-app-shell/pull/194) está aberto como rascunho, com checks de build/teste Native e validação estática verdes. O estado de rascunho preserva a pendência do smoke autenticado.
+- [ ] Smoke Android Dev/HML permanece bloqueado antes de alocar runner. O job [#50826646042](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50826646042) não executou etapa alguma; a anotação de checks informa: “recent account payments have failed or your spending limit needs to be increased”. Não é falha de JWT. É necessário resolver cobrança/limite da conta GitHub em Billing & plans e repetir o smoke com artifacts de shell c77de839bc9c648f7080398ade974a8b241fa5fa.
+- [ ] A incompatibilidade Angular é uma hipótese para o NG0203 do Profile no artifact HML antigo: a fonte antiga 29bcd7d apontava Angular Core 22.3.0, enquanto shell e fontes atuais estão em 22.3.4. A causa ainda não foi confirmada em runtime. O build atualizado do Profile está pronto em artifact de validação, mas não foi publicado nem testado no emulador.
+- [ ] Os pointers Dev, HML e produção continuam sem alteração. A integração do PR #194 e os smokes precisam ocorrer antes da promoção.
+
+#### Financeiro, CORS e .NET
+
+- [x] No backend Financeiro, os runs sem deploy [#50821098951](https://github.com/vyracare/vyracare-api-finance/actions/runs/50821098951) e [#50821136003](https://github.com/vyracare/vyracare-api-finance/actions/runs/50821136003) passaram: builds/testes em .NET 10, Mongo sintético, isolamento de tenant e casos de transação/commit ambíguo/confirmação perdida. Não houve chamada de produção ou uso de dados reais.
+- [ ] A persistência cifrada continua desativada; rollout autenticado da MFE e da API em Dev continua pendente. CORS de API Gateway permanece wildcard nos três ambientes, então não foi marcado como concluído nem alterado. Origins WebView e configuração de origem por ambiente devem ser aplicadas via fonte IaC depois de validadas.
+- [x] A execução atual do piloto tenancy [#50822194615](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/50822194615) não iniciou job. A anotação do GitHub é a mesma falha de cobrança/limite do smoke Android. Isso não comprova falha de código.
+- [ ] As 18 Lambdas continuam em dotnet10; nenhum piloto .NET 11 foi implantado nas seis APIs. O runner GitHub privado e a aprovação independente continuam bloqueadores. Manter .NET 10 até teste real em Lambda custom runtime/container e rollout sequencial.
+- [ ] A exigência de aprovação obrigatória continua limitada pelo plano GitHub: a API retorna 403 ao consultar rulesets para repos privados, e somente lenin123 consta como pessoa com escrita. Não aprovar a própria PR nem contornar essa proteção.
+
+#### Ações necessárias para fechar
+
+1. Regularizar em GitHub **Settings → Billing and licensing → Payment information** e revisar o limite de Actions em **Budgets and alerts** para a conta lenin123. A anotação do job privado é a evidência do bloqueio. Depois, repetir os smokes Android Dev e HML sem reutilizar JWT expirado.
+2. Integrar o PR shell #194 somente após smoke autenticado sem falhas.
+3. Promover Native Dev → HML → produção, validando os mesmos source SHAs, CORS, cache e rollback em cada etapa.
+4. Executar os testes autenticados e a ativação gradual do armazenamento financeiro, mantendo as flags desligadas até a barreira contra cliente antigo estar comprovada.
+5. Concluir o piloto .NET 11 em Lambda custom runtime/container para seis APIs e 18 funções; promover somente depois de validar Dev e HML.
+6. Adicionar pessoa revisora independente, integrar PRs e reavaliar a regra de uma aprovação. Apple/TestFlight segue adiado.
