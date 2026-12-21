@@ -245,3 +245,10 @@ Esta seção atualiza os estados antigos acima quando houver conflito.
 - [ ] Esses seis resultados comprovam build/pacote e teste no fluxo sem deploy; **não** comprovam execução em Lambda AWS, integração das APIs implantadas, dados persistentes, observabilidade ou rollback real. As 18 Lambdas continuam em .NET 10 até o piloto AWS sequencial ser executado e aceito.
 - [ ] O smoke Android e o piloto atual de tenancy continuam bloqueados antes da execução por aviso do GitHub Actions sobre falha recente de pagamento ou limite de gastos. O ajuste de orçamento feito em Actions não removeu esse bloqueio. Retomar após regularizar a área de cobrança/limite da conta que executa os workflows.
 - [ ] O PR de documentação #254 segue aberto; as evidências acima foram registradas nesta branch para revisão e integração pelo fluxo normal.
+
+
+### Reteste dos bloqueios de runner — 21/12/2026
+
+- [x] Após o ajuste de orçamento informado pelo usuário, repeti o workflow Android [#50826646042](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50826646042) e o workflow de tenancy [.NET 11 #50822194615](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/50822194615). Ambos voltaram a falhar antes do primeiro step; os jobs de emulador foram ignorados.
+- [x] As annotations dos dois check-runs repetem a mensagem do GitHub: “recent account payments have failed or your spending limit needs to be increased”. Portanto, o novo orçamento de Actions não liberou o runner e o problema não é JWT nem código do projeto.
+- [ ] Verificar e resolver a cobrança/limite na conta de faturamento da organização vyracare (e, se a tela indicar cobrança pessoal, em lenin123). Depois, repetir os workflows; não alterar secrets para tentar resolver esse bloqueio.
