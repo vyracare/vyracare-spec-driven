@@ -1,4 +1,15 @@
 # Checklist de fechamento: Native Federation, .NET e ambientes
+## Auditoria de entrega/cache dos cinco remotes Native — 21/12/2026
+
+- [x] Verificar por GET público os 15 pointers e 15 nativeEntry: Dev 5/5, HML 5/5 e produção 5/5 HTTP 200; manifests com nomes esperados e exposes ./App/./Routes.
+- [x] Conferir cache/CORS: pointers no-cache; manifests versionados public, max-age=86400, immutable; Access-Control-Allow-Origin=* para Origin https://localhost. Isso cobre apenas conteúdo público, não autorização de API nem sessão.
+- [x] Integrar workflow read-only de auditoria no infra pelo PR #45 (merge `08e4b4811eb5458a1de924923eba46f01bcdb664`). Local: testes Node 4/4 e probe 15/15; GitHub run #50752211523 passou. Sem AWS/OIDC/secrets/escrita.
+- [x] Auditar os workflows dos cinco MFEs: Native build validation só compila Dev; publish usa CD Angular genérico; rollback usa rollback-generic e troca OriginPath, sem atualizar pointer Native current.json. Não há evidência de publicação/rollback Native versionado de MFE nessa cadeia.
+- [x] Confirmar os PRs de release abertos/CLEAN e com CI verde: Shell #190, Dashboard #73, User #64, Profile #57 e Proceedings #52. Isso não equivale a smoke autenticado.
+- [ ] Configurar os quatro secrets de login e passar smoke Android em Dev e depois HML; veja [instruções já integradas em #229](native-smoke-auth-secret-setup-2026-12-21.md).
+- [ ] Definir e validar build imutável, publicação condicional e rollback atômico do pointer Native dos cinco remotes; não integrar os cinco PRs de release até passar os smokes e revisar essa cadeia.
+
+[Evidência da auditoria e do PR #45](native-remote-delivery-audit-2026-12-21.md).
 
 ?ltima atualiza??o: 21/12/2026. Esta ? a lista de acompanhamento do trabalho em andamento. Marcar um item somente com evid?ncia vinculada; testes sint?ticos, health checks e CI isolado n?o equivalem a valida??o funcional em ambiente real. Novas descobertas podem acrescentar tarefas. Ordem de promo??o: desenvolvimento ? homologa??o ? produ??o. Apple/TestFlight est? fora deste fechamento, conforme solicita??o anterior.
 
