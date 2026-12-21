@@ -33,7 +33,8 @@ Este registro atualiza o checklist de fechamento com verificações feitas nesta
 
 - [x] CI do PR [#111](https://github.com/vyracare/vyracare-app-finance-mfe/pull/111) concluído no run [#50794115783](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50794115783): builds Angular production/dev, 15 Jest suites/80 tests, 17 testes de operation-store e 8 browser-store passaram. A integração Playwright com API/Mongo sintéticos confirmou POSTs `500, 201, 201`, 3 invoices, 1 receipt e 2 lookups, incluindo GET final 200 após resposta perdida e retry. Esse resultado comprova o cenário sintético, não a API implantada nem uso com dados reais.
 - [ ] Obter revisão independente e integrar #111 depois que todos os checks passarem.
-- [ ] A validação sintética de falha parcial, confirmação perdida, retry, migração v1→v2, adulteração e compatibilidade com cliente anterior passou no CI acima. Continua pendente testar concorrência e rollback integrado em Dev com a API implantada.
+- [x] A validação sintética de falha parcial, confirmação perdida, retry, migração v1→v2, adulteração e compatibilidade com cliente anterior passou no CI acima.
+- [ ] Continua pendente testar concorrência e rollback integrado em Dev com a API implantada.
 - [ ] Confirmar CORS, permissões e isolamento de tenant nos três ambientes com a versão candidata; repetir no Android WebView autenticado.
 - [ ] Ativar gradualmente em Dev → HML → produção, só depois dos gates anteriores, com observabilidade e procedimento de rollback. Os gates de criação segura continuam desligados.
 
@@ -44,7 +45,7 @@ Este registro atualiza o checklist de fechamento com verificações feitas nesta
 - [ ] Atualizar os callers dos cinco MFEs para artefatos imutáveis atuais; disponibilizar um GitHub App token (preferido) ou fine-grained PAT com `Actions: read` somente no repositório `vyracare-app-shell`, por secret de organização restrito aos repositórios consumidores. O caller atual referencia `PAT_TOKEN || github.token`; como `PAT_TOKEN` é visível para `ALL`, não o usar no novo publisher.
 - [ ] Integrar o shell Native ao shell vigente e validar shell + cinco remotes autenticados em Dev. A verificação da branch padrão ainda não demonstrou a ativação Native no shell publicado.
 - [ ] Promover os mesmos artefatos Dev para HML e depois produção; os pointers atuais de HML e produção são de SHAs antigos. Validar cache, CORS, rollback condicional e permissões em cada ambiente.
-- [ ] Repetir o smoke Android autenticado em Dev e, após sucesso, HML. Para isso, substituir o JWT de curta duração por login gerado na esteira com secrets de conta de teste por environment: `NATIVE_DEV_TEST_EMAIL`/`NATIVE_DEV_TEST_PASSWORD` e `NATIVE_HML_TEST_EMAIL`/`NATIVE_HML_TEST_PASSWORD`. Os valores devem ser cadastrados no GitHub e não enviados pelo chat.
+- [ ] Corrigir o runtime Native do shell e repetir o smoke Android de Dev antes de HML. No run [#50795931199](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50795931199), o login novo passou, o APK instalou e o emulador abriu, mas o bundle falhou com `SyntaxError` porque um módulo `blob:` não exporta `loadRemoteModule`; não chegou à entrada autenticada. O job HML foi corretamente ignorado. Os secrets de login por environment estão cadastrados; não enviar os valores pelo chat.
 
 ### .NET 11
 
