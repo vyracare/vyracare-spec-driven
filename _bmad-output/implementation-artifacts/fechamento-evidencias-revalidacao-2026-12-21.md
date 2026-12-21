@@ -57,3 +57,12 @@ Este registro complementa os checklists anteriores. Em caso de divergência, os 
 - Os smokes autenticados Android Dev e HML passaram em [50860369340](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50860369340) e [50862511683](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50862511683), antes do último publish de shell. Os seis secrets de teste esperados estão configurados nos ambientes `native-dev-webview` e `native-hml-webview`; não registrar valores no documento.
 - A inspeção do workflow Android encontrou comparação com nomes de workflow de build inexistentes. Foi aberta a PR [#30](https://github.com/vyracare/vyracare-app-mobile/pull/30) para alinhar os nomes observados nos runs reais. Depois de integração, repetir os smokes Android Dev e HML com artefatos correspondentes.
 - Continuam abertas a PR [#45](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/45) (CORS) e a PR [#258](https://github.com/vyracare/vyracare-spec-driven/pull/258) (documentação). A revisão independente permanece necessária conforme a proteção de branches.
+
+
+### Atualização do checklist — 2026-12-21 19:08 UTC
+
+- A PR mobile [#30](https://github.com/vyracare/vyracare-app-mobile/pull/30) foi integrada às 19:05 UTC após os checks `mobile / contract`, `mobile / android` e `mobile / ios` passarem.
+- O primeiro smoke pós-merge, [50876544623](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50876544623), confirmou o nome e hash do build e falhou ao localizar o índice dentro da estrutura `shell-releases/<ambiente>/<source-sha>/<package-sha256>/index.html`. O run não alterou publicação nem ponteiros.
+- A PR mobile [#31](https://github.com/vyracare/vyracare-app-mobile/pull/31) corrige o padrão de busca. Checks estavam em andamento na última consulta.
+- A PR de CORS [#45](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/45) foi integrada às 19:08 UTC. O deploy controlado de Finance Dev foi iniciado no run [50877042910](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/50877042910); resultado ainda pendente.
+- Os seis secrets de autenticação de smoke (e-mail, senha, JWT por ambiente) já estão presentes. Nenhum valor foi lido ou registrado.
