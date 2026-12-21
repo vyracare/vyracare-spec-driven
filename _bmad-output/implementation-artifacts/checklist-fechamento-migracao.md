@@ -1,11 +1,12 @@
 # Checklist de fechamento: Native Federation, .NET e ambientes
-## Resumo consolidado do estado atual — 21/12/2026 08:42 UTC
+## Resumo consolidado do estado atual — 21/12/2026 08:48 UTC
 
 Esta seção reúne as evidências mais recentes e prevalece quando uma seção histórica abaixo descreve um estado anterior. As datas de cada registro preservam o histórico; não significam que a pendência indicada continuou igual.
 
 ### Concluído ou verificado
 
 - [x] Corrigir o preflight de sessão Android para `GET /api/auth/employees/manage?limit=1`, sem depender de foto. App-mobile PR [#22](https://github.com/vyracare/vyracare-app-mobile/pull/22) integrada no merge `5c385f469328988a544e8c6233d823256df9b0d6`; Android, iOS e contract passaram. A rota requer membership ativa e perfil `Administrador`.
+- [x] Confirmar por nomes, sem ler valores, que `NATIVE_DEV_TEST_JWT` e `NATIVE_HML_TEST_JWT` existem nos Environments mobile correspondentes.
 - [x] Documentar os quatro secrets de login por environment e a sequência de smoke Dev → HML em spec-driven PR [#229](https://github.com/vyracare/vyracare-spec-driven/pull/229).
 - [x] Revalidar os cinco PRs de release Native: Shell #190, Dashboard #73, Proceedings #52, Profile #57 e User #64 seguem abertos/CLEAN com checks verdes; os jobs publish-dev/deploy já haviam concluído pela esteira existente. Isso não é o smoke autenticado nem promoção HML/produção.
 - [x] Executar o workflow manual Native #50761178621 com upload e plano de publicação desabilitados. Build e smoke isolado Chromium dos cinco bundles passaram; nenhum artifact foi enviado. O run usou os heads atuais de `develop`/`main`, todos marcados `historical-pin` por divergirem do `lockedCommit`; ele usou a branch base `experiment/native-five-remote-ci`, não o head do PR #191. Evidência: [run #50761178621](https://github.com/vyracare/vyracare-app-shell/actions/runs/50761178621).
@@ -18,7 +19,7 @@ Esta seção reúne as evidências mais recentes e prevalece quando uma seção 
 
 ### Pendências para fechar
 
-- [ ] Adicionar diretamente no GitHub os secrets `NATIVE_DEV_TEST_EMAIL` e `NATIVE_DEV_TEST_PASSWORD` em `native-dev-webview`, e `NATIVE_HML_TEST_EMAIL` e `NATIVE_HML_TEST_PASSWORD` em `native-hml-webview`. O workflow também aceita `NATIVE_DEV_TEST_JWT`/`NATIVE_HML_TEST_JWT`, mas JWT guardado expira; preferir email/senha para gerar token novo a cada execução. Usar contas não produtivas com empresa ativa e perfil Administrador; não enviar valores pelo chat. Passo a passo: [configuração dos secrets de smoke Android](native-android-smoke-secrets-2026-12-21.md).
+- [ ] Para o smoke repetível, adicionar `NATIVE_DEV_TEST_EMAIL`/`NATIVE_DEV_TEST_PASSWORD` em `native-dev-webview` e os equivalentes `NATIVE_HML_TEST_EMAIL`/`NATIVE_HML_TEST_PASSWORD` em `native-hml-webview`, ou substituir os JWTs expirados por tokens válidos. O [run Android #50763074640](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50763074640) compilou o APK, mas o preflight Dev falhou porque o JWT está expirado ou a menos de 30 segundos da expiração; o emulador não iniciou. O JWT HML ainda não foi testado. Usar conta não produtiva com empresa ativa e perfil Administrador; não enviar valores pelo chat. Passo a passo: [configuração dos secrets de smoke Android](native-android-smoke-secrets-2026-12-21.md).
 - [ ] Depois dos secrets, passar o smoke Android autenticado primeiro em Dev, depois HML. Os PRs de release Native Shell #190, Dashboard #73, User #64, Profile #57 e Proceedings #52 seguem abertos. Promover para produção e testar rollback só após os gates anteriores.
 - [x] PR Shell #191 adiciona proveniência com versão e integridade do Design System resolvidas. Os 13 testes locais passaram e o CI `package-tests` passou no run #50759361017. O run #50761178621 validou a branch base, não o head do PR #191. Evidência em [PR #191](https://github.com/vyracare/vyracare-app-shell/pull/191) e [spec PR #235](https://github.com/vyracare/vyracare-spec-driven/pull/235).
 - [ ] Obter revisão independente e integrar PR Shell #191; a validação do bundle executada nesta rodada não incluiu seu head. Não há upload nem publicação produzidos pelo run #50761178621.
