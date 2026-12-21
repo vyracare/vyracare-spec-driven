@@ -446,3 +446,13 @@ Os cinco MFE package.json em main/develop declaram Angular Core 22.3.4, CLI 22.3
 - [x] Executar a esteira existente do template pelo PR automatico #26. O run #50720702815 passou configuracao CodeArtifact, instalacao, build e testes e criou o PR para develop.
 - [ ] Integrar o PR #26; ele aguarda revisao independente (`REVIEW_REQUIRED`). O PR manual #25 foi fechado como superado. A alteracao nao migra o builder Webpack para Native Federation e nao publica app.
 - Evidencia: [angular-template-22.3.4-2026-12-21.md](angular-template-22.3.4-2026-12-21.md).
+
+## Revalidação de acesso AWS para o piloto .NET 11 — 21/12/2026
+
+- [x] Reexecutar consultas AWS somente de leitura com `local_aws_user`: `ssm:DescribeParameters`, `cloudtrail:DescribeTrails` e `access-analyzer:ListAnalyzers` continuam retornando `AccessDeniedException`; nenhum recurso ou IAM foi alterado. [Evidência](aws-piloto-dotnet11-bloqueios-permissao-2026-12-21.md).
+- [ ] Administrador AWS conceder e revisar o acesso mínimo de leitura necessário para preparar o piloto .NET 11; depois confirmar o backend de estado e os parâmetros exatos. Isso não autoriza deploy.
+## Atualização Native Android com shell atual — 21/12/2026
+
+- [x] Integrar PR mobile #19 para registrar diagnóstico de rede sanitizado. Checks de contrato, Android e iOS passaram; merge `783bf8bc5c090d3f0cf70b666be51b5d808c98eb`.
+- [x] Reconstruir APK diagnóstico e executar o smoke no emulador API 35 contra o artefato Native atual de Dev. A compilação e instalação passaram; APIs responderam 401 para a sessão JWT armazenada. Isso substitui o diagnóstico antigo de ausência do secret, mas não fecha o smoke autenticado. [Execução](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50723889609), [evidência](native-android-dev-token-401-2026-12-21.md).
+- [ ] Atualizar `NATIVE_DEV_TEST_JWT` com sessão de teste válida, sem expor o valor, e repetir o smoke Dev; depois validar HML, promoção Native para produção, smoke e rollback em ordem.
