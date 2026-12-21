@@ -25,7 +25,7 @@ Result: 13 tests passed, 0 failed. Coverage includes exact dependency provenance
 
 ## Current release PR observation
 
-At inspection time, the five MFE release PRs were clean/mergeable and their three DEV publish/release checks were green:
+At inspection time, the five MFE release PRs were clean/mergeable; their `publish-dev / deploy`, release-branch, and follow-up PR checks were green. Thus the existing release workflows have already completed their DEV publish step for these PR heads. This work did not initiate those deploys or promote to HML/production:
 
 - Dashboard [#73](https://github.com/vyracare/vyracare-app-dashboard-mfe/pull/73)
 - Proceedings [#52](https://github.com/vyracare/vyracare-app-proceedings-mfe/pull/52)
