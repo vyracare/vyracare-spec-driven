@@ -237,3 +237,11 @@ Esta seção atualiza os estados antigos acima quando houver conflito.
 4. Executar os testes autenticados e a ativação gradual do armazenamento financeiro, mantendo as flags desligadas até a barreira contra cliente antigo estar comprovada.
 5. Concluir o piloto .NET 11 em Lambda custom runtime/container para seis APIs e 18 funções; promover somente depois de validar Dev e HML.
 6. Adicionar pessoa revisora independente, integrar PRs e reavaliar a regra de uma aprovação. Apple/TestFlight segue adiado.
+
+
+### Conferência final das evidências .NET 11 — 21/12/2026
+
+- [x] Conferi os seis runs de validação de pacote ELF/RIE .NET 11 com os heads atuais de cada branch experimental. Authentication [#49415990502](https://github.com/vyracare/vyracare-api-authentication/actions/runs/49415990502), Appointments [#49362562953](https://github.com/vyracare/vyracare-api-appointments/actions/runs/49362562953), Client [#49362564404](https://github.com/vyracare/vyracare-api-client/actions/runs/49362564404), Finance [#49414916338](https://github.com/vyracare/vyracare-api-finance/actions/runs/49414916338), Proceedings [#49352048537](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/49352048537) e Tenancy [#49785061378](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/49785061378) terminaram com sucesso; em todos os seis casos, o SHA do run é igual ao head atual da branch de piloto.
+- [ ] Esses seis resultados comprovam build/pacote e teste no fluxo sem deploy; **não** comprovam execução em Lambda AWS, integração das APIs implantadas, dados persistentes, observabilidade ou rollback real. As 18 Lambdas continuam em .NET 10 até o piloto AWS sequencial ser executado e aceito.
+- [ ] O smoke Android e o piloto atual de tenancy continuam bloqueados antes da execução por aviso do GitHub Actions sobre falha recente de pagamento ou limite de gastos. O ajuste de orçamento feito em Actions não removeu esse bloqueio. Retomar após regularizar a área de cobrança/limite da conta que executa os workflows.
+- [ ] O PR de documentação #254 segue aberto; as evidências acima foram registradas nesta branch para revisão e integração pelo fluxo normal.
