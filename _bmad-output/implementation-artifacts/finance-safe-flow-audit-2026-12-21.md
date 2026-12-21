@@ -1,22 +1,51 @@
-# Auditoria do fluxo seguro de faturas e do Finance MFE — 21/12/2026
+# Auditoria atual do fluxo financeiro seguro — 21/12/2026
 
-## O que já está no código integrado
+Este registro substitui as observações anteriores deste arquivo que ficaram obsoletas após as promoções de idempotência. O checklist central mantém as atualizações cronológicas e aponta os itens operacionais ainda pendentes.
 
-- O MFE `main` no SHA `6fa1dc6a3a5556d7465bc2916c0931221eed394f` contém `InvoiceSafeFlowService`, integração com o formulário de fatura, `InvoiceIndexedDbStorage`, `InvoiceMigratingStorage` e o coordenador de reconciliação. O armazenamento local guarda chave de operação e fingerprint do payload; não grava o payload financeiro.
-- A API `develop` no SHA `9b1c469` aceita `Idempotency-Key` na criação de faturas, grava recibo e parcelas em transação Mongo, permite consultar a operação e retorna conflito se uma chave for reutilizada com outro payload.
-- O PR MFE [#104](https://github.com/vyracare/vyracare-app-finance-mfe/pull/104) passou browser, browser-store, operation-store, teste integrado Mongo, build e Jest. O PR API [#65](https://github.com/vyracare/vyracare-api-finance/pull/65) passou testes, `transaction-proof` e pacote sintético. O PR API [#66](https://github.com/vyracare/vyracare-api-finance/pull/66) alinhou o pacote do Lambda com o runtime gerenciado `dotnet10` e passou build/testes.
+## Estado do código integrado
 
-## O que ainda não está comprovado ou implementado
+Fontes verificadas nas branches de produção em 21/12/2026:
 
-- `invoiceSafeCreation` está `false` nos quatro ambientes TypeScript. `invoiceTenantPolicy` está `true` em Dev/HML e `false` em produção; por isso o MFE consulta a política do servidor em Dev/HML. Não foi possível confirmar a resposta efetiva para o tenant porque o token do smoke Dev recebe HTTP 401.
-- O estado pendente em IndexedDB não contém os dados da fatura. Isso reduz os dados persistidos e permite reconciliar uma confirmação perdida quando o servidor tem recibo. Não é uma fila que cria faturas sem rede: sem payload e sem recibo, a operação continua pendente e requer reconciliação/reentrada do mesmo pedido.
-- `POST /api/finance/entries` e `FinanceService.createEntry` continuam sem `Idempotency-Key` ou recibo de operação; `FinanceService.createEntry` persiste um lançamento direto. Repetir a chamada após confirmação perdida pode criar duplicata. A proteção ainda não cobre recebimentos Pix/dinheiro, compras, retiradas e pró-labore registrados como lançamentos.
-- O MFE financeiro não tem branch remota `develop`. O workflow [50695556286](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50695556286) falhou no job `open-pr-develop` com `fatal: bad revision 'develop'`. O PR [#106](https://github.com/vyracare/vyracare-app-finance-mfe/pull/106) publicou HML anteriormente, mas isso não corrige a promoção atual ausente.
-- O `main` do MFE também não contém `package-lock.json`; uma tentativa local de `npm ci` falhou porque não há lockfile. O CI histórico de build/teste passou, mas a instalação limpa e repetível do `main` ainda precisa ser restaurada.
-- Nenhum teste autenticado Android, recuperação em rede real ou rollout/rollback de V2 em Dev/HML/produção foi provado nesta auditoria.
+- Finance MFE `main`: `87bacf390786a7fe4216bc59a7ca43a6cb84a495` (PRs [#108](https://github.com/vyracare/vyracare-app-finance-mfe/pull/108), [#109](https://github.com/vyracare/vyracare-app-finance-mfe/pull/109), [#110](https://github.com/vyracare/vyracare-app-finance-mfe/pull/110)).
+- Finance API `main`: `583f8af515a769514a1f485f54307057059270c5` (PRs [#69](https://github.com/vyracare/vyracare-api-finance/pull/69), [#70](https://github.com/vyracare/vyracare-api-finance/pull/70), [#71](https://github.com/vyracare/vyracare-api-finance/pull/71)).
 
-## .NET em AWS Lambda
+O cliente de lançamentos já possui um caminho seguro integrado. `FinanceService.createEntryAtomic` envia `Idempotency-Key`, e `lookupEntryOperation` consulta o recibo. `FinanceEntrySafeFlowService` retém a chave e a impressão digital do payload em armazenamento persistente; `PendingInvoiceStore` não grava o payload financeiro. O formulário bloqueia um segundo payload enquanto há uma operação sem resultado e oferece consulta da operação pendente. Se a consulta retorna 404, o estado permanece não resolvido, pois isso não prova que a gravação anterior deixou de ocorrer.
 
-A política Microsoft consultada em 21/12/2026 lista .NET 11.0.1 como STS ativo e .NET 10.0.16 como LTS ativo, ambos com suporte até 14/11/2028. A AWS documenta `dotnet10` como runtime gerenciado Lambda e sua política lista suporte a LTS para .NET; para executar .NET 11 no Lambda, o piloto do VyraCare precisa usar runtime próprio (`provided.al2023`) ou imagem de contêiner, não declarar um runtime gerenciado `dotnet11` inexistente.
+O armazenamento durável usa IndexedDB e Web Locks. A migração do registro antigo de `localStorage` preserva a cópia de origem até confirmar a cópia de destino. A suíte cobre destino indisponível, registro corrompido e conflito. O caminho seguro falha fechado quando IndexedDB, Web Locks, Web Crypto, tenant ou usuário não estão disponíveis.
 
-Fontes: [política oficial Microsoft .NET](https://dotnet.microsoft.com/en-us/platform/support/policy), [runtimes AWS Lambda](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html), [anúncio AWS do runtime gerenciado .NET 10](https://aws.amazon.com/blogs/compute/net-10-runtime-now-available-in-aws-lambda/).
+Na API, `POST /api/finance/entries` aceita `Idempotency-Key` opcional. Com uma chave UUID válida, a API grava o lançamento e o recibo na mesma transação MongoDB. A repetição da mesma chave e do mesmo conteúdo devolve o lançamento existente; reutilizar a chave para outro conteúdo resulta em HTTP 409. O identificador do recibo é derivado do tenant e da chave; as leituras também filtram pelo tenant. `GET /api/finance/entries/operations/{operationId}` exige a política de gerenciamento e responde com `Cache-Control: no-store`.
+
+Chamadas sem a chave mantêm compatibilidade com clientes antigos, mas não têm garantia de idempotência: uma repetição depois de perder a resposta pode criar outro lançamento. O cliente seguro precisa persistir e reenviar a mesma chave para obter a proteção.
+
+## Flags e execução
+
+| Configuração do MFE | local | Dev | HML | Prod |
+| --- | --- | --- | --- | --- |
+| `entrySafeCreation` | `false` | `false` | `false` | `false` |
+| `invoiceSafeCreation` | `false` | `false` | `false` | `false` |
+| `invoiceTenantPolicy` | `false` | `true` | `true` | `false` |
+
+Os valores estão em `src/environments/environments*.ts`. Portanto, o suporte de idempotência de lançamentos foi publicado, mas a tela continua usando o fluxo legado até `entrySafeCreation` ser ativada. A API aceita a chave independentemente dessa flag do cliente. A política de faturas consultada em Dev/HML é separada do controle de criação segura de lançamentos.
+
+As promoções da API foram concluídas pelos runs [Dev #50731299342](https://github.com/vyracare/vyracare-api-finance/actions/runs/50731299342), [HML #50734415930](https://github.com/vyracare/vyracare-api-finance/actions/runs/50734415930) e [Prod #50735534142](https://github.com/vyracare/vyracare-api-finance/actions/runs/50735534142). As promoções do MFE foram concluídas pelos runs [Dev #50733908051](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50733908051), [HML #50734967637](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50734967637) e [Prod #50736132343](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50736132343). O CI de idempotência do cliente [#50733510235](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50733510235) e o CI da API [#50731017718](https://github.com/vyracare/vyracare-api-finance/actions/runs/50731017718) terminaram com sucesso.
+
+Os checks operacionais registrados no checklist incluem `remoteEntry` e health HTTP 200, endpoint protegido sem JWT HTTP 401 e CORS preflight HTTP 204 permitindo `idempotency-key`. O 401 sem credencial confirma a proteção da rota; não comprova criação, repetição, isolamento de tenant nem recuperação autenticada.
+
+## Cobertura comprovada no código/CI
+
+- Cliente: `finance-entry-operation-coordinator.spec.ts` cobre repetição com a mesma chave, payload divergente enquanto pendente, confirmação perdida, reconciliação sem nova gravação e resultado ainda não encontrado. `finance-entry-safe-flow.service.spec.ts` cobre armazenamento, reconciliação e falha fechada. `entry-form.component.spec.ts` cobre o caminho seguro condicionado à flag.
+- Armazenamento: `invoice-indexeddb-storage.spec.ts` cobre durabilidade estrita e falhas de leitura/escrita. `invoice-storage-migration.spec.ts` cobre migração idempotente, conflito e retenção da cópia antiga quando o destino falha ou está corrompido.
+- API: `FinanceServiceTests.cs` cobre replay, conflito de payload, fingerprint e recuperação de resposta perdida. `AtomicInvoiceRepositoryTests.cs` cobre lançamento/recibo atômicos, isolamento por tenant, rollback, retry e perda da resposta de commit com MongoDB sintético em replica set.
+
+Esses testes unitários e de integração sintética não são um smoke autenticado contra o tenant real nem um teste Android.
+
+## Limites que continuam pendentes
+
+- Falta um JWT de teste válido, guardado como secret do ambiente, para executar em Dev o fluxo real MFE/API: criação, replay, payload diferente (409), tenant diferente, resposta perdida e reconciliação. Depois de evidência verde, a ativação deve avançar Dev → HML → Prod, com validação e reversão por etapa. Não há evidência de ativação da flag nesta auditoria.
+- O recibo de idempotência não possui campo de expiração nem índice TTL no código atual. Não há política aprovada de retenção ou observabilidade que preserve a janela de retry sem registrar payload financeiro ou tokens. Evitar apagar recibos até definir e testar essa política.
+- Não foram comprovados smoke autenticado em Android, recuperação em rede real ou rollback operacional do fluxo ativado.
+- A compatibilidade com cliente antigo é mantida por chamadas sem `Idempotency-Key`; esse caminho continua sujeito a duplicidade após resposta perdida.
+
+## Próximo passo seguro
+
+Obter uma identidade de teste com claims de tenant e permissão de gerenciamento, armazenar seu JWT apenas em secret de GitHub e executar o smoke integrado sintético em Dev com a flag ainda desligada no restante dos ambientes. Só com resultado verificável decidir a ativação gradual e a política de retenção. Nenhum dado financeiro real foi lido ou alterado nesta auditoria.
