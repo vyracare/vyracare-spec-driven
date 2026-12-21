@@ -146,7 +146,7 @@ O [relatório Native atualizado](../_bmad-output/implementation-artifacts/native
 - [ ] Validar o upload e a promocao usando AssumeRole OIDC real. O piloto verificou claims, mas os jobs de mutacao do bucket usaram Access Keys e as etapas de role OIDC ficaram skipped
 - [ ] Executar smoke Android autenticado em Dev e HML. Os environments hoje têm apenas secrets JWT; a run #50763074640 falhou porque o JWT Dev estava expirado. Configure os quatro secrets de login do relatório Native para o workflow emitir JWT fresco em cada execução
 - [ ] Resolver o download cross-repo de artefato no workflow mobile (falha associada ao `PAT_TOKEN`) e gerar artefato de shell com a correcao de loader antes de repetir o smoke
-- [ ] Concluir financeiro de ponta a ponta: armazenamento seguro, migracao, compatibilidade de versoes antigas, falha parcial/confirmacao perdida, recuperacao, permissao/isolamento e Android; health/Swagger nao cobrem o cliente financeiro
+- [ ] Concluir financeiro de ponta a ponta: armazenamento seguro foi coberto por teste de migração IndexedDB v1→v2 no PR #111, mas seguem pendentes compatibilidade com cliente antigo, recuperação/rollback, falha parcial, integração API autenticada, permissões/isolamento e Android
 - [ ] Atualizar os projetos Angular 22.2.x/22.3.0 para Angular estavel `22.3.4` (verificado em 2026-12-21), alinhando CLI, builder, compiler, lockfiles e peers; a versao nao foi aplicada ou validada no conjunto de repositorios
 - [ ] Repor uma regra de aprovacao obrigatoria. A API GitHub bloqueou rulesets/protecao nas repos privadas no plano atual; requer plano elegivel ou alternativa suportada
 - [ ] Revisar avisos de Actions que executam sob Node.js 24 embora declarem Node.js 20; atualizar actions sem quebrar reusable workflows
@@ -184,6 +184,8 @@ O detalhe dos bloqueios e resultados parciais esta no relatorio vinculado. Nao c
 - [x] MFE publicado em Dev, HML e Prod após PRs #108, #109 e #110; runs #50733908051, #50734967637 e #50736132343 passaram. Os três `remoteEntry.js` retornaram 200.
 - [x] API Finance publicada em Dev, HML e Prod após PRs #69, #70 e #71; health 200, rota protegida sem JWT 401 e preflight CORS 204 com `idempotency-key` nos três ambientes.
 - [ ] Validar cliente/API autenticados com criação, replay, conflito de payload, isolamento tenant, confirmação perdida, recuperação e rollback. `entrySafeCreation` permanece desligado em Dev/HML/Prod.
+- [x] PR #111 testa migração real de banco IndexedDB v1 sem store `keys` para v2 com regravação cifrada; `operation-store` e `browser-store` passaram no [run #50766646633](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50766646633) com Node 26.15.1; PR continua aberto e não alterou gates nem publicou
+- [ ] Build Angular/Jest não executado: o design system privado exige CodeArtifact e a trust OIDC atual não aceita a ref `codex/*`; não ampliar a trust para contornar o bloqueio
 - [ ] Cadastrar os quatro secrets de credenciais de teste (`NATIVE_DEV_TEST_EMAIL`/`NATIVE_DEV_TEST_PASSWORD` e `NATIVE_HML_TEST_EMAIL`/`NATIVE_HML_TEST_PASSWORD`) nos environments Android e executar os smokes; secrets JWT ficam como fallback temporário
 
 Detalhes: [`financeiro-idempotencia-lancamentos-api-2026-12-21.md`](../_bmad-output/implementation-artifacts/financeiro-idempotencia-lancamentos-api-2026-12-21.md).

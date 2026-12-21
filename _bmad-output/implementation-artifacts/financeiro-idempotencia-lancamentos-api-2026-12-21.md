@@ -33,6 +33,12 @@
 - [ ] Configurar uma conta JWT de teste como secret de workflow sem enviar o token pelo chat. Validar em Dev criação, mesma chave, payload divergente (409), tenant diferente, resposta perdida, recuperação, IndexedDB indisponível/corrompido e falha parcial.
 - [ ] Depois do smoke Dev, ativar a flag em Dev, repetir smoke, e então fazer HML e Prod gradualmente, com teste e rollback em cada etapa.
 - [ ] Definir retenção dos recibos e observabilidade sem payload financeiro ou tokens; registrar política de compatibilidade com clientes antigos e rollback.
-- [ ] Completar os smokes Android autenticados de Native Federation; faltam secrets `NATIVE_DEV_TEST_JWT` e `NATIVE_HML_TEST_JWT` nos environments `native-dev-webview` e `native-hml-webview` de `vyracare-app-mobile`.
+- [ ] Completar os smokes Android autenticados de Native Federation; cadastrar `NATIVE_DEV_TEST_EMAIL`/`NATIVE_DEV_TEST_PASSWORD` e `NATIVE_HML_TEST_EMAIL`/`NATIVE_HML_TEST_PASSWORD` nos environments correspondentes. Os JWT atuais ficam como fallback; o Dev expirou na run #50763074640.
 
-Não houve migração nem alteração de registros financeiros nesta release. Os deploys foram aditivos e preservaram os clientes antigos.
+Não houve migração nem alteração de registros financeiros de negócio nesta release. O teste v1→v2 usa somente uma base IndexedDB sintética no Chromium; não migrou dados reais. Os deploys anteriores foram aditivos e preservaram clientes antigos.
+
+### Armazenamento cifrado de operações pendentes — PR #111
+
+- Commit `b5a82f1836af3b54a19ab9d81ae6522b0ce0c480` adiciona cobertura no Chromium que semeia um banco v1 com o adaptador legado, confirma operação legada em texto e ausência de store `keys`, abre o adaptador v2 e verifica criação de chave e regravação cifrada.
+- `operation-store` e `browser-store` passaram no [run #50766646633](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50766646633), em Node 26.15.1. O PR permanece aberto, sem deploy e com `financePendingEncryptedStorage` desligada.
+- A validação ainda não comprova compatibilidade de clientes antigos após downgrade, restauração/rollback de dados v2, integração autenticada com a API, isolamento real entre tenants ou falha/confirmação perdida. O build Angular/Jest aguarda workflow de CI com acesso autorizado ao CodeArtifact; não foi alterada a trust OIDC.
