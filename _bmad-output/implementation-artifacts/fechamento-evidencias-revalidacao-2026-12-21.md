@@ -37,7 +37,9 @@ Este registro complementa os checklists anteriores. Em caso de divergência, os 
 
 ### Financeiro, dados e governança
 
-- [ ] O PR #111 valida persistência e recuperação em cenários sintéticos; faltam testes integrados com API implantada para concorrência, confirmação perdida, chave ausente/corrompida e rollback. Manter os flags de migração/armazenamento desligados até os gates passarem; testar navegador e Android antes de promover.
+- [x] Falha parcial do lote e recuperação sintética passaram em [workflow #50661235081](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50661235081), com API/Mongo descartáveis: rejeitar a parcela 2/3 deixou zero faturas/recibos; repetir a mesma chave gravou um lote completo. O cenário não usa AWS nem dados reais.
+- [x] Cliente e API Finance Dev passaram o smoke com confirmação perdida na [tentativa 2 do workflow #50054666273](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50054666273): a API confirmou três parcelas, o navegador perdeu a resposta 201 após o commit, a operação pendente sobreviveu a reload/migração local, uma consulta 404 manteve a chave e uma consulta 200 recuperou os três IDs; uma criação e duas consultas. O teste registrou apenas dados de tenant sintético em Dev.
+- [ ] O PR #111 integrou o armazenamento IndexedDB criptografado e os testes de migração/corrupção, mas `financePendingEncryptedStorage=false` continua em todos os ambientes. Falta plano de ativação, cliente antigo, chave ausente/corrompida, concorrência e rollback com gates reais. Manter a migração desligada e validar navegador/Android antes de promover.
 - [ ] Revalidar vínculos de empresas, convites e os dados autorizados de HML para produção. Esta rodada não consultou nem alterou dados de produção.
 - [ ] Restaurar uma revisão obrigatória independente nas regras GitHub. A organização ainda precisa de uma segunda pessoa revisora elegível e de um plano/regra que aplique proteção nas repos privadas. Não foi feita autoaprovação nem bypass nesta rodada.
 - [x] Apple/TestFlight permanece adiado conforme pedido anterior.
