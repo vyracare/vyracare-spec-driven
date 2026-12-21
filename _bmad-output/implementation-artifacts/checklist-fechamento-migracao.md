@@ -2,6 +2,15 @@
 
 ?ltima atualiza??o: 21/12/2026. Esta ? a lista de acompanhamento do trabalho em andamento. Marcar um item somente com evid?ncia vinculada; testes sint?ticos, health checks e CI isolado n?o equivalem a valida??o funcional em ambiente real. Novas descobertas podem acrescentar tarefas. Ordem de promo??o: desenvolvimento ? homologa??o ? produ??o. Apple/TestFlight est? fora deste fechamento, conforme solicita??o anterior.
 
+## Atualização verificável — smoke Android Native, 21/12/2026 06:34 UTC
+
+- [x] Reexecutar o workflow [Native Federation Android WebView diagnostic, run #50738860874](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50738860874). O build do APK passou; o smoke Dev parou no preflight porque `NATIVE_DEV_TEST_JWT` estava expirado ou expiraria em menos de 30 segundos. O smoke HML foi ignorado por depender do sucesso de Dev. Nenhum smoke autenticado foi concluído.
+- [x] Confirmar por metadados que os secrets `NATIVE_DEV_TEST_JWT` e `NATIVE_HML_TEST_JWT` existem nos environments correspondentes. Os valores não foram acessados nem registrados; o secret de Dev continuou inválido no preflight.
+- [x] Confirmar que os cinco PRs de promoção continuam abertos e que os checks de geração/publicação Dev estão verdes: Shell #190, Dashboard #73, Proceedings #52, Profile #57 e User #64. Ainda não foram integrados; HML e produção seguem bloqueados pelo gate autenticado.
+- [ ] Renovar os JWTs de teste de Dev e HML imediatamente antes do próximo workflow, atualizar os dois secrets sem enviar valores pelo chat e repetir o run. Depois disso, continuar as promoções somente na ordem Dev → HML → produção.
+
+Esta atualização prevalece sobre qualquer nota anterior que sugeria que os PRs de promoção já tinham sido integrados ou que o smoke autenticado estava concluído. Detalhes do run em [native-android-dev-jwt-rerun-2026-12-21.md](native-android-dev-jwt-rerun-2026-12-21.md).
+
 ## Retrato atual do fechamento — 21/12/2026
 
 ### Concluído nesta rodada
