@@ -1,7 +1,7 @@
 # Native Federation: Design System build dependency provenance
 
 **Date:** 2026-12-21  
-**Status:** Implemented on shell head `97b891f41481c7636da3d9d49ecf05d855be3df7`; [shell PR #191](https://github.com/vyracare/vyracare-app-shell/pull/191) is open against `experiment/native-five-remote-ci`. Hosted `package-tests` check is pending in run [#50759361017](https://github.com/vyracare/vyracare-app-shell/actions/runs/50759361017). No environment promotion or AWS mutation was performed.
+**Status:** Implemented on shell head `97b891f41481c7636da3d9d49ecf05d855be3df7`; [shell PR #191](https://github.com/vyracare/vyracare-app-shell/pull/191) is open against `experiment/native-five-remote-ci`. Hosted run [#50759361017](https://github.com/vyracare/vyracare-app-shell/actions/runs/50759361017) passed `package-tests`; the source-capture and bundle-build jobs were skipped because they require manual dispatch. No environment promotion or AWS mutation was performed.
 
 ## Change
 
@@ -21,7 +21,7 @@ node --test experiments/native-federation/package-current-native-bundles.test.cj
 
 Result: 13 tests passed, 0 failed. Coverage includes exact dependency provenance output and validation, five remote package hashes, flat `remoteEntry.json` mapping, and the existing ZIP custody/selection adapter cases.
 
-`git diff --check` passed. The manual GitHub workflow was not dispatched, so CodeArtifact metadata shape and the remote build have not yet been revalidated against a live runner. No S3, CloudFront, IAM, or other AWS write was attempted.
+`git diff --check` passed. Shell PR #191's hosted offline `package-tests` check passed. The manual GitHub workflow was not dispatched, so CodeArtifact metadata shape and the remote build have not yet been revalidated against a live runner. No S3, CloudFront, IAM, or other AWS write was attempted.
 
 ## Current release PR observation
 
@@ -37,4 +37,4 @@ These are independent release PRs; this evidence does not merge or promote them 
 
 ## Next gate
 
-Review the shell code and documentation PR, require its hosted checks to pass, then separately dispatch the manual five-bundle workflow with artifact upload disabled. Confirm that all five emitted provenance files name the same Design System version and integrity as the install step before treating that run as artifact-build evidence. This remains a build/provenance gate only; it does not authorize publishing or promotion.
+Review the shell code and documentation PRs, then separately dispatch the manual five-bundle workflow with artifact upload disabled. Confirm that all five emitted provenance files name the same Design System version and integrity as the install step before treating that run as artifact-build evidence. This remains a build/provenance gate only; it does not authorize publishing or promotion.
