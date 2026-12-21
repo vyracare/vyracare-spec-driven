@@ -324,3 +324,12 @@ A configuração local do app não define `server.url` nem `iosScheme`; Android 
 3. Alinhar e publicar os outros remotes primeiro em Dev, depois HML e então produção, comparando proveniência, cache, CORS e rollback por ambiente.
 4. Reexecutar o workflow .NET 11 sintético sem deploy agora que o runner Android iniciou; em seguida preparar um piloto real somente em Dev, com rollback, observabilidade e integração de API aprovados.
 5. Revalidar empresas, convites e dados autorizados HML → produção; concluir a documentação e restaurar uma aprovação independente assim que conta/plano e segundo revisor permitirem.
+
+### Reteste do runner e correção do estado documental — 21/12/2026
+
+- [x] A retentativa do workflow sintético de .NET 11 Tenancy [#50822194615](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/50822194615) passou em restore da API e testes, testes do projeto e publicação do pacote Linux self-contained. O workflow declara explicitamente que não faz deploy; portanto não muda o estado das 18 Lambdas, ainda em .NET 10.
+- [x] O runner Android HML e o runner .NET Tenancy executaram com sucesso após a configuração de orçamento informada anteriormente. O aviso de cobrança/limite não bloqueou essas duas retentativas; não se conclui que todos os runners ou environments estejam liberados.
+- [x] O checklist anterior PR #254 foi integrado em `a81709e67e349acd8d05a61bbafa6d6b91a67cfe`; a atualização HML/Android PR #255 foi integrada em `11ade4990bdb04c63d5c0aac23ee8a71c67df125`. Menções anteriores de #254 como aberto ficam supersedidas.
+- [ ] A integração Native do shell está em `develop`; o PR #194 tem base `develop`, não `main`. A URL padrão continua sem Native Federation. PR automático #195 mira `release/v2026.12.21.31` e ainda não foi integrado; a promoção pela cadência de release permanece pendente.
+- [ ] HML validou a renderização dos cinco remotes no APK diagnóstico, mas a proveniência atual dos cinco pointers ainda precisa ser comparada com seus source refs e os mesmos artefatos devem ser promovidos pela sequência Dev → HML → produção.
+- [ ] Financeiro seguro, CORS por origem e ambiente, piloto .NET 11 real, paridade de empresas/dados e revisão obrigatória continuam pendentes conforme os itens abertos acima.
