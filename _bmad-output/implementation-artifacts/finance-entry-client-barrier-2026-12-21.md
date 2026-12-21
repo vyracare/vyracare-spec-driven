@@ -8,7 +8,7 @@ O PR #74 implementa: pausa de escrita por tenant com HTTP 503; requisito V2 por 
 
 O [PR #112 do MFE financeiro](https://github.com/vyracare/vyracare-app-finance-mfe/pull/112) foi integrado em `develop` no merge `2b042342` em 21/12/2026 às 22:19 UTC. O workflow [#50913012314](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50913012314) publicou o bundle em Dev; build, validação do artefato, upload, troca de origem e invalidação de cache passaram. O código V2 está no bundle Dev, porém `entrySafeCreation`, `entryTenantPolicy` e `financePendingEncryptedStorage` continuam desligados. O fluxo seguro do MFE está desativado; o estado efetivo da barreira no Lambda ainda não foi consultado.
 
-O workflow [#50914062785](https://github.com/vyracare/vyracare-api-finance/actions/runs/50914062785) publicou a API em Dev com Terraform Apply e atualização da versão/alias concluídos; as etapas .NET 11 foram ignoradas. Antes de qualquer ativação, é necessário confirmar que as variáveis de repositório `FINANCE_ENTRY_V2_DEV_TENANT` e `FINANCE_ENTRY_PAUSE_DEV_TENANT` estão vazias. O código tem defaults seguros, mas os valores efetivos das GitHub Variables não foram consultados nesta auditoria.
+O workflow [#50914062785](https://github.com/vyracare/vyracare-api-finance/actions/runs/50914062785) publicou a API em Dev com Terraform Apply e atualização da versão/alias concluídos; as etapas .NET 11 foram ignoradas. Uma leitura somente da configuração da Lambda Dev confirmou `Finance__RequireEntryClientV2` ausente (default `false`) e listas de tenants de requisito e pausa vazias (0 itens cada). Nenhum valor de tenant foi exposto ou alterado. Revalidar a configuração antes de qualquer ativação futura.
 
 No API Gateway Dev `mspd7uj8ne`, um `GET /api/finance/entries/creation-policy` sem autenticação respondeu HTTP 401, como esperado para a rota protegida. O preflight CORS (`OPTIONS`) para a origem do shell Dev `https://dnhcnj7sdnfel.cloudfront.net` respondeu 204 e permitiu `x-finance-entry-client-version` e `idempotency-key`. Isso confirma somente deploy e CORS; não é smoke autenticado nem valida escrita ou recuperação.
 
@@ -28,13 +28,14 @@ No API Gateway Dev `mspd7uj8ne`, um `GET /api/finance/entries/creation-policy` s
 - [PR #74 / run de CI #50913250388](https://github.com/vyracare/vyracare-api-finance/actions/runs/50913250388): testes .NET e build passaram; o job criou o PR para `develop`. Nenhum deploy ocorreu nesse run.
 - [Deploy API Dev #50914062785](https://github.com/vyracare/vyracare-api-finance/actions/runs/50914062785): Terraform Apply, publish de versão Lambda e atualização do alias passaram. A verificação sem autenticação retornou 401; o preflight CORS da origem do shell Dev retornou 204 com os dois headers V2 permitidos.
 - [Piloto isolado #50913548877](https://github.com/vyracare/vyracare-api-finance/actions/runs/50913548877): os jobs de testes, transação com Mongo descartável, build e pacote passaram. É evidência sintética de API e transação; não chamou a API AWS nem publicou em Dev.
+- Leitura read-only da configuração da Lambda Finance Dev: requisito global ausente e, portanto, default `false`; listas de tenants que exigem V2 e de pausa vazias (0 itens cada). Nenhum valor foi exibido ou alterado.
 - `dotnet build` local da API e do projeto de testes passou com zero avisos e zero erros. A execução local do xUnit foi bloqueada pelo Windows Application Control (0x800711C7) ao carregar a assembly; o job de testes do GitHub Actions passou.
 - MFE PR #112 foi integrado em `develop`; o publish de Dev #50913012314 passou. Nenhum fluxo integrado autenticado cliente/API com gates ativados foi executado.
-- Nenhum valor de gate foi alterado por esta tarefa. A configuração efetiva das variáveis Dev ainda precisa ser confirmada antes de qualquer ativação por tenant.
+- Nenhum valor de gate foi alterado por esta tarefa. No momento da leitura, o gate Dev estava efetivamente desligado; revalidar antes de qualquer ativação por tenant.
 
 ## Sequência de implantação e ativação
 
-1. [Concluído] Integrar o PR #74 em `develop` e publicar a API em Dev pelo run #50914062785. Confirmar os valores `FINANCE_ENTRY_V2_DEV_TENANT` e `FINANCE_ENTRY_PAUSE_DEV_TENANT` antes de qualquer ativação; o preflight CORS passou e a rota sem token retornou 401.
+1. [Concluído] Integrar o PR #74 em `develop` e publicar a API em Dev pelo run #50914062785. Leitura read-only confirmou default false e listas vazias; o preflight CORS passou e a rota sem token retornou 401.
 2. Validar com login em Dev o endpoint de política, permissões e gravações V1/V2 com chaves idempotentes. O bundle MFE V2 já está em Dev, mas ainda não há prova de fluxo cliente/API autenticado.
 3. Em tenant sintético, validar login, cliente antigo e V2, escrita, replay, conflito de payload, perda de resposta, confirmação incerta e recuperação por IndexedDB criptografado. Também validar migração/corrupção e barreira antes de habilitar um gate por tenant.
 4. Só após evidência integrada aprovada, considerar um piloto controlado em Dev. A pausa deve continuar disponível e o rollback deve manter o cliente compatível com V2.
@@ -49,7 +50,7 @@ No API Gateway Dev `mspd7uj8ne`, um `GET /api/finance/entries/creation-policy` s
 
 ## Pendências
 
-- Confirmar valores efetivos das duas GitHub Variables de Dev; o deploy API #50914062785 e o preflight CORS passaram, mas o estado do gate no Lambda não foi consultado.
+- Revalidar o estado do gate no Lambda antes de qualquer ativação; na leitura atual o global estava ausente/default false e as duas listas estavam vazias. O deploy API #50914062785 e o preflight CORS passaram.
 - Executar teste autenticado MFE/API real em Dev com falhas parciais, perda de confirmação, cliente antigo e novo, IndexedDB criptografado, recuperação e rollback.
 - Validar o cabeçalho CORS e a recuperação em Android WebView.
 - Manter os gates desligados até essas evidências. HML e Prod ainda não foram validados para este contrato; seguir Dev → HML → Prod.
