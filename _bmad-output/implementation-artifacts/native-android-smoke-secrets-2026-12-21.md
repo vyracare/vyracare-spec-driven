@@ -23,7 +23,14 @@ O script aceita e-mail/senha e faz login na API durante cada execução, obtendo
 
 ## Alternativa por JWT
 
-O workflow também lê `NATIVE_DEV_TEST_JWT` no environment `native-dev-webview` e `NATIVE_HML_TEST_JWT` no environment `native-hml-webview`. Só use essa alternativa se não for possível usar login e senha: o token precisa estar válido durante o smoke, ter mais de 30 segundos até expirar, carregar claims de membership ativa e ser aceito por `GET /api/auth/employees/manage?limit=1` naquele mesmo ambiente. Um JWT expirado precisa ser substituído manualmente. Se e-mail e senha estiverem configurados juntos, o script faz login e usa o token recém-emitido.
+Se optar por JWT, siga estes passos nos mesmos Environments:
+
+1. Abra `native-dev-webview` e escolha **Add environment secret**.
+2. Use o nome `NATIVE_DEV_TEST_JWT` e cole somente o JWT compacto (três partes separadas por ponto), sem o prefixo `Bearer` e sem aspas. Salve.
+3. Em `native-hml-webview`, crie `NATIVE_HML_TEST_JWT` com o token de uma conta HML. Não reutilize o JWT de Dev.
+4. Substitua o secret quando o token expirar ou deixe de passar no preflight. O JWT precisa ter mais de 30 segundos até expirar e claims de membership ativa; a API do mesmo ambiente precisa aceitar `GET /api/auth/employees/manage?limit=1`.
+
+Se e-mail e senha estiverem configurados juntos, o script faz login e usa o token recém-emitido em vez do JWT salvo. Não use JWT de produção para smoke de Dev/HML.
 
 ## Execução e validação
 
