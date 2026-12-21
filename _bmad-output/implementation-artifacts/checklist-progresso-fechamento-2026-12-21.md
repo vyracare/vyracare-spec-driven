@@ -135,3 +135,19 @@ Esta seção atualiza os estados antigos acima quando houver conflito.
 
 - [ ] Financeiro, Native e .NET ainda não têm evidência de promoção e validação final em Dev → HML → produção. Os merges acima não ativaram flags nem promoveram artefatos.
 - [ ] Restauração de uma aprovação obrigatória nas oito regras continua pendente: há apenas `lenin123` como colaborador com escrita e o autor não pode aprovar a própria PR. Adicionar um revisor independente continua necessário.
+### Atualização de execução — 21/12/2026 (diagnóstico HML e publicação Financeiro)
+
+#### Android HML
+
+- [x] Smoke [#50809351553](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50809351553) com o diagnóstico do PR #25 concluiu em falha: Dashboard e Usuários passaram; para `/cadastro/funcionarios`, a rota final observada foi `/`, login e fallback de erro não estavam visíveis, o heading e a tag do componente de Funcionários estavam ausentes, a lista não fez GET e houve 1 erro de console. O `remoteEntry` e bundles HML retornaram HTTP 200.
+- [ ] Isso prova que o Profile não montou; ainda não identifica a mensagem/categoria do erro. PR móvel [#26](https://github.com/vyracare/vyracare-app-mobile/pull/26) adiciona classificação fechada do console e booleans de montagem sem texto bruto. Contract e iOS passaram; check Android estava pendente na última consulta. Depois do CI, repetir o mesmo smoke HML read-only antes de corrigir/publicar qualquer remote.
+
+#### Publicação do Financeiro
+
+- [x] O merge do Financeiro #111 acionou [PUBLISH #50810156993](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50810156993), concluído com sucesso. A evidência do workflow `cd-angular.yml` mostra que `branch-name=main` define `DEPLOY_ENV=prod` e invalida CloudFront em produção. Portanto o build de código do #111 foi publicado em produção antes de Dev/HML.
+- [x] A configuração de produção no head após merge manteve `financePendingEncryptedStorage: false`; `entrySafeCreation` e `invoiceSafeCreation` também permanecem `false`. Não houve ativação da nova cifragem nem gravação de dados financeiros.
+- [ ] Este foi um desvio da ordem Dev → HML → produção e a igualdade entre os três frontends não está comprovada. Não executar novas promoções até conferir ponteiros/releases por ambiente e definir o passo Dev e HML da mesma revisão. Não foi feito rollback automático porque a implementação permanece desativada e não há evidência de impacto funcional.
+
+#### Estado .NET confirmado na AWS
+
+- [x] Consulta somente leitura confirmou seis APIs e 18 funções Lambda (Dev/HML/Prod), todas ZIP em `dotnet10`; nenhuma foi atualizada para .NET 11. As PRs de piloto/infra não constituem promoção real.
