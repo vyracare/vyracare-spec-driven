@@ -1,5 +1,5 @@
 # Checklist de fechamento: Native Federation, .NET e ambientes
-## Resumo consolidado do estado atual — 21/12/2026 08:39 UTC
+## Resumo consolidado do estado atual — 21/12/2026 08:42 UTC
 
 Esta seção reúne as evidências mais recentes e prevalece quando uma seção histórica abaixo descreve um estado anterior. As datas de cada registro preservam o histórico; não significam que a pendência indicada continuou igual.
 
@@ -14,6 +14,7 @@ Esta seção reúne as evidências mais recentes e prevalece quando uma seção 
 - [x] Revalidar .NET: seis APIs efetivas em `main` e `develop` usam `net10.0`/SDK `10.0.405` (Finance não tem branch `develop`); 18 Lambdas estão em `dotnet10`/ZIP, e a função de piloto .NET 11 não existe.
 - [x] Integrar a trava preventiva infra #40 (`fe3531d73797bce42761c806a522c772ea1bc670`): o CD genérico recusa o modo .NET 11 customizado antes de checkout/credenciais/Terraform, preservando o caminho gerenciado .NET 10. Os três checks passaram. Snapshot atualizado no spec-driven PR [#232](https://github.com/vyracare/vyracare-spec-driven/pull/232).
 - [x] Consultar membership e acesso de escrita: organização com único membro `lenin123`; nos 21 repositórios, as consultas de collaborators com push retornaram somente `lenin123`.
+- [x] Confirmar que o arquivo temporário npm de autenticação CodeArtifact registrado na auditoria anterior não está presente em disco, sem abrir nem imprimir seu conteúdo. Isto confirma a remoção local; não comprova revogação do token na AWS.
 
 ### Pendências para fechar
 
@@ -30,7 +31,7 @@ Esta seção reúne as evidências mais recentes e prevalece quando uma seção 
 - [ ] Validar primeiro acesso owner/admin, vínculo de funcionário, convite/aceitação/revogação, isolamento entre empresas, exclusão em produção e paridade das fixtures nos três ambientes com smoke autenticado.
 - [ ] Conseguir um segundo colaborador confiável com Write para revisar/aprovar templates-angular PR #26. `lenin123` não pode aprovar o próprio PR.
 - [ ] Identificar os oito alvos originais das regras temporárias. A API organizacional de rulesets retorna HTTP 403 com exigência de GitHub Team; nenhuma regra foi alterada. Restaurar uma aprovação nos alvos confirmados após a revisão independente.
-- [ ] Neutralizar/revogar a credencial temporária CodeArtifact e confirmar a remoção do arquivo sem ler ou exibir seu conteúdo.
+- [ ] Admin AWS deve negar/revogar o acesso do principal que emitiu o token temporário CodeArtifact, conforme a política da conta. A remoção do arquivo local foi confirmada acima; o estado de revogação na AWS não foi verificado nem alterado nesta rodada.
 - [ ] Completar matriz Android de rede, troca de dispositivo/versão e recuperação financeira, e só então fechar a promoção Dev → HML → produção.
 
 Apple/TestFlight permanece adiado, conforme pedido. Nenhuma pendência deste resumo deve ser marcada como concluída sem evidência específica.
