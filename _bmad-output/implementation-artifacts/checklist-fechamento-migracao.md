@@ -19,6 +19,14 @@ Esta atualização prevalece sobre qualquer nota anterior que sugeria que os PRs
 
 Evidência: [runtime e bloqueio de revisão](dotnet11-runtime-review-recheck-2026-12-21.md).
 
+## Revalidação dos endpoints financeiros — 21/12/2026 06:44 UTC
+
+- [x] Reconsultar `/health` nos três gateways financeiros: todos retornaram HTTP 200.
+- [x] Reconsultar OPTIONS `/api/finance/invoices` para a origem Web de cada ambiente e `https://localhost`: 6/6 retornaram HTTP 204 e `Access-Control-Allow-Origin` refletiu exatamente a origem enviada.
+- [ ] Os smokes autenticados, falha de confirmação, recuperação/rollback, cliente antigo e Android permanecem pendentes; este preflight não faz gravações nem comprova esses fluxos.
+
+Evidência: [revalidação CORS financeiro](finance-cors-webview-recheck-2026-12-21.md).
+
 ## Retrato atual do fechamento — 21/12/2026
 
 ### Concluído nesta rodada
