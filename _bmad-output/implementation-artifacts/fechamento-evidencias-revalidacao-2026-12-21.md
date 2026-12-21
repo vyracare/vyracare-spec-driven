@@ -112,3 +112,10 @@ Este registro complementa os checklists anteriores. Em caso de divergência, os 
 
 - Consulta somente leitura ao AWS IAM confirmou que a role `vyracare-app-shell-ci-codeartifact-read` ainda confia apenas no subject exato da branch `native-five-route-loader-20261220`; o padrão `release/v*` ainda não chegou à trust policy efetiva. O merge do PR #49 alterou o módulo Terraform, mas não aplicou a mudança à role. O módulo pede apply por administrador usando o backend/state Terraform protegido. Não fiz alteração manual direta no IAM.
 - A organização GitHub lista apenas `lenin123` como membro. A API de proteção de branch para o repositório privado mobile respondeu HTTP 403 informando que o recurso exige upgrade do plano ou repositório público; o repositório spec-driven respondeu 404 “Branch not protected”. Revisão independente obrigatória continua bloqueada por plano e falta de um segundo membro elegível.
+
+
+### Estado mais recente do Android e auditoria — 2026-12-21 19:54 UTC
+
+- A auditoria manual dos cinco remotes Native nos três ambientes passou de novo em [#50884662015](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/50884662015).
+- O Android Dev [#50884594292](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50884594292) confirmou build do APK, artefato e login, mas o smoke ainda não chegou a navegar no app: o runner executa cada linha de `script:` como um comando separado e quebrou o loop multilinha de rede (`Syntax error: ... expecting "done"`).
+- PR mobile [#35](https://github.com/vyracare/vyracare-app-mobile/pull/35) consolida a espera de rede em um comando único. Aguardar checks; depois repetir Dev e, somente após passar, HML.
