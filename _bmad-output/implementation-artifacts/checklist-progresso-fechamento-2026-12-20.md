@@ -157,3 +157,12 @@ Evidência detalhada: [falha OIDC da promoção HML](native-shell-hml-oidc-block
 - [ ] Executar smokes autenticados em web/Android, alinhar credenciais, validar tenant e rollback e só então promover HML e produção. Os bloqueios OIDC e de credenciais Android continuam conforme a seção anterior.
 
 Evidência: [build atual de bundles Native com checksum do Design System](native-current-bundle-build-evidence-2026-12-21.md) e [bloqueio OIDC de HML](native-shell-hml-oidc-block-2026-12-21.md).
+
+## Preflight e credenciais do smoke Android — 21/12/2026
+
+- [x] Conferir apenas metadados dos secrets do mobile: `NATIVE_DEV_TEST_JWT` existe no environment `native-dev-webview` e foi atualizado em 20/12 às 21:41 UTC; `NATIVE_HML_TEST_JWT` existe em `native-hml-webview` e foi atualizado em 21/12 às 02:51 UTC. Os valores não foram lidos. A data não comprova validade do JWT.
+- [x] Conferir o workflow `Native Federation Android WebView diagnostic`: ele aceita JWT ou email/senha por environment. Quando email e senha são informados, gera um token novo no endpoint daquele ambiente; o preflight valida expiração, tenant/membership e `employees/manage?limit=1` HTTP 200 antes do emulador.
+- [x] Confirmar que os inputs default do workflow apontam para o artifact versionado Dev do run #50679872948, no SHA `17b4e736deff3d99ef2d9b1218a3c637c6eaea82`. O build corrente #50779018676 é um pacote agregado de validação sem publicação e não satisfaz os inputs versionados do diagnóstico Android.
+- [ ] No repo `vyracare-app-mobile`, abrir **Settings → Environments → native-dev-webview** e adicionar/atualizar `NATIVE_DEV_TEST_EMAIL` e `NATIVE_DEV_TEST_PASSWORD` de uma conta sintética Dev; alternativamente, atualizar `NATIVE_DEV_TEST_JWT` com token recém emitido em Dev. Fazer o mesmo em **native-hml-webview** com secrets `NATIVE_HML_TEST_EMAIL` / `NATIVE_HML_TEST_PASSWORD` ou JWT emitido em HML. Não usar senha pessoal nem compartilhar valores em chat/issues.
+- [ ] Após publicar um artifact Native versionado compatível com os heads atuais, abrir **Actions → Native Federation Android WebView diagnostic**, selecionar `main` e executar primeiro `target-environment=dev` com run ID, artifact ID, nome e SHA-256 do pacote Dev. O workflow verifica a procedência; não trocar esses inputs pelo artifact agregado #50779018676.
+- [ ] Se Dev passar, repetir com `target-environment=hml` e o artifact versionado HML da mesma revisão promovida. A promoção de aplicação segue Dev → HML → produção; credenciais de um ambiente não devem ser reutilizadas no outro.
