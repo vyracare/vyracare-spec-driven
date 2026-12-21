@@ -1,63 +1,52 @@
 # Barreira de versão para lançamentos financeiros — 21/12/2026
 
-## Estado
+## Estado atual
 
-O PR [#73 da API financeira](https://github.com/vyracare/vyracare-api-finance/pull/73) adiciona uma barreira versionada para o endpoint `POST /api/finance/entries`. O PR está aberto e não foi integrado nem publicado. Nenhuma variável de ambiente foi alterada. O suporte de configuração na esteira reutilizável está proposto no [PR #46 da infraestrutura .NET](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/46); os chamadores da API e o cabeçalho CORS correspondente estão incluídos no PR #73.
+A implementação do bloqueio de clientes antigos para `POST /api/finance/entries` está no [PR #74 da API financeira](https://github.com/vyracare/vyracare-api-finance/pull/74), aberto contra `develop` no commit `71030cca`. O PR #73, que apontava para `main` e poderia acionar Prod, foi fechado como substituído; não foi integrado. A infraestrutura necessária está no [PR #46](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/46), já integrado em `main`.
 
-A mudança mantém compatibilidade enquanto os novos controles estiverem desligados. Quando a barreira estiver ativa para um tenant, clientes sem o cabeçalho `X-Finance-Entry-Client-Version: 2` recebem HTTP 426 antes de qualquer escrita. Um cliente que declare versão 2 precisa também enviar uma chave UUID estável em `Idempotency-Key`; sem chave, recebe HTTP 400.
+O PR #74 implementa: pausa de escrita por tenant com HTTP 503; requisito V2 por tenant com HTTP 426 antes de qualquer gravação; exigência de chave idempotente UUID para cliente V2; endpoint de política sem cache; e o cabeçalho `X-Finance-Entry-Client-Version` no CORS dos callers de ambiente. Com as opções padrão (`RequireEntryClientV2=false` e listas de tenants vazias), os clientes antigos continuam compatíveis. O PR não ativa tenant nem define valores da AWS.
 
-A PR #73 ainda está direcionada a `main`; o merge direto nesse destino aciona a publicação de Prod. Para respeitar Dev → HML → Prod, integrar primeiro a PR de infraestrutura #46, retargetar a mudança da API a `develop` depois de confirmar mergeabilidade e checks, e promover por `develop` → Dev, `release/**` → HML, e somente então `main` → Prod.
+O [PR #112 do MFE financeiro](https://github.com/vyracare/vyracare-app-finance-mfe/pull/112) foi integrado em `develop` no merge `2b042342` em 21/12/2026 às 22:19 UTC. O workflow [#50913012314](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50913012314) publicou o bundle em Dev; build, validação do artefato, upload, troca de origem e invalidação de cache passaram. O código V2 está no bundle Dev, porém `entrySafeCreation`, `entryTenantPolicy` e `financePendingEncryptedStorage` continuam desligados. O fluxo seguro e a barreira ainda não estão ativos.
 
-## Controles da API
+O PR #74 ainda não foi integrado nem publicado na API Dev. Antes de integrá-lo, é necessário confirmar que as variáveis de repositório `FINANCE_ENTRY_V2_DEV_TENANT` e `FINANCE_ENTRY_PAUSE_DEV_TENANT` estão vazias. O código tem defaults seguros, mas os valores efetivos das GitHub Variables não foram consultados nesta auditoria.
 
-- `Finance__RequireEntryClientV2`: requisito global; o padrão é `false`.
-- `Finance__RequireEntryClientV2ForTenants`: lista explícita de IDs de tenant que exigem V2; vazia por padrão.
-- `Finance__PauseEntryCreationForTenants`: pausa emergencial por tenant; vazia por padrão e responde HTTP 503.
-- `GET /api/finance/entries/creation-policy`: informa `requiresClientV2` e `creationPaused` para o tenant autenticado; resposta sem cache.
+## Contrato e configuração
 
-A correspondência dos IDs de tenant é exata e diferencia maiúsculas de minúsculas. A descoberta de política e a escrita exigem a permissão financeira de gerenciamento.
+- `Finance__RequireEntryClientV2`: requisito global; `false` por padrão.
+- `Finance__RequireEntryClientV2ForTenants`: tenants que exigem cliente V2; vazio por padrão.
+- `Finance__PauseEntryCreationForTenants`: tenants com pausa emergencial; vazio por padrão, HTTP 503 quando inscrito.
+- `GET /api/finance/entries/creation-policy`: retorna `requiresClientV2` e `creationPaused` para o tenant autenticado, sem cache.
+- Um cliente V2 envia `X-Finance-Entry-Client-Version: 2` e um UUID estável em `Idempotency-Key`. Se V2 for exigido, versões antigas recebem HTTP 426 antes da escrita; a versão 2 sem chave recebe HTTP 400.
+- A correspondência dos IDs de tenant é exata e diferencia maiúsculas de minúsculas. Política e escrita exigem permissão financeira de gerenciamento.
 
-## Contrato do cliente
-
-O [PR #112 do MFE financeiro](https://github.com/vyracare/vyracare-app-finance-mfe/pull/112) adiciona `X-Finance-Entry-Client-Version: 2`, mantém uma chave idempotente, consulta `entries/creation-policy` com cache desativado e falha fechado se V2 for exigido sem armazenamento criptografado. O PR está aberto contra `develop`; os flags `entrySafeCreation`, `entryTenantPolicy` e `financePendingEncryptedStorage` seguem `false` em todos os ambientes.
-
-A descoberta de política é somente leitura e não habilita gravações atômicas. A criação segura só será utilizada após os gates de política e armazenamento criptografado estarem habilitados, com a API V2 e recuperação autenticada validadas em conjunto.
-
-A criação da branch ausente `develop` do MFE disparou o workflow `PR TO RELEASE` (run [#50909230746](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50909230746)), que publicou em Dev o SHA principal existente `1e9acf6` (PR #111). Essa execução não continha o contrato novo do PR #112 nem ativou os gates; o job de HML não foi executado. A publicação em Dev é evidência do pipeline, não do fluxo V2 integrado.
-
-Também é necessário demonstrar a recuperação autenticada do cliente com a API real em Dev, incluindo falha parcial e resposta de confirmação perdida. Os PRs #73 e #112 não ativam gravações, não habilitam armazenamento criptografado e não comprovam compatibilidade com versões antigas em produção.
+`pr-to-develop.yml` executa CI e abre PR para `develop`; ele não publica Dev. A integração na branch `develop` aciona `pr-to-release.yml`, que usa o workflow reutilizável da infra em `@main`, recebe as variáveis Dev e libera o cabeçalho V2 no CORS. Promoções para HML e Prod ocorrem em etapas posteriores; este PR não as executa.
 
 ## Validação registrada
 
-- Testes locais da API: `dotnet test Vyracare.Api.Finance.Tests/Vyracare.Api.Finance.Tests.csproj --no-restore`.
-- Resultado: 45 aprovados, 8 ignorados, 0 falhas.
-- Cobertura adicionada: rejeição de cliente antigo antes da escrita, política isolada por tenant, exigência de chave na versão 2, pausa emergencial e gate desligado por padrão.
-- Os 8 testes ignorados dependem do harness de integração MongoDB com replica set; não são evidência de execução contra uma API AWS.
-- MFE PR #112: GitHub Actions executou build e testes com sucesso; validação local: 15 suítes e 82 testes aprovados, e `ng build --configuration development` concluído. O Node local é 25.2.1, fora da faixa do projeto (`>=26.15.1 <27`); repetir no Node 26.15.1 antes da promoção.
-- A API, os ambientes e as configurações de Dev/HML/Prod não foram alterados por esta tarefa.
+- [PR #74 / run de CI #50913250388](https://github.com/vyracare/vyracare-api-finance/actions/runs/50913250388): testes .NET e build passaram; o job criou o PR para `develop`. Nenhum deploy ocorreu nesse run.
+- [Piloto isolado #50913548877](https://github.com/vyracare/vyracare-api-finance/actions/runs/50913548877): os jobs de testes, transação com Mongo descartável, build e pacote passaram. É evidência sintética de API e transação; não chamou a API AWS nem publicou em Dev.
+- `dotnet build` local da API e do projeto de testes passou com zero avisos e zero erros. A execução local do xUnit foi bloqueada pelo Windows Application Control (0x800711C7) ao carregar a assembly; o job de testes do GitHub Actions passou.
+- MFE PR #112: CI de build e testes passou. O publish de Dev #50913012314 passou, mas nenhum fluxo integrado autenticado cliente/API com gates ativados foi executado.
+- Nenhum valor de gate foi alterado por esta tarefa. A configuração efetiva das variáveis Dev ainda precisa ser confirmada antes do deploy da API.
 
-## Ordem de implantação e ativação
+## Sequência de implantação e ativação
 
-1. Integrar o PR #73 após revisão independente.
-2. Integrar o contrato V2 correspondente no MFE e comprovar o cabeçalho, a chave estável e a reconciliação com armazenamento criptografado.
-3. Implantar o código da API com todos os gates desligados e validar leituras, permissões, CORS e health.
-4. Em Dev, primeiro habilitar a barreira de versão somente para o tenant de teste: confirmar que uma chamada sem V2 recebe 426 e não grava, e que o cliente V2 resolve criação normal, repetição, resposta perdida e confirmação incerta sem duplicar.
-5. Repetir a mesma evidência em HML antes de qualquer alteração em Prod.
-6. Só então avaliar ativação em Prod com janela, monitoramento e responsável de rollback registrados. O PR aberto não autoriza essa ativação.
+1. Confirmar que os valores `FINANCE_ENTRY_V2_DEV_TENANT` e `FINANCE_ENTRY_PAUSE_DEV_TENANT` estão vazios; revisar e integrar o PR #74 em `develop`. Isso publica a API em Dev com gates desligados, se as variáveis estiverem vazias.
+2. Validar em Dev o CORS do novo cabeçalho, endpoint de política, permissões, health e gravações V1/V2 com chaves idempotentes. O bundle MFE V2 já foi publicado em Dev, mas ainda usa os gates desligados.
+3. Em tenant sintético, validar login, cliente antigo e V2, escrita, replay, conflito de payload, perda de resposta, confirmação incerta e recuperação por IndexedDB criptografado. Também validar migração/corrupção e barreira antes de habilitar um gate por tenant.
+4. Só após evidência integrada aprovada, considerar um piloto controlado em Dev. A pausa deve continuar disponível e o rollback deve manter o cliente compatível com V2.
+5. Repetir validações em HML após a promoção sequencial. Promover para Prod somente após HML, aprovação independente, variáveis verificadas e rollback documentado.
 
 ## Rollback seguro
 
-- Se uma criação falhar, habilitar `Finance__PauseEntryCreationForTenants` para o tenant afetado. A pausa responde 503 a todos os escritores e impede que clientes antigos retomem gravações sem chave.
-- Manter o gate V2 ativo durante a pausa e restaurar um MFE que continue compatível com a versão 2; não desligar a barreira para contornar um erro do cliente.
-- Preservar a chave pendente de operação até a API confirmar o resultado. Uma consulta `404` de operação não prova que a escrita original não possa confirmar depois; não criar uma operação substituta nesse estado.
-- Depois que IndexedDB versão 2 tiver sido aberto, não fazer rollback para um MFE antigo que espera o esquema v1: o navegador pode retornar `VersionError`. Reverter usando uma compilação compatível com V2 ou um procedimento de migração/recuperação testado.
-- A pausa não substitui backup, investigação de dados ou o teste completo de recuperação e rollback. Nenhuma mudança deve ser promovida automaticamente de Dev para HML ou Prod.
+- Para interromper criação, configurar a pausa do tenant, que responde 503 a todos os escritores. Preservar o gate V2 enquanto a pausa estiver ativa.
+- Preservar a chave da operação até a API confirmar o resultado. Um `404` na consulta não prova que uma escrita anterior não possa confirmar; não gerar outra chave nesse estado.
+- Depois que IndexedDB versão 2 tiver sido aberto, não fazer rollback para um cliente antigo que só aceita o esquema v1. Reverter para uma compilação compatível com V2 ou usar procedimento de migração/recuperação testado.
+- Nenhuma ativação, promoção ou alteração de tenant deve acontecer automaticamente entre Dev, HML e Prod.
 
-## Bloqueios restantes
+## Pendências
 
-- Revisão e integração independente do PR #73.
-- Revisar e integrar MFE PR #112 em `develop`; a publicação Dev atual ainda é o build anterior do MFE.
-- Testes integrados autenticados cliente/API contra Dev com estado de escrita real, falhas parciais e confirmação perdida.
-- Validar CORS e WebView Android com o novo cabeçalho nos três ambientes.
-- Comprovar cliente antigo/novo, armazenamento v1/v2, recuperação de corrupção e rollback em Dev e HML.
-- Somente depois dessas evidências, decidir promoção sequencial para Prod.
+- Confirmar valores efetivos das duas GitHub Variables de Dev e integrar o PR #74 em `develop`; então confirmar o deploy da API Dev.
+- Executar teste autenticado MFE/API real em Dev com falhas parciais, perda de confirmação, cliente antigo e novo, IndexedDB criptografado, recuperação e rollback.
+- Validar o cabeçalho CORS e a recuperação em Android WebView.
+- Manter os gates desligados até essas evidências. HML e Prod ainda não foram validados para este contrato; seguir Dev → HML → Prod.
