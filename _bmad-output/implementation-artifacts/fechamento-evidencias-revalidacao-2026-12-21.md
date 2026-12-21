@@ -12,14 +12,18 @@ Este registro complementa os checklists anteriores. Em caso de divergência, os 
 
 ## Ainda pendente
 
-- [x] A auditoria pública Native [#50862596374](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/50862596374) passou em 15/15 pointers/manifests: HTTP 200, cache e CORS para cinco remotes nos três ambientes. Essa auditoria valida disponibilidade/headers, não igualdade com o source SHA mais recente.
+- [x] A auditoria pública Native [#50862596374](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/50862596374) passou em 15/15 pointers/manifests: HTTP 200, cache e CORS para cinco remotes nos três ambientes. A repetição pós-publicação em produção também passou em [#50865601469](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/50865601469). A auditoria valida disponibilidade/headers, não igualdade do conteúdo remoto com cada build source.
 
 ### Native Federation e Android
 
 - [x] O smoke Android Dev [#50860369340](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50860369340) passou na repetição do job de emulador com o mesmo APK e artefato Native `18f0edd57cf5c25cf4ce873e7ccead78666c504e`. A tentativa anterior falhou por indisponibilidade transitória de rede/DNS no emulador, não por erro autenticado da API.
 - [x] Após Dev passar, a mesma revisão foi publicada em HML pelo workflow [#50862246561](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/50862246561); o índice HML ativo tem SHA-256 `73462e0a048d2312a00899c9bc9c50033d453f94173d7527d01e9e1ccc09cdd8`.
-- [ ] O smoke Android autenticado HML [#50862511683](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50862511683) está em execução. Não promover a mesma revisão a produção até esse teste terminar com sucesso. O índice anterior de produção segue em SHA-256 `4860c6eaf32e2edc934226f6650514b857f7c0a32e3aaafcf96a5d0e7e8a8f55`.
+- [x] O smoke Android autenticado HML [#50862511683](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50862511683) passou após repetir somente o job do emulador: dashboard, pacientes, funcionários, procedimentos e financeiro renderizaram com manifesto Native e chamada autenticada. A primeira tentativa teve um GET do manifesto cancelado pelo WebView; a repetição passou nos cinco fluxos.
+- [x] Após HML passar, a revisão foi publicada em produção pelo workflow [#50865184216](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/50865184216). O índice ativo de produção é SHA-256 `1942e28772e24bda74f8889bf817e0b383ba4912ed47161edb8198f45cedcd85`; o índice anterior `4860c6eaf32e2edc934226f6650514b857f7c0a32e3aaafcf96a5d0e7e8a8f55` ficou preservado.
+- [ ] Fazer smoke autenticado Android diretamente contra produção. Não há secret de conta de teste de produção configurado; os smokes autenticados atuais cobrem Dev e HML.
 - [ ] Confirmar no Android os cinco microfrontends, autenticação e chamadas por ambiente. Depois da sequência Dev → HML → produção, validar cache e rollback por ambiente.
+
+- [ ] A integração final do shell segue pendente: [PR #196](https://github.com/vyracare/vyracare-app-shell/pull/196) está aberto. O check do CI do release falhou ao assumir a role OIDC de leitura do CodeArtifact, cujo trust atual só inclui a branch Native de piloto. Abri [PR #49 de IAM](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/49) para confiar também em `release/v*`, mantendo a role somente leitura; requer revisão independente e aplicação Terraform protegida. Depois, rerodar o CI e integrar o PR #196.
 
 ### CORS e APIs .NET
 
