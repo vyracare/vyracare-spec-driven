@@ -29,7 +29,7 @@ Esses itens precisam de smoke e regressão com contas de teste autorizadas e dad
 
 - PR [#78](https://github.com/vyracare/vyracare-app-dashboard-mfe/pull/78) iniciou o piloto. A primeira promoção falhou de forma segura por uma expectativa incorreta sobre o cache versionado.
 - PR [#80](https://github.com/vyracare/vyracare-app-dashboard-mfe/pull/80) fixou os workflows reutilizáveis no SHA completo `64156685754ce40ba14f8c1ffed1c3ef7463b7bd`, que corrigiu a verificação do cache imutável.
-- A run [#50712229514](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/50712229514) passou build dual, testes, upload imutável, OIDC e promoção do pointer de Dev.
+- A run [#50712229514](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/50712229514) passou build dual, testes, upload imutável, verificação de claims OIDC e promoção do pointer de Dev. Os jobs de mutação do bucket ainda usaram Access Keys; a etapa que assume a role OIDC ficou `skipped`.
 - O pointer estava em `s3://vyracare-nf-dev-pilot-9c54b2e817ae/pointers/dev/current.json`, com ETag `90f965d1b9426ba8ff232b79ba12d11d`, `Cache-Control: no-cache`, e apontava para remoteEntry Native versionado que respondeu HTTP 200.
 - A run de rollback [#50713126752](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/50713126752) concluiu com sucesso (build, testes, upload, promoção e rollback). O pointer foi relido após a execução: ETag `f180d0e904917c49e126dbfa6cd379d8`, commit restaurado `8c156422d77f9db83ebf00aff1b8854f767b592a`; remoteEntry restaurado respondeu HTTP 200, GET permitiu CORS e cache foi `public, max-age=86400, immutable`. As variáveis temporárias `NF_RELEASE_PILOT_OLD_RUN` e `NF_RELEASE_PILOT_OLD_COMMIT` foram removidas; `NF_RELEASE_PILOT_EXPECTED` foi atualizado para o ETag corrente.
 
@@ -42,6 +42,7 @@ O piloto cobre apenas um MFE, isolado em Dev. Não prova a migração do shell e
 3. O smoke Android anterior usou pacote anterior à correção de loader; gerar e testar um novo shell Native compatível antes de repetir.
 4. Repetir os smokes Android autenticados em Dev e HML. Depois promover o conjunto shell + cinco remotes em Dev → HML → produção, validar URLs, contratos, autenticação, cache e rollback em cada etapa.
 5. A reconciliação do Terraform CloudFront segue pendente; não aplicar plano amplo que remova cache policy ou função já ativa.
+6. Validar upload e promoção pelo caminho AssumeRole OIDC; a inspeção dos jobs do piloto mostrou que as etapas da role foram ignoradas e o caminho de Access Keys foi usado.
 
 ## Angular e .NET atuais
 

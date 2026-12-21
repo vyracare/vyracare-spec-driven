@@ -140,9 +140,10 @@ O [relatório Native atualizado](../_bmad-output/implementation-artifacts/native
 
 - [x] Seis APIs .NET promovidas em dev, hml e prod; workflows de deploy e promocao listados no [relatorio de fechamento](../_bmad-output/implementation-artifacts/fechamento-evidencias-dev-hml-prod-2026-12-21.md)
 - [x] Em cada ambiente, as seis URLs de health e Swagger retornaram HTTP 200; os preflights CORS responderam HTTP 204 com origem permitida
-- [x] Piloto isolado do Dashboard Native Federation em Dev: build/test, upload imutavel, OIDC e promocao do ponteiro passaram na [run #50712229514](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/50712229514)
+- [x] Piloto isolado do Dashboard Native Federation em Dev: build/test, upload imutavel, verificacao de claims OIDC e promocao do ponteiro passaram na [run #50712229514](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/50712229514)
 - [x] Rollback do piloto Dashboard concluido na [run #50713126752](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/50713126752); pointer restaurado para commit `8c156422d77f9db83ebf00aff1b8854f767b592a`, remoteEntry respondeu HTTP 200 com CORS wildcard e cache `public, max-age=86400, immutable`; inputs temporarios removidos
 - [ ] Completar Native Federation dos cinco remotes com shell em HML e producao; validar contratos, auth, cache, navegacao, rollback e Android em cada ambiente. O piloto Dashboard de Dev nao conclui essa etapa
+- [ ] Validar o upload e a promocao usando AssumeRole OIDC real. O piloto verificou claims, mas os jobs de mutacao do bucket usaram Access Keys e as etapas de role OIDC ficaram skipped
 - [ ] Executar smoke Android autenticado em Dev e HML. O environment `native-hml-webview` ainda precisa do secret `NATIVE_HML_TEST_JWT`, configurado pelo proprietario no GitHub sem compartilhar o JWT no chat
 - [ ] Resolver o download cross-repo de artefato no workflow mobile (falha associada ao `PAT_TOKEN`) e gerar artefato de shell com a correcao de loader antes de repetir o smoke
 - [ ] Concluir financeiro de ponta a ponta: armazenamento seguro, migracao, compatibilidade de versoes antigas, falha parcial/confirmacao perdida, recuperacao, permissao/isolamento e Android; health/Swagger nao cobrem o cliente financeiro
