@@ -301,3 +301,26 @@ A configuração local do app não define `server.url` nem `iosScheme`; Android 
 - [x] PR [Profile #62](https://github.com/vyracare/vyracare-app-profile-mfe/pull/62) propõe atualizar somente o pointer HML para o artifact validado de Profile, usando If-Match com o ETag observado. O PR está aberto, mergeável, sem checks e sem review independente; nenhum pointer foi modificado.
 - [ ] Concluir a revisão e integração normal do PR #62, executar a promoção condicional HML e repetir o smoke Android. Só marcar a causa corrigida se o microfrontend montar e o endpoint de funcionários for chamado com sucesso.
 - [ ] O smoke Dev aprovado não comprova HML ou produção. As promoções dos demais remotes, CORS por ambiente e validação de produção continuam pendentes.
+
+### Fechamento do Profile HML e reteste Android — 21/12/2026
+
+- [x] Infra PR [#48](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/48) integrado no commit `498f644e3a4c3eaa218fc6f242f482f1ff65d4aa`. O verificador aceita somente `no-cache` ou o header imutável exato `public, max-age=86400, immutable`; CORS, MIME e digest SHA-256 continuam obrigatórios. Os testes locais do PR passaram em 10/10.
+- [x] Profile PR [#65](https://github.com/vyracare/vyracare-app-profile-mfe/pull/65) integrado em `acb4305aa00a244e0c1bfc3d66f59e389c71a317`, atualizando os dois reusable workflows HML para o commit infra #48.
+- [x] As duas trust policies OIDC HML foram atualizadas para os pins exatos de upload e promoção no commit infra #48. Releitura confirmou que account, audience `sts.amazonaws.com`, branch `experiment/native-federation-hml` e subject do environment `nf-oidc-hml-pilot` permaneceram iguais. A primeira tentativa do run [#50846975100](https://github.com/vyracare/vyracare-app-profile-mfe/actions/runs/50846975100) não assumiu a role; a retentativa autenticou, fez upload idempotente e promoveu com sucesso usando `If-Match`.
+- [x] O pointer de Profile em HML foi promovido para o artefato imutável de fonte `e789e3286b3af198ee5ee82ec07c1065ca31ef4f`. O ETag mudou do esperado anterior `5635b654961c9bdf7a46c9056dc54e25` para `0404d5d7b9b9d9d53ee3025acff198f3`. A leitura posterior confirmou `environment=hml` e o caminho versionado de `remoteEntry.json`; nenhum pointer de Dev ou produção foi alterado neste passo.
+- [x] A retentativa do smoke autenticado Android HML [#50836037765](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50836037765) passou. Os cinco microfrontends Dashboard, User, Profile, Proceedings e Finance renderizaram no WebView depois do login. O runner de emulador iniciou e não foi bloqueado por orçamento nessa execução.
+- [ ] Essa validação não comprova a integração do shell Native na URL padrão nem a promoção dos demais artefatos. Continuam pendentes os pointers Dev/HML/produção dos outros remotes, CORS explícito em cada API e smoke de produção.
+- [ ] A API CORS PR [#43](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/43) segue aberto sem revisão independente; nada foi aplicado aos API Gateways nesta execução. Não considerar a matriz CORS corrigida.
+- [ ] O rollout de armazenamento financeiro permanece desligado até validação autenticada de cliente/API, chave ausente ou corrompida, concorrência, recuperação e rollback.
+- [ ] A integração .NET 11 real nas Lambdas segue pendente. PR infra #41 está integrado; infra #42 está como draft e Auth #130 permanece aberto. As 18 funções continuam .NET 10; não houve deploy de piloto.
+- [ ] O reteste Android bem-sucedido mostra que o limite de runner já não impediu esta execução. Ainda não comprova que todos os workflows .NET e todos os environments estejam liberados.
+- [ ] A revisão obrigatória independente nas oito regras temporárias continua pendente: a organização ainda precisa de uma segunda pessoa elegível e de uma configuração/plano GitHub que permita rulesets para os repositórios privados. Nenhuma autoaprovação ou bypass foi feito.
+- [ ] Paridade e vínculos de empresas/convites entre HML e produção ainda não foram revalidados nesta rodada. Apple/TestFlight continua adiado por decisão anterior.
+
+#### Próxima sequência
+
+1. Investigar o status das revisões e checks de CORS #43 e infra .NET #42; integrar somente após revisão apropriada.
+2. Confirmar o smoke autenticado Native Dev com artifact atual e a página Profile de HML; manter o rollout financeiro fechado até seus gates.
+3. Alinhar e publicar os outros remotes primeiro em Dev, depois HML e então produção, comparando proveniência, cache, CORS e rollback por ambiente.
+4. Reexecutar o workflow .NET 11 sintético sem deploy agora que o runner Android iniciou; em seguida preparar um piloto real somente em Dev, com rollback, observabilidade e integração de API aprovados.
+5. Revalidar empresas, convites e dados autorizados HML → produção; concluir a documentação e restaurar uma aprovação independente assim que conta/plano e segundo revisor permitirem.
