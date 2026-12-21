@@ -1,4 +1,33 @@
 # Checklist de fechamento: Native Federation, .NET e ambientes
+## Resumo consolidado do estado atual — 21/12/2026 07:45 UTC
+
+Esta seção reúne as evidências mais recentes e prevalece quando uma seção histórica abaixo descreve um estado anterior. As datas de cada registro preservam o histórico; não significam que a pendência indicada continuou igual.
+
+### Concluído ou verificado
+
+- [x] Corrigir o preflight de sessão Android para `GET /api/auth/employees/manage?limit=1`, sem depender de foto. App-mobile PR [#22](https://github.com/vyracare/vyracare-app-mobile/pull/22) integrada no merge `5c385f469328988a544e8c6233d823256df9b0d6`; Android, iOS e contract passaram. A rota requer membership ativa e perfil `Administrador`.
+- [x] Documentar os quatro secrets de login por environment e a sequência de smoke Dev → HML em spec-driven PR [#229](https://github.com/vyracare/vyracare-spec-driven/pull/229).
+- [x] Revalidar os 15 pointers e 15 manifests Native (5 remotes × 3 ambientes), HTTP 200, nomes/exposes corretos, pointer no-cache e entrada imutável de 1 dia. O audit read-only infra PR [#45](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/45) foi integrado; run #50752211523 passou. Evidência em [native-remote-delivery-audit-2026-12-21.md](native-remote-delivery-audit-2026-12-21.md) e spec-driven PR [#231](https://github.com/vyracare/vyracare-spec-driven/pull/231).
+- [x] Atualizar a auditoria Financeiro após a entrega de idempotência. API e MFE tiveram PRs integradas e CI/promoções registrados; os testes sintéticos cobrem replay, conflito, isolamento, rollback e resposta perdida. Evidência no spec-driven PR [#230](https://github.com/vyracare/vyracare-spec-driven/pull/230).
+- [x] Revalidar .NET: seis APIs efetivas em `main` e `develop` usam `net10.0`/SDK `10.0.405` (Finance não tem branch `develop`); 18 Lambdas estão em `dotnet10`/ZIP, e a função de piloto .NET 11 não existe.
+- [x] Integrar a trava preventiva infra #40 (`fe3531d73797bce42761c806a522c772ea1bc670`): o CD genérico recusa o modo .NET 11 customizado antes de checkout/credenciais/Terraform, preservando o caminho gerenciado .NET 10. Os três checks passaram. Snapshot atualizado no spec-driven PR [#232](https://github.com/vyracare/vyracare-spec-driven/pull/232).
+- [x] Consultar membership e acesso de escrita: organização com único membro `lenin123`; nos 21 repositórios, as consultas de collaborators com push retornaram somente `lenin123`.
+
+### Pendências para fechar
+
+- [ ] Adicionar diretamente no GitHub os secrets `NATIVE_DEV_TEST_EMAIL` e `NATIVE_DEV_TEST_PASSWORD` em `native-dev-webview`, e `NATIVE_HML_TEST_EMAIL` e `NATIVE_HML_TEST_PASSWORD` em `native-hml-webview`. Só os JWT antigos aparecem cadastrados na última consulta. Usar contas não produtivas com empresa ativa e perfil Administrador; não enviar valores pelo chat.
+- [ ] Depois dos secrets, passar o smoke Android autenticado primeiro em Dev, depois HML. Os PRs de release Native Shell #190, Dashboard #73, User #64, Profile #57 e Proceedings #52 seguem abertos. Promover para produção e testar rollback só após os gates anteriores.
+- [ ] Implementar e provar build imutável, publicação concorrente segura e rollback do pointer `current.json` nos cinco remotes. O audit #45 só verifica disponibilidade pública e metadados; os workflows MFE atuais usam CD/rollback genéricos.
+- [ ] No Financeiro, validar o cliente e a API juntos com login, perda de confirmação, cliente antigo, dados corrompidos, recuperação, rollback e Android. `entrySafeCreation` e `invoiceSafeCreation` continuam desligadas em todos os builds; a configuração efetiva do gate V2 na AWS não foi verificada. O código não define TTL de recibo, sem prova sobre índices externos.
+- [ ] Fazer o piloto .NET 11 isolado e real. Ainda faltam workflow dedicado ao root `infra-dotnet11-pilot`, bucket/artefato versionado, backend Terraform com locking, parâmetros SSM/KMS dedicados e role OIDC com trust/environment correto. `ssm:DescribeParameters` continua negado; nenhuma AWS alteração foi feita.
+- [ ] Validar primeiro acesso owner/admin, vínculo de funcionário, convite/aceitação/revogação, isolamento entre empresas, exclusão em produção e paridade das fixtures nos três ambientes com smoke autenticado.
+- [ ] Conseguir um segundo colaborador confiável com Write para revisar/aprovar templates-angular PR #26. `lenin123` não pode aprovar o próprio PR.
+- [ ] Identificar os oito alvos originais das regras temporárias. A API organizacional de rulesets retorna HTTP 403 com exigência de GitHub Team; nenhuma regra foi alterada. Restaurar uma aprovação nos alvos confirmados após a revisão independente.
+- [ ] Neutralizar/revogar a credencial temporária CodeArtifact e confirmar a remoção do arquivo sem ler ou exibir seu conteúdo.
+- [ ] Completar matriz Android de rede, troca de dispositivo/versão e recuperação financeira, e só então fechar a promoção Dev → HML → produção.
+
+Apple/TestFlight permanece adiado, conforme pedido. Nenhuma pendência deste resumo deve ser marcada como concluída sem evidência específica.
+
 ## Auditoria de entrega/cache dos cinco remotes Native — 21/12/2026
 
 - [x] Verificar por GET público os 15 pointers e 15 nativeEntry: Dev 5/5, HML 5/5 e produção 5/5 HTTP 200; manifests com nomes esperados e exposes ./App/./Routes.
