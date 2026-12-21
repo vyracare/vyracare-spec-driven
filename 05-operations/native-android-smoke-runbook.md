@@ -8,7 +8,7 @@ No diagnóstico, as requisições feitas pelo app ao ponteiro `/pointers/dev/cur
 
 A versão pública do ponteiro Dev continuava apontando para o release `8c156422…/aa2c93d8…`. O histórico somente leitura do objeto S3 indicou a última gravação em 2026-12-21 02:22:31 UTC, antes da execução do emulador (21:47–21:52 UTC). O artefato do shell usado na etapa inicial era do commit `17b4e736…`; a etapa o valida e extrai, mas não o usa para trocar o ponteiro público.
 
-A correção do teste em [PR #38](https://github.com/vyracare/vyracare-app-mobile/pull/38) adiciona duração e loader ID às falhas, URLs de recursos públicos relevantes sem query string e marcadores de renderização sem gravar texto da página. Ela melhora o diagnóstico e não altera o comportamento do app. O smoke precisa ser repetido em Dev após a integração dessa mudança. HML permanece bloqueado até Dev passar.
+A correção do teste em [PR #38](https://github.com/vyracare/vyracare-app-mobile/pull/38) adiciona duração e loader ID às falhas, URLs de recursos públicos relevantes sem query string e marcadores de renderização sem gravar texto da página. Ela melhora o diagnóstico e não altera o comportamento do app. O smoke precisa ser repetido em Dev após a integração dessa mudança. HML permanece bloqueado até Dev passar. O cancelamento também é compatível com o timeout de 5 segundos do resolver de ponteiros Native. [PR #197](https://github.com/vyracare/vyracare-app-shell/pull/197) propõe 15 segundos somente para o ponteiro do dashboard Dev; a causa ainda precisa ser confirmada repetindo o smoke depois da integração. O ajuste não foi implantado.
 
 ## Secrets do smoke
 
