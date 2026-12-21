@@ -252,3 +252,23 @@ Esta seção atualiza os estados antigos acima quando houver conflito.
 - [x] Após o ajuste de orçamento informado pelo usuário, repeti o workflow Android [#50826646042](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50826646042) e o workflow de tenancy [.NET 11 #50822194615](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/50822194615). Ambos voltaram a falhar antes do primeiro step; os jobs de emulador foram ignorados.
 - [x] As annotations dos dois check-runs repetem a mensagem do GitHub: “recent account payments have failed or your spending limit needs to be increased”. Portanto, o novo orçamento de Actions não liberou o runner e o problema não é JWT nem código do projeto.
 - [ ] Verificar e resolver a cobrança/limite na conta de faturamento da organização vyracare (e, se a tela indicar cobrança pessoal, em lenin123). Depois, repetir os workflows; não alterar secrets para tentar resolver esse bloqueio.
+
+
+### Inventário CORS e origem real Capacitor — 21/12/2026
+
+A configuração local do app não define `server.url` nem `iosScheme`; Android define `androidScheme=https`. O padrão Capacitor é `https://localhost` no Android e `capacitor://localhost` no iOS ([documentação Capacitor](https://capacitorjs.com/docs/cordova/migrating-from-cordova-to-capacitor)). Portanto, além do domínio CloudFront do ambiente, as duas origens nativas precisam ser consideradas. A origem da Web local observada no navegador é `http://localhost:4200` e deve ser aceita no Dev se o frontend local continuar usando a API Dev.
+
+| API | Dev | HML | Produção |
+|---|---|---|---|
+| Authentication | `*` | `*` | `*` |
+| Appointments | `*` | `*` | `*` |
+| Client | `*` | `*` | `*` |
+| Proceedings | `*` | `*` | `*` |
+| Tenancy | `*` | `*` | `*` |
+| Finance | `https://dnhcnj7sdnfel.cloudfront.net`, `https://localhost` | `https://d2ukbrzje889m2.cloudfront.net`, `https://localhost` | `https://d13ugmrrfi5a31.cloudfront.net`, `https://localhost` |
+
+- [x] A leitura read-only de API Gateway confirmou a matriz das 18 APIs. Quinze ainda permitem `*`; Finance Dev/HML/Prod têm domínio Web correto e Android, mas não têm `capacitor://localhost`. Finance Dev também não lista `http://localhost:4200`.
+- [x] A fonte Terraform compartilhada já aceita a variável `cors_allow_origins`, mas os dois roots mantêm `["*"]` como default. Quatro callers genéricos atuais não passam a variável; Finance passa apenas uma lista estática com origem de produção e Android; Authentication usa o root Terraform próprio e não parametriza origens por ambiente.
+- [ ] Corrigir os defaults e o mapeamento da pipeline para aplicar por ambiente o CloudFront correspondente, `https://localhost` (Android) e `capacitor://localhost` (iOS), incluindo `http://localhost:4200` somente em Dev se o uso local for mantido. Preservar os headers de Financeiro `idempotency-key` e `x-invoice-client-version`.
+- [ ] Validar OPTIONS e chamadas autenticadas para os seis APIs em cada ambiente, confirmar que origem de outro ambiente e origens arbitrárias não recebem CORS, e promover Dev → HML → produção. A leitura da configuração atual não altera AWS.
+- [x] A documentação oficial AWS descreve allowOrigins como origens explícitas ou wildcard e informa que, quando CORS está configurado no API Gateway HTTP, os headers CORS da integração são ignorados ([AWS API Gateway CORS](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-cors.html)). A fonte de verdade para a correção é Terraform/pipeline, não um ajuste manual somente no console.
