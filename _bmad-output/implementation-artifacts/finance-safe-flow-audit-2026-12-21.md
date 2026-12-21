@@ -25,7 +25,9 @@ Chamadas sem a chave mantêm compatibilidade com clientes antigos, mas não têm
 | `invoiceSafeCreation` | `false` | `false` | `false` | `false` |
 | `invoiceTenantPolicy` | `false` | `true` | `true` | `false` |
 
-Os valores estão em `src/environments/environments*.ts`. Portanto, o suporte de idempotência de lançamentos foi publicado, mas a tela continua usando o fluxo legado até `entrySafeCreation` ser ativada. A API aceita a chave independentemente dessa flag do cliente. A política de faturas consultada em Dev/HML é separada do controle de criação segura de lançamentos.
+Os valores estão em `src/environments/environments*.ts`. Portanto, o suporte de idempotência de lançamentos foi publicado, mas a tela continua usando o fluxo legado até `entrySafeCreation` ser ativada. A API aceita a chave independentemente dessa flag do cliente. `invoiceTenantPolicy` só habilita a consulta à política da API; não é a configuração que exige V2 no servidor.
+
+Na API, `FinanceOptions` define `RequireInvoiceClientV2` (default `false`) e `RequireInvoiceClientV2ForTenants` (default vazio); `appsettings.json` não substitui esses defaults. O workflow sintético de piloto configura o primeiro como `true` apenas durante o smoke isolado do gate. Não consultei a configuração efetiva em AWS nesta auditoria, então o estado server-side de V2 para Dev, HML e Prod não está comprovado aqui. Os valores de build do cliente acima também não devem ser usados para inferir a configuração do servidor.
 
 As promoções da API foram concluídas pelos runs [Dev #50731299342](https://github.com/vyracare/vyracare-api-finance/actions/runs/50731299342), [HML #50734415930](https://github.com/vyracare/vyracare-api-finance/actions/runs/50734415930) e [Prod #50735534142](https://github.com/vyracare/vyracare-api-finance/actions/runs/50735534142). As promoções do MFE foram concluídas pelos runs [Dev #50733908051](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50733908051), [HML #50734967637](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50734967637) e [Prod #50736132343](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50736132343). O CI de idempotência do cliente [#50733510235](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50733510235) e o CI da API [#50731017718](https://github.com/vyracare/vyracare-api-finance/actions/runs/50731017718) terminaram com sucesso.
 
@@ -43,6 +45,7 @@ Esses testes unitários e de integração sintética não são um smoke autentic
 
 - Falta um JWT de teste válido, guardado como secret do ambiente, para executar em Dev o fluxo real MFE/API: criação, replay, payload diferente (409), tenant diferente, resposta perdida e reconciliação. Depois de evidência verde, a ativação deve avançar Dev → HML → Prod, com validação e reversão por etapa. Não há evidência de ativação da flag nesta auditoria.
 - O recibo de idempotência não possui campo de expiração nem índice TTL no código atual. Não há política aprovada de retenção ou observabilidade que preserve a janela de retry sem registrar payload financeiro ou tokens. Evitar apagar recibos até definir e testar essa política.
+- A auditoria de TTL limita-se ao modelo e repositório versionados; nenhum índice Mongo existente ou estado de banco foi inspecionado. A ausência de TTL no código não prova que não haja índice criado externamente.
 - Não foram comprovados smoke autenticado em Android, recuperação em rede real ou rollback operacional do fluxo ativado.
 - A compatibilidade com cliente antigo é mantida por chamadas sem `Idempotency-Key`; esse caminho continua sujeito a duplicidade após resposta perdida.
 
