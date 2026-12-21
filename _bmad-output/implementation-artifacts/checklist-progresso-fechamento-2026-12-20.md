@@ -166,3 +166,17 @@ Evidência: [build atual de bundles Native com checksum do Design System](native
 - [ ] No repo `vyracare-app-mobile`, abrir **Settings → Environments → native-dev-webview** e adicionar/atualizar `NATIVE_DEV_TEST_EMAIL` e `NATIVE_DEV_TEST_PASSWORD` de uma conta sintética Dev; alternativamente, atualizar `NATIVE_DEV_TEST_JWT` com token recém emitido em Dev. Fazer o mesmo em **native-hml-webview** com secrets `NATIVE_HML_TEST_EMAIL` / `NATIVE_HML_TEST_PASSWORD` ou JWT emitido em HML. Não usar senha pessoal nem compartilhar valores em chat/issues.
 - [ ] Após publicar um artifact Native versionado compatível com os heads atuais, abrir **Actions → Native Federation Android WebView diagnostic**, selecionar `main` e executar primeiro `target-environment=dev` com run ID, artifact ID, nome e SHA-256 do pacote Dev. O workflow verifica a procedência; não trocar esses inputs pelo artifact agregado #50779018676.
 - [ ] Se Dev passar, repetir com `target-environment=hml` e o artifact versionado HML da mesma revisão promovida. A promoção de aplicação segue Dev → HML → produção; credenciais de um ambiente não devem ser reutilizadas no outro.
+
+## Revalidação de bloqueios e próximos gates — 21/12/2026, 11:50 BRT
+
+- [x] Reconfirmar metadata dos secrets Android: `NATIVE_DEV_TEST_JWT` e `NATIVE_HML_TEST_JWT` já estão cadastrados nos environments esperados. Valores não foram lidos; autenticidade/expiração e acesso continuam pendentes. Passo a passo seguro: [evidências de fechamento 11:50](fechamento-evidencias-2026-12-21-11h50.md).
+- [x] Revalidar PR Finance #111, as limitações da migração v1→v2 e as restrições de execução do workflow nesta branch. PR segue aberto, gates falsos; não fazer merge/ativação sem barreira de versões, recuperação e smoke cliente/API.
+- [x] Confirmar build Native atual #50779018676 e verificar que permanece artifact de CI. Não houve publicação AWS; a promoção shell falhou em OIDC e a branch padrão de infra não contém upload/promoção Native versionada HML.
+- [x] Confirmar que o smoke pinado #50779017807 continua falhando em `/cadastro/funcionarios`; não tratar o smoke Chromium do pacote fresco como validação dessa versão.
+- [x] Corrigir o estado documental do piloto .NET 11: CI simulado de infra passou, mas a branch efetiva de autenticação ainda usa `PAT_TOKEN`; o ajuste de token restrito está noutra branch experimental. Runtime .NET 11 real não comprovado.
+- [ ] Corrigir trust OIDC através de administrador AWS e reexecutar Dev; depois entregar o artifact Native versionado com revisão, URL e rollback.
+- [ ] Validar contas sintéticas/secrets e executar Android Dev antes de HML; promover a mesma revisão para produção somente após os gates de HML.
+- [ ] Concluir compatibilidade e recuperação do Financeiro, suites Angular em heads atuais, piloto .NET 11 das seis APIs, convites multi-tenant e aprovação obrigatória nas oito regras.
+- [x] Apple/TestFlight permanece adiado.
+
+Evidência detalhada: [fechamento-evidencias-2026-12-21-11h50.md](fechamento-evidencias-2026-12-21-11h50.md).
