@@ -344,3 +344,14 @@ A configuração local do app não define `server.url` nem `iosScheme`; Android 
 - [x] Inventário atual de branches confirmou `develop` e branches release nos APIs Appointments, Authentication, Client, Proceedings e Tenancy. Em Finance não existe `develop`; o branch release mais novo existente é `release/v2026.12.21.27`, enquanto o último deploy HML registrado veio de `release/v2026.12.21.28`, atualmente ausente. A fonte de Finance para reaplicar CORS precisa ser restabelecida a partir de um commit aprovado antes de dispatch.
 - [ ] Não aplicar CORS até o workflow de deploy estar integrado por revisão, as seis fontes Dev/HML estarem resolvidas e os testes OPTIONS/autenticados confirmarem a allowlist. Manter sequência Dev → HML → produção.
 
+### Estado live adicional de CORS e Shell Native — revalidação atual
+
+- [x] Leitura read-only de API Gateway v2 em `us-east-1` na conta `510253726006` encontrou 18 APIs: 15 ainda configuram origem `*`. As três APIs Finance têm origens explícitas para web, mas não incluem `capacitor://localhost`; Finance Dev também não inclui `http://localhost:4200`.
+- [x] O código do PR infra .NET #43 já está em `main`, mas a leitura live confirma que nenhum apply de CORS foi feito depois do merge. Não marcar a implantação CORS como concluída.
+- [x] O PR Shell #195 foi integrado no branch `release/v2026.12.21.31`; o `package.json` desse branch usa Native Federation. O `main` do shell ainda usa `@angular-architects/module-federation`. Portanto, a integração na linha principal e a promoção para produção continuam pendentes.
+- [x] Pipeline HML do shell [#50852382117](https://github.com/vyracare/vyracare-app-shell/actions/runs/50852382117) falhou no passo de credenciais OIDC antes de build ou publicação, com `Not authorized to perform sts:AssumeRoleWithWebIdentity`. A etapa de publicação HML foi ignorada.
+- [x] A role `vyracare-native-shell-hml` no IAM só confia no reusable `native-shell-release.yml@27dea56945a10bb322e870193bb2d2af755c86b0`, com subject de environment `native-shell-hml`. O pipeline `pr-to-main.yml` observado no branch de release chama `ci-angular.yml@main` e `cd-angular.yml@main`. O ARN consumido por `AWS_ROLE_ARN` é mascarado no log; a falha não identifica qual role foi apresentada, então a incompatibilidade é uma hipótese de mapeamento a confirmar, não autorização para ampliar trust.
+- [ ] Confirmar o ARN armazenado em `AWS_ROLE_ARN` por comparação no console, sem enviar o valor ao chat. Separar a role de leitura CodeArtifact da role de publicação Native; não ampliar a trust da role de publicação para `ci-angular`.
+- [ ] Corrigir a cadeia Native HML e produzir um artifact a partir do source aprovado do branch de release. Validar artifact, pointer e smoke HML antes de abrir promoção para `main`.
+- [ ] CORS segue pendente de deploy sequencial Dev → HML → produção, com validação OPTIONS/autenticada e allowlist por ambiente.
+
