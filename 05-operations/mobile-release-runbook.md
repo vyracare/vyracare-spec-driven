@@ -13,6 +13,8 @@
 
 Para um smoke test sem risco de instalacao, executar `Live Update Infrastructure Smoke Test` no `vyracare-app-mobile`. O manifesto produzido usa build `999999`; ele valida a infraestrutura, mas deve ser substituido por um bundle real do shell antes de testar o aplicativo.
 
+O smoke autenticado do Native Federation no Android e os secrets por ambiente estão documentados em [native-android-smoke-runbook.md](native-android-smoke-runbook.md).
+
 Depois do smoke test, a ativacao de `develop` deve passar pelo pull request protegido do shell. Nao contornar a exigencia de revisao da branch apenas para iniciar o deploy.
 
 ## Validacao de um update
