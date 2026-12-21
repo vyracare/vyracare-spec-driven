@@ -443,5 +443,6 @@ Os cinco MFE package.json em main/develop declaram Angular Core 22.3.4, CLI 22.3
 ## Template Angular - atualizacao em 21/12/2026
 
 - [x] Atualizar o template reutilizavel de Angular 22.3.0 para core/compiler 22.3.4, CLI/build tooling 22.3.2 e SSR 22.3.2. `npm ci` limpo, build gerado, 2 testes Jest, `npm audit` com zero vulnerabilidades e `git diff --check` passaram em Node 24.15.0/Linux.
-- [ ] Integrar a alteracao pelo PR #25; CI e revisao independente ainda estao pendentes. A alteracao nao migra o builder Webpack para Native Federation e nao publica app.
+- [x] Executar a esteira existente do template pelo PR automatico #26. O run #50720702815 passou configuracao CodeArtifact, instalacao, build e testes e criou o PR para develop.
+- [ ] Integrar o PR #26; ele aguarda revisao independente (`REVIEW_REQUIRED`). O PR manual #25 foi fechado como superado. A alteracao nao migra o builder Webpack para Native Federation e nao publica app.
 - Evidencia: [angular-template-22.3.4-2026-12-21.md](angular-template-22.3.4-2026-12-21.md).
