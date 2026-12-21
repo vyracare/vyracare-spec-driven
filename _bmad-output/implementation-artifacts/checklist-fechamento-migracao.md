@@ -11,6 +11,14 @@
 
 Esta atualização prevalece sobre qualquer nota anterior que sugeria que os PRs de promoção já tinham sido integrados ou que o smoke autenticado estava concluído. Detalhes do run em [native-android-dev-jwt-rerun-2026-12-21.md](native-android-dev-jwt-rerun-2026-12-21.md).
 
+## Atualização verificável — runtime e revisão GitHub, 21/12/2026 06:40 UTC
+
+- [x] Consultar novamente, sem alterar recursos, o inventário AWS Lambda em `us-east-1`: as 18 funções das seis APIs nos três ambientes usam `dotnet10`; nenhuma usa .NET 11. A implantação piloto permanece pendente.
+- [x] Consultar o PR de template Angular #26 e a lista de colaboradores com escrita: continua aberto com `REVIEW_REQUIRED`; `lenin123` é o único colaborador com escrita/admin e também é o autor do PR. Não é possível aprovar o próprio PR. A consulta organizacional de rulesets continua bloqueada pelo plano atual do GitHub. Nenhuma proteção foi alterada.
+- [ ] Adicionar um segundo colaborador confiável com escrita para revisar o template Angular #26 e habilitar revisão independente; depois documentar a política de uma aprovação nos alvos confirmados, sem inventar os oito alvos ainda desconhecidos.
+
+Evidência: [runtime e bloqueio de revisão](dotnet11-runtime-review-recheck-2026-12-21.md).
+
 ## Retrato atual do fechamento — 21/12/2026
 
 ### Concluído nesta rodada
