@@ -175,3 +175,14 @@ O detalhe dos bloqueios e resultados parciais esta no relatorio vinculado. Nao c
 - testes e builds proporcionais ao risco aprovados
 - commits criados e enviados em todos os repositorios alterados
 - impedimentos de push registrados explicitamente quando um remoto ou permissao nao existir
+
+### Financeiro: lançamentos idempotentes — 2026-12-21
+
+- [x] API Finance implementa `Idempotency-Key` opcional, gravação Mongo transacional, replay seguro por tenant, conflito HTTP 409 e consulta sem cache; PR [#69](https://github.com/vyracare/vyracare-api-finance/pull/69), integrado em `fdd9167`.
+- [x] CI do PR #69 passou para testes replica-set, prova transacional, CI .NET e pacote gerenciado; publicação Dev pós-merge passou no [run #50731299342](https://github.com/vyracare/vyracare-api-finance/actions/runs/50731299342).
+- [x] MFE envia e conserva a chave, reconcilia resposta perdida e bloqueia payload divergente enquanto há operação pendente; commit atual `f3f05ba`, branch `feature/finance-entry-idempotency-20261221`.
+- [ ] CI atual do MFE e integração em `develop`; o run anterior #50733048895 falhou apenas no limite global de cobertura (77,15% de branches; alvo 80%) após 71 testes aprovados. Foram acrescentados testes de capability/recovery; o novo [run #50733510235](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50733510235) está aguardando.
+- [ ] Validar cliente/API autenticados em Dev, depois HML e produção, incluindo falha parcial, confirmação perdida, isolamento por tenant e rollback. `entrySafeCreation` está desligado em todos os ambientes até passar a validação.
+- [ ] Cadastrar `NATIVE_DEV_TEST_JWT` e `NATIVE_HML_TEST_JWT` nos environments Android correspondentes e executar os smokes autenticados.
+
+Detalhes: [`financeiro-idempotencia-lancamentos-api-2026-12-21.md`](../_bmad-output/implementation-artifacts/financeiro-idempotencia-lancamentos-api-2026-12-21.md).
