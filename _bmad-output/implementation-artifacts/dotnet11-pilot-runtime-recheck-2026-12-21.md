@@ -7,7 +7,7 @@ As refs remotas atuais foram consultadas diretamente no GitHub. Os seis projetos
 | API | `main` SHA | `develop` SHA | Estado atual |
 | --- | --- | --- | --- |
 | Appointments | `29ac2458617474ee98f35fe34097d5684817713f` | `05a5be346e9dba7a00725c431278a56de0a25c23` | `net10.0`, SDK `10.0.405` em ambas |
-| Authentication | `f020c798eb614990413c730a66d0348d3a396416 | `d2a8770379dc03e1ab5b1e7d880ce02bf2b9a0af` | `net10.0`, SDK `10.0.405` em ambas |
+| Authentication | `f020c798eb614990413c730a66d0348d3a396416` | `d2a8770379dc03e1ab5b1e7d880ce02bf2b9a0af` | `net10.0`, SDK `10.0.405` em ambas |
 | Client | `c6c16d6ccf0e0c8e7a2fc494dcc04b6d7e186be3` | `65687d415c41cd704ab2a1a9374d337a48735bf2` | `net10.0`, SDK `10.0.405` em ambas |
 | Finance | `583f8af515a769514a1f485f54307057059270c5` | — (branch ausente) | `net10.0`, SDK `10.0.405` em `main` |
 | Proceedings | `70c2988fa4ff3675499ec9a61ef2272f4843fb8c` | `6546a8e8589ab52798e0ee03e9dbf214386678e1` | `net10.0`, SDK `10.0.405` em ambas |
