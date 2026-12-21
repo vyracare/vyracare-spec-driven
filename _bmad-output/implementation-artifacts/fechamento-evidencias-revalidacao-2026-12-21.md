@@ -75,3 +75,22 @@ Este registro complementa os checklists anteriores. Em caso de divergência, os 
 - Finance Dev foi implantado com sucesso em [50877042910](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/50877042910). O preflight OPTIONS retorna 204 com a origem Dev permitida e sem `Access-Control-Allow-Origin` para origem externa.
 - Finance HML foi implantado com sucesso em [50878092463](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/50878092463), Lambda managed `dotnet10`, versão publicada 41. O preflight OPTIONS retorna 204 com a origem HML permitida e sem `Access-Control-Allow-Origin` para origem externa. O release HML `release/v2026.12.21.28` parte do mesmo SHA atual de `develop` (`583f8af515a769514a1f485f54307057059270c5`).
 - .NET 11 permanece somente em validação estática/emuladores: a AWS documenta Lambda managed `dotnet10`, não `dotnet11`; a esteira genérica bloqueia custom .NET 11 fora de um workflow piloto isolado. O fluxo de Finance Dev/HML executado aqui usou .NET 10.
+
+
+### Revalidação final desta rodada — 2026-12-21 19:30 UTC
+
+- O workflow de produção Finance **PUBLISH** [#50879715622](https://github.com/vyracare/vyracare-api-finance/actions/runs/50879715622) concluiu com sucesso após o merge do PR [#72](https://github.com/vyracare/vyracare-api-finance/pull/72). A API Finance de produção identificada na AWS é `e60pd8ki1b`.
+- O preflight real de produção para `https://d13ugmrrfi5a31.cloudfront.net` respondeu HTTP 204 e `Access-Control-Allow-Origin: https://d13ugmrrfi5a31.cloudfront.net`. A origem `https://example.invalid` recebeu HTTP 204 sem `Access-Control-Allow-Origin`. Isso comprova a política CORS do API Gateway, não autenticação funcional de usuário.
+- Corrigindo a anotação de 19:20: o smoke Dev [#50879000141](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50879000141) concluiu e falhou no job do emulador, assim como [#50877639521](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50877639521). Ambos autenticaram no preflight e construíram o APK; o emulador registrou requests GET cancelados (`net::ERR_ABORTED`) para ponteiro e API antes de receber respostas. A rede do emulador reportou estado “not connected”; o smoke Android posterior ao último shell publish continua pendente.
+- A inspeção encontrou uma referência ausente no log de rota Dev e um bloco de login duplicado em uma tentativa local de diagnóstico. Restaurei os scripts HML e acrescentei estado de página composto apenas por caminho, readyState e booleanos ao diagnóstico Dev. O PR mobile [#32](https://github.com/vyracare/vyracare-app-mobile/pull/32) está aberto; contrato e iOS passaram e o check Android ainda executa. O smoke não registra JWT nem texto de formulário.
+- O pedido de passo a passo para os secrets foi conferido: os seis nomes de secrets (e-mail, senha e JWT em Dev e HML) já existem. Nenhum segredo foi lido ou alterado.
+- As execuções Dev/HML do Finance continuam comprovadas em [#50877042910](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/50877042910) e [#50878092463](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/50878092463). O deploy de Dev/HML usou o workflow controlado e a produção foi publicada pelo PUBLISH da API.
+
+### Pendências que continuam bloqueando fechamento
+
+- Aguardar o check Android do PR mobile #32; se passar, repetir o smoke Dev e depois HML sobre os artefatos atuais. Corrigir a conectividade ou o carregamento WebView conforme a telemetria, sem ocultar falhas de rede.
+- Confirmar a trust policy OIDC efetiva da role de leitura do CodeArtifact e executar o caminho de release sem Access Keys; a publicação do shell [#50873184849](https://github.com/vyracare/vyracare-app-shell/actions/runs/50873184849) usou Access Keys e pulou OIDC.
+- Fazer o piloto isolado .NET 11 em Lambda real, mais rollback/observabilidade e validação das seis APIs. Os deploys de Finance desta rodada foram managed .NET 10.
+- Validar o armazenamento financeiro criptografado e migração/rollback reais, mantendo o feature gate desligado até completar os cenários com clientes antigos e Android.
+- Revalidar os vínculos/dados autorizados HML→produção e smoke autenticado de produção. Não foi executada migração de dados nem autenticado em produção nesta rodada.
+- Resolver a governança de revisão independente: a organização precisa de um segundo revisor elegível antes de reativar a exigência. Apple/TestFlight continua adiado.
