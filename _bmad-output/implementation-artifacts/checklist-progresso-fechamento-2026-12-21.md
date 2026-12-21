@@ -70,3 +70,26 @@ Este registro atualiza o checklist de fechamento com verificações feitas nesta
 4. Integrar o shell e sincronizar os cinco remotes; depois promover os mesmos SHAs para HML e produção.
 5. Piloto .NET 11 real em Dev, depois HML e produção.
 6. Adicionar revisor independente, integrar PRs e restaurar a política de aprovação única.
+## Evidências adicionais — 21/12/2026
+
+Esta seção atualiza os estados antigos acima quando houver conflito.
+
+### Financeiro
+
+- [x] OPTIONS público em `/api/finance/notifications/unread` validado nas três origens corretas: Dev `https://dnhcnj7sdnfel.cloudfront.net`, HML `https://d2ukbrzje889m2.cloudfront.net` e produção `https://d13ugmrrfi5a31.cloudfront.net` retornaram 204 e `Access-Control-Allow-Origin` correspondente. A origem `https://example.invalid` não recebeu `Access-Control-Allow-Origin`. GET anônimo retornou 401 com CORS correto nos três ambientes. Preflight listou GET/POST/PUT/PATCH/DELETE/OPTIONS e headers de autorização, conteúdo, idempotência e versão do cliente. Isso não valida operações autenticadas ou isolamento de tenant.
+- [ ] O PR Financeiro #111 continua aberto, `CLEAN`, três checks verdes e sem revisão. A validação pública acima não substitui o teste integrado autenticado nem autoriza promoção.
+
+### Native Federation e Android
+
+- [x] O PR móvel [#23](https://github.com/vyracare/vyracare-app-mobile/pull/23) foi integrado em `4d6fb944a2e58ae38acea6601db17637a5abd772`; o CI [#50802594413](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50802594413) passou em contract, Android e iOS.
+- [ ] O novo smoke Android HML [#50802664699](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50802664699) terminou com falha. Autenticação, Dashboard e User passaram. O diagnóstico sanitizado registrou respostas 200 de um endpoint de autenticação, do manifest da shell Profile e dos bundles, sem exceções JavaScript; ainda assim, expirou esperando o GET esperado `/api/auth/employees/manage`. O caminho observado do endpoint 200 foi redigido como `/api/auth/[redacted]`, portanto não comprova que a lista de funcionários respondeu 200. Investigar se o endpoint de listagem está ausente no artefato HML ou se a condição do smoke está incorreta. Não houve gravação de dados nem promoção.
+
+### .NET 11
+
+- [x] A revisão do gate de pacote encontrou e corrigiu um escape por symlink em diretório-pai. O PR infra [#42](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/42), head `fc110ad4417561a238352256d6d1e5380241f3fa`, exige uma raiz de workspace explícita, rejeita caminho resolvido fora dela e mantém symlinks internos válidos. 26 testes locais sem rede e os três checks remotos [release path](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/50803456535), [guard](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/50803456576) e [validate](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/50803456551) passaram. O PR permanece em rascunho e não foi integrado. A verificação por caminho não impede substituição concorrente e não autentica o pacote.
+- [ ] Revisar e integrar #42 antes de o gate fazer parte do fluxo efetivo; piloto AWS real permanece pendente.
+
+### Revisão e governança
+
+- [x] Consulta de membros da organização e de colaboradores nos seis repositórios (mobile, Financeiro, infra Angular, Authentication, infra .NET e spec-driven) retornou somente `lenin123`, que é também autor dos PRs. Não há conta independente disponível para aprovar os PRs abertos.
+- [ ] Adicionar pelo menos uma segunda pessoa revisora com acesso de escrita aos repositórios; depois solicitar revisão dos PRs #46, #111, #130, #41, #42 e #254. Não contornar a revisão nem aprovar a própria alteração.
