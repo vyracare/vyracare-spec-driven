@@ -12,7 +12,7 @@ Este documento consolida as validacoes minimas para afirmar que a reconstrucao d
 ## Checklist de design system
 
 - pacote publicado no CodeArtifact
-- major `2.0.0` publicada, compativel com Angular `22.2.6` e peers Angular `^22.0.0`
+- major `2.0.0` publicada, compativel com Angular 22; alinhar os consumers com o patch estavel mais recente antes de concluir a onda
 - playground e testes executam em modo zoneless
 - 43 suites e 153 testes aprovados na migracao Angular 22
 - build da biblioteca, playground e Storybook aprovados
@@ -67,11 +67,13 @@ Este documento consolida as validacoes minimas para afirmar que a reconstrucao d
 
 ### Runtime .NET para Lambda
 
-- [x] Baseline gerenciado atual da AWS é `.NET 10` (`dotnet10`); 18 Lambdas em `us-east-1` estão nesse runtime
-- [x] Não planejar `.NET 11` como runtime gerenciado: a AWS lista apenas versões LTS e aponta `.NET 12` para dezembro de 2027
-- [ ] Piloto das seis APIs em `.NET 10` nas três fases e verificação de release/rollback
+- [x] `.NET 11.0.1` STS e `.NET 10.0.16` LTS estao ativos na politica Microsoft consultada em 2026-12-21; ambos com fim de suporte em 2028-11-14
+- [x] O runtime gerenciado AWS Lambda consultado continua sendo `dotnet10`; isso nao equivale a .NET 11 ser a versao mais recente da plataforma
+- [x] As seis APIs foram promovidas em `dev -> hml -> prod`, e as 18 Lambdas continuam em `dotnet10`; os seis health checks, seis Swagger e seis preflights CORS passaram em cada ambiente
+- [ ] Piloto de runtime proprio/contêiner para .NET 11, incluindo custo, cold start, patches, autorizacao, integracao real e rollback; nao iniciar promocao sem ADR e validacao funcional
+- [ ] Validar fluxos autenticados das seis APIs em dev, hml e prod; health, Swagger e CORS nao provam cadastro, isolamento ou fluxos de negocio
 
-Referências: [runtimes Lambda](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) e [anúncio AWS de .NET 10](https://aws.amazon.com/about-aws/whats-new/2026/01/aws-lambda-dot-net-10/).
+Referencias: [politica de suporte .NET](https://dotnet.microsoft.com/en-us/platform/support/policy), [runtimes Lambda](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html).
 ## Checklist de dados e parametros
 
 - `vyracare_db_dev` existente
@@ -134,6 +136,23 @@ A evidência detalhada está em [_bmad-output/implementation-artifacts/financeir
 - [ ] Reconciliar drift Terraform do CloudFront; não aplicar plano amplo que remova cache policy ou função ativa
 
 O [relatório Native atualizado](../_bmad-output/implementation-artifacts/native-five-current-bundles-build-2026-12-20.md) contém as evidências, links das execuções e o passo a passo do secret HML.
+## Checklist de fechamento e evidencias atuais — 2026-12-21
+
+- [x] Seis APIs .NET promovidas em dev, hml e prod; workflows de deploy e promocao listados no [relatorio de fechamento](../_bmad-output/implementation-artifacts/fechamento-evidencias-dev-hml-prod-2026-12-21.md)
+- [x] Em cada ambiente, as seis URLs de health e Swagger retornaram HTTP 200; os preflights CORS responderam HTTP 204 com origem permitida
+- [x] Piloto isolado do Dashboard Native Federation em Dev: build/test, upload imutavel, OIDC e promocao do ponteiro passaram na [run #50712229514](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/50712229514)
+- [x] Rollback do piloto Dashboard concluido na [run #50713126752](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/50713126752); pointer restaurado para commit `8c156422d77f9db83ebf00aff1b8854f767b592a`, remoteEntry respondeu HTTP 200 com CORS wildcard e cache `public, max-age=86400, immutable`; inputs temporarios removidos
+- [ ] Completar Native Federation dos cinco remotes com shell em HML e producao; validar contratos, auth, cache, navegacao, rollback e Android em cada ambiente. O piloto Dashboard de Dev nao conclui essa etapa
+- [ ] Executar smoke Android autenticado em Dev e HML. O environment `native-hml-webview` ainda precisa do secret `NATIVE_HML_TEST_JWT`, configurado pelo proprietario no GitHub sem compartilhar o JWT no chat
+- [ ] Resolver o download cross-repo de artefato no workflow mobile (falha associada ao `PAT_TOKEN`) e gerar artefato de shell com a correcao de loader antes de repetir o smoke
+- [ ] Concluir financeiro de ponta a ponta: armazenamento seguro, migracao, compatibilidade de versoes antigas, falha parcial/confirmacao perdida, recuperacao, permissao/isolamento e Android; health/Swagger nao cobrem o cliente financeiro
+- [ ] Atualizar os projetos Angular 22.2.x/22.3.0 para Angular estavel `22.3.4` (verificado em 2026-12-21), alinhando CLI, builder, compiler, lockfiles e peers; a versao nao foi aplicada ou validada no conjunto de repositorios
+- [ ] Repor uma regra de aprovacao obrigatoria. A API GitHub bloqueou rulesets/protecao nas repos privadas no plano atual; requer plano elegivel ou alternativa suportada
+- [ ] Revisar avisos de Actions que executam sob Node.js 24 embora declarem Node.js 20; atualizar actions sem quebrar reusable workflows
+- [x] Apple/TestFlight permanece adiado conforme decisao do usuario
+
+O detalhe dos bloqueios e resultados parciais esta no relatorio vinculado. Nao considerar a solucao totalmente fechada ate confirmar os itens funcionais e multiambiente acima.
+
 ## Checklist funcional minimo
 
 - cadastro na autenticacao funciona
