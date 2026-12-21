@@ -65,6 +65,13 @@ Este documento consolida as validacoes minimas para afirmar que a reconstrucao d
 - Swagger UI acessivel nas APIs publicadas
 - `PayloadFormatVersion` das integrations em `2.0`
 
+### Runtime .NET para Lambda
+
+- [x] Baseline gerenciado atual da AWS é `.NET 10` (`dotnet10`); 18 Lambdas em `us-east-1` estão nesse runtime
+- [x] Não planejar `.NET 11` como runtime gerenciado: a AWS lista apenas versões LTS e aponta `.NET 12` para dezembro de 2027
+- [ ] Piloto das seis APIs em `.NET 10` nas três fases e verificação de release/rollback
+
+Referências: [runtimes Lambda](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) e [anúncio AWS de .NET 10](https://aws.amazon.com/about-aws/whats-new/2026/01/aws-lambda-dot-net-10/).
 ## Checklist de dados e parametros
 
 - `vyracare_db_dev` existente
@@ -115,18 +122,18 @@ A evidência detalhada está em [_bmad-output/implementation-artifacts/financeir
 
 ## Checklist Native Federation Dev — 2026-12-20
 
-- [x] Fontes correntes dos cinco remotes capturadas e bundles construídos pelo [run #50687505976](https://github.com/vyracare/vyracare-app-shell/actions/runs/50687505976), com hashes, provenance e smoke isolado
-- [x] [PR #40](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/40) integrado; cache versionado limitado a `/releases/dev/*` e função aprovada
-- [x] Pré-checagem de leitura aprovada nas cinco distribuições e lifecycle dos buckets
-- [ ] Adaptar pacote corrente para incluir os arquivos legados exigidos pelo verificador dual
-- [ ] Atualizar os quatro workflows para usar o reusable workflow vigente, provenance corrente e promoção condicional por ETag; criar o workflow Dashboard
-- [ ] Atualizar trust OIDC de upload e promoção com os SHA exatos e condições de repository/ref/environment
-- [ ] Publicar os cinco pointers em Dev e validar as URLs efetivas
-- [ ] Executar smoke autenticado Android Dev; cadastrar `NATIVE_HML_TEST_JWT` e executar smoke HML
-- [ ] Reconciliar o drift Terraform da cache policy/função sem remover a configuração ativa
+- [x] Build dos cinco bundles correntes no [run #50692536632](https://github.com/vyracare/vyracare-app-shell/actions/runs/50692536632); pacote duplo validado com SHAs fixos
+- [x] [PRs #40–#44](https://github.com/vyracare/vyracare-infra-pipes-angular/pulls) integrados: cache versionado, ETag condicional, validação de cache imutável e trust OIDC fixada
+- [x] Os dez papéis OIDC do piloto aceitam o SHA exato do reusable workflow; claims de repo, branch, environment e audience foram preservados
+- [x] Workflows Native fixados no SHA vigente e PRs dos cinco remotes integrados nas branches isoladas do piloto
+- [x] Dashboard, User, Profile e Proceedings publicados em Dev; ponteiros e `native/remoteEntry.json` responderam HTTP 200 com CORS e cache imutável
+- [x] Publicar Finance em Dev; run #50695869019, tentativa 5, passou; pointer e remoteEntry retornaram HTTP 200
+- [ ] Executar smoke autenticado Android Dev; run #50698416138 está em andamento
+- [ ] Cadastrar `NATIVE_HML_TEST_JWT` em `native-hml-webview` e executar smoke Android HML
+- [ ] Após os smokes, promover os cinco remotes em `dev → homologação → produção` e validar shell/ponteiros em cada ambiente
+- [ ] Reconciliar drift Terraform do CloudFront; não aplicar plano amplo que remova cache policy ou função ativa
 
-Detalhes, evidências e passos para cadastrar o secret HML estão em [_bmad-output/implementation-artifacts/native-five-current-bundles-build-2026-12-20.md](_bmad-output/implementation-artifacts/native-five-current-bundles-build-2026-12-20.md). Os bundles foram construídos, mas ainda não publicados nos pointers.
-
+O [relatório Native atualizado](../_bmad-output/implementation-artifacts/native-five-current-bundles-build-2026-12-20.md) contém as evidências, links das execuções e o passo a passo do secret HML.
 ## Checklist funcional minimo
 
 - cadastro na autenticacao funciona

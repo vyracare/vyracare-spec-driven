@@ -1,53 +1,62 @@
-# Build dos cinco bundles Native correntes — 20/12/2026
+# Native Federation — publicação piloto dos cinco remotes (20/12/2026)
 
-## Correção de fonte
+## Bundle validado
 
-O workflow anterior buscava a branch `develop` para os cinco microfrontends. O MFE Financeiro não possui essa branch; sua fonte de desenvolvimento é `main`. O PR [#185](https://github.com/vyracare/vyracare-app-shell/pull/185) alterou a captura para usar `develop` nos MFEs Dashboard, User, Profile e Proceedings, e `main` no Financeiro. O workflow consulta cada ref duas vezes e falha se alguma mudar entre as leituras. Os jobs compilam a partir do SHA capturado, não de um nome de branch móvel.
+O [run #50692536632](https://github.com/vyracare/vyracare-app-shell/actions/runs/50692536632) concluiu o build dos cinco bundles a partir dos SHAs capturados. Artefato `dual-five-current-sources-50692536632`, ID `17392059690`, digest `sha256:62744213cba5e65e3ea9042aec79b4720374664e6a38702a01c68c6078e457d4`, 18.260.941 bytes. O artefato foi baixado e validado com o preparador de release atual; os cinco pacotes passaram, com 63–65 arquivos por remoto.
 
-O PR foi integrado na branch piloto `experiment/native-five-remote-ci` com merge commit `c6e8c406d8f555025db9d3d1de069d571bb9787e`. Testes locais: 23 testes Node passaram; verificações de sintaxe e `git diff --check` passaram.
+| MFE | Ref | SHA fonte | Pacote validado |
+| --- | --- | --- | ---: |
+| Dashboard | `develop` | `8c156422d77f9db83ebf00aff1b8854f767b592a` | 65 arquivos |
+| User | `develop` | `abb0fce539021a736d2a624925d53727e7752f51` | 65 arquivos |
+| Profile | `develop` | `e789e3286b3af198ee5ee82ec07c1065ca31ef4f` | 64 arquivos |
+| Proceedings | `develop` | `33cc00684ea43b035d7a00bfd59b5f550a708d7b` | 65 arquivos |
+| Finance | `main` | `6fa1dc6a3a5556d7465bc2916c0931221eed394f` | 63 arquivos |
 
-## Run de build
+A fonte do Finance é `main`; os outros quatro remotes usam `develop`. Nenhuma credencial ou token é gravado no artefato.
 
-O [run #50687505976](https://github.com/vyracare/vyracare-app-shell/actions/runs/50687505976) terminou com sucesso. O workflow:
+## Infraestrutura e cabeçalhos
 
-- capturou os cinco source refs com sucesso;
-- fez checkout dos cinco SHAs imutáveis;
-- instalou e construiu os cinco bundles Native;
-- confirmou proveniência e hashes SHA-256 de todos os arquivos;
-- abriu a composição dos cinco remotes em Chromium isolado e passou;
-- reteve o artefato sem fazer deploy.
+- [PR #40](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/40) restringiu o cache CloudFront ao caminho versionado `/releases/dev/*` e à função `vyracare-native-versioned-cache-v1`.
+- [PR #41](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/41) passou a ler o ETag atual do ponteiro e usar gravação condicional.
+- [PR #42](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/42) corrigiu a verificação: o S3 guarda o pacote com `no-cache`, mas o CloudFront serve caminhos content-addressed como `public, max-age=86400, immutable`. Exigir `no-cache` na resposta de borda rejeitava a política correta. Os testes de infraestrutura passaram (54 testes).
+- [PR #43](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/43) alinhou as trust policies ao SHA imutável `5e19c0bd18aa11962b035a6d1c3fedd9dd89d8b0` usado pelos workflows. [PR #44](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/44) corrigiu o `sub` OIDC imutável do Finance (owner ID `232079025`, repo ID `1455344612`), preservando branch, environment, audience e SHA exatos.
 
-O artefato imutável é `native-five-current-sources-50687505976`, ID `17391176121`, digest `sha256:176030488f02ebed6f7b1bc74203a0542cf6fcd23d1e6718b160d325b604a638`. Tem 8.330.613 bytes e validade de 30 dias na data da consulta.
+Os dez papéis OIDC do piloto (uploader e promoter dos cinco remotes) foram atualizados e verificados. Os claims exatos de repositório, branch, environment e audience permanecem restritos.
 
-## SHAs de fonte capturados
+## Publicação Native em Dev
 
-| MFE | Ref | SHA capturado |
+Os PRs dos workflows dos cinco remotes foram integrados apenas nas branches isoladas do piloto: [Dashboard #76](https://github.com/vyracare/vyracare-app-dashboard-mfe/pull/76), [User #67](https://github.com/vyracare/vyracare-app-user-mfe/pull/67), [Profile #60](https://github.com/vyracare/vyracare-app-profile-mfe/pull/60), [Proceedings #55](https://github.com/vyracare/vyracare-app-proceedings-mfe/pull/55) e [Finance #107](https://github.com/vyracare/vyracare-app-finance-mfe/pull/107). Os workflows fixam o reusable workflow no SHA acima.
+
+| Remoto | Run | Estado |
 | --- | --- | --- |
-| Dashboard | `develop` | `8c156422d77f9db83ebf00aff1b8854f767b592a` |
-| User | `develop` | `abb0fce539021a736d2a624925d53727e7752f51` |
-| Profile | `develop` | `e789e3286b3af198ee5ee82ec07c1065ca31ef4f` |
-| Proceedings | `develop` | `33cc00684ea43b035d7a00bfd59b5f550a708d7b` |
-| Finance | `main` | `6fa1dc6a3a5556d7465bc2916c0931221eed394f` |
+| Dashboard | [#50695760627, tentativa 2](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/50695760627) | Publicado; upload e promoção passaram |
+| User | [#50695769170, tentativa 2](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/50695769170) | Publicado; upload e promoção passaram |
+| Profile | [#50695770090, tentativa 2](https://github.com/vyracare/vyracare-app-profile-mfe/actions/runs/50695770090) | Publicado; upload e promoção passaram |
+| Proceedings | [#50695861860, tentativa 2](https://github.com/vyracare/vyracare-app-proceedings-mfe/actions/runs/50695861860) | Publicado; upload e promoção passaram |
+| Finance | [#50695869019, tentativa 5](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50695869019) | Publicado; upload e promoção passaram após alinhar o `sub` OIDC imutável |
 
-Os cinco `native/remoteEntry.json` no artefato declaram `@angular/core` `22.3.4`, compatível com o singleton estrito do shell. Nenhuma escrita no S3, atualização de pointer, invalidação CloudFront ou promoção de ambiente aconteceu nesse run.
+Os cinco ponteiros promovidos em Dev apontam para os SHAs de fonte acima. Em 20/12, os cinco ponteiros responderam HTTP 200 e os cinco `native/remoteEntry.json` responderam HTTP 200 com `Cache-Control: public, max-age=86400, immutable`. O pointer do Finance aponta para SHA `6fa1dc6a3a5556d7465bc2916c0931221eed394f` e release `22dedfcb213da8030b3b14a5471cc1231ca7fd930413777fcb88ede0e9bb4980`.
 
-## Próximas ações pendentes
+## Próximas etapas e bloqueios
 
-- Atualizar quatro esteiras existentes (User, Profile, Proceedings e Finance) que ainda apontam ao artefato antigo #50129855648, incluindo ID, run, digest e source SHA.
-- Criar a esteira de publicação Native Dev do Dashboard, que não existe no branch `experiment/native-federation-dashboard`; o alvo isolado de Dev tem configuração documentada em [native-alvo-isolado-dev-2026-12-16.md](native-alvo-isolado-dev-2026-12-16.md).
-- Publicar os cinco remotes e validar pointers/entries em Dev antes de executar novo smoke Android autenticado.
-- O environment `native-hml-webview` existe em `vyracare-app-mobile`, mas não lista `NATIVE_HML_TEST_JWT`. Esse secret precisa ser cadastrado manualmente para o smoke autenticado HML.
+1. Finance em Dev concluído; pointer e remote entry foram lidos e validados.
+2. Executar smoke autenticado Native no Android para Dev. A run `#50698416138` está em andamento; a anterior `#50683973350` expirou aguardando o seletor de senha, então o sucesso ainda não foi comprovado.
+3. Cadastrar `NATIVE_HML_TEST_JWT` no environment `native-hml-webview` de `vyracare-app-mobile` e executar o smoke Android HML. Gere o token perto da execução; ele expira.
+4. Depois dos smokes, promover os cinco remotes em ordem `dev → homologação → produção` e validar cada ponteiro e shell.
+5. Reconciliar o drift Terraform das cache policies/função CloudFront antes de qualquer plano completo. Não aplicar um plano que remova a configuração ativa.
 
-## Pré-checagem e bloqueios da publicação Dev
+## Passo a passo do secret Android HML
 
-O [PR #40 da esteira de infraestrutura](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/40) foi integrado em 20/12/2026 no commit `e2c0f37336f3be4a42a87c7eadd183cf2b79c24f`. A pré-checagem agora aceita somente a cache policy aprovada para objetos imutáveis em `/releases/dev/*`, junto da função `vyracare-native-versioned-cache-v1` em `viewer-response`; pointers e demais caminhos continuam sem cache. Os 31 testes focados passaram.
+O valor deve vir da sessão HML do próprio usuário. Não envie o JWT por chat ou por issue.
 
-A mesma verificação somente de leitura passou contra as cinco distribuições AWS do piloto Dev: Dashboard `d2pa8v44197z59`, User `d2710smrq75ddz`, Profile `d1lpmzrhig7ps0`, Proceedings `ditp5s2gar1bq` e Finance `d1kcvdw68tlji9`. A configuração de lifecycle dos cinco buckets também foi lida e aprovada. Nenhum pointer S3, objeto de release ou configuração CloudFront foi alterado.
+1. Abra [Settings → Environments do app mobile](https://github.com/vyracare/vyracare-app-mobile/settings/environments).
+2. Abra o environment `native-hml-webview`.
+3. Em **Environment secrets**, clique **Add environment secret**.
+4. Use o nome exato `NATIVE_HML_TEST_JWT`.
+5. Para gerar um token recente, faça login em `https://d2ukbrzje889m2.cloudfront.net/login`; abra DevTools → Console e execute `copy(localStorage.getItem('jwtToken'))`. Isso copia o token sem imprimi-lo. Se retornar `null`, faça login novamente.
+6. Cole o token diretamente no campo **Value** do GitHub e clique **Add secret**.
+7. Avise apenas “secret adicionado”; não cole o valor no chat.
 
-A publicação segue bloqueada. Os quatro workflows existentes ainda referenciam o reusable workflow `3cd27dc...`, pins de artefato anteriores e `expected: create`, embora os cinco pointers `dev/current.json` já existam. O workflow de publicação do Dashboard ainda não existe na branch piloto. Além disso, o bundle do run `50687505976` contém apenas os arquivos Native, enquanto o verificador de publicação corrente exige o pacote duplo legado+Native. Antes de publicar, as esteiras precisam selecionar um pacote duplo com proveniência dos SHAs atuais, usar precondição ETag de update e atualizar a trust OIDC com o SHA exato do reusable workflow.
+## Compatibilidade .NET com AWS Lambda
 
-Foi observado drift Terraform no CloudFront: a regra `/releases/dev/*` e a função de cache estão ativas nas cinco distribuições, mas não constam no `main.tf` que produz o plano completo. O plano completo removeria essa configuração; ele não foi aplicado. Registrar/importar a regra e a função no código Terraform é necessário antes de qualquer aplicação ampla.
-
-## Preparar o secret JWT do smoke Android HML
-
-O valor deve ser obtido pelo usuário em uma sessão autenticada e colado diretamente no GitHub; nunca o envie por chat. Abra `https://github.com/vyracare/vyracare-app-mobile/settings/environments`, entre no environment `native-hml-webview`, selecione **Add environment secret**, use o nome exato `NATIVE_HML_TEST_JWT` e cole o token JWT válido da sessão HML. Para obter um token novo, faça login em `https://d2ukbrzje889m2.cloudfront.net`, abra DevTools → Console e execute `copy(localStorage.getItem('jwtToken'))`; o conteúdo é copiado para a área de transferência, sem ser impresso no console. Se o resultado for `null`, autentique novamente antes de salvar. Depois de clicar **Add secret**, basta informar que o secret foi adicionado para executar o smoke. O token pode expirar, então gere-o próximo da execução.
+A documentação atual da AWS lista `dotnet10` como runtime .NET gerenciado suportado e condiciona a introdução de novos runtimes gerenciados à fase LTS. O runtime gerenciado seguinte listado é `.NET 12`, com janela alvo dezembro de 2027; .NET 11 não aparece como runtime gerenciado. A conta foi consultada em `us-east-1`: 18 funções .NET, todas `dotnet10`. Portanto, para Lambda o piloto deve validar .NET 10, e não configurar `dotnet11` como runtime gerenciado. Fontes: [runtime list](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) e [anúncio de suporte .NET 10](https://aws.amazon.com/about-aws/whats-new/2026/01/aws-lambda-dot-net-10/).
