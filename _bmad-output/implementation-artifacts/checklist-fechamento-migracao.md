@@ -1,3 +1,16 @@
+## Atualização verificável — Native Dev e OTA Android (21/12/2026 22:37 UTC)
+
+Esta seção atualiza os itens Native e mobile consolidados acima; os registros históricos abaixo são mantidos como histórico.
+
+- [x] Integrar shell PR [#200](https://github.com/vyracare/vyracare-app-shell/pull/200) (`b91e1741352e2e952acd94b6f728a068022cad0c`); deploy Webpack Dev [#50913675404](https://github.com/vyracare/vyracare-app-shell/actions/runs/50913675404) concluído com sucesso.
+- [x] Integrar mobile PR [#39](https://github.com/vyracare/vyracare-app-mobile/pull/39) (`e5856910a25db3b2114eeb9eb3f9c14f1da16186`); o polling de até 15 minutos eliminou a falha de corrida observada em #50913889139, quando o workflow consumidor consultava o run de origem ainda ativo.
+- [x] Integrar infra Angular PR [#50](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/50) (`7a6393b6598744e27b2c95ff0fbc3e4cc16c1deb`); validações dos scripts CI passaram.
+- [x] Mobile OTA Dev [#50915387411](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50915387411) concluiu composição Capacitor e publicação. Bundle `b91e1741352e-50913675404`; artifact ID `17487527462`; digest `sha256:bee0b01195eebf44d67e7fda5f54cde7cfe0ed01e87fb2e7d53b664312aad8b3`. Manifesto público do canal Dev e URL do ZIP responderam HTTP 200.
+- [x] Confirmar que o Native pointer Dev não mudou com o deploy Webpack/OTA: revisão `97045e5c-9277-4868-ace0-8179efaca6f1`, release `8c156422d77f9db83ebf00aff1b8854f767b592a/aa2c93d868450a72aca06ac423d4c80ac47a4c1cc304cb8364641fd87377456c`.
+- [ ] Smoke Android autenticado Dev #50915839812 estava em execução na última verificação (build APK concluído; job emulator Dev ativo). Marcar somente após resultado final.
+- [ ] Confirmar em Android a aplicação do OTA recém-publicado; teste HTTP de manifesto/ZIP não comprova atualização instalada.
+- [ ] HML/produção continuam pendentes: não houve smoke Android HML, promoção OTA HML/Prod ou publicação Native HML/Prod nesta rodada.
+
 # Checklist de fechamento: Native Federation, .NET e ambientes
 ## Resumo consolidado do estado atual — 21/12/2026 22:30 UTC
 
