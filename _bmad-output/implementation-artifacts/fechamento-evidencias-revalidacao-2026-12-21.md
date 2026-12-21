@@ -96,3 +96,10 @@ Este registro complementa os checklists anteriores. Em caso de divergência, os 
 - Resolver a governança de revisão independente: a organização precisa de um segundo revisor elegível antes de reativar a exigência. Apple/TestFlight continua adiado.
 
 - Verificação HTTP de saúde executada agora para as seis APIs em cada ambiente (18 endpoints): todos responderam HTTP 200 em `/health`. A consulta AWS de runtime encontrou 18 funções VyraCare em `dotnet10` e pacote ZIP; isso confirma saúde básica e versão gerenciada configurada, não os fluxos autenticados de todos os recursos nem o piloto .NET 11.
+
+
+### Android emulador: resultado e correção de rede — 2026-12-21 19:40 UTC
+
+- O PR mobile [#32](https://github.com/vyracare/vyracare-app-mobile/pull/32) passou `mobile / contract`, `mobile / android` e `mobile / ios` e foi integrado no commit `dd2ca5d42edf49401b40ce2e57bc2e5e4587c974`.
+- O novo run [#50881467558](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50881467558) validou metadados/digest do artefato Native correto, compilou o APK e autenticou a conta Dev. O job Android falhou no dashboard. Com o diagnóstico corrigido, os GETs e OPTIONS para o API Gateway e CloudFront mostraram `net::ERR_NAME_NOT_RESOLVED`; fontes também falharam por DNS. O DOM tinha `readyState=complete`, `app-root` presente e rota `/dashboard`. Isso localiza o problema no acesso de rede do emulador, antes de validar os remotes.
+- O PR mobile [#33](https://github.com/vyracare/vyracare-app-mobile/pull/33) adiciona ativação de Wi‑Fi/dados e espera por rede Android validada nos smokes Dev/HML, com snapshot compacto caso a rede não fique disponível. Os checks ainda precisam terminar e o smoke deve ser repetido após integração.
