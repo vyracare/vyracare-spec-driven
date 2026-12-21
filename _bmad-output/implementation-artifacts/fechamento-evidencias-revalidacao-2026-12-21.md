@@ -14,7 +14,7 @@ Este registro complementa os checklists anteriores. Em caso de divergência, os 
 
 ### Native Federation e Android
 
-- [ ] O novo smoke Android autenticado Dev [#50860369340](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50860369340), feito com o artefato acima, ainda estava em execução quando esta evidência foi escrita. A aprovação anterior de Dev/HML é de uma execução anterior e não substitui este teste do novo publish.
+- [ ] A primeira tentativa de smoke Android autenticado Dev [#50860369340](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50860369340), com o novo artefato, falhou no emulador: o dispositivo ficou offline e, depois, não resolveu DNS para a API de Appointments Dev nem para CloudFront. O hostname existe na API Gateway e resolve no runner Windows local, portanto essa execução não comprova falha funcional da API nem do microfrontend. Foi reexecutado somente o job de emulador com o mesmo APK; a tentativa está em andamento. HML permanece sem promoção.
 - [ ] A shell atual ainda não foi promovida em HML ou produção. Os índices anteriores lidos são HML `08259e199beddf68d5498cd96d3c54860e0d563e096e87a13b5c5d44618c0c3e` e produção `4860c6eaf32e2edc934226f6650514b857f7c0a32e3aaafcf96a5d0e7e8a8f55`. Promover a mesma revisão somente após o smoke Dev passar; em seguida repetir em HML e validar antes de produção.
 - [ ] Confirmar no Android os cinco microfrontends, autenticação e chamadas por ambiente. Depois da sequência Dev → HML → produção, validar cache e rollback por ambiente.
 
