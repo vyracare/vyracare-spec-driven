@@ -114,3 +114,12 @@ Evidência detalhada: [fechamento-evidencias-2026-12-21.md](fechamento-evidencia
 - [ ] Integrar o shell Native com os cinco remotes atuais nos branches padrão e confirmar o app realmente servido em cada ambiente.
 - [ ] Rodar smokes autenticados (web e Android) e validar recuperação e rollback operacional em cada ambiente. Credenciais Android válidas continuam pendentes.
 - [ ] Não tratar sucesso dos pilotos isolados como fechamento de integração Native. Evidência: [promoções Native isoladas](native-pilot-promotion-evidence-2026-12-21.md).
+
+## Build atual dos cinco bundles Native — 21/12/2026, 06:47 BRT
+
+- [x] Capturar novamente as refs fonte e compilar os cinco bundles Native atuais. O run [#50773427902](https://github.com/vyracare/vyracare-app-shell/actions/runs/50773427902) passou o teste do carregador, compilação, hashes/proveniência e Chromium smoke; artifact privado registrado com validade até 20/01/2027.
+- [x] Confirmar que esse workflow não fez deploy; o artifact foi apenas retido no GitHub.
+- [ ] Integrar o shell Native nos branches padrão e publicar esse pacote atual em Dev. Os workflows de promoção existentes ainda pinam artefatos antigos.
+- [ ] Validar em Dev com conta de teste, browser e Android, incluindo resolução dos cinco remotes; executar HML e produção só depois dos gates anteriores.
+- [ ] Confirmar rollback operacional. O rollback sintético não comprova recuperação em AWS.
+- Evidência: [build Native atual e artifact imutável](native-current-bundle-build-evidence-2026-12-21.md).
