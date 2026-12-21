@@ -333,3 +333,14 @@ A configuração local do app não define `server.url` nem `iosScheme`; Android 
 - [ ] A integração Native do shell está em `develop`; o PR #194 tem base `develop`, não `main`. A URL padrão continua sem Native Federation. PR automático #195 mira `release/v2026.12.21.31` e ainda não foi integrado; a promoção pela cadência de release permanece pendente.
 - [ ] HML validou a renderização dos cinco remotes no APK diagnóstico, mas a proveniência atual dos cinco pointers ainda precisa ser comparada com seus source refs e os mesmos artefatos devem ser promovidos pela sequência Dev → HML → produção.
 - [ ] Financeiro seguro, CORS por origem e ambiente, piloto .NET 11 real, paridade de empresas/dados e revisão obrigatória continuam pendentes conforme os itens abertos acima.
+
+### Revalidação de secrets, CORS e deploy manual — 21/12/2026
+
+- [x] Conferi apenas os nomes dos secrets, sem ler valores. Os environments `native-dev-webview` e `native-hml-webview` têm e-mail, senha e JWT de teste. O preflight do smoke usa e-mail/senha para obter JWT fresco; o JWT guardado é fallback. Não é necessário recadastrar valores.
+- [x] Smoke Android autenticado Dev [#50835034715](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50835034715) e HML [#50836037765](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50836037765) passaram nos jobs de emulador, com os cinco MFEs renderizados.
+- [x] Infra .NET PR [#43](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/43) foi integrado em `05500a9308ed4c0783294800b7480296f10490b1`. A fonte compartilhada agora seleciona origens CORS por ambiente e inclui Capacitor. O merge não executou Terraform nem publicou alterações no API Gateway.
+- [x] PR [#44](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/44) prepara um dispatch manual de uma API por vez para Dev/HML, sem opção de produção. Removi `timeout-minutes` dos jobs que chamam reusable workflows porque essa chave não é permitida nesse tipo de job. A head atual é `0a931a996abde6a67134f99c25e5f470ada99fe7`.
+- [ ] PR #44 segue aberto, sem revisão independente e sem checks de PR; nenhum deploy foi disparado por ele. Não integrar sem revisão apropriada.
+- [x] Inventário atual de branches confirmou `develop` e branches release nos APIs Appointments, Authentication, Client, Proceedings e Tenancy. Em Finance não existe `develop`; o branch release mais novo existente é `release/v2026.12.21.27`, enquanto o último deploy HML registrado veio de `release/v2026.12.21.28`, atualmente ausente. A fonte de Finance para reaplicar CORS precisa ser restabelecida a partir de um commit aprovado antes de dispatch.
+- [ ] Não aplicar CORS até o workflow de deploy estar integrado por revisão, as seis fontes Dev/HML estarem resolvidas e os testes OPTIONS/autenticados confirmarem a allowlist. Manter sequência Dev → HML → produção.
+
