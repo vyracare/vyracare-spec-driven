@@ -148,7 +148,9 @@ O [relatório Native atualizado](../_bmad-output/implementation-artifacts/native
 - [ ] Resolver o download cross-repo de artefato no workflow mobile (falha associada ao `PAT_TOKEN`) e gerar artefato de shell com a correcao de loader antes de repetir o smoke
 - [ ] Concluir financeiro de ponta a ponta: armazenamento seguro foi coberto por teste de migração IndexedDB v1→v2 no PR #111, mas seguem pendentes compatibilidade com cliente antigo, recuperação/rollback, falha parcial, integração API autenticada, permissões/isolamento e Android
 - [x] Manifestos dos seis fronts declaram Angular Core 22.3.4 e CLI/build/SSR 22.3.2, versões estáveis mais recentes verificadas em 21/12/2026
-- [ ] Conferir versões resolvidas nos lockfiles e executar build/testes completos nos seis repos. Inventário em [auditoria Angular e Native Federation](../_bmad-output/implementation-artifacts/angular-native-version-audit-2026-12-21.md)
+- [x] `package-lock.json` dos seis repositórios resolve Core 22.3.4 e CLI/build/SSR 22.3.2 nos SHAs registrados na auditoria
+- [x] Workflows `PUBLISH` nos seis SHAs atuais passaram `npm ci` e `npm run build`: Shell #50614112870, Dashboard #50613314926, User #50613453199, Profile #50613763175, Proceedings #50613595156 e Finance #50736132343
+- [ ] Executar as suítes de teste completas (Jest/Karma) dos seis repos; `PUBLISH` comprova build/deploy, não a cobertura unitária de cada app
 - [ ] Repor uma regra de aprovacao obrigatoria. A API GitHub bloqueou rulesets/protecao nas repos privadas no plano atual; requer plano elegivel ou alternativa suportada
 - [ ] Revisar avisos de Actions que executam sob Node.js 24 embora declarem Node.js 20; atualizar actions sem quebrar reusable workflows
 - [x] Apple/TestFlight permanece adiado conforme decisao do usuario
