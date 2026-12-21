@@ -157,3 +157,9 @@ Esta seção atualiza os estados antigos acima quando houver conflito.
 - [x] No SHA atual de tenancy, os testes Mongo descartáveis passaram: 24 testes gerais e quatro testes de falha/retry de commit, zero falhas. A execução não alterou AWS.
 - [ ] A correção do Profile HML ainda não está identificada; aguardando o código Angular categorizado do smoke #50813291284.
 - [ ] Promoções ainda precisam seguir Dev → HML → produção. O merge Financeiro #111 executou PUBLISH para Prod antecipadamente; a flag permanece false. A igualdade final entre ambientes requer validação de release e rota em cada um.
+### Passo do smoke Android HML e credenciais — 21/12/2026
+
+- [x] A primeira execução do smoke #50813291284 validou o Dashboard e depois falhou durante a limpeza temporária `adb forward --remove tcp:44243`. O erro de limpeza pode ter mascarado a rota seguinte; portanto não comprova que os cinco microfrontends passaram.
+- [ ] A reexecução de #50813291284 continua em andamento. A validação do Profile/Funcionários e dos cinco remotes só pode ser marcada após observar o resultado final e os logs sanitizados.
+- [x] O ambiente GitHub `native-hml-webview` já recebeu `NATIVE_HML_TEST_JWT`, mascarado, e o preflight autenticado foi aprovado. O valor é um JWT sujeito à expiração.
+- [ ] Para Dev, a configuração recomendada é adicionar `NATIVE_DEV_TEST_EMAIL` e `NATIVE_DEV_TEST_PASSWORD` como environment secrets em `native-dev-webview`. O workflow faz login na API Dev, obtém um JWT novo em cada execução e verifica que a conta tem membership ativa e consegue ler `/api/auth/employees/manage?limit=1`. Não registrar credenciais em logs, chat ou repositório. Um JWT persistido é alternativa temporária porque expira.
