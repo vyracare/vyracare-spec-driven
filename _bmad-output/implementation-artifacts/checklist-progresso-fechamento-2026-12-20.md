@@ -146,3 +146,14 @@ Evidência detalhada: [fechamento-evidencias-2026-12-21.md](fechamento-evidencia
 - [ ] Somente após esses gates, publicar o shell e os remotes Native atuais em Dev → HML → produção, validar autenticação/tenant no navegador e Android e comprovar rollback. A integração opcional em `develop`, os bundles isolados e o artifact #50773427902 não comprovam isso.
 
 Evidência detalhada: [falha OIDC da promoção HML](native-shell-hml-oidc-block-2026-12-21.md).
+
+## Correção de proveniência e novo build Native — 21/12/2026, 10:22 UTC
+
+- [x] Integrar a captura da integridade do Design System nos bundles. O primeiro retry [#50777977436](https://github.com/vyracare/vyracare-app-shell/actions/runs/50777977436) revelou que `npm view --json` pode retornar `dist.integrity` como chave achatada; sem checksum, o workflow falhou antes de construir/guardar artifact e não fez deploy.
+- [x] Corrigir e testar o parser de metadados via PR [#192](https://github.com/vyracare/vyracare-app-shell/pull/192), integrado no ramo piloto `experiment/native-five-remote-ci` em `a5bedf768ad206038c392475356648f9215b5512`. Os 14 testes de empacotamento/proveniência passaram localmente; o CI do shell passou build e testes no run #50778559744.
+- [x] Reexecutar build no [run #50779018676](https://github.com/vyracare/vyracare-app-shell/actions/runs/50779018676). Captura de heads, autenticação temporária ao CodeArtifact, instalação exata, builds do shell e dos cinco remotes, proveniência/hashes e Chromium smoke Native passaram.
+- [x] Reter o artifact privado `native-five-current-sources-50779018676` (`17428671863`, SHA-256 `f92f3bd35b358270d3228d1c829796f1b518616804f0ea6fb54eb5882128a820`), válido até 20/01/2027. O run foi manual, a etapa `package-tests` ficou pulada nessa execução, e o artefato não foi enviado à AWS.
+- [ ] Integrar a esteira/pacote Native atual aos branches padrão e publicar em Dev. O `develop` continua com Webpack como target padrão; nenhuma mudança foi promovida pelo run #50779018676.
+- [ ] Executar smokes autenticados em web/Android, alinhar credenciais, validar tenant e rollback e só então promover HML e produção. Os bloqueios OIDC e de credenciais Android continuam conforme a seção anterior.
+
+Evidência: [build atual de bundles Native com checksum do Design System](native-current-bundle-build-evidence-2026-12-21.md) e [bloqueio OIDC de HML](native-shell-hml-oidc-block-2026-12-21.md).
