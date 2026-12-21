@@ -1,6 +1,6 @@
 # Revalidação do fechamento — 21/12/2026
 
-Este registro complementa os checklists anteriores. Em caso de divergência, os dados de execução citados aqui são mais recentes. Nenhum secret foi lido, nenhuma função Lambda ou regra IAM foi alterada, e nenhum dado de produção foi migrado nesta revalidação.
+Este registro complementa os checklists anteriores. Em caso de divergência, os dados de execução citados aqui são mais recentes. Nenhum valor de secret foi lido e nenhum dado de produção foi migrado. A tentativa de deploy Financeiro em Dev publicou a versão Lambda 35 e moveu a alias `live` para ela antes de falhar ao configurar o API Gateway; o CORS anterior permaneceu ativo.
 
 ## Concluído e comprovado
 
@@ -28,7 +28,9 @@ Este registro complementa os checklists anteriores. Em caso de divergência, os 
 
 ### CORS e APIs .NET
 
-- [ ] O PR de CORS [#43](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/43) está integrado, mas não foi aplicado na AWS. A leitura atual do API Gateway encontrou 18 APIs: 15 ainda permitem origem `*`. As três APIs Finance têm origens web explícitas, mas nenhuma inclui `capacitor://localhost`; Finance Dev também não inclui `http://localhost:4200`.
+- [ ] O PR de CORS [#43](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/43) está integrado. A leitura AWS atual encontrou 25 APIs: 15 ainda permitem origem `*`, três APIs Finance têm origens explícitas e sete APIs CodeForge têm suas próprias origens explícitas.
+- [ ] A primeira tentativa de aplicar CORS no Finance Dev ([workflow #50868157027](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/50868157027)) falhou no Terraform Apply: API Gateway rejeitou `capacitor://localhost` (`Invalid format for origin`). O API Gateway conservou o CORS anterior (`https://dnhcnj7sdnfel.cloudfront.net` e `https://localhost`); a versão publicada 35 ficou associada à alias `live`.
+- [ ] Abri [PR infra .NET #45](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/45) para retirar `capacitor://localhost` das allowlists e ajustar os testes. O Android WebView usa a origem HTTPS `https://localhost`, mantida na configuração. Falta CI, revisão independente e merge; depois, repetir Dev antes de HML e produção.
 - [ ] Todas as 18 Lambdas estão em `dotnet10` e pacote ZIP; os seis projetos API encontrados localmente ainda têm `TargetFramework=net10.0`. A Microsoft lista .NET 11 como STS suportado, mas a AWS lista apenas o runtime Lambda gerenciado `dotnet10`. O piloto .NET 11 real exige runtime próprio ou container e ainda não foi executado. Não confundir CI/RIE sintético com execução em Lambda.
 - [ ] PR infra .NET #41 está integrado; o workflow [#50851773705](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/50851773705) validou Terraform com provider mock e gates estáticos, sem alterar AWS. PR Auth [#130](https://github.com/vyracare/vyracare-api-authentication/pull/130) segue aberto; a integração RIE [#50786153742](https://github.com/vyracare/vyracare-api-authentication/actions/runs/50786153742) passou, mas não implantou Lambda. Fazer o piloto isolado em Dev, provar rollback e observabilidade, e só então avaliar HML/produção.
 - [ ] Aplicar a allowlist CORS por API primeiro em Dev, testar OPTIONS e chamadas autenticadas, depois HML e produção. Confirmar que origem de outro ambiente e origem arbitrária não passam no CORS; preservar os headers de idempotência do Financeiro.
