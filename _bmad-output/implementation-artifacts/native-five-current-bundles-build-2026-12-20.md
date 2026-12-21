@@ -40,7 +40,7 @@ Os cinco ponteiros promovidos em Dev apontam para os SHAs de fonte acima. Em 20/
 ## Próximas etapas e bloqueios
 
 1. Finance em Dev concluído; pointer e remote entry foram lidos e validados.
-2. Executar smoke autenticado Native no Android para Dev. A run `#50698416138` está em andamento; a anterior `#50683973350` expirou aguardando o seletor de senha, então o sucesso ainda não foi comprovado.
+2. Smoke autenticado Android Dev continua pendente. A run `#50698416138` compilou o APK e validou o formato do secret, mas o emulador não encontrou `input[type=password]` na tela inicial e falhou aguardando `the authenticated app entry point`; a anterior `#50683973350` falhou no mesmo seletor. Investigar o estado da WebView/rota inicial antes de repetir.
 3. Cadastrar `NATIVE_HML_TEST_JWT` no environment `native-hml-webview` de `vyracare-app-mobile` e executar o smoke Android HML. Gere o token perto da execução; ele expira.
 4. Depois dos smokes, promover os cinco remotes em ordem `dev → homologação → produção` e validar cada ponteiro e shell.
 5. Reconciliar o drift Terraform das cache policies/função CloudFront antes de qualquer plano completo. Não aplicar um plano que remova a configuração ativa.

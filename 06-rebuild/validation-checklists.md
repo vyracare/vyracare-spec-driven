@@ -128,7 +128,7 @@ A evidência detalhada está em [_bmad-output/implementation-artifacts/financeir
 - [x] Workflows Native fixados no SHA vigente e PRs dos cinco remotes integrados nas branches isoladas do piloto
 - [x] Dashboard, User, Profile e Proceedings publicados em Dev; ponteiros e `native/remoteEntry.json` responderam HTTP 200 com CORS e cache imutável
 - [x] Publicar Finance em Dev; run #50695869019, tentativa 5, passou; pointer e remoteEntry retornaram HTTP 200
-- [ ] Executar smoke autenticado Android Dev; run #50698416138 está em andamento
+- [ ] Executar smoke autenticado Android Dev; run #50698416138 falhou aguardando `input[type=password]` na WebView; investigar a rota inicial
 - [ ] Cadastrar `NATIVE_HML_TEST_JWT` em `native-hml-webview` e executar smoke Android HML
 - [ ] Após os smokes, promover os cinco remotes em `dev → homologação → produção` e validar shell/ponteiros em cada ambiente
 - [ ] Reconciliar drift Terraform do CloudFront; não aplicar plano amplo que remova cache policy ou função ativa
