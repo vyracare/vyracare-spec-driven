@@ -13,6 +13,8 @@ Permitir que o workflow `Native Federation Android WebView diagnostic` autentiqu
 
 O script aceita e-mail/senha e faz login na API durante cada execução, obtendo um JWT recente. Isso evita depender de um JWT salvo que pode expirar. As contas devem existir no ambiente correspondente, ter empresa/membership ativa e perfil `Administrador`.
 
+Na verificação de 21/12/2026, os nomes dos secrets JWT de Dev e HML existiam. O [run Dev #50763074640](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50763074640) compilou o APK, mas o preflight informou que o JWT Dev estava expirado ou a menos de 30 segundos da expiração. Nenhum valor foi lido. Para evitar repetir esse problema, prefira adicionar os secrets de e-mail/senha abaixo; o token é obtido novamente em cada execução.
+
 1. Abra [Settings → Environments do repositório mobile](https://github.com/vyracare/vyracare-app-mobile/settings/environments).
 2. Em `native-dev-webview`, escolha **Edit**. Se não existir, crie o environment com esse nome exato.
 3. Em **Environment secrets**, escolha **Add environment secret** e cadastre `NATIVE_DEV_TEST_EMAIL` com o e-mail da conta de smoke Dev.
@@ -25,10 +27,10 @@ O script aceita e-mail/senha e faz login na API durante cada execução, obtendo
 
 Se optar por JWT, siga estes passos nos mesmos Environments:
 
-1. Abra `native-dev-webview` e escolha **Add environment secret**.
-2. Use o nome `NATIVE_DEV_TEST_JWT` e cole somente o JWT compacto (três partes separadas por ponto), sem o prefixo `Bearer` e sem aspas. Salve.
-3. Em `native-hml-webview`, crie `NATIVE_HML_TEST_JWT` com o token de uma conta HML. Não reutilize o JWT de Dev.
-4. Substitua o secret quando o token expirar ou deixe de passar no preflight. O JWT precisa ter mais de 30 segundos até expirar e claims de membership ativa; a API do mesmo ambiente precisa aceitar `GET /api/auth/employees/manage?limit=1`.
+1. Abra `native-dev-webview` e escolha **Add environment secret** ou a ação de atualizar o secret já existente. O GitHub não revela o valor antigo.
+2. Use o nome `NATIVE_DEV_TEST_JWT` e cole somente um JWT compacto recém-gerado (três partes separadas por ponto), sem o prefixo `Bearer` e sem aspas. Salve.
+3. Em `native-hml-webview`, crie/atualize `NATIVE_HML_TEST_JWT` com o token de uma conta HML. Não reutilize o JWT de Dev.
+4. O JWT precisa ter mais de 30 segundos até expirar, claims de membership ativa e ser aceito pela API do mesmo ambiente em `GET /api/auth/employees/manage?limit=1`. Um token expirado precisa ser substituído.
 
 Se e-mail e senha estiverem configurados juntos, o script faz login e usa o token recém-emitido em vez do JWT salvo. Não use JWT de produção para smoke de Dev/HML.
 
