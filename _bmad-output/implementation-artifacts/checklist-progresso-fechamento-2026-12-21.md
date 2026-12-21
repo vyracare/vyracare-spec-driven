@@ -93,3 +93,8 @@ Esta seção atualiza os estados antigos acima quando houver conflito.
 
 - [x] Consulta de membros da organização e de colaboradores nos seis repositórios (mobile, Financeiro, infra Angular, Authentication, infra .NET e spec-driven) retornou somente `lenin123`, que é também autor dos PRs. Não há conta independente disponível para aprovar os PRs abertos.
 - [ ] Adicionar pelo menos uma segunda pessoa revisora com acesso de escrita aos repositórios; depois solicitar revisão dos PRs #46, #111, #130, #41, #42 e #254. Não contornar a revisão nem aprovar a própria alteração.
+### Diagnóstico detalhado de Perfil HML
+
+- [x] A inspeção do snapshot do smoke #50802664699 confirmou que o loader da rota `/cadastro/funcionarios` recebeu o manifest do Profile e os chunks com HTTP 200, sem exceções JavaScript. Não há GET `/api/auth/employees/manage` no loader; o único GET de autenticação observado (com caminho redigido) respondeu 200. Portanto, o teste não observou 403 nessa execução e também não comprovou que a listagem carregou.
+- [x] O source apontado pelo pointer HML (`vyracare-app-profile-mfe@29bcd7d`) inicia a consulta em `EmployeeRegistrationPageComponent.ngOnInit()`, `search('')` chama `EmployeeService.listEmployees()` e a URL esperada é `/api/auth/employees/manage?limit=100`.
+- [ ] O instrumento atual filtra requests pelo `loaderId` da navegação; a chamada da lista pode ter ocorrido em outro loader. Um diagnóstico restrito a contagem/booleanos da rota esperada em qualquer loader e presença do heading está sendo preparado, com testes offline, para distinguir carregamento do componente de desacoplamento do loader. Até essa evidência, o smoke HML continua falho e a página de funcionários não está validada.
