@@ -48,3 +48,12 @@ Este registro complementa os checklists anteriores. Em caso de divergência, os 
 
 - [Política de suporte .NET da Microsoft](https://learn.microsoft.com/en-us/dotnet/core/releases-and-support)
 - [Runtimes AWS Lambda](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html)
+
+
+### Revalidação adicional — 2026-12-21
+
+- PR #49 de `vyracare-infra-pipes-angular` e PR #196 de `vyracare-app-shell` foram integradas em 18:48 UTC. O publish do shell em main passou no run [50873184849](https://github.com/vyracare/vyracare-app-shell/actions/runs/50873184849). O compose/publish do bundle web mobile passou em [50873388668](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50873388668).
+- O publish do shell usou AWS Access Keys; o passo de OIDC foi ignorado. Portanto, o teste OIDC real pós-merge ainda não está comprovado.
+- Os smokes autenticados Android Dev e HML passaram em [50860369340](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50860369340) e [50862511683](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50862511683), antes do último publish de shell. Os seis secrets de teste esperados estão configurados nos ambientes `native-dev-webview` e `native-hml-webview`; não registrar valores no documento.
+- A inspeção do workflow Android encontrou comparação com nomes de workflow de build inexistentes. Foi aberta a PR [#30](https://github.com/vyracare/vyracare-app-mobile/pull/30) para alinhar os nomes observados nos runs reais. Depois de integração, repetir os smokes Android Dev e HML com artefatos correspondentes.
+- Continuam abertas a PR [#45](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/45) (CORS) e a PR [#258](https://github.com/vyracare/vyracare-spec-driven/pull/258) (documentação). A revisão independente permanece necessária conforme a proteção de branches.
