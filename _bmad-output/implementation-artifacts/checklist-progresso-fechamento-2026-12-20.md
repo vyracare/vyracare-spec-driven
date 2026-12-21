@@ -105,3 +105,12 @@ Esta atualização substitui o estado financeiro anterior. Os itens marcados com
 - [x] Apple/TestFlight permanece adiado.
 
 Evidência detalhada: [fechamento-evidencias-2026-12-21.md](fechamento-evidencias-2026-12-21.md).
+
+## Promoções do piloto Native — 21/12/2026
+
+- [x] Confirmar que os quinze workflows de pacote isolado (cinco MFEs em Dev, HML e produção) terminaram com verificação, upload e promoção bem-sucedidos.
+- [x] Comparar os SHAs dos pacotes aos heads consultados: Dev tem quatro MFEs alinhados; Finance Dev está em SHA antigo. Os pacotes HML e produção também estão em SHAs antigos em relação aos heads atuais.
+- [ ] Rebuild e republicar os cinco remotes dos heads atuais, mantendo a sequência Dev → HML → produção e gateando cada etapa pelos smokes.
+- [ ] Integrar o shell Native com os cinco remotes atuais nos branches padrão e confirmar o app realmente servido em cada ambiente.
+- [ ] Rodar smokes autenticados (web e Android) e validar recuperação e rollback operacional em cada ambiente. Credenciais Android válidas continuam pendentes.
+- [ ] Não tratar sucesso dos pilotos isolados como fechamento de integração Native. Evidência: [promoções Native isoladas](native-pilot-promotion-evidence-2026-12-21.md).
