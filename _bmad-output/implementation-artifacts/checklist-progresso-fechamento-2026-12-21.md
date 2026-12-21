@@ -18,6 +18,7 @@ Este registro atualiza o checklist de fechamento com verificações feitas nesta
 | Finance | `main` `87bacf390786a7fe4216bc59a7ca43a6cb84a495` | `6fa1dc6a3a5556d7465bc2916c0931221eed394f` | `f4e40cf06125332181aa2e6608e4cd2e93a89177` | `f4e40cf06125332181aa2e6608e4cd2e93a89177` |
 
 - [x] Há roles Native de upload e promoção para os cinco remotes em Dev, HML e produção. A leitura das policies confirmou isolamento por app, prefixos de release por ambiente e atualização condicional do pointer. Nenhuma policy foi alterada.
+- [x] Confirmar metadados do secret `PAT_TOKEN`: é um secret da organização com visibilidade `ALL`; os escopos do valor não são verificáveis pelo GitHub Actions secrets API. Ele não será reutilizado no novo publisher e não foi removido, pois outros workflows podem depender dele.
 - [x] Confirmar o runtime do shell padrão: `main` ainda importa `loadRemoteModule` de `@angular-architects/module-federation` e não declara `@angular-architects/native-federation`. A integração Native está isolada nas branches de piloto; os pointers públicos, por si, não ativam o Native no app.
 - [x] As 18 funções Lambda das seis APIs continuam em `dotnet10` e empacotamento ZIP, conferido por leitura na AWS em `us-east-1`.
 - [x] O teste de integração Auth/Tenancy sintético [#50786153742](https://github.com/vyracare/vyracare-api-authentication/actions/runs/50786153742) passou, incluindo cadastro de owners, login, vínculo de empresa e isolamento de funcionários entre tenants. O teste usa emuladores e dados sintéticos; não é implantação no Lambda real.
@@ -30,9 +31,9 @@ Este registro atualiza o checklist de fechamento com verificações feitas nesta
 
 ### Financeiro
 
-- [ ] Concluir CI do PR [#111](https://github.com/vyracare/vyracare-app-finance-mfe/pull/111). Build dual, Jest, IndexedDB v1→v2, adulteração e cliente antigo passaram no run [#50792733258](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50792733258). O cenário Playwright/Mongo sintético continua bloqueando merge: esperava 2 registros após retry, observou 1; a validação descartável do Mongo rejeitou a parcela `Recebimento sintetico (2/3)` com code 121. A causa (expectativa/fixture versus atomicidade/recibo real) ainda está em investigação; não reduzir a asserção sem rastrear o estado persistido. Nenhum dado real foi usado.
+- [x] CI do PR [#111](https://github.com/vyracare/vyracare-app-finance-mfe/pull/111) concluído no run [#50794115783](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50794115783): builds Angular production/dev, 15 Jest suites/80 tests, 17 testes de operation-store e 8 browser-store passaram. A integração Playwright com API/Mongo sintéticos confirmou POSTs `500, 201, 201`, 3 invoices, 1 receipt e 2 lookups, incluindo GET final 200 após resposta perdida e retry. Esse resultado comprova o cenário sintético, não a API implantada nem uso com dados reais.
 - [ ] Obter revisão independente e integrar #111 depois que todos os checks passarem.
-- [ ] Validar cliente Angular e API juntos com falha parcial, confirmação perdida, retry e concorrência; validar versões antigas, dados corrompidos, recuperação e rollback integrado.
+- [ ] A validação sintética de falha parcial, confirmação perdida, retry, migração v1→v2, adulteração e compatibilidade com cliente anterior passou no CI acima. Continua pendente testar concorrência e rollback integrado em Dev com a API implantada.
 - [ ] Confirmar CORS, permissões e isolamento de tenant nos três ambientes com a versão candidata; repetir no Android WebView autenticado.
 - [ ] Ativar gradualmente em Dev → HML → produção, só depois dos gates anteriores, com observabilidade e procedimento de rollback. Os gates de criação segura continuam desligados.
 
@@ -40,7 +41,7 @@ Este registro atualiza o checklist de fechamento com verificações feitas nesta
 
 - [ ] Publicar em Dev o Financeiro atual do artifact #507790 e validar o pointer. O caller Financeiro ainda fixa artifact antigo #506925 e chama o reusable `pilot-release-upload.yml@5e19c0b…`; a trust AWS das roles de upload e promoção exige `@4132bf17…`. O pin antigo não recebe `artifact-commit`, então não consegue atestar o SHA fonte do bundle atual. Os cinco callers Dev usam o pin `5e19c0b…`, enquanto suas trusts exigem `64156685…` no Dashboard e `4132bf17…` nos outros quatro; por isso, todos os publishers Dev precisam de um pin/trust compatível antes de futuras publicações. HML e produção têm callers alinhados às trusts, mas ainda usam artefatos antigos.
 - [ ] Resolver o pin do reusable Dev com uma mudança mínima e revisável, mantendo os subjects de repositório, branch e environment e os escopos atuais de cada role. Não reutilizar nem ampliar roles de shell.
-- [ ] Atualizar os callers dos cinco MFEs para artefatos imutáveis atuais; confirmar que o artefato cross-repo é obtido por uma credencial de leitura restrita. O caller atual referencia `PAT_TOKEN || github.token`; o escopo efetivo desse segredo não foi comprovado.
+- [ ] Atualizar os callers dos cinco MFEs para artefatos imutáveis atuais; disponibilizar um GitHub App token (preferido) ou fine-grained PAT com `Actions: read` somente no repositório `vyracare-app-shell`, por secret de organização restrito aos repositórios consumidores. O caller atual referencia `PAT_TOKEN || github.token`; como `PAT_TOKEN` é visível para `ALL`, não o usar no novo publisher.
 - [ ] Integrar o shell Native ao shell vigente e validar shell + cinco remotes autenticados em Dev. A verificação da branch padrão ainda não demonstrou a ativação Native no shell publicado.
 - [ ] Promover os mesmos artefatos Dev para HML e depois produção; os pointers atuais de HML e produção são de SHAs antigos. Validar cache, CORS, rollback condicional e permissões em cada ambiente.
 - [ ] Repetir o smoke Android autenticado em Dev e, após sucesso, HML. Para isso, substituir o JWT de curta duração por login gerado na esteira com secrets de conta de teste por environment: `NATIVE_DEV_TEST_EMAIL`/`NATIVE_DEV_TEST_PASSWORD` e `NATIVE_HML_TEST_EMAIL`/`NATIVE_HML_TEST_PASSWORD`. Os valores devem ser cadastrados no GitHub e não enviados pelo chat.
@@ -60,7 +61,7 @@ Este registro atualiza o checklist de fechamento com verificações feitas nesta
 
 ## Próximas ações
 
-1. Concluir o CI do PR Financeiro #111 e corrigir o que a esteira ainda apontar.
+1. Obter revisão independente do PR Financeiro #111 e integrar após aprovação; o CI está verde.
 2. Atualizar as credenciais de smoke em GitHub Environments; repetir Dev antes de HML.
 3. Corrigir o pin/trust Dev Financeiro e testar a publicação imutável apenas em Dev.
 4. Integrar o shell e sincronizar os cinco remotes; depois promover os mesmos SHAs para HML e produção.
