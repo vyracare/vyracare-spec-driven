@@ -110,3 +110,28 @@ Esta seção atualiza os estados antigos acima quando houver conflito.
 - [x] O smoke read-only #50806326025, com script do PR #24 e o artifact HML exato #17404623227, terminou com falha em `/cadastro/funcionarios`: `employeesManageGetCounts.anyLoaderCount=0`, `navigationLoaderCount=0`, heading ausente e zero exceções JavaScript. Dashboard e User passaram. Logo, a listagem não foi requisitada e o problema não é um 403 observado nessa execução.
 - [x] Comparação pública da versão HML confirmou `remoteEntry` e bundle expõem `./Routes`, `ROUTES` e `routes`. O shell do mesmo artifact registra `vyracare-app-profile-mfe`, pede `./Routes` e aceita ambas as exports. Não há mismatch de nome/export que justifique rebuild; a instrumentação ainda precisa distinguir redirect/guard, rota vazia ou rejeitada e fallback visual do shell.
 - [ ] Corrigir ou explicar a falha de montagem do Profile antes de marcar o Android HML como validado. Não houve escrita em API ou promoção.
+### Atualização de evidências — 21/12/2026 (execução posterior)
+
+#### Financeiro
+
+- [x] O PR do armazenamento pendente cifrado [#111](https://github.com/vyracare/vyracare-app-finance-mfe/pull/111) foi integrado em `1e9acf6e4db2120fd79c7ac960b34625e988aaed`; os checks `operation-store`, `browser-store` e `angular-and-synthetic-integration` passaram. A integração usa API/Mongo sintéticos e cobre armazenamento, migração e recuperação de confirmação perdida.
+- [ ] A chave `financePendingEncryptedStorage` segue `false` em Dev, HML e produção. A implementação está integrada, mas cifragem de novos registros não foi ativada. O adapter cifrado eleva o IndexedDB da versão 1 para 2, portanto a ativação depende da confirmação de uma barreira de servidor contra clientes antigos e de rollout Dev → HML → produção; nenhum ambiente foi alterado por este merge.
+- [x] CORS público segue validado em `/api/finance/notifications/unread`: preflight 204 para as origens oficiais dos três ambientes; origem inválida sem permissão; GET anônimo 401. Isso não prova chamadas autenticadas nem isolamento de tenant.
+
+#### Native Federation / Android
+
+- [x] A instrumentação sanitizada do PR móvel [#25](https://github.com/vyracare/vyracare-app-mobile/pull/25) passou no CI Android, iOS e contract e foi integrada em `164a18b30d3f6d089a8e345c19fd0bb0e90573bf`.
+- [ ] O smoke Android HML atualizado [#50809351553](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50809351553) está em execução com o artifact HML fixo #17404623227. A nova coleta distingue redirect/login, fallback do shell, presença do heading em qualquer rota e contagem de erros de console, sem conteúdo de tela ou dados pessoais. Até o término, Profile HML continua não validado.
+- [x] O workflow HML recebeu `NATIVE_HML_TEST_JWT` mascarado no ambiente `native-hml-webview` e o preflight autenticado permitiu os testes de Dashboard e Usuários. O token não foi exposto nem registrado.
+
+#### .NET e convites
+
+- [x] Uma consulta AWS somente leitura em `us-east-1` encontrou 18 funções Lambda VyraCare, seis APIs em cada ambiente, todas `PackageType=Zip` e `Runtime=dotnet10`. Não há função VyraCare em .NET 11; promoção do piloto real ainda não ocorreu.
+- [x] O head atual do tenancy `main` é `966eccbb293d500b811ecd0b5abd074f0dcdf1b9`. A implementação usa transação Mongo para aceitar convite e criar membership atomicamente e completa o convite pendente quando o usuário já possui membership ativa.
+- [ ] Reexecutar a suíte de convites no head exato atual continua pendente. O teste `Exhausted_commit_retries_leave_the_invitation_recoverable` usa janela de 120 segundos e deve ser incluído na evidência; a branch piloto que não contém esse quarto teste não pode substituí-lo.
+- [ ] O piloto .NET 11 e a validação de autorização/isolamento em ambiente AWS seguem pendentes para as seis APIs.
+
+#### Governança e promoção
+
+- [ ] Financeiro, Native e .NET ainda não têm evidência de promoção e validação final em Dev → HML → produção. Os merges acima não ativaram flags nem promoveram artefatos.
+- [ ] Restauração de uma aprovação obrigatória nas oito regras continua pendente: há apenas `lenin123` como colaborador com escrita e o autor não pode aprovar a própria PR. Adicionar um revisor independente continua necessário.
