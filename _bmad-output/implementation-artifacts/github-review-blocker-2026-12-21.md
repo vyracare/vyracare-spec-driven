@@ -11,3 +11,9 @@ A proteção de `develop` em `vyracare/templates-angular` exige uma aprovação 
 3. Para restaurar as oito regras temporárias após o fechamento, identificar primeiro os oito alvos originais nos repositórios/branches. As consultas disponíveis nesta rodada não recuperaram essa lista; não presumir nomes nem alterar proteções no escuro.
 
 Não há mudança de ambiente, branch protection ou ruleset nesta evidência.
+
+## Rechecagem de colaboradores com escrita — 21/12/2026
+
+A listagem atual da organização retornou 21 repositórios e somente `lenin123` como membro. Para cada um dos 21 repositórios, consultei `GET /repos/vyracare/{repo}/collaborators` e filtrei colaboradores com `permissions.push=true`; todos os resultados continham apenas `lenin123`. Portanto, a conta revisora independente ainda não existe entre os acessos de escrita observados. Nenhum convite ou permissão foi alterado.
+
+O PR #26 continua dependendo de uma segunda identidade com Write. A consulta de rulesets organizacionais continua inacessível no plano atual; os oito alvos temporários ainda não foram identificados. Não se deve inferir esses alvos a partir das proteções legadas visíveis.
