@@ -23,7 +23,7 @@ Este registro complementa os checklists anteriores. Em caso de divergência, os 
 - [ ] Fazer smoke autenticado Android diretamente contra produção. Não há secret de conta de teste de produção configurado; os smokes autenticados atuais cobrem Dev e HML.
 - [ ] Validar um rollback controlado do shell em Dev, HML e produção. A auditoria já confirmou manifests, cache e CORS; ainda não executou a restauração de índices anteriores.
 
-- [ ] A integração final do shell segue pendente: [PR #196](https://github.com/vyracare/vyracare-app-shell/pull/196) está aberto. O check do CI do release falhou ao assumir a role OIDC de leitura do CodeArtifact, cujo trust atual só inclui a branch Native de piloto. Abri [PR #49 de IAM](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/49) para confiar também em `release/v*`, mantendo a role somente leitura; requer revisão independente e aplicação Terraform protegida. Depois, rerodar o CI e integrar o PR #196.
+- [ ] A integração final do shell segue pendente: [PR #196](https://github.com/vyracare/vyracare-app-shell/pull/196) está aberto. O check do CI do release falhou ao assumir a role OIDC de leitura do CodeArtifact, cujo trust atual só inclui a branch Native de piloto. Abri [PR #49 de IAM](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/49) para confiar também em `release/v*`, mantendo a role somente leitura. `terraform fmt -check`, `terraform init -backend=false` e `terraform validate` passaram na configuração da PR; falta revisão independente e aplicação Terraform protegida. Depois, rerodar o CI e integrar o PR #196.
 
 ### CORS e APIs .NET
 
