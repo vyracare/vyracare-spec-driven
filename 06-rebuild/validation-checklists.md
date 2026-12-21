@@ -180,9 +180,10 @@ O detalhe dos bloqueios e resultados parciais esta no relatorio vinculado. Nao c
 
 - [x] API Finance implementa `Idempotency-Key` opcional, gravação Mongo transacional, replay seguro por tenant, conflito HTTP 409 e consulta sem cache; PR [#69](https://github.com/vyracare/vyracare-api-finance/pull/69), integrado em `fdd9167`.
 - [x] CI do PR #69 passou para testes replica-set, prova transacional, CI .NET e pacote gerenciado; publicação Dev pós-merge passou no [run #50731299342](https://github.com/vyracare/vyracare-api-finance/actions/runs/50731299342).
-- [x] MFE envia e conserva a chave, reconcilia resposta perdida e bloqueia payload divergente enquanto há operação pendente; commit atual `f3f05ba`, branch `feature/finance-entry-idempotency-20261221`.
-- [ ] CI atual do MFE e integração em `develop`; o run anterior #50733048895 falhou apenas no limite global de cobertura (77,15% de branches; alvo 80%) após 71 testes aprovados. Foram acrescentados testes de capability/recovery; o novo [run #50733510235](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50733510235) está aguardando.
-- [ ] Validar cliente/API autenticados em Dev, depois HML e produção, incluindo falha parcial, confirmação perdida, isolamento por tenant e rollback. `entrySafeCreation` está desligado em todos os ambientes até passar a validação.
+- [x] MFE envia/persiste chave, reconcilia resposta perdida e bloqueia payload divergente; PR #108, commit `f3f05ba`, CI final #50733510235 passou.
+- [x] MFE publicado em Dev, HML e Prod após PRs #108, #109 e #110; runs #50733908051, #50734967637 e #50736132343 passaram. Os três `remoteEntry.js` retornaram 200.
+- [x] API Finance publicada em Dev, HML e Prod após PRs #69, #70 e #71; health 200, rota protegida sem JWT 401 e preflight CORS 204 com `idempotency-key` nos três ambientes.
+- [ ] Validar cliente/API autenticados com criação, replay, conflito de payload, isolamento tenant, confirmação perdida, recuperação e rollback. `entrySafeCreation` permanece desligado em Dev/HML/Prod.
 - [ ] Cadastrar `NATIVE_DEV_TEST_JWT` e `NATIVE_HML_TEST_JWT` nos environments Android correspondentes e executar os smokes autenticados.
 
 Detalhes: [`financeiro-idempotencia-lancamentos-api-2026-12-21.md`](../_bmad-output/implementation-artifacts/financeiro-idempotencia-lancamentos-api-2026-12-21.md).

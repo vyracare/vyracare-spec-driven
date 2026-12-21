@@ -1,40 +1,38 @@
 # Idempotência de lançamentos financeiros — 21/12/2026
 
-## Estado verificado — 02:10 BRT
+## Estado verificado — 02:35 BRT
 
-- API Finance: PR [#69](https://github.com/vyracare/vyracare-api-finance/pull/69) integrado em `develop`, merge commit `fdd9167`.
-- O [workflow pós-merge #50731299342](https://github.com/vyracare/vyracare-api-finance/actions/runs/50731299342) concluiu CI e publicação em Dev. A função publicada ainda usa runtime gerenciado .NET 10; os passos candidatos a .NET 11 foram ignorados.
-- Dev: `GET /health` retornou 200; endpoints protegidos sem JWT retornaram 401; preflight CORS para `https://dnhcnj7sdnfel.cloudfront.net` retornou 204 e permitiu `authorization, content-type, idempotency-key`.
-- A promoção da API para HML está representada pelo [PR #70](https://github.com/vyracare/vyracare-api-finance/pull/70), ainda aberta. Nenhuma promoção HML/Prod deste novo fluxo foi feita.
-- MFE Finance: branch `develop` foi criada a partir do baseline de produção `6fa1dc6` e publicada em Dev no [workflow #50731479185](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50731479185). Isso publicou somente o código anterior ao fluxo de idempotência.
-- A implementação do cliente está no commit `f3f05ba`, branch `feature/finance-entry-idempotency-20261221`. O run anterior [#50733048895](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50733048895) compilou com sucesso e executou 71 testes, mas falhou porque o coverage de branches ficou em 77,15% (limite global 80%). Foram adicionados testes de capabilities e recuperação; o novo [workflow #50733510235](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50733510235) aguarda execução.
-- `entrySafeCreation` permanece `false` em Dev, HML e Prod. A alteração não deve ser ativada até que cliente e API passem o smoke autenticado e a reconciliação de uma confirmação perdida em Dev.
+### API Finance
+
+- PR [#69](https://github.com/vyracare/vyracare-api-finance/pull/69) integrado em `develop` (`fdd9167`); API publicada em Dev pelo [run #50731299342](https://github.com/vyracare/vyracare-api-finance/actions/runs/50731299342).
+- PR [#70](https://github.com/vyracare/vyracare-api-finance/pull/70) integrado ao branch de release (`ef95d36`); CI e deploy HML passaram no [run #50734415930](https://github.com/vyracare/vyracare-api-finance/actions/runs/50734415930).
+- PR [#71](https://github.com/vyracare/vyracare-api-finance/pull/71) integrado em `main` (`583f8af`); publicação Prod passou no [run #50735534142](https://github.com/vyracare/vyracare-api-finance/actions/runs/50735534142).
+- Os seis checks HTTP 200/401/204 foram repetidos conforme o ambiente: health 200, rota protegida sem JWT 401, preflight 204 permitindo a origem e o header `idempotency-key`.
+- O runtime publicado continuou .NET 10. Os passos candidatos a .NET 11 foram ignorados por ausência da role de piloto; não contar esta release como piloto .NET 11.
+
+### Cliente Finance
+
+- A branch `develop` foi iniciada no baseline de produção `6fa1dc6`; o PR [#108](https://github.com/vyracare/vyracare-app-finance-mfe/pull/108), commit `f3f05ba`, passou build e testes no [run #50733510235](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50733510235) e integrou em `develop` (`09b4825`). A cobertura inicial falhou em 77,15%; testes de capability e recuperação foram adicionados, e o CI final passou.
+- Dev publicou pelo [run #50733908051](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50733908051). O remote Finance Dev `d3o6c5c7jpe5f0.cloudfront.net/remoteEntry.js` respondeu HTTP 200.
+- PR [#109](https://github.com/vyracare/vyracare-app-finance-mfe/pull/109) integrou no release (`280d2a4`); build/testes e deploy HML passaram no [run #50734967637](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50734967637). O remote Finance HML `dfbztyfkhd77y.cloudfront.net/remoteEntry.js` respondeu 200.
+- PR [#110](https://github.com/vyracare/vyracare-app-finance-mfe/pull/110) integrou em `main` (`87bacf3`); deploy Prod passou no [run #50736132343](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50736132343). O remote Finance Prod `d13ueuillnqp0s.cloudfront.net/remoteEntry.js` respondeu 200 e corresponde ao domínio configurado pelo shell.
 
 ## Contrato da API
 
 - `POST /api/finance/entries` aceita `Idempotency-Key` opcional no formato UUID.
 - Com a chave, a API calcula um fingerprint canônico e grava o lançamento e o recibo na mesma transação MongoDB.
-- Repetir chave e payload retorna o lançamento existente. Reutilizar a chave com payload diferente retorna HTTP 409. A chave é isolada por tenant.
+- Repetir a chave e o mesmo payload retorna o lançamento existente. Reutilizar a chave com payload diferente retorna HTTP 409. A chave é isolada por tenant.
 - `GET /api/finance/entries/operations/{operationId}` consulta o resultado e envia `Cache-Control: no-store`.
-- Chamadas antigas sem a chave continuam no caminho legado e ainda podem duplicar uma escrita repetida após perda de resposta. O fluxo seguro só vale para clientes que persistem e reenviam a chave.
-- O recibo armazena tenant, fingerprint e ID do lançamento; não duplica descrição, valor nem outros dados financeiros.
+- Chamadas sem a chave continuam compatíveis com clientes antigos, mas ainda podem duplicar uma escrita repetida após perda de resposta. O novo fluxo seguro só vale para clientes que persistem e reenviam a chave.
+- O recibo armazena tenant, fingerprint e ID do lançamento; não duplica descrição, valor ou outros dados financeiros.
 
-## Evidências e limites
+## Limites e pendências
 
-- No PR #69, os testes de repetição, conflito, isolamento por tenant, rollback e retry/reconciliação após resposta HTTP perdida passaram no CI com MongoDB replica set descartável. O pacote gerenciado e CI .NET também passaram. A perda da resposta do próprio commit Mongo depende do proxy local dedicado e permanece ignorada no CI.
-- O smoke sem credenciais prova apenas disponibilidade, proteção de acesso e CORS. Ele não prova criação, replay, conflito, isolamento de tenant nem reconciliação autenticada.
-- A validação local do xUnit compilou, mas o Windows Application Control bloqueou o carregamento da DLL pelo runner; a evidência executável válida é o CI remoto.
-- A identidade AWS local conseguiu consultar a identidade; não foi usada para alterar IAM. Não há alteração de dados financeiros registrada neste passe.
+- `entrySafeCreation` permanece `false` em Dev, HML e Prod. O caminho novo do cliente e o endpoint foram implantados, porém a escrita da UI ainda usa o comportamento legado até passar validação autenticada.
+- Não houve smoke autenticado de cliente/API em nenhum ambiente. As respostas 401 sem JWT provam que a proteção está ativa, não que criação/retry/reconciliação funcionem com usuário.
+- [ ] Configurar uma conta JWT de teste como secret de workflow sem enviar o token pelo chat. Validar em Dev criação, mesma chave, payload divergente (409), tenant diferente, resposta perdida, recuperação, IndexedDB indisponível/corrompido e falha parcial.
+- [ ] Depois do smoke Dev, ativar a flag em Dev, repetir smoke, e então fazer HML e Prod gradualmente, com teste e rollback em cada etapa.
+- [ ] Definir retenção dos recibos e observabilidade sem payload financeiro ou tokens; registrar política de compatibilidade com clientes antigos e rollback.
+- [ ] Completar os smokes Android autenticados de Native Federation; faltam secrets `NATIVE_DEV_TEST_JWT` e `NATIVE_HML_TEST_JWT` nos environments `native-dev-webview` e `native-hml-webview` de `vyracare-app-mobile`.
 
-## Pendências
-
-- [ ] Concluir os checks do MFE no PR criado pelo workflow `PR TO DEVELOP`; não integrar antes do CI da revisão `f3f05ba` passar.
-- [ ] Com MFE e API em Dev, validar com conta de teste: criação, repetição da mesma chave, payload divergente (409), tenant diferente, confirmação perdida, reconciliação e armazenamento local corrompido/indisponível.
-- [ ] Obter/configurar JWT de teste sem publicá-lo no chat; autenticação é necessária para o smoke ponta a ponta. Manter os JWTs como secrets de GitHub.
-- [ ] Definir retenção operacional dos recibos e observabilidade sem payload financeiro ou tokens; validar compatibilidade de versões antigas, recuperação e rollback.
-- [ ] Só após Dev passar, promover API e MFE em ordem Dev → HML → Prod; repetir smokes e rollback em cada ambiente.
-- [ ] Ativar `entrySafeCreation` gradualmente, começando em Dev, somente após as validações autenticadas; hoje permanece desligado em todos os ambientes.
-
-## Smoke autenticado Android
-
-Cadastre `NATIVE_DEV_TEST_JWT` e `NATIVE_HML_TEST_JWT` como environment secrets no repositório `vyracare-app-mobile`, nos environments `native-dev-webview` e `native-hml-webview`. Insira JWTs de contas de teste correspondentes diretamente no GitHub. Não envie os valores pelo chat nem os versione. O smoke Android continua pendente até os secrets existirem e o workflow concluir as chamadas autenticadas.
+Não houve migração nem alteração de registros financeiros nesta release. Os deploys foram aditivos e preservaram os clientes antigos.

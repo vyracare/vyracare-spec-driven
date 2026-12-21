@@ -67,25 +67,23 @@ Esta atualização registra somente resultados verificáveis deste passe. Testes
 - [ ] Cadastrar `NATIVE_DEV_TEST_JWT` em `native-dev-webview` e `NATIVE_HML_TEST_JWT` em `native-hml-webview`, no repositório mobile, para os smokes Android autenticados. Inserir os valores diretamente no GitHub; nunca enviar tokens pelo chat.
 
 Evidência detalhada: [financeiro-idempotencia-lancamentos-api-2026-12-21.md](financeiro-idempotencia-lancamentos-api-2026-12-21.md).
-## Atualização do fechamento — 21/12/2026, 02:10 BRT
+## Atualização do fechamento — 21/12/2026, 02:35 BRT
 
 ### Financeiro
 
-- [x] PR da API Finance [#69](https://github.com/vyracare/vyracare-api-finance/pull/69) integrado em `develop` (`fdd9167`); o [run pós-merge #50731299342](https://github.com/vyracare/vyracare-api-finance/actions/runs/50731299342) publicou Dev.
-- [x] Smoke público sem autenticação: `/health` HTTP 200; rotas financeiras protegidas HTTP 401; CORS OPTIONS HTTP 204 com origem Dev e `idempotency-key` permitido.
-- [x] Branch `develop` do MFE Finance restaurada do baseline de produção (`6fa1dc6`) e publicada em Dev pelo [run #50731479185](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50731479185). Essa publicação ainda não contém a nova integração idempotente.
-- [x] Implementação idempotente do cliente commitada e enviada no branch `feature/finance-entry-idempotency-20261221`, commit `f3f05ba`.
-- [ ] CI atual do MFE e PR para `develop`. O [run #50733048895](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50733048895) compilou, executou 71 testes e falhou no coverage de branches (77,15%; limite 80%). Foram adicionados testes; o novo [run #50733510235](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50733510235) está em fila.
-- [ ] Executar smoke autenticado integrado em Dev. A flag `entrySafeCreation` está `false` em todos os ambientes até a validação de criação, replay, conflito, isolamento e recuperação após resposta perdida.
-- [ ] Promover API e MFE para HML e produção somente após Dev passar. PR de promoção API [#70](https://github.com/vyracare/vyracare-api-finance/pull/70) ainda aberto; não houve promoção HML/Prod deste fluxo.
-- [ ] Definir retenção dos recibos e validar compatibilidade, recuperação de dados corrompidos, rollback e observabilidade sem conteúdo financeiro ou token.
+- [x] API idempotente integrada e publicada em Dev, HML e Prod: PRs [#69](https://github.com/vyracare/vyracare-api-finance/pull/69), [#70](https://github.com/vyracare/vyracare-api-finance/pull/70) e [#71](https://github.com/vyracare/vyracare-api-finance/pull/71); runs #50731299342, #50734415930 e #50735534142 passaram.
+- [x] Cliente idempotente publicado em Dev, HML e Prod: PRs [#108](https://github.com/vyracare/vyracare-app-finance-mfe/pull/108), [#109](https://github.com/vyracare/vyracare-app-finance-mfe/pull/109) e [#110](https://github.com/vyracare/vyracare-app-finance-mfe/pull/110); runs #50733510235, #50733908051, #50734967637 e #50736132343 passaram.
+- [x] Nos três ambientes: remote entry Finance 200, health API 200, endpoint protegido sem JWT 401 e CORS OPTIONS 204 liberando `idempotency-key` para a origem do shell.
+- [ ] A flag `entrySafeCreation` continua desligada nos três ambientes. Falta JWT de teste para validar criação, repetição, 409, isolamento de tenant, resposta perdida e reconciliação autenticados antes de ativar gradualmente.
+- [ ] Definir retenção de recibos e observabilidade sem payload financeiro/tokens; validar dados corrompidos, compatibilidade de clientes antigos e rollback.
+- [ ] Runtime de todas as promoções financeiras permanece .NET 10; candidato .NET 11 pulado por falta de role de piloto.
 
-### Native Federation, Android e governança
+### Native Federation, .NET 11 e governança
 
-- [ ] Smoke Android autenticado: configurar `NATIVE_DEV_TEST_JWT` em `native-dev-webview` e `NATIVE_HML_TEST_JWT` em `native-hml-webview`, dentro de `vyracare-app-mobile`. Os valores devem permanecer como secrets e não ser enviados pelo chat.
-- [ ] Concluir integração/promoção dos cinco remotes com o shell e validar HML/Prod, cache, rollback, contratos, autenticação e Android.
-- [ ] Piloto .NET 11 real das seis APIs; o deploy Finance Dev acima permaneceu em .NET 10 e pulou os passos candidatos a .NET 11.
-- [ ] Restaurar revisão obrigatória nas oito regras do GitHub com plano/recurso compatível e identidade revisora independente elegível.
+- [ ] Completar integração e promoção dos cinco remotes Native com o shell em HML/Prod, fluxos autenticados, cache, rollback e Android.
+- [ ] Configurar `NATIVE_DEV_TEST_JWT` em `native-dev-webview` e `NATIVE_HML_TEST_JWT` em `native-hml-webview` no repo `vyracare-app-mobile`; adicionar só como secrets do GitHub, sem enviar os valores pelo chat.
+- [ ] Validar piloto .NET 11 real das seis APIs; o deploy Finance acima não é evidência de piloto e as etapas candidatas ficaram puladas.
+- [ ] Restaurar revisão obrigatória nas oito regras do GitHub com plano elegível e uma identidade revisora independente.
 - [x] Apple/TestFlight permanece adiado conforme decisão anterior.
 
-Esta atualização supersede o status anterior dos itens financeiros; os demais itens de fechamento seguem abertos até haver evidência operacional nos ambientes.
+Esta atualização substitui o estado financeiro anterior. Os itens marcados como pendentes dependem de autenticação e evidência operacional; os checks sem JWT não cobrem gravação ou isolamento.
