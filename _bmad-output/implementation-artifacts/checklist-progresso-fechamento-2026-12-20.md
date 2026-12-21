@@ -123,3 +123,13 @@ Evidência detalhada: [fechamento-evidencias-2026-12-21.md](fechamento-evidencia
 - [ ] Validar em Dev com conta de teste, browser e Android, incluindo resolução dos cinco remotes; executar HML e produção só depois dos gates anteriores.
 - [ ] Confirmar rollback operacional. O rollback sintético não comprova recuperação em AWS.
 - Evidência: [build Native atual e artifact imutável](native-current-bundle-build-evidence-2026-12-21.md).
+
+## .NET 10 efetivo e piloto isolado .NET 11 — 21/12/2026
+
+- [x] Corrigir o estado do inventário: main e develop das seis APIs estão em net10.0 / SDK 10.0.405; as branches .NET 11 existentes são candidatas isoladas.
+- [x] Confirmar PUBLISH main para as seis APIs: Restore, Build, Publish e atualização de alias Lambda passaram nos runs registrados em [revalidação .NET](dotnet-mainline-release-evidence-2026-12-21.md).
+- [x] Confirmar que infra PRs #19, #37, #39 e #40 estão integrados; o root piloto permanece desligado e o CD genérico recusa .NET 11 custom não isolado.
+- [x] Revalidar inventário AWS: 18 Lambdas usam dotnet10; a função dedicada candidata não existe. Nenhum piloto .NET 11 foi implantado.
+- [ ] Disponibilizar dependências do piloto isolado (.NET 11, bucket/versionamento/artefato, SecureString/KMS, trust OIDC, backend remoto e workflow dedicado) com permissões aprovadas.
+- [ ] Executar piloto por invocação/endpoint separado e validar startup, integrações, autorização, isolamento, logs e rollback.
+- [ ] Depois dos gates, migrar e promover as seis APIs sequencialmente Dev → HML → produção; não remover a trava do CD genérico.
