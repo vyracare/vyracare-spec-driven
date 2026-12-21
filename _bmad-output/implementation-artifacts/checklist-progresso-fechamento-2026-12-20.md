@@ -191,3 +191,13 @@ Evidência detalhada do passe anterior: [fechamento-evidencias-2026-12-21-11h50.
 - [x] Corrigir o horário registrado no passe anterior: a integração do PR #252 ocorreu em 21/12 às 10:42 UTC (07:42 BRT), não às 11:50 BRT.
 
 Evidência: [verificação OIDC do shell e dos remotes](native-verificacao-oidc-shell-remotes-2026-12-21.md).
+
+
+## Smoke HML sem JWT e OTA Android Dev — 21/12/2026
+
+- [x] Revalidar o smoke Android autenticado de leitura Financeiro em HML no [run #50922166090](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50922166090): registro sintético 201, login 200 e GET de lançamentos Financeiro 200. O workflow Experimental HML Android emulator smoke cria a conta sintética e usa o secret existente PAT_TOKEN para obter o shell; não lê NATIVE_HML_TEST_JWT nem NATIVE_DEV_TEST_JWT.
+- [x] Instalar o APK legado original Android 1.0.1 build 2 e verificar OTA Dev no [run #50924847291](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50924847291): SHA-256 do APK conferido, tela de login aberta, bundle b91e1741352e-50913675404 aplicado e mantido após reinício no emulador Android API 35. O teste físico ainda não foi executado.
+- [ ] Confirmar limpeza/retenção dos registros sintéticos criados pelos smokes HML e pelo teste de idempotência.
+- [ ] Fazer OTA no aparelho Android físico; manter separados os secrets que o workflow Native Federation Android WebView diagnostic consome. Não criar JWT para o smoke HML descrito acima.
+
+Evidência: [smoke HML sem JWT e OTA Android Dev](android-dev-legacy-ota-hml-smoke-2026-12-21.md). O passo a passo para repetir o smoke HML está no próprio registro; usar source_run_id=50920543275 e nunca colar secrets no chat.
