@@ -1,3 +1,11 @@
+## Resultado do smoke Android Dev — 21/12/2026 22:40 UTC
+
+- [x] Smoke autenticado Dev #50915839812 passou: preflight de sessão e APK passaram; dashboard, user, profile, proceedings e finance renderizaram no Android WebView usando o manifesto CloudFront e API autenticada.
+- [ ] Confirmar a aplicação do OTA Dev em aparelho Android físico; publicação HTTP 200 não comprova que o dispositivo instalou o bundle.
+- [ ] Executar Native Android HML apenas após gates de HML; promover HML e produção na ordem Dev → HML → produção. O job HML foi ignorado no run #50915839812 e nenhuma promoção HML/Prod ocorreu nesta rodada.
+
+Esta atualização prevalece sobre a nota abaixo de 22:37 UTC, que registrava o smoke Dev em andamento.
+
 ## Atualização verificável — Native Dev e OTA Android (21/12/2026 22:37 UTC)
 
 Esta seção atualiza os itens Native e mobile consolidados acima; os registros históricos abaixo são mantidos como histórico.

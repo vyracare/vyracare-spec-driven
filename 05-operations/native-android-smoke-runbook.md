@@ -1,3 +1,14 @@
+## Resultado do smoke Android Dev — 21/12/2026 22:40 UTC
+
+Smoke autenticado Dev [#50915839812](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50915839812) concluído com sucesso.
+
+- APK de diagnóstico compilado e sessão Dev autenticada no preflight.
+- As cinco rotas carregaram no Android WebView após consumir o manifesto CloudFront e API autenticada: dashboard, user, profile, proceedings e finance.
+- A etapa HML foi ignorada por escolha do alvo Dev. Isto não comprova smoke, OTA ou promoção HML/produção.
+- Permanecem pendentes a verificação do OTA Dev em aparelho Android físico e os gates/promoções de HML e produção.
+
+Esta evidência substitui a nota anterior que mostrava o run em andamento.
+
 ## Atualização verificável — shell Dev, OTA mobile e smoke Android em andamento (21/12/2026 22:37 UTC)
 
 Esta nota substitui os estados anteriores descritos abaixo quando houver diferença.
