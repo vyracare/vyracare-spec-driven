@@ -45,18 +45,18 @@ Os cinco ponteiros promovidos em Dev apontam para os SHAs de fonte acima. Em 20/
 4. Depois dos smokes, promover os cinco remotes em ordem `dev → homologação → produção` e validar cada ponteiro e shell.
 5. Reconciliar o drift Terraform das cache policies/função CloudFront antes de qualquer plano completo. Não aplicar um plano que remova a configuração ativa.
 
-## Passo a passo do secret Android HML
+## Passo a passo para secrets do smoke Android
 
-O valor deve vir da sessão HML do próprio usuário. Não envie o JWT por chat ou por issue.
+O workflow gera um JWT temporário por execução quando recebe credenciais de uma conta de teste. Use contas não produtivas, ativas e com empresa/perfil configurados no ambiente correspondente. Não use credenciais de produção nem envie valores pelo chat.
 
 1. Abra [Settings → Environments do app mobile](https://github.com/vyracare/vyracare-app-mobile/settings/environments).
-2. Abra o environment `native-hml-webview`.
-3. Em **Environment secrets**, clique **Add environment secret**.
-4. Use o nome exato `NATIVE_HML_TEST_JWT`.
-5. Para gerar um token recente, faça login em `https://d2ukbrzje889m2.cloudfront.net/login`; abra DevTools → Console e execute `copy(localStorage.getItem('jwtToken'))`. Isso copia o token sem imprimi-lo. Se retornar `null`, faça login novamente.
-6. Cole o token diretamente no campo **Value** do GitHub e clique **Add secret**.
-7. Avise apenas “secret adicionado”; não cole o valor no chat.
-
+2. Abra `native-dev-webview`; em **Environment secrets**, clique **Add environment secret**.
+3. Adicione `NATIVE_DEV_TEST_EMAIL` com o e-mail da conta de teste de Dev e depois `NATIVE_DEV_TEST_PASSWORD` com a senha dessa conta. Salve cada secret.
+4. Volte à lista de environments, abra `native-hml-webview` e adicione `NATIVE_HML_TEST_EMAIL` e `NATIVE_HML_TEST_PASSWORD` com a conta de teste de HML.
+5. Não remova os JWT secrets existentes; eles ficam como fallback. O workflow prioriza o login com e-mail/senha e valida a sessão sem imprimir o token.
+6. Abra **Actions** → **Native Federation Android WebView diagnostic** → **Run workflow**. Selecione `dev` primeiro e mantenha os inputs de artefato padrão para o artefato Dev atual. Aguarde a run terminar.
+7. Se Dev passar incluindo o emulador Android, rode novamente escolhendo `hml` e os inputs do artefato HML correspondente. Não promova a próxima etapa se Dev falhar.
+8. Avise apenas que os secrets foram cadastrados; não compartilhe os valores.
 ## Compatibilidade .NET com AWS Lambda
 
 A documentação atual da AWS lista `dotnet10` como runtime .NET gerenciado suportado e condiciona a introdução de novos runtimes gerenciados à fase LTS. O runtime gerenciado seguinte listado é `.NET 12`, com janela alvo dezembro de 2027; .NET 11 não aparece como runtime gerenciado. A conta foi consultada em `us-east-1`: 18 funções .NET, todas `dotnet10`. Portanto, para Lambda o piloto deve validar .NET 10, e não configurar `dotnet11` como runtime gerenciado. Fontes: [runtime list](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) e [anúncio de suporte .NET 10](https://aws.amazon.com/about-aws/whats-new/2026/01/aws-lambda-dot-net-10/).

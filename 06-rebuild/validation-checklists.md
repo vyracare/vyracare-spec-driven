@@ -130,12 +130,12 @@ A evidência detalhada está em [_bmad-output/implementation-artifacts/financeir
 - [x] Workflows Native fixados no SHA vigente e PRs dos cinco remotes integrados nas branches isoladas do piloto
 - [x] Dashboard, User, Profile e Proceedings publicados em Dev; ponteiros e `native/remoteEntry.json` responderam HTTP 200 com CORS e cache imutável
 - [x] Publicar Finance em Dev; run #50695869019, tentativa 5, passou; pointer e remoteEntry retornaram HTTP 200
-- [ ] Executar smoke autenticado Android Dev; run #50698416138 falhou aguardando `input[type=password]` na WebView; investigar a rota inicial
-- [ ] Cadastrar `NATIVE_HML_TEST_JWT` em `native-hml-webview` e executar smoke Android HML
+- [x] PRs #21 e #22 do app mobile integraram emissão de JWT recente para smoke e correção da rota de entrada Android
+- [ ] Cadastrar `NATIVE_DEV_TEST_EMAIL`/`NATIVE_DEV_TEST_PASSWORD` em `native-dev-webview` e `NATIVE_HML_TEST_EMAIL`/`NATIVE_HML_TEST_PASSWORD` em `native-hml-webview`, usando contas de teste separadas e ativas
 - [ ] Após os smokes, promover os cinco remotes em `dev → homologação → produção` e validar shell/ponteiros em cada ambiente
 - [ ] Reconciliar drift Terraform do CloudFront; não aplicar plano amplo que remova cache policy ou função ativa
 
-O [relatório Native atualizado](../_bmad-output/implementation-artifacts/native-five-current-bundles-build-2026-12-20.md) contém as evidências, links das execuções e o passo a passo do secret HML.
+O [relatório Native atualizado](../_bmad-output/implementation-artifacts/native-five-current-bundles-build-2026-12-20.md) contém as evidências, links das execuções e o passo a passo dos secrets de smoke por ambiente.
 ## Checklist de fechamento e evidencias atuais — 2026-12-21
 
 - [x] Seis APIs .NET promovidas em dev, hml e prod; workflows de deploy e promocao listados no [relatorio de fechamento](../_bmad-output/implementation-artifacts/fechamento-evidencias-dev-hml-prod-2026-12-21.md)
@@ -144,7 +144,7 @@ O [relatório Native atualizado](../_bmad-output/implementation-artifacts/native
 - [x] Rollback do piloto Dashboard concluido na [run #50713126752](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/50713126752); pointer restaurado para commit `8c156422d77f9db83ebf00aff1b8854f767b592a`, remoteEntry respondeu HTTP 200 com CORS wildcard e cache `public, max-age=86400, immutable`; inputs temporarios removidos
 - [ ] Completar Native Federation dos cinco remotes com shell em HML e producao; validar contratos, auth, cache, navegacao, rollback e Android em cada ambiente. O piloto Dashboard de Dev nao conclui essa etapa
 - [ ] Validar o upload e a promocao usando AssumeRole OIDC real. O piloto verificou claims, mas os jobs de mutacao do bucket usaram Access Keys e as etapas de role OIDC ficaram skipped
-- [ ] Executar smoke Android autenticado em Dev e HML. O environment `native-hml-webview` ainda precisa do secret `NATIVE_HML_TEST_JWT`, configurado pelo proprietario no GitHub sem compartilhar o JWT no chat
+- [ ] Executar smoke Android autenticado em Dev e HML. Os environments hoje têm apenas secrets JWT; a run #50763074640 falhou porque o JWT Dev estava expirado. Configure os quatro secrets de login do relatório Native para o workflow emitir JWT fresco em cada execução
 - [ ] Resolver o download cross-repo de artefato no workflow mobile (falha associada ao `PAT_TOKEN`) e gerar artefato de shell com a correcao de loader antes de repetir o smoke
 - [ ] Concluir financeiro de ponta a ponta: armazenamento seguro, migracao, compatibilidade de versoes antigas, falha parcial/confirmacao perdida, recuperacao, permissao/isolamento e Android; health/Swagger nao cobrem o cliente financeiro
 - [ ] Atualizar os projetos Angular 22.2.x/22.3.0 para Angular estavel `22.3.4` (verificado em 2026-12-21), alinhando CLI, builder, compiler, lockfiles e peers; a versao nao foi aplicada ou validada no conjunto de repositorios
@@ -184,6 +184,14 @@ O detalhe dos bloqueios e resultados parciais esta no relatorio vinculado. Nao c
 - [x] MFE publicado em Dev, HML e Prod após PRs #108, #109 e #110; runs #50733908051, #50734967637 e #50736132343 passaram. Os três `remoteEntry.js` retornaram 200.
 - [x] API Finance publicada em Dev, HML e Prod após PRs #69, #70 e #71; health 200, rota protegida sem JWT 401 e preflight CORS 204 com `idempotency-key` nos três ambientes.
 - [ ] Validar cliente/API autenticados com criação, replay, conflito de payload, isolamento tenant, confirmação perdida, recuperação e rollback. `entrySafeCreation` permanece desligado em Dev/HML/Prod.
-- [ ] Cadastrar `NATIVE_DEV_TEST_JWT` e `NATIVE_HML_TEST_JWT` nos environments Android correspondentes e executar os smokes autenticados.
+- [ ] Cadastrar os quatro secrets de credenciais de teste (`NATIVE_DEV_TEST_EMAIL`/`NATIVE_DEV_TEST_PASSWORD` e `NATIVE_HML_TEST_EMAIL`/`NATIVE_HML_TEST_PASSWORD`) nos environments Android e executar os smokes; secrets JWT ficam como fallback temporário
 
 Detalhes: [`financeiro-idempotencia-lancamentos-api-2026-12-21.md`](../_bmad-output/implementation-artifacts/financeiro-idempotencia-lancamentos-api-2026-12-21.md).
+
+### Auditoria Native e rollback — 2026-12-21
+
+- [x] Run #50761178621 concluiu testes offline do empacotador e Chromium smoke, sem upload de artefato nem publicação; a execução usou a branch base do experimento, não o head do PR #191
+- [x] Duas leituras estáveis confirmaram que os cinco pins atuais são históricos e divergem dos heads correntes; preservar os registros até reconstruir e verificar novos artefatos por SHA
+- [x] PR #191 altera somente workflow de captura, empacotador e testes; não altera pins, URLs ou publicação e continua aberto para revisão independente
+- [x] `pilot-release-promote.yml` é um piloto restrito a Dev. O teste de rollback desse fluxo usa store em memória; o rollback real do Dashboard Dev na run #50713126752 continua válido, mas não comprova rollback geral nem em HML/Prod
+- [ ] Construir e registrar proveniência dos cinco heads atuais e obter revisão independente do PR #191; manter `NAO PUBLICAR` até validar OIDC real, HML, produção, cache e rollback operacional
