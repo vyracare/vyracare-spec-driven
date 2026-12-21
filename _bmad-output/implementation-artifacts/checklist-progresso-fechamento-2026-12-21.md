@@ -186,3 +186,8 @@ Esta seção atualiza os estados antigos acima quando houver conflito.
 - [x] A tentativa 3 de #50813291284 apresentou respostas 200 para o pointer HML e APIs de notificações, mas não observou o `remoteEntry.json` esperado antes do timeout. A causa funcional ainda não está resolvida; o PR #28 melhora a evidência para a próxima execução.
 - [x] A execução #50817073932 foi bloqueada no preflight de proveniência porque eu combinei um run de Dev com o artifact HML. Nenhum emulador foi iniciado e essa execução não serve como evidência funcional.
 - [ ] Nova execução #50817382181 está em andamento com o par correto: run HML #50722514602, artifact #17404623227, SHA-256 `75af937366701e2ab7e37763e06b177148fc010e7f2671292929c9e51342f65e`. Aguardar resultado e consultar os logs sanitizados.
+### Proteção de rollback .NET e acompanhamento — 21/12/2026
+
+- [x] PR do pipeline .NET [#41](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/41) passou CI e foi integrado pelo fluxo normal; os novos testes exercitam atualização/deleção do alias e propagação de falha via stub local, sem invocar AWS.
+- [ ] O piloto continua isolado; a integração real do .NET 11 nas seis APIs permanece pendente e depende de pipeline custom-runtime/container, teste em Dev e promoção posterior.
+- [ ] Smoke Android HML #50817382181, disparado com o par correto de run/artifact HML após o merge do PR móvel #28, ainda está em andamento.
