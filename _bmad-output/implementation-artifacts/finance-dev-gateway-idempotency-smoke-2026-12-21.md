@@ -1,6 +1,6 @@
 # Smoke sintético de API Gateway financeiro em Dev
 
-Data: 21/12/2026 (BRT). Código base da API: `origin/main` em `583f8af515a769514a1f485f54307057059270c5`.
+Data: 21/12/2026 (BRT). O script do probe foi executado a partir de `origin/main` no commit `583f8af515a769514a1f485f54307057059270c5`. Ele copiou o código observado em `vyracare-api-finance-dev:live`; a versão 34 (`dotnet10`) foi confirmada depois do teste, com CodeSha256 `yJSRZWR+NwTdppVfiMhtHfvHDupOrdubH3zxfswvWBQ=`. Não foi estabelecida correspondência entre esse hash e um commit do repositório.
 
 ## Resultado
 
