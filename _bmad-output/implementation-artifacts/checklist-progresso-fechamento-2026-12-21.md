@@ -163,3 +163,9 @@ Esta seção atualiza os estados antigos acima quando houver conflito.
 - [ ] A reexecução de #50813291284 continua em andamento. A validação do Profile/Funcionários e dos cinco remotes só pode ser marcada após observar o resultado final e os logs sanitizados.
 - [x] O ambiente GitHub `native-hml-webview` já recebeu `NATIVE_HML_TEST_JWT`, mascarado, e o preflight autenticado foi aprovado. O valor é um JWT sujeito à expiração.
 - [ ] Para Dev, a configuração recomendada é adicionar `NATIVE_DEV_TEST_EMAIL` e `NATIVE_DEV_TEST_PASSWORD` como environment secrets em `native-dev-webview`. O workflow faz login na API Dev, obtém um JWT novo em cada execução e verifica que a conta tem membership ativa e consegue ler `/api/auth/employees/manage?limit=1`. Não registrar credenciais em logs, chat ou repositório. Um JWT persistido é alternativa temporária porque expira.
+### Evidência adicional Native HML — 21/12/2026
+
+- [x] Consulta pública read-only em cada pointer HML (dashboard, user, profile, proceedings e finance) confirmou `environment=hml`; os cinco `nativeEntry` retornaram HTTP 200, `Content-Type: application/json; charset=utf-8`, `Access-Control-Allow-Origin: *` e `Cache-Control: public, max-age=86400, immutable` quando requisitados pela origem do shell HML.
+- [ ] A resposta estática dos cinco manifests comprova disponibilidade dos artefatos e CORS, mas não substitui a navegação autenticada no Android nem prova que os cinco MFEs montam corretamente.
+- [x] A tentativa 2 do smoke #50813291284 terminou por `net::ERR_NAME_NOT_RESOLVED` simultâneo nos hosts CloudFront e APIs; o Dashboard expirou sem chamadas bem-sucedidas. Isso é evidência de falha de DNS/rede do emulador naquela tentativa, não de um defeito funcional da rota.
+- [ ] A tentativa 3 do mesmo run foi disparada em 21/12 e permanece em execução. Inspecionar o resultado antes de decidir se a falha do Profile é do aplicativo ou do runner.
