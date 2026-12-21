@@ -1,6 +1,6 @@
 # Plano executável: Native Federation e .NET 11
 
-Data do levantamento: 03/12/2026. Estado: **planejamento**. Este documento não afirma que a migração ou os testes propostos tenham sido executados. Complementa [o plano geral de modernização e mobile](./plano-native-federation-dotnet-mobile.md); divergências históricas em outros documentos devem ser confrontadas com este inventário e novamente verificadas antes da execução.
+Data do levantamento inicial: 03/12/2026. Atualização de status e versões: 21/12/2026. Estado: **planejamento com piloto isolado de Native Federation em Dev e promoção .NET 10 concluída**. A migração completa dos frontends e o piloto .NET 11 ainda não foram concluídos. Complementa [o plano geral de modernização e mobile](./plano-native-federation-dotnet-mobile.md); divergências históricas em outros documentos devem ser confrontadas com este inventário e novamente verificadas antes da execução.
 
 ## Resultado esperado e princípios
 
@@ -28,10 +28,18 @@ As cópias locais de alguns repositórios possuem alterações anteriores. Traba
 
 1. **Front-end:** avaliar `@angular-architects/native-federation` v4 na linha **22.3.x**, correspondente ao Angular/CLI 22.3, com `@angular/build:application` e ESM. A documentação do mantenedor indica o mesmo major e minor e o uso de `federation.config.mjs`; confirmar release exata, peer dependencies e licença no momento do piloto. A versão 22.3.0 foi consultada no registry público em 03/12. `remoteEntry.json`, import maps e bootstrap diferem do `remoteEntry.js` Webpack atual.
 2. **Coexistência:** o carregamento de Webpack e Native Federation no mesmo host é uma hipótese, não capacidade presumida. Provar bootstrap, compartilhamento e navegação com o piloto. Se falhar, preparar um conjunto de shell e cinco remotos e efetuar corte coordenado por ambiente, com caminho de rollback do conjunto; não instalar hosts incompatíveis parcialmente.
-3. **Back-end:** .NET 11.0.0 é a versão estável mais recente da Microsoft na consulta, enquanto .NET 10.0.15 é LTS; ambas têm suporte até 14/11/2028. A AWS lista `dotnet10`, mas não `dotnet11`, como runtime gerenciado. O alvo solicitado é **.NET 11**, condicionado à prova de runtime próprio `provided.al2023`/self-contained ou imagem compatível, ou à disponibilização de runtime gerenciado. Não prometer uma data de lançamento da AWS. Manter .NET 10 corrigido durante a transição é contingência, não conclusão da migração.
+3. **Back-end:** a política Microsoft consultada em 21/12/2026 lista .NET 11.0.1 STS e .NET 10.0.16 LTS como ativos, ambos com suporte até 14/11/2028. A AWS lista `dotnet10`, mas não `dotnet11`, como runtime gerenciado. O alvo de modernização solicitado é **.NET 11**, condicionado à prova de runtime próprio `provided.al2023`/self-contained ou imagem compatível, ou à disponibilização de runtime gerenciado. As seis APIs foram implantadas nas três etapas em .NET 10; isso não conclui a atualização para .NET 11. Manter .NET 10 corrigido durante uma eventual transição é contingência, não conclusão da migração.
 4. **ADR obrigatório antes do corte .NET:** comparar runtime próprio e imagem quanto a compatibilidade com Lambda/API Gateway, inicialização, arquitetura e biblioteca nativa, patches do sistema e .NET, vulnerabilidades, artefatos, permissões, custo, observabilidade e reversão. Documentar responsáveis pela manutenção contínua. Testar também se o modelo de implantação escolhido preserva alias e tráfego, pois mudar ZIP para imagem pode exigir nova função e roteamento.
 
 Fontes: [compatibilidade Angular](https://angular.dev/reference/versions), [adaptador Native Federation v4](https://native-federation.com/docs/v4/angular-adapter/), [arquitetura Native Federation](https://native-federation.com/docs/v4/architecture/), [política .NET](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core), [runtimes Lambda](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html). Revalidar fontes e versões ao executar.
+
+## Status confirmado em 21/12/2026
+
+- A versão Angular estável mais recente consultada é `22.3.4`. Os projetos inventariados ainda estão em `22.2.6` ou `22.3.0`; alinhar Angular, CLI, builder, TypeScript, peers e lockfiles continua pendente. A linha 22 é suportada e requer TypeScript `>=6.0.0 <6.1.0` e Node `^22.22.3 || ^24.15.0 || ^26.0.0` conforme a tabela oficial.
+- O piloto Native isolado do Dashboard em Dev passou build, testes, promoção do artefato versionado e rollback de ponteiro. A evidência fica em [`fechamento-evidencias-dev-hml-prod-2026-12-21.md`](../_bmad-output/implementation-artifacts/fechamento-evidencias-dev-hml-prod-2026-12-21.md). Isto não promove os cinco remotes nem valida login/Android.
+- As seis APIs foram publicadas em Dev, HML e produção com runtime gerenciado `dotnet10`. Health, Swagger e CORS passaram; fluxos autenticados/tenant e migração para runtime .NET 11 continuam pendentes.
+- O smoke Android requer o secret `NATIVE_HML_TEST_JWT` no environment `native-hml-webview` e uma nova origem de artefato para o shell com loader corrigido. O valor JWT não deve ser armazenado nesta especificação.
+- A proteção de PR com uma aprovação obrigatória permanece bloqueada pelo plano atual do GitHub para as repos privadas.
 
 ## Ondas front-end
 
