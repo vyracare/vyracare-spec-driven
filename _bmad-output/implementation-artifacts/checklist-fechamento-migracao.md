@@ -439,3 +439,9 @@ O checklist n?o fixa prazo: dura??o depende da resolu??o dos bloqueios, das vali
 ## Paridade de branches Native (20/12/2026)
 
 Os cinco MFE package.json em main/develop declaram Angular Core 22.3.4, CLI 22.3.2 e Native Federation 22.3.2; porém o Finance MFE não tem branch develop. O shell main tem Angular 22.3.4/CLI 22.3.2 e não declara Native Federation; develop contém o loader Native. Portanto, targets existentes e remotes publicados não provam que o código está promovido em todos os branches/ambientes. Próxima ação: alinhar branch develop ausente do Finance MFE, revisar portabilidade do loader no shell main e só então completar a promoção sequencial Dev, HML e produção com smoke autenticado e rollback.
+
+## Template Angular - atualizacao em 21/12/2026
+
+- [x] Atualizar o template reutilizavel de Angular 22.3.0 para core/compiler 22.3.4, CLI/build tooling 22.3.2 e SSR 22.3.2. `npm ci` limpo, build gerado, 2 testes Jest, `npm audit` com zero vulnerabilidades e `git diff --check` passaram em Node 24.15.0/Linux.
+- [ ] Integrar a alteracao pelo PR #25; CI e revisao independente ainda estao pendentes. A alteracao nao migra o builder Webpack para Native Federation e nao publica app.
+- Evidencia: [angular-template-22.3.4-2026-12-21.md](angular-template-22.3.4-2026-12-21.md).
