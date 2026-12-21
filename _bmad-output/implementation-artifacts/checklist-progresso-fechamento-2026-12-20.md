@@ -77,6 +77,7 @@ Evidência detalhada: [financeiro-idempotencia-lancamentos-api-2026-12-21.md](fi
 - [ ] A flag `entrySafeCreation` continua desligada nos três ambientes. Falta JWT de teste para validar criação, repetição, 409, isolamento de tenant, resposta perdida e reconciliação autenticados antes de ativar gradualmente.
 - [ ] Definir retenção de recibos e observabilidade sem payload financeiro/tokens; validar dados corrompidos, compatibilidade de clientes antigos e rollback.
 - [ ] Runtime de todas as promoções financeiras permanece .NET 10; candidato .NET 11 pulado por falta de role de piloto.
+- Evidência de código, armazenamento, flags, testes e limites operacionais revisada em 21/12/2026: [auditoria atual do fluxo financeiro seguro](finance-safe-flow-audit-2026-12-21.md).
 
 ### Native Federation, .NET 11 e governança
 
