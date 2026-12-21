@@ -133,3 +133,16 @@ Evidência detalhada: [fechamento-evidencias-2026-12-21.md](fechamento-evidencia
 - [ ] Disponibilizar dependências do piloto isolado (.NET 11, bucket/versionamento/artefato, SecureString/KMS, trust OIDC, backend remoto e workflow dedicado) com permissões aprovadas.
 - [ ] Executar piloto por invocação/endpoint separado e validar startup, integrações, autorização, isolamento, logs e rollback.
 - [ ] Depois dos gates, migrar e promover as seis APIs sequencialmente Dev → HML → produção; não remover a trava do CD genérico.
+
+## Integração Native no shell e bloqueio OIDC da promoção HML — 21/12/2026
+
+- [x] Integrar a implementação Native opcional no `develop` do shell por meio dos PRs #176, #179, #181, #183 e #189. O head consultado é `028f1438`; o target padrão `build` ainda usa Webpack, e Native Federation não está ativo no shell publicado.
+- [x] Integrar o `develop` à branch `release/v2026.12.21.30` pelo PR #190. O merge commit é `4741abc81f0a6b332df8a9146ccbe29f1a51ee85`.
+- [x] Registrar a falha da execução [#50776208967](https://github.com/vyracare/vyracare-app-shell/actions/runs/50776208967): `Configure AWS credentials (OIDC Role)` falhou com `Not authorized to perform sts:AssumeRoleWithWebIdentity`. CI, publicação de HML e PR para `main` foram pulados; não houve publicação em HML.
+- [x] Consultar somente metadados OIDC do GitHub: o shell usa o subject padrão por nomes (`use_default=true`, `use_immutable_subject=false`) e não possui template customizado. O job `deploy` reutilizável não declara GitHub Environment. Para esta execução, o subject esperado é `repo:vyracare/vyracare-app-shell:ref:refs/heads/release/v2026.12.21.30`, com audiência `sts.amazonaws.com`.
+- [ ] Um administrador AWS precisa consultar a trust policy da role já configurada no secret `AWS_ROLE_ARN` e confirmar por que ela não autoriza esse subject. A identidade atual não consegue ler a política efetiva; não foi alterado IAM, secret ou mecanismo de credenciais. Não ampliar a trust para curingas genéricos.
+- [ ] Após revisão e eventual ajuste restrito da trust policy, repetir a promoção e confirmar CI, deploy e smoke de HML. A promoção a produção segue os gates e a revisão independente já configurados.
+- [ ] O smoke Android autenticado continua dependendo de credenciais sintéticas atuais. Em `vyracare-app-mobile` → **Settings** → **Environments**, substituir/adicionar `NATIVE_DEV_TEST_JWT` no environment `native-dev-webview`; depois `NATIVE_HML_TEST_JWT` em `native-hml-webview`. Como alternativa, cada environment pode usar os secrets próprios `NATIVE_{DEV,HML}_TEST_EMAIL` e `NATIVE_{DEV,HML}_TEST_PASSWORD`, se o workflow de login da conta sintética for preferido. Não colocar valores em issues, documentação ou chat. Executar Dev antes de HML.
+- [ ] Somente após esses gates, publicar o shell e os remotes Native atuais em Dev → HML → produção, validar autenticação/tenant no navegador e Android e comprovar rollback. A integração opcional em `develop`, os bundles isolados e o artifact #50773427902 não comprovam isso.
+
+Evidência detalhada: [falha OIDC da promoção HML](native-shell-hml-oidc-block-2026-12-21.md).
