@@ -18,7 +18,8 @@ The `templates-angular` repository's `develop` branch still declared Angular 22.
 - [x] Jest: 1 suite and 2 tests passed.
 - [x] `npm audit`: 0 vulnerabilities.
 - [x] `git diff --check` passed.
-- [ ] Pull request CI and independent review: pending on [PR #25](https://github.com/vyracare/templates-angular/pull/25), branch `chore/angular-22.3.4-template-20261221`, commit `baddf11`.
+- [x] Pull request CI passed on [run #50720702815](https://github.com/vyracare/templates-angular/actions/runs/50720702815): CodeArtifact configuration, clean install, generated build, Jest and automatic PR creation all succeeded. The first manual [PR #25](https://github.com/vyracare/templates-angular/pull/25) was closed as superseded.
+- [ ] Independent review and merge: pending on [PR #26](https://github.com/vyracare/templates-angular/pull/26), branch `feature/angular-template-22.3.4-20261221`, commit `baddf11`. GitHub reports `REVIEW_REQUIRED`.
 - [ ] Merge and subsequent environment promotion: pending. The reusable template has no direct application deployment.
 
 ## Known follow-up
