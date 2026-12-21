@@ -151,3 +151,9 @@ Esta seção atualiza os estados antigos acima quando houver conflito.
 #### Estado .NET confirmado na AWS
 
 - [x] Consulta somente leitura confirmou seis APIs e 18 funções Lambda (Dev/HML/Prod), todas ZIP em `dotnet10`; nenhuma foi atualizada para .NET 11. As PRs de piloto/infra não constituem promoção real.
+### Fechamento dos diagnósticos atuais — 21/12/2026
+
+- [x] PR móvel #27 foi integrado em 6c218d35d43ae26aba0d9f95971f896d7bf9173a depois de passar contract, Android e iOS. O smoke HML atualizado [#50813291284](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50813291284) está em execução com o artifact fixo #17404623227.
+- [x] No SHA atual de tenancy, os testes Mongo descartáveis passaram: 24 testes gerais e quatro testes de falha/retry de commit, zero falhas. A execução não alterou AWS.
+- [ ] A correção do Profile HML ainda não está identificada; aguardando o código Angular categorizado do smoke #50813291284.
+- [ ] Promoções ainda precisam seguir Dev → HML → produção. O merge Financeiro #111 executou PUBLISH para Prod antecipadamente; a flag permanece false. A igualdade final entre ambientes requer validação de release e rota em cada um.
