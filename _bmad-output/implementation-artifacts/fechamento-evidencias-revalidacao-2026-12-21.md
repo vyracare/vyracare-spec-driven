@@ -94,3 +94,5 @@ Este registro complementa os checklists anteriores. Em caso de divergência, os 
 - Validar o armazenamento financeiro criptografado e migração/rollback reais, mantendo o feature gate desligado até completar os cenários com clientes antigos e Android.
 - Revalidar os vínculos/dados autorizados HML→produção e smoke autenticado de produção. Não foi executada migração de dados nem autenticado em produção nesta rodada.
 - Resolver a governança de revisão independente: a organização precisa de um segundo revisor elegível antes de reativar a exigência. Apple/TestFlight continua adiado.
+
+- Verificação HTTP de saúde executada agora para as seis APIs em cada ambiente (18 endpoints): todos responderam HTTP 200 em `/health`. A consulta AWS de runtime encontrou 18 funções VyraCare em `dotnet10` e pacote ZIP; isso confirma saúde básica e versão gerenciada configurada, não os fluxos autenticados de todos os recursos nem o piloto .NET 11.
