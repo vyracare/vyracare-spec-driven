@@ -1,0 +1,67 @@
+# Progresso do fechamento — 21/12/2026
+
+Este registro atualiza o checklist de fechamento com verificações feitas nesta rodada. Uma resposta HTTP 200 comprova disponibilidade do recurso, não atualidade do código, autenticação completa ou operação de negócio. Nenhuma alteração de IAM, ponteiro, Lambda ou dado de produção foi feita nesta rodada.
+
+## Verificado nesta rodada
+
+- [x] A auditoria pública Native [#50785916616](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/50785916616) passou em 15/15 combinações de cinco remotes e três ambientes, validando pointer, manifesto, cache e CORS.
+- [x] A comparação de fonte usou os refs corretos do pacote Native: `develop` para Dashboard, User, Profile e Proceedings; `main` para Financeiro. Os cinco source heads do artifact [#50779018676](https://github.com/vyracare/vyracare-app-shell/actions/runs/50779018676) continuam atuais nesses refs. Em Dev, Dashboard `8c156422d77f9db83ebf00aff1b8854f767b592a`, User `abb0fce539021a736d2a624925d53727e7752f51`, Profile `e789e3286b3af198ee5ee82ec07c1065ca31ef4f` e Proceedings `33cc00684ea43b035d7a00bfd59b5f550a708d7b` coincidem com `develop`; Financeiro `87bacf390786a7fe4216bc59a7ca43a6cb84a495` coincide com `main`.
+- [x] Em Dev, os bundles de Dashboard, User, Profile e Proceedings correspondem byte a byte ao artifact #507790. O pointer Financeiro ainda usa `6fa1dc6a3a5556d7465bc2916c0931221eed394f`; seu `remoteEntry.json` não corresponde ao bundle atual. HML e produção ainda apontam para SHAs anteriores nos cinco remotes.
+- [x] Capturar os source refs e SHAs dos pointers públicos em uma leitura independente. A tabela abaixo registra o SHA embutido no path imutável de cada pointer, não o digest do ZIP.
+
+| Remote | Ref fonte atual | Dev | HML | Produção |
+|---|---|---|---|---|
+| Dashboard | `develop` `8c156422d77f9db83ebf00aff1b8854f767b592a` | `8c156422d77f9db83ebf00aff1b8854f767b592a` | `0be1cff5b93404a8f296fb64686ae421e8ce6113` | `0be1cff5b93404a8f296fb64686ae421e8ce6113` |
+| User | `develop` `abb0fce539021a736d2a624925d53727e7752f51` | `abb0fce539021a736d2a624925d53727e7752f51` | `99112c90a2d231d5a9b8a262c7df4485b0dca050` | `99112c90a2d231d5a9b8a262c7df4485b0dca050` |
+| Profile | `develop` `e789e3286b3af198ee5ee82ec07c1065ca31ef4f` | `e789e3286b3af198ee5ee82ec07c1065ca31ef4f` | `29bcd7dd3d6c9d2e0104ae3d1818443f0d0090e0` | `29bcd7dd3d6c9d2e0104ae3d1818443f0d0090e0` |
+| Proceedings | `develop` `33cc00684ea43b035d7a00bfd59b5f550a708d7b` | `33cc00684ea43b035d7a00bfd59b5f550a708d7b` | `a1b904ad33102ace4e6723bca7db29199830b583` | `6868867832d5c9f970fd9ca8880d94e212a4eee9` |
+| Finance | `main` `87bacf390786a7fe4216bc59a7ca43a6cb84a495` | `6fa1dc6a3a5556d7465bc2916c0931221eed394f` | `f4e40cf06125332181aa2e6608e4cd2e93a89177` | `f4e40cf06125332181aa2e6608e4cd2e93a89177` |
+
+- [x] Há roles Native de upload e promoção para os cinco remotes em Dev, HML e produção. A leitura das policies confirmou isolamento por app, prefixos de release por ambiente e atualização condicional do pointer. Nenhuma policy foi alterada.
+- [x] As 18 funções Lambda das seis APIs continuam em `dotnet10` e empacotamento ZIP, conferido por leitura na AWS em `us-east-1`.
+- [x] O teste de integração Auth/Tenancy sintético [#50786153742](https://github.com/vyracare/vyracare-api-authentication/actions/runs/50786153742) passou, incluindo cadastro de owners, login, vínculo de empresa e isolamento de funcionários entre tenants. O teste usa emuladores e dados sintéticos; não é implantação no Lambda real.
+- [x] O PR experimental .NET [#41](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/41) passou no CI [#50787816400](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/50787816400), com AWS CLI substituída por stub local para testar o helper de rollback. Não testa rollback real.
+- [x] O PR .NET Auth [#130](https://github.com/vyracare/vyracare-api-authentication/pull/130) e o PR infra #41 foram movidos de rascunho para prontos para revisão. Ambos continuam abertos e sem revisão independente.
+- [x] Conferir `package.json` nos refs de fonte dos seis projetos Angular: `@angular/core` está em `22.3.4`, e CLI/build/SSR em `22.3.2`. Esses são os patches estáveis mais recentes publicados para os respectivos pacotes nesta data; o Angular `22.4.0-next` é pre-release. A versão do framework foi equalizada; integrar o Native shell e validar runtime continuam pendentes. [Core](https://www.npmjs.com/package/%40angular%2Fcore), [CLI](https://www.npmjs.com/package/%40angular%2Fcli), [release Angular](https://github.com/angular/angular/releases).
+- [x] O build do APK diagnóstico Android passou no run [#50790314642](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50790314642). O smoke autenticado de Dev parou no preflight porque `NATIVE_DEV_TEST_JWT` está expirado ou vence em até 30 segundos; o emulador não foi iniciado. Nenhum dado foi gravado.
+
+## Pendências por frente
+
+### Financeiro
+
+- [ ] Concluir CI do PR [#111](https://github.com/vyracare/vyracare-app-finance-mfe/pull/111). O build dual e os testes de armazenamento IndexedDB v1→v2, adulteração e cliente antigo passaram nos runs [#50791089220](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50791089220) e [#50791595465](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50791595465). O último falhou somente no teste sintético do browser: a fixture habilitava `invoiceSafeCreation`, mas a UI requer também `financePendingEncryptedStorage`; o submit foi corretamente bloqueado. O ajuste da fixture/asserções está em andamento, sem mudar os gates de produção nem usar APIs reais.
+- [ ] Obter revisão independente e integrar #111 depois que todos os checks passarem.
+- [ ] Validar cliente Angular e API juntos com falha parcial, confirmação perdida, retry e concorrência; validar versões antigas, dados corrompidos, recuperação e rollback integrado.
+- [ ] Confirmar CORS, permissões e isolamento de tenant nos três ambientes com a versão candidata; repetir no Android WebView autenticado.
+- [ ] Ativar gradualmente em Dev → HML → produção, só depois dos gates anteriores, com observabilidade e procedimento de rollback. Os gates de criação segura continuam desligados.
+
+### Native Federation
+
+- [ ] Publicar em Dev o Financeiro atual do artifact #507790 e validar o pointer. O caller Financeiro ainda fixa artifact antigo #506925 e chama o reusable `pilot-release-upload.yml@5e19c0b…`; a trust AWS das roles de upload e promoção exige `@4132bf17…`. O pin antigo não recebe `artifact-commit`, então não consegue atestar o SHA fonte do bundle atual. O fluxo de promoção também precisa usar um pin aceito pela trust.
+- [ ] Resolver o pin do reusable Dev com uma mudança mínima e revisável, mantendo os subjects de repositório, branch e environment e os escopos atuais de cada role. Não reutilizar nem ampliar roles de shell.
+- [ ] Atualizar os callers dos cinco MFEs para artefatos imutáveis atuais; confirmar que o artefato cross-repo é obtido por uma credencial de leitura restrita. O caller atual referencia `PAT_TOKEN || github.token`; o escopo efetivo desse segredo não foi comprovado.
+- [ ] Integrar o shell Native ao shell vigente e validar shell + cinco remotes autenticados em Dev. A verificação da branch padrão ainda não demonstrou a ativação Native no shell publicado.
+- [ ] Promover os mesmos artefatos Dev para HML e depois produção; os pointers atuais de HML e produção são de SHAs antigos. Validar cache, CORS, rollback condicional e permissões em cada ambiente.
+- [ ] Repetir o smoke Android autenticado em Dev e, após sucesso, HML. Para isso, substituir o JWT de curta duração por login gerado na esteira com secrets de conta de teste por environment: `NATIVE_DEV_TEST_EMAIL`/`NATIVE_DEV_TEST_PASSWORD` e `NATIVE_HML_TEST_EMAIL`/`NATIVE_HML_TEST_PASSWORD`. Os valores devem ser cadastrados no GitHub e não enviados pelo chat.
+
+### .NET 11
+
+- [ ] Obter revisão independente e integrar os PRs #130 e #41 nos branches corretos.
+- [ ] Executar piloto de runtime .NET 11 em Lambda real (custom runtime/container), começando em Dev, com API Gateway, autenticação, MongoDB sintético, isolamento multi-tenant, observabilidade e rollback. O teste RIE atual é sintético e não prova execução AWS.
+- [ ] Validar as seis APIs e 18 funções; promover Dev → HML → produção e confirmar runtime, artefato, alarmes e rollback em cada ambiente.
+- [ ] Manter o fluxo gerenciado em .NET 10 até o piloto .NET 11 estar aprovado. Em 21/12/2026, a política da Microsoft lista .NET 11.0.1 como STS ativo; a documentação AWS consultada lista `dotnet10` gerenciado, sem `dotnet11`. [Política Microsoft](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core), [runtimes AWS Lambda](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html).
+
+## Revisão e fechamento
+
+- [ ] Integrar as alterações somente após revisão independente. A organização retorna atualmente apenas `lenin123` como membro; a conta que criou um PR não pode aprovar a própria revisão. É preciso adicionar uma segunda pessoa revisora elegível antes de restaurar a exigência de uma aprovação nas oito regras temporárias.
+- [ ] Revalidar os fluxos de empresa/convite e a paridade de dados HML → produção da solicitação anterior. Este passe não leu nem alterou esses dados, portanto não os marca como concluídos.
+- [ ] Apple/TestFlight continua adiado conforme decisão anterior.
+
+## Próximas ações
+
+1. Concluir o CI do PR Financeiro #111 e corrigir o que a esteira ainda apontar.
+2. Atualizar as credenciais de smoke em GitHub Environments; repetir Dev antes de HML.
+3. Corrigir o pin/trust Dev Financeiro e testar a publicação imutável apenas em Dev.
+4. Integrar o shell e sincronizar os cinco remotes; depois promover os mesmos SHAs para HML e produção.
+5. Piloto .NET 11 real em Dev, depois HML e produção.
+6. Adicionar revisor independente, integrar PRs e restaurar a política de aprovação única.
