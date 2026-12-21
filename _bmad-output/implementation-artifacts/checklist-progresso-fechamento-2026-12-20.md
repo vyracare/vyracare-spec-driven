@@ -88,3 +88,20 @@ Evidência detalhada: [financeiro-idempotencia-lancamentos-api-2026-12-21.md](fi
 - [x] Apple/TestFlight permanece adiado conforme decisão anterior.
 
 Esta atualização substitui o estado financeiro anterior. Os itens marcados como pendentes dependem de autenticação e evidência operacional; os checks sem JWT não cobrem gravação ou isolamento.
+
+## Revalidação sequencial — 21/12/2026, 06:33 BRT
+
+- [x] Reconsultar o PR Finance #111 e os checks do head atual: `operation-store` e `browser-store` passaram no run #50766646633. A integração autenticada e a ativação continuam pendentes.
+- [x] Reconsultar o PR Native #191: `package-tests` passou; captura de source heads e build dos bundles foram pulados no head. Isso não fecha a integração ou publicação dos cinco remotes.
+- [x] Verificar os secrets Android somente por nome e confirmar no workflow que aceita JWT ou email/senha como secrets separados. Nenhum valor foi lido.
+- [x] Revalidar a evidência do Tenancy na main: aceitação transacional e teste de revogação estão presentes; CI transacional citado é de commit ancestral.
+- [ ] Renovar/configurar credencial sintética válida e executar smoke autenticado Android em Dev; só depois executar HML.
+- [ ] Integrar e validar os cinco bundles Native correntes, upload/promoção OIDC, autenticação e rollback em Dev → HML → produção.
+- [ ] Fechar matriz financeira: clientes antigos, dados corrompidos, rollback e falhas integradas cliente/API autenticadas, CORS, tenant, navegador e Android; ativar gradualmente.
+- [ ] Demonstrar convites reais sintéticos por ambiente: entrega/aceite, usuário e tenant errados, replay/revogação, persistência e isolamento.
+- [ ] Executar piloto real do runtime .NET 11 nas seis APIs, com esteiras, observabilidade, autorização, rollback e promoção; a validação local offline não substitui o piloto.
+- [ ] Executar as suites Jest/Karma completas das seis aplicações, além dos builds PUBLISH já evidenciados.
+- [ ] Restaurar aprovação obrigatória nas oito regras: habilitar plano GitHub elegível para regras em repositórios privados e adicionar pelo menos uma pessoa revisora além do autor.
+- [x] Apple/TestFlight permanece adiado.
+
+Evidência detalhada: [fechamento-evidencias-2026-12-21.md](fechamento-evidencias-2026-12-21.md).
