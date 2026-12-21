@@ -1,6 +1,29 @@
 # Checklist de fechamento: Native Federation, .NET e ambientes
 
-?ltima atualiza??o: 20/12/2026. Esta ? a lista de acompanhamento do trabalho em andamento. Marcar um item somente com evid?ncia vinculada; testes sint?ticos, health checks e CI isolado n?o equivalem a valida??o funcional em ambiente real. Novas descobertas podem acrescentar tarefas. Ordem de promo??o: desenvolvimento ? homologa??o ? produ??o. Apple/TestFlight est? fora deste fechamento, conforme solicita??o anterior.
+?ltima atualiza??o: 21/12/2026. Esta ? a lista de acompanhamento do trabalho em andamento. Marcar um item somente com evid?ncia vinculada; testes sint?ticos, health checks e CI isolado n?o equivalem a valida??o funcional em ambiente real. Novas descobertas podem acrescentar tarefas. Ordem de promo??o: desenvolvimento ? homologa??o ? produ??o. Apple/TestFlight est? fora deste fechamento, conforme solicita??o anterior.
+
+## Retrato atual do fechamento — 21/12/2026
+
+### Concluído nesta rodada
+
+- [x] Atualizar a documentação com os bloqueios AWS e o diagnóstico Android Native atual; PR spec-driven #212 integrado.
+- [x] Integrar o PR mobile #19, com checks de contrato, Android e iOS verdes, para registrar respostas e falhas de rede sanitizadas no smoke.
+- [x] Reconstruir um artefato Native de Dev a partir do `develop` após a correção de loader do shell #189 e compilar/instalar um APK diagnóstico. A tentativa não publicou o artefato.
+- [x] Confirmar que as APIs Dev rejeitam a sessão JWT armazenada com HTTP 401; o token passa apenas a checagem de formato. A causa exata ainda não foi determinada.
+- [x] Reconfirmar AccessDenied de leitura para SSM, CloudTrail e IAM Access Analyzer. Nenhuma política ou recurso AWS foi alterado.
+- [x] Fechar o PR Dashboard #79 como duplicado superado pelo #81.
+
+### Pendente para fechar
+
+- [ ] **Financeiro:** integrar armazenamento IndexedDB seguro ao fluxo real e desenhar/migrar pendências sem perda; validar esquema antigo/novo, dados inválidos, recuperação e rollback; provar integração cliente + API + Mongo sob concorrência, falhas parciais e confirmação perdida. As flags de V2 continuam desligadas; falta matriz Android de versões/rede e rollout Dev → HML → produção.
+- [ ] **Native Federation e Design System:** renovar a sessão de teste Dev, passar smoke autenticado dos cinco remotos em Android e então testar HML. O candidato atual não foi publicado. PR Dashboard #81 continua aberto com conflito em `develop`, embora seus checks estejam verdes; revisar/atualizar o candidato antes de integrar. Validar tarball exato do Design System nos consumidores, trusts/policies OIDC e cache/retention/rollback; só então promover Dev → HML → produção com smokes.
+- [ ] **.NET 11:** executar piloto isolado em Lambda com runtime próprio; concluir pacote, CI, observabilidade, rollback, integrações, autorização e isolamento e promover as seis APIs em sequência. A identidade local ainda recebe AccessDenied para `ssm:DescribeParameters`, `cloudtrail:DescribeTrails` e `access-analyzer:ListAnalyzers`; backend de Terraform, bucket versionado e parâmetros/dados isolados ainda precisam ser confirmados pelo administrador. O runtime gerenciado Lambda observado permanece `dotnet10`.
+- [ ] **Fluxos do produto e ambientes:** smoke autenticado e rollback da exclusão de funcionário em produção; inventariar e reconciliar fixtures sintéticos de Dev/HML; terminar testes funcionais autenticados de negócio e paridade entre ambientes.
+- [ ] **Android:** testar mudança/perda/retorno de rede, troca de dispositivo/versão, recuperação de pendências e produção depois dos gates web/API.
+- [ ] **Governança GitHub:** o PR de template Angular #26 tem checks verdes, mas exige uma aprovação independente e foi aberto pela própria `lenin123`. É necessário um segundo colaborador com permissão Write. Depois do fechamento, confirmar os oito alvos originais e restaurar uma aprovação sem presumir nomes.
+- [ ] **Credenciais temporárias:** administrador deve revogar/neutralizar o token temporário de CodeArtifact documentado no histórico; confirmar a remoção sem ler ou imprimir o segredo.
+
+O diagnóstico Android Dev está em [native-android-dev-token-401-2026-12-21.md](native-android-dev-token-401-2026-12-21.md), os bloqueios AWS em [aws-piloto-dotnet11-bloqueios-permissao-2026-12-21.md](aws-piloto-dotnet11-bloqueios-permissao-2026-12-21.md), o estado do PR de template em [angular-template-22.3.4-2026-12-21.md](angular-template-22.3.4-2026-12-21.md), e o conflito atual do Dashboard pode ser acompanhado em [PR #81](https://github.com/vyracare/vyracare-app-dashboard-mfe/pull/81).
 
 ## O que libera o fechamento
 
