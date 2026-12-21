@@ -2,7 +2,7 @@
 
 ## Estado
 
-O PR [#73 da API financeira](https://github.com/vyracare/vyracare-api-finance/pull/73) adiciona uma barreira versionada para o endpoint `POST /api/finance/entries`. O PR está aberto e não foi integrado nem publicado. Nenhuma variável de ambiente foi alterada.
+O PR [#73 da API financeira](https://github.com/vyracare/vyracare-api-finance/pull/73) adiciona uma barreira versionada para o endpoint `POST /api/finance/entries`. O PR está aberto e não foi integrado nem publicado. Nenhuma variável de ambiente foi alterada. O suporte de configuração na esteira reutilizável está proposto no [PR #46 da infraestrutura .NET](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/46); os chamadores da API e o cabeçalho CORS correspondente estão incluídos no PR #73.
 
 A mudança mantém compatibilidade enquanto os novos controles estiverem desligados. Quando a barreira estiver ativa para um tenant, clientes sem o cabeçalho `X-Finance-Entry-Client-Version: 2` recebem HTTP 426 antes de qualquer escrita. Um cliente que declare versão 2 precisa também enviar uma chave UUID estável em `Idempotency-Key`; sem chave, recebe HTTP 400.
 
