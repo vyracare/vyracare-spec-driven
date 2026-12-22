@@ -355,3 +355,14 @@ A configuração local do app não define `server.url` nem `iosScheme`; Android 
 - [ ] Corrigir a cadeia Native HML e produzir um artifact a partir do source aprovado do branch de release. Validar artifact, pointer e smoke HML antes de abrir promoção para `main`.
 - [ ] CORS segue pendente de deploy sequencial Dev → HML → produção, com validação OPTIONS/autenticada e allowlist por ambiente.
 
+### Compatibilidade IndexedDB durante a preparação do armazenamento cifrado — 21/12/2026
+
+- [x] Corrigir o risco de quebrar clientes IndexedDB v1: armazenamento cifrado em banco separado, sem elevar o schema legado.
+- [x] Preservar pendências legadas: cópia v1→cifrado confirmada; cópia de origem permanece até resolução; remoção ordenada impede reaparecimento após interrupção.
+- [x] TypeScript 6.0.3 passou e a suíte Chromium serializada passou 8/8; `git diff --check` passou. O teste do adaptador passou 2/2. Evidência local, ainda sujeita aos checks remotos e Jest do PR.
+- [x] PR Finance [#115](https://github.com/vyracare/vyracare-app-finance-mfe/pull/115) aberto contra `develop`; run do experimento [#50931110554](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50931110554) estava em execução no registro.
+- [ ] Concluir CI/Jest e revisão independente do PR #115; integrar pelo fluxo normal.
+- [ ] Definir e testar recuperação acionável para chave ausente/corrompida e falhas parciais. Manter gates desligados até essa validação.
+- [ ] Testar cliente e API juntos com resposta perdida e reconciliação em Dev; validar Android e rollback; depois HML → produção.
+- [ ] Somente após promoção por etapas, avaliar a ativação de `financePendingEncryptedStorage`, `invoiceSafeCreation` e barreira server-side de clientes antigos. Nenhum flag mudou nesta etapa.
+

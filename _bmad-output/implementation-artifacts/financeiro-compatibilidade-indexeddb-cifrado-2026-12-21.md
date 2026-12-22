@@ -1,0 +1,39 @@
+---
+title: Financeiro — compatibilidade IndexedDB v1 e armazenamento cifrado
+type: implementation-progress
+status: pull-request-open-ci-running-rollout-disabled
+date: 2026-12-21
+---
+
+## Risco identificado
+
+O adaptador cifrado integrado em `develop` abria o mesmo banco IndexedDB da versão anterior como schema v2. Clientes que ainda abrem esse banco como v1 podem receber `VersionError`. Separar os bancos evita o erro, mas uma separação sem migração deixaria pendências antigas no banco v1 invisíveis para o cliente cifrado.
+
+Dev e HML consultam a política de criação por tenant e podem ler o armazenamento v1, embora a criação segura e o gate de criptografia permaneçam desligados. Por isso a cópia de dados antigos faz parte do contrato antes de qualquer ativação.
+
+## Correção proposta
+
+O PR [#115](https://github.com/vyracare/vyracare-app-finance-mfe/pull/115), commit `56f3dbd3d377382c9f5cc5a0805a48cd9d5b6ec4`, mantém o banco legado v1 e grava os novos registros cifrados no banco `vyracare-finance-pending-encrypted`, schema v1.
+
+- Na primeira leitura, copia a pendência antiga para o banco cifrado e confere o valor antes de devolver sucesso.
+- Mantém a cópia antiga enquanto a pendência não for resolvida.
+- Ao concluir, remove e confirma a remoção da cópia antiga antes de apagar a cópia cifrada. Se houver interrupção, a cópia cifrada confirmada permanece e a operação pode ser reconciliada.
+- Se o ciphertext estiver corrompido ou a chave não existir, falha fechada; não apaga o registro legado. A recuperação automática da chave e uma experiência operacional de recuperação ainda não foram validadas.
+- Nenhum flag de rollout foi ativado e não houve publicação em ambiente.
+
+## Evidência local
+
+- Type-check estrito com TypeScript 6.0.3 passou para os arquivos da store e da migração.
+- A suíte Chromium real passou 8/8 testes em execução serial, incluindo clientes antigos em schema v1, cópia de pendência, retenção do dado de origem em caso de corrupção e limpeza depois da resolução.
+- O teste do adaptador passou 2/2 e `git diff --check` passou.
+- O workflow do PR [#115, run #50931110554](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50931110554) estava em execução durante este registro. A suíte Jest Angular depende do resultado do CI; não foi declarada aprovada localmente.
+
+Essas evidências não cobrem uma sessão autenticada com a API, resposta perdida API/browser, Android, perda real do perfil do navegador nem rollback de uma versão implantada. Não autorizam a ativação dos flags.
+
+## Próximos critérios
+
+1. Aguardar checks completos do PR #115 e revisão independente antes de integrar.
+2. Validar, com conta de teste e dados sintéticos, criação, resposta perdida, reconciliação, registro corrompido, chave ausente e recuperação da pendência sem descarte.
+3. Aprovar a política de bloqueio de clientes anteriores e a UX de recuperação antes de habilitar armazenamento cifrado.
+4. Executar a validação autenticada do cliente/API primeiro em Dev, depois HML e por último produção, mantendo os gates desligados até cada etapa ser aprovada.
+5. Validar Android e rollback em cada etapa; preservar dados reais e manter procedimento de suporte para registros legados.
