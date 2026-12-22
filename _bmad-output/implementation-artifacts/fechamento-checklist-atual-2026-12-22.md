@@ -54,6 +54,8 @@ Passos para cadastrar os dois secrets de produção:
 
 O workflow autentica a conta por HTTPS, mascara o token e usa a sessão temporária no emulador. O JWT atual está expirado, então o fallback não serve até ser renovado.
 
+- [x] As seis APIs passaram workflows de validação sem deploy, disparados agora em `main` com SDK .NET 10.0.405: [Authentication #50975530600](https://github.com/vyracare/vyracare-api-authentication/actions/runs/50975530600), [Finance #50975531182](https://github.com/vyracare/vyracare-api-finance/actions/runs/50975531182), [Proceedings #50975531322](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/50975531322), [Client #50975531078](https://github.com/vyracare/vyracare-api-client/actions/runs/50975531078), [Tenancy #50975530464](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/50975530464) e [Appointments #50975531106](https://github.com/vyracare/vyracare-api-appointments/actions/runs/50975531106). Todos concluíram com sucesso; Finance, Client e Appointments também passaram seus fluxos com MongoDB sintético. Isso não comprova chamadas autenticadas reais às APIs AWS em Dev/HML/produção nem substitui o smoke Android/web.
+
 ## Checklist restante para fechar
 
 ### Financeiro
