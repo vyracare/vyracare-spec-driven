@@ -307,11 +307,15 @@ Criar como **Environment secrets** em `native-dev-webview`, `native-hml-webview`
 - [ ] Este exercício validou rollback do índice do shell em Dev. Ainda faltam exercícios equivalentes em HML e produção, e rollback coordenado dos cinco microfrontends com fluxo autenticado.
 - [ ] O CI das PRs #56, #57 e #58 passou; os três PRs foram integrados.
 
-## Passo para completar os secrets do smoke Android
+## Passo a passo dos secrets para smoke Android
+
+- [x] Verificação dos nomes no GitHub confirmou que os environments **native-dev-webview** e **native-hml-webview** já possuem os secrets de e-mail, senha e JWT. Os valores não foram lidos.
+- [x] O preflight Android usa e-mail e senha para chamar o login do próprio ambiente e criar um JWT novo a cada execução. O secret de JWT é uma alternativa de fallback; não é preciso adicionar outro token estático se as credenciais de login estiverem válidas.
+
+Se for necessário atualizar a conta de teste:
 
 1. Abra [Settings → Environments do app mobile](https://github.com/vyracare/vyracare-app-mobile/settings/environments).
-2. Abra o environment **native-dev-webview**, clique em **Add environment secret** e cadastre o nome exato **NATIVE_DEV_TEST_JWT** com um JWT de teste atual de Dev.
-3. Abra **native-hml-webview** e cadastre **NATIVE_HML_TEST_JWT** com um JWT atual de HML.
-4. Salve cada secret sem compartilhá-lo em issue, PR ou conversa. O JWT tem validade limitada; atualize o secret quando expirar.
-5. Avise apenas que os dois secrets foram cadastrados; então o smoke poderá ser executado sem revelar os valores.
+2. Abra **native-dev-webview**. Em **Environment secrets**, edite **NATIVE_DEV_TEST_EMAIL** e **NATIVE_DEV_TEST_PASSWORD** com a conta de teste de Dev. O secret de JWT pode permanecer como fallback.
+3. Abra **native-hml-webview** e atualize **NATIVE_HML_TEST_EMAIL** e **NATIVE_HML_TEST_PASSWORD** com a conta de teste de HML.
+4. Salve os secrets sem compartilhá-los em issue, PR ou conversa. Depois informe apenas que a conta de teste foi atualizada ou que os secrets já estavam configurados.
 
