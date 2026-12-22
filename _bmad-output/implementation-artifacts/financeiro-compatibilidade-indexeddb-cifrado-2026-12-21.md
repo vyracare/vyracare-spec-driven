@@ -53,3 +53,10 @@ O CI sintético cobre a interação browser/API com falha parcial, resposta perd
 - [x] O CI remoto Angular/Jest [#50940366659](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50940366659) e o CI da operação sintética [#50940374117](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50940374117) passaram. Builds, cobertura, IndexedDB cifrado, cliente/API sintéticos, retry idempotente e recuperação após perda de resposta ficaram verdes.
 - [ ] O PR #115 continua sem revisão independente e sem merge. Não ativar os flags; o armazenamento cifrado ainda não foi promovido para ambiente.
 - [ ] Permanecem pendentes uma recuperação acionável para chave/dado corrompido, prova de rollback e testes autenticados com API implantada nos três ambientes.
+
+### Promotion HML backend after Dev validation — 22/12/2026
+
+- The six HML APIs were deployed in sequence through the managed workflow: Appointments run [#50940580039](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/50940580039), Authentication [#50941083972](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/50941083972), Client [#50941684412](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/50941684412), Finance [#50942167091](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/50942167091), Proceedings [#50942703345](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/50942703345), Tenancy [#50943139906](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/50943139906).
+- For each HML API, `/health` returned HTTP 200 and a browser-origin OPTIONS preflight returned 204 with `https://d2ukbrzje889m2.cloudfront.net`. Finance additionally returned `idempotency-key` and `x-invoice-client-version` in allow-headers.
+- The six Lambdas remain on `dotnet10`; this deployment only validates CORS and the current managed build path.
+- The client + HML Android authenticated smoke is pending run [#50943918680](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50943918680). No production API was changed.
