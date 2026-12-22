@@ -175,3 +175,32 @@ Esta seção substitui afirmações anteriores de que HML/produção Native aind
 
 - [ ] A API de rulesets da organização retornou 403 porque a organização está no GitHub Free. As regras de aprovação obrigatória nos oito repositórios não podem ser reativadas nesse plano para os repositórios privados; a configuração exige plano que ofereça branch protection para privados e um segundo revisor para PRs criados por lenin123. Não é possível aprovar a própria PR.
 - [x] Apple/TestFlight permanece adiado, conforme decisão anterior do usuário.
+
+
+## Fechamento desta interação — 22/12/2026
+
+Esta seção é a evidência mais recente e substitui as pendências de smoke Android Dev/HML registradas acima. O timeout do resolver Native passou de 5 para 15 segundos para absorver respostas lentas no cold start do WebView. A mudança foi integrada no shell por [PR #206](https://github.com/vyracare/vyracare-app-shell/pull/206) (main `881d4040b63d3a484c2179102bae1776823904d4`) e retroportada por [PR #208](https://github.com/vyracare/vyracare-app-shell/pull/208) (`dd9ceb8913707a593b82ea1462dbaa908da71382)).
+
+### Shell, Android e Live Update
+
+- [x] Os builds versionados da revisão corrigida passaram em Dev [#51029155558](https://github.com/vyracare/vyracare-app-shell/actions/runs/51029155558), HML [#51029155479](https://github.com/vyracare/vyracare-app-shell/actions/runs/51029155479) e produção [#51029155508](https://github.com/vyracare/vyracare-app-shell/actions/runs/51029155508).
+- [x] Smoke Android autenticado HML, usando o artefato Native HML dessa revisão, passou em [run #51029462261](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51029462261): build do APK diagnóstico, autenticação e teste dos cinco MFEs no WebView concluíram com sucesso.
+- [x] O primeiro smoke Dev [#51029762556](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51029762556) recebeu um SHA-256 incompleto (63 caracteres; faltou o zero final) e foi interrompido antes de construir o APK. Com o digest integral de 64 caracteres, o smoke [#51032412099](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51032412099) passou: artefato verificado, APK construído, sessão autenticada e os cinco MFEs testados no Android WebView.
+- [x] A esteira Live Update publicou os canais, nessa ordem final, usando os builds versionados correspondentes: Dev [#51031428705](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51031428705), HML [#51031674726](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51031674726) e produção [#51031915826](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51031915826). Os manifests de canal foram lidos após a publicação e cada bundle retornou HTTP 200:
+  - Dev: `manual-51031428705-1`
+  - HML: `manual-51031674726-1`
+  - Produção: `manual-51031915826-1`
+- [x] Depois da promoção ordenada, os três canais apontam para o bundle da mesma revisão do shell.
+- [ ] Exceção operacional: a publicação automática de `main`, run do shell [#51028294521](https://github.com/vyracare/vyracare-app-shell/actions/runs/51028294521), acionou um Live Update de produção antes dos builds HML/Dev desta rodada. Produção foi republicada por último e os manifests finais estão alinhados, mas ainda precisamos ajustar/validar o gatilho automático para impedir futuras promoções fora da sequência Dev → HML → produção.
+- [ ] Smoke Android autenticado de produção aguarda cadastrar `NATIVE_PRODUCTION_TEST_EMAIL` e `NATIVE_PRODUCTION_TEST_PASSWORD` em `native-production-webview`; o JWT existente expirou. Não enviar credenciais no chat.
+
+### Itens que continuam pendentes
+
+- [ ] Smoke web autenticado nas rotas dos cinco MFEs em Dev, HML e produção.
+- [ ] Financeiro: operações reais de recebimento e pagamento, idempotência/retry após resposta perdida, falha parcial, reconciliação, isolamento de empresa e fluxo Android autenticado em Dev/HML.
+- [ ] Financeiro: compatibilidade com versão antiga, armazenamento corrompido, recuperação de dados e rollback.
+- [ ] Native Federation: definir retenção/lifecycle seguro dos artefatos antigos e executar rollback real com smoke durante e após a reversão.
+- [ ] APIs .NET 10: smoke autenticado das seis APIs nos três ambientes, com autorização, isolamento por empresa, integrações, falhas parciais e observabilidade. Os 18 Lambdas continuam em `dotnet10`, runtime gerenciado mais recente oferecido pela AWS; .NET 11 não está disponível como runtime Lambda gerenciado.
+- [ ] Tenancy: comprovar convite → aceite → membership ativa → JWT renovado → autorização/isolamento em cada ambiente e confirmar paridade de empresas/perfis sem copiar dados de teste para produção.
+- [ ] Governança GitHub: a organização continua no Free e com um único membro. Aprovação obrigatória em repositórios privados depende de plano compatível e de um revisor independente para PRs criadas por `lenin123`; a API de rulesets não permitiu concluir a configuração.
+- [x] Apple/TestFlight continua adiado conforme decisão do usuário.
