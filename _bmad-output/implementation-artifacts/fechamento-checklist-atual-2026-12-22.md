@@ -217,3 +217,22 @@ Esta seção é a evidência mais recente e substitui as pendências de smoke An
 - [ ] Aprovação de deployment nos três Environments segue sem configurada. Um workflow disparado pela própria conta revisora não pode ser aprovado por essa mesma conta; não ativar uma regra que bloqueie a publicação sem um segundo revisor independente.
 - [ ] Para produção, faltam `NATIVE_PRODUCTION_TEST_EMAIL` e `NATIVE_PRODUCTION_TEST_PASSWORD` em `native-production-webview`; o JWT existente está expirado.
 - [ ] .NET 11 continua sendo a versão STS mais recente e .NET 10 é LTS. A AWS oferece `dotnet10` como runtime gerenciado, mas aceita imagens/container customizados. O piloto .NET 11 e sua esteira/observabilidade/rollback continuam pendentes; a escolha entre adotar STS via imagem própria e manter LTS gerenciado deve ser registrada antes de promover a mudança para produção. [Política Microsoft](https://dotnet.microsoft.com/en-us/platform/support/policy) · [runtimes Lambda](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) · [imagens .NET Lambda](https://docs.aws.amazon.com/lambda/latest/dg/csharp-image.html)
+
+
+## Atualização — revalidação do piloto .NET 11 e setup de smokes Android — 22/12/2026
+
+### Piloto .NET 11
+
+- [x] Reexecutei, na branch `codex/dotnet11-dev-pilot-20261220`, os seis workflows declarados como **no deployment**. Todos concluíram com sucesso: Auth [#51037752065](https://github.com/vyracare/vyracare-api-authentication/actions/runs/51037752065), Client [#51037753460](https://github.com/vyracare/vyracare-api-client/actions/runs/51037753460), Appointments [#51037752988](https://github.com/vyracare/vyracare-api-appointments/actions/runs/51037752988), Finance [#51037752948](https://github.com/vyracare/vyracare-api-finance/actions/runs/51037752948), Proceedings [#51037752155](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/51037752155) e Tenancy [#51037751910](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/51037751910). Os fluxos executaram restore com auditoria, testes e geração/validação de pacote sintético, sem atualizar AWS.
+- [ ] Uma consulta AWS somente leitura na credencial atualmente ativa do CLI, região `us-east-1`, retornou `ResourceNotFoundException` para `vyracare-dotnet11-pilot-dev`. Portanto, não há evidência de Lambda candidata implantada nessa conta/região; não rodar apply/deploy antes de configurar state remoto, OIDC, bucket versionado, parâmetros SecureString/KMS e a validação do endpoint do piloto.
+- [ ] Permanecem necessários um piloto real isolado em Dev, smoke autenticado da API, observabilidade, exercício de rollback e só então decisão de promoção. Não promover para HML/produção apenas com os seis workflows sintéticos.
+
+### Configuração de secrets para repetir o smoke Android
+
+O smoke Android autenticado de Dev [#51032412099](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51032412099) e o de HML [#51029462261](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51029462261) já passaram nesta revisão. Para cadastrar/renovar os JWTs de teste necessários a novas execuções, usar secrets **do environment**, nunca valores no repositório ou no chat:
+
+1. Abrir [Environments do repositório mobile](https://github.com/vyracare/vyracare-app-mobile/settings/environments).
+2. Abrir `native-dev-webview`; em **Environment secrets**, escolher **Add environment secret** (ou atualizar a chave existente) e salvar `NATIVE_DEV_TEST_JWT` com um JWT de teste válido de Dev.
+3. Abrir `native-hml-webview` e salvar `NATIVE_HML_TEST_JWT` com um JWT de teste válido de HML.
+4. Não usar um token Dev em HML, nem copiar token para conversa/issue/log. Depois de salvar, disparar os smokes Android correspondentes e registrar os run IDs.
+5. Para o smoke de produção ainda diferente desse fluxo, o environment `native-production-webview` precisa de `NATIVE_PRODUCTION_TEST_EMAIL` e `NATIVE_PRODUCTION_TEST_PASSWORD`; usar conta de teste dedicada, jamais enviar esses valores no chat.
