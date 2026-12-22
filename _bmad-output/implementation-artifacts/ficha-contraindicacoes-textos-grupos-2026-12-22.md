@@ -49,12 +49,17 @@ Campo de detalhe: “Se respondeu SIM, informe qual condição, alergia, medicam
 
 ## Promoção por ambiente
 
-Na última leitura, o PR #78 está aberto, `MERGEABLE`, com `REVIEW_REQUIRED` e sem checks publicados no PR. O commit acima ainda não foi integrado à `main`; portanto, esta ficha ainda não foi publicada em Dev, HML ou produção. A ordem exigida é Dev → HML → produção, com validação entre ambientes. Não marcar a promoção como concluída até confirmar os workflows e os artefatos de cada ambiente.
+- PR #78 foi integrado via bypass administrativo autorizado após build/testes locais; merge commit `8340536d4c6a1ca73a0327b18eebb3594749bc21`. O bypass não conta como revisão independente.
+- A publicação Native de Dev passou em [run #51119797204](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/51119797204): build, upload e promoção concluídos com sucesso.
+- O smoke web autenticado de Dev passou em [run #51120729854](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51120729854), navegando pelas cinco áreas em modo somente leitura.
+- O workflow HML foi iniciado em [run #51121319319](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/51121319319); aguarda conclusão e smoke HML.
+- O push de PR #78 também acionou a esteira antiga `PUBLISH`. Ela mapeou `main` para produção (`BUILD_CONFIGURATION=production`, prefixo `green`) e publicou o bundle Native em [run #51119797350](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/51119797350), antes da validação Dev/HML. Este fato está registrado como desvio da ordem Dev → HML → produção; a publicação geral não substitui a promoção verificada do mesmo artefato.
+- PR [#79](https://github.com/vyracare/vyracare-app-user-mfe/pull/79), merge commit `1b94b5298049d690363b63d085096af2df2c5916`, corrigiu o gatilho: `develop` publica Dev e `release/**` publica HML; `main` não aciona mais a esteira geral de produção.
+- Ainda é necessário concluir HML e, após isso, uma promoção de produção baseada em artefato validado. O publisher Native dedicado continua fail-closed; a disponibilidade do bundle em produção pelo run antigo não prova essa promoção nem o smoke autenticado.
 
 ## Smoke autenticado de produção
 
-O último smoke web de produção, [run #51107744050](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51107744050), parou no preflight por HTTP 401 ao autenticar; não navegou nem gravou dados. A tentativa autorizada de usar uma conta sintética de produção não conseguiu produzir uma credencial que a API aceitasse. O endpoint de recuperação retornou HTTP 400 para as formas de corpo testadas, e uma atualização controlada de hash na conta sintética permaneceu sem autenticação confirmada. Não reutilizar essa conta nem marcar o smoke como resolvido sem reconciliar API, banco e secrets de forma verificável. Nenhum valor de credencial foi registrado neste documento.
-
+O último smoke web de produção, [run #51107744050](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51107744050), parou no preflight por HTTP 401; não navegou nem gravou dados. A recuperação de senha retornou HTTP 400 para as formas de corpo tentadas. Por autorização do usuário, foi atualizada a credencial hash de uma conta sintética de Owner em produção, mas o login da API continuou em HTTP 401; os secrets de produção do GitHub não foram atualizados. A conta não deve ser usada como credencial válida até reconciliar a conta, o hash e o endpoint com um login HTTP 200. Nenhum valor de credencial foi registrado neste documento.
 ## Critério do Design System
 
 Todo componente macro reutilizável deve ser criado e documentado no `vyracare-design-system`, depois consumido pelos MFEs. Esta alteração usa somente componentes já existentes e respeita esse padrão.

@@ -601,9 +601,10 @@ Se for necessário atualizar a conta de teste:
 
 ## Atualização da ficha de contraindicações — 22/12/2026
 
-- [x] O MFE foi atualizado para os cinco grupos e os 13 textos solicitados; commit `24a0363` está no PR [#78](https://github.com/vyracare/vyracare-app-user-mfe/pull/78).
-- [x] Jest (10 suítes/40 testes) e build Angular passaram localmente com Node 26.15.1. O build mantém um aviso do orçamento SCSS da página de pacientes.
-- [x] A especificação de pacientes foi atualizada e a evidência desta rodada foi registrada.
-- [ ] O PR #78 segue aguardando revisão, sem checks publicados; não integrado à `main`.
-- [ ] Publicar e validar Dev → HML → produção, após integração e validação em cada ambiente.
-- [ ] Smoke autenticado de produção permanece bloqueado: o run [#51107744050](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51107744050) falhou no preflight com HTTP 401. As tentativas de recuperar/atualizar uma conta sintética não produziram login HTTP 200. Não declarar credenciais ou smoke válidos antes de reconciliação comprovada.
+- [x] Os cinco grupos e 13 textos solicitados foram integrados pelo PR [#78](https://github.com/vyracare/vyracare-app-user-mfe/pull/78), merge commit `8340536d4c6a1ca73a0327b18eebb3594749bc21`, via bypass administrativo autorizado; isso não conta como revisão independente.
+- [x] Jest (10 suítes/40 testes) e build Angular passaram localmente com Node 26.15.1. O build mantém aviso de orçamento SCSS da página de pacientes.
+- [x] Publicação Native Dev passou no [run #51119797204](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/51119797204) e smoke autenticado das cinco áreas passou no [run #51120729854](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51120729854).
+- [x] PR [#79](https://github.com/vyracare/vyracare-app-user-mfe/pull/79), merge `1b94b5298049d690363b63d085096af2df2c5916`, retirou a publicação automática de `main` para produção e direcionou `develop` a Dev e `release/**` a HML.
+- [x] O run geral [#51119797350](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/51119797350) publicou o bundle Native de produção antes de Dev/HML por causa do gatilho anterior. A ordem pedida foi violada; esse run não comprova promoção de mesmo artefato validado em HML.
+- [ ] HML [run #51121319319](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/51121319319) está em andamento; concluir publicação e smoke autenticado.
+- [ ] Produção ainda precisa promoção Native segura após HML e smoke autenticado. O login falha com HTTP 401; a tentativa de atualizar uma conta sintética não resultou em login HTTP 200.
