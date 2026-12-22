@@ -133,3 +133,31 @@ Para prontuarios anteriores a essa regra, `GET /api/client/patients/{id}/notes` 
 - `vyracare-api-client`: persistencia, busca, atualizacao autorizada e notas;
 - `vyracare-api-authentication`: claims de autorizacao;
 - `vyracare-app-shell`: rotas e navegacao lateral.
+
+## Ficha complementar de contraindicacoes
+
+A ficha de cadastro do paciente pode enviar o objeto opcional `contraindications`. O objeto tem 13 respostas tri-state (`true`, `false` ou `null`) e `details`:
+
+- alergia a cosmeticos ou produtos botanicos (`cosmeticsOrBotanicalAllergy`);
+- sensibilidade da pele (`skinSensitivity`);
+- pele facial sensibilizada ou feridas (`sensitizedFacialSkinOrWounds`);
+- uso de acidos ou tratamento dermatologico (`usesAcidsOrDermatologicTreatment`);
+- marca-passo ou dispositivo implantado (`pacemakerOrImplantedDevice`);
+- epilepsia, convulsoes ou problema cardiaco (`epilepsySeizuresOrCardiacIssue`);
+- implantes metalicos na area (`metalImplantsInTreatmentArea`);
+- fotossensibilidade ou epilepsia desencadeada por luz (`photosensitivityOrLightTriggeredEpilepsy`);
+- medicamento fotossensibilizante (`usesPhotosensitizingMedication`);
+- condicao ocular que requer cuidado com luz (`ocularConditionRequiringLightPrecautions`);
+- condicao dermatologica ativa (`activeDermatologicCondition`);
+- procedimento facial recente (`recentFacialProcedure`);
+- gravidez ou possibilidade de gravidez (`pregnantOrPossiblePregnancy`).
+
+No formulario novo, cada resposta deve ser marcada como Sim ou Nao; se qualquer resposta for Sim, `details` deve descrever a condicao, alergia, medicamento ou tratamento informado. Na API, a propriedade e opcional para compatibilidade com clientes antigos. Valores `null` representam uma resposta ainda desconhecida ou nao coletada e nao devem ser convertidos para `false`.
+
+`POST /api/client/patients` persiste o objeto no documento do paciente sob `contraindications`. `PUT /api/client/patients/{id}` substitui esse objeto somente quando a propriedade e enviada; quando um cliente antigo a omite, o handler conserva o valor existente. Documentos antigos sem o objeto continuam validos e nao precisam de migracao destrutiva.
+
+No MFE, as perguntas usam os componentes existentes `vc-select` e `vc-textarea` do Design System. Essa ficha nao introduz um novo componente macro; qualquer macro reutilizavel futuro deve ser implementado no `vyracare-design-system` antes de ser consumido pelos MFEs.
+
+O campo booleano legado `pregnantOrBreastfeeding` permanece no contrato. Quando um prontuario antigo ainda nao tem `contraindications`, esse valor pode sugerir uma resposta positiva na pergunta de gravidez, mas nao deve preencher as outras 12 respostas.
+
+Implementacao e evidencias da rodada: [ficha complementar de contraindicacoes — 22/12/2026](../_bmad-output/implementation-artifacts/ficha-complementar-contraindicacoes-2026-12-22.md).
