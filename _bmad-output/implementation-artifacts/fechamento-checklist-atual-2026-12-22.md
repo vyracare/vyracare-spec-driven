@@ -76,7 +76,18 @@ O workflow autentica a conta por HTTPS, mascara o token e usa a sessão temporá
 - [x] Histórico de versões dos pointers pointers/{ambiente}/current.json: os cinco de Dev têm versões anteriores; em HML, somente Perfil tem duas versões e os outros quatro têm uma; em produção, cada um dos cinco tem uma versão. Nenhum delete marker foi encontrado.
 - [ ] Falta política de lifecycle/expiração para os artefatos Native, então versões antigas ficam retidas sem prazo e podem elevar custo. O rollback real ainda não foi exercitado; os pointers de produção com uma versão não comprovam que há versão anterior restaurável.
 - [x] Amostra dos roles de publicação/promote do Dashboard em Dev/HML/produção: roles de upload leem/escrevem apenas releases/{ambiente}/*; roles de promote leem/escrevem apenas o objeto pointer do ambiente; não foi concedido DeleteObject nesses roles amostrados. O trust OIDC está limitado à branch de experimento exata, ao GitHub Environment e ao SHA/ref do reusable workflow configurado. As branch policies dos três environments também só permitem as branches de experimento.
-- [ ] Essa amostra de IAM é somente do Dashboard, não dos 30 roles dos cinco MFEs. Os workflows de publicação Native inspecionados não aceitam a branch main e as allowlists dos environments vistos estão presas às branches de experimento. É necessário construir a esteira controlada para main e atualizar trust/branch policies com os mesmos limites antes da promoção dos commits atuais.
+- [ ] Essa amostra de IAM é somente do Dashboard, não dos 30 roles dos cinco MFEs. Os workflows de publicação Native inspecionados não aceitam a branch main e as allowlists dos environments vistos estão presas às branches de experimento.
+- [x] Leitura read-only dos 15 pointers S3 em 22/12 extraiu o source commit da URL de cada nativeEntry. Nenhum ambiente está no source commit atual de main dos cinco MFEs:
+
+| MFE | main atual | Dev | HML | Produção |
+|---|---|---|---|---|
+| Dashboard | 4a35f28e22c2 | 8c156422d77f | 0be1cff5b934 | 0be1cff5b934 |
+| Usuários | 175d49e48f13 | abb0fce53902 | 99112c90a2d2 | 99112c90a2d2 |
+| Perfil | ee81603d6560 | e789e3286b3a | e789e3286b3a | 29bcd7dd3d6c |
+| Atendimentos | 5f4f82dc512e | 33cc00684ea4 | a1b904ad3310 | 6868867832d5 |
+| Financeiro | b0d62c54df13 | 6fa1dc6a3a55 | f4e40cf06125 | f4e40cf06125 |
+- [x] Os workflows PUBLISH de main passaram com os commits atuais: Dashboard [#50975002787](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/50975002787), Usuários [#50961191299](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/50961191299), Perfil [#50961201224](https://github.com/vyracare/vyracare-app-profile-mfe/actions/runs/50961201224), Atendimentos [#50961213297](https://github.com/vyracare/vyracare-app-proceedings-mfe/actions/runs/50961213297) e Financeiro [#50965167687](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50965167687). Isso não atualiza os pointers Native; o publish do Dashboard foi confirmado no CloudFront legado, separado da origem Native.
+- [ ] Publicar cada commit atual pelo fluxo Native autorizado em Dev, validar web e Android, então promover os artefatos verificados para HML e produção. A publicação em main e o smoke de bundles antigos não substituem essa cadeia. É necessário construir a esteira controlada para main e atualizar trust/branch policies com os mesmos limites antes da promoção dos commits atuais.
 - [x] Confirmado: manifests do Finance estão em Angular `22.3.4` e o build Angular de produção passou no [run #50965167687](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50965167687).
 
 ### .NET e Lambda
