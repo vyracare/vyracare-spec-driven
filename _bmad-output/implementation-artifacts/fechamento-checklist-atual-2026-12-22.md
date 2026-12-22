@@ -470,7 +470,7 @@ Se for necessário atualizar a conta de teste:
 - [x] Os environments `native-dev-webview` e `native-hml-webview` já continham secrets de credenciais de teste. O preflight do workflow gera uma sessão JWT temporária no início de cada execução e mascara o valor. Não foi necessário copiar nem enviar tokens.
 - [ ] Produção ficou fora do smoke e não foi executada. Esses runs não publicam na Play Store nem alteram ponteiros de OTA ou infraestrutura.
 - [ ] Falta integrar estes resultados aos gates da promoção Native e validar produção apenas quando o fluxo de promoção imutável, revisão e rollback estiver comprovado.
-- [ ] Atualizar a action de upload de artifact que ainda emite aviso de compatibilidade Node.js 20; o aviso não afetou os dois resultados verdes.
+- [x] Atualizar a action de upload de artifact que ainda emitia aviso de compatibilidade Node.js 20; a evidência desta correção e do reteste está na seção final desta atualização.
 
 
 ## Fechamento da rodada de Native — 22/12/2026
@@ -480,3 +480,13 @@ Se for necessário atualizar a conta de teste:
 - [x] Smokes Android WebView autenticados Dev [#51076204892](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51076204892) e HML [#51077337799](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51077337799) passaram nos cinco MFEs, com login e chamadas autenticadas às APIs do respectivo ambiente.
 - [ ] O smoke Android autenticado de produção [#51080044497](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51080044497) validou o artefato e construiu o APK, mas parou no preflight: o login da conta de teste foi recusado com HTTP 401. Nenhuma rota foi testada. Os nomes dos três secrets do environment foram verificados sem leitura dos valores. Corrigir a conta/credenciais de teste de produção e repetir antes de marcar produção como autenticada.
 - [ ] Permanecem pendentes smoke web autenticado em três ambientes, promoção Native com gate HML verificável, política de lifecycle e rollback real com smoke durante reversão. Não tratar os smokes Dev/HML como prova desses itens.
+
+
+## Atualização do upload de artefato e reteste Dev — 22/12/2026
+
+- [x] A PR Mobile [#42](https://github.com/vyracare/vyracare-app-mobile/pull/42) foi integrada em `main` no merge commit `5a8fcbd9d75c0d0c7d372ce1a1d4aa75c4cab4e9`. O upload do APK de diagnóstico foi atualizado de `actions/upload-artifact@v4.6.2` para `v7.0.2`, pinado no commit verificado `cf430e030ddbb5b0abf93d22962f4752f3646cd9` que executa em Node.js 24.
+- [x] Os checks remotos da PR passaram para Android, iOS e contrato; `npm run check` passou localmente com 21 testes mobile, 5 testes do diagnóstico WebView e validação da configuração.
+- [x] O smoke Android autenticado Dev [#51083125544](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51083125544), executado no merge commit acima, construiu o APK, enviou e baixou o artifact com a ação atualizada, autenticou a conta de teste e passou pelas cinco áreas no WebView: Dashboard, Usuários, Perfil, Atendimentos e Financeiro. Os logs registram um `PASS` para cada área.
+- [x] O diagnóstico não ativou OTA, não moveu ponteiros e não publicou na Play Store.
+- [ ] O smoke Android de produção [#51080044497](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51080044497) continua bloqueado no login por HTTP 401; atualizar as credenciais de teste de produção no GitHub e repetir.
+- [ ] Continuam pendentes os smokes web autenticados nos três ambientes, o gate de promoção Native Dev → HML → produção, a retenção/lifecycle e o rollback real acompanhado de smoke.
