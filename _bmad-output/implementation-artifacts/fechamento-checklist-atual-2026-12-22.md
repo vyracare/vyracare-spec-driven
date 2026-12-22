@@ -319,3 +319,14 @@ Se for necessário atualizar a conta de teste:
 3. Abra **native-hml-webview** e atualize **NATIVE_HML_TEST_EMAIL** e **NATIVE_HML_TEST_PASSWORD** com a conta de teste de HML.
 4. Salve os secrets sem compartilhá-los em issue, PR ou conversa. Depois informe apenas que a conta de teste foi atualizada ou que os secrets já estavam configurados.
 
+
+
+## Smoke Android autenticado Dev e HML (2026-12-22)
+
+- [x] Dev: [workflow #51052306428](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51052306428) validou o artefato de shell, compilou o APK diagnóstico, autenticou a conta de teste e passou pelo smoke dos cinco microfrontends no WebView.
+- [x] HML: [workflow #51052991381](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51052991381) validou o artefato de shell, compilou o APK diagnóstico, autenticou a conta de teste e passou pelo smoke dos cinco microfrontends no WebView.
+- [x] Os preflights usaram os secrets existentes de e-mail e senha dos environments Dev/HML para obter JWTs novos em cada execução. Nenhum valor de secret foi lido ou alterado.
+- [ ] Produção: o environment **native-production-webview** ainda só possui o nome do secret JWT, que está expirado. Faltam **NATIVE_PRODUCTION_TEST_EMAIL** e **NATIVE_PRODUCTION_TEST_PASSWORD** de uma conta de teste ativa, com membership na empresa, para o preflight gerar uma sessão nova.
+- [ ] Após configurar esses dois secrets no GitHub, executar o workflow **Native Federation Android WebView diagnostic** com **target-environment=production** e confirmar o smoke no emulador Android.
+- [x] Apple/TestFlight segue adiado conforme decisão do usuário.
+
