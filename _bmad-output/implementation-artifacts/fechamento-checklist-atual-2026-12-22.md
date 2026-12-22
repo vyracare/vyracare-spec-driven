@@ -370,4 +370,23 @@ Se for necessário atualizar a conta de teste:
 - [x] O código de release cria artefatos com source/package SHA e caminho imutável; troca de pointer e root do shell usa ETag precondicional; o rollback valida o backup e assets antes da troca.
 - [ ] As configurações S3 Lifecycle efetivas não foram confirmadas. Não configurar expiração automática até definir e registrar a janela mínima de retenção que preserve releases e backups necessários para rollback.
 - [ ] A PR experimental [infra Angular #46](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/46) ainda está aberta na branch experimental de OIDC. Não é pré-requisito para os releases Native atuais e não deve ser contada como promoção pendente.
+## Atualização final desta reauditoria — 22/12/2026
+
+### Financeiro e execução Dev
+
+- [x] PR de infraestrutura [#50](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/50) integrado em `main` (merge commit `29956dbd14aa9f22dd66362f9882ee705ec5a6a9`). Corrige os callers manuais Finance de Dev/HML e Prod para enviar `x-finance-entry-client-version`; Terraform e regressões passaram antes da integração.
+- [x] API [PR #77](https://github.com/vyracare/vyracare-api-finance/pull/77) corrige os callers automáticos de Dev/HML/Prod e passou o check de regressão. Continua aberto porque o merge de `publish.yml` em `main` dispara publicação em produção; só integrar na fase Prod.
+- [ ] O primeiro disparo manual da API Finance em Dev após #50 foi recusado pelo GitHub com HTTP 422: “Workflow does not have 'workflow_dispatch' trigger”. Não houve apply nem mudança AWS. Confirmar por que o Actions API não reconhece o gatilho, corrigir e só então validar preflight real em Dev. Nenhuma promoção para HML/Prod foi iniciada.
+
+### Native OTA e cobrança do GitHub Actions
+
+- [x] PR mobile [#41](https://github.com/vyracare/vyracare-app-mobile/pull/41) foi criado para falhar fechado em novas publicações OTA de produção via disparo manual e `repository_dispatch`, mantendo Dev/HML. Não altera bundles/pointers já publicados.
+- [x] Testes locais do PR #41 passaram em 3/3 casos. Os checks GitHub não iniciaram; a anotação informa que houve falha recente de pagamento da conta ou o limite de gastos precisa ser aumentado. Sem CI remoto, o PR permanece aberto e não foi integrado.
+- [ ] Conferir **Billing → Payment information** e **Budgets and alerts** da organização/conta GitHub, corrigir eventual pagamento pendente e liberar orçamento de Actions. O limite de Actions criado anteriormente não eliminou este erro. Depois, rerodar os checks do PR #41.
+- [ ] A etapa 2 de promoção OTA continua pendente: o payload atual embute canal e URL do manifesto. Para preservar ordem, o futuro fluxo precisa verificar o smoke HML do mesmo source SHA e montar configuração de produção segura antes de permitir a publicação Prod.
+
+### .NET 11
+
+- [x] PR de testes isolados [#49](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/49) foi integrado sem escrita AWS (merge commit `ac2690984dfafd225a1cca8ae56883bb9e01f288`). Acrescenta dois testes mocked: ARN SSM fora do prefixo de piloto e bucket de artefato fora da região Dev são rejeitados.
+- [ ] Integração e runtime reais continuam pendentes dos pré-requisitos já listados. As 18 Lambdas permanecem `dotnet10`.
 
