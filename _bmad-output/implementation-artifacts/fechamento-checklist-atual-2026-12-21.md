@@ -10,7 +10,7 @@ Este registro substitui as listas anteriores quando houver conflito. Os estados 
 - [x] Confirmados os shells Native ativos nos três ambientes. `/`, `/login` e `/dashboard` responderam HTTP 200. Os índices observados após a promoção são Dev `8b510631d9e0aba432a2a53c1f76631bb0ee44b8bb5d039005c35d541ef80fcc`, HML `8d86bd20a576c50dfba45edca2f624ff46ab2a1d79db423ffd2ba50ffec937f0` e produção `1942e28772e24bda74f8889bf817e0b383ba4912ed47161edb8198f45cedcd85`.
 - [x] Confirmada a integridade dos artefatos de Dev/HML usados nos smokes Android autenticados; os runs [Dev #50939408047](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50939408047) e [HML #50943918680](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50943918680) passaram.
 - [x] Revalidada a disponibilidade dos 15 ponteiros Native dos cinco MFEs nos três ambientes pelo [audit #50947578315](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/50947578315). Os manifests e os entrypoints `./Routes` estavam presentes.
-- [x] Criado e enviado o [PR mobile #40](https://github.com/vyracare/vyracare-app-mobile/pull/40) para adicionar smoke Android autenticado em produção. O `npm run check` local passou: 18 testes do app, 5 testes de diagnóstico WebView e validação da configuração.
+- [x] Criado e enviado o [PR mobile #40](https://github.com/vyracare/vyracare-app-mobile/pull/40) para adicionar smoke Android autenticado em produção. O `npm run check` local passou: 18 testes do app, 5 testes de diagnóstico WebView e validação da configuração. O Mobile CI [run #50951120914](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50951120914) também passou nos jobs contract, Android e iOS.
 
 ## Checklist de fechamento
 
@@ -60,7 +60,7 @@ Este registro substitui as listas anteriores quando houver conflito. Os estados 
 ## Pendências de governança desta entrega
 
 - [ ] O [PR de documentação #275](https://github.com/vyracare/vyracare-spec-driven/pull/275) está aberto; precisa de revisão independente antes do merge.
-- [ ] O [PR mobile #40](https://github.com/vyracare/vyracare-app-mobile/pull/40) está aberto. A branch não reportou checks automáticos; a validação local passou. Precisa de revisão/integração antes de executar o smoke autenticado de produção.
+- [ ] O [PR mobile #40](https://github.com/vyracare/vyracare-app-mobile/pull/40) está aberto com CI verde. Precisa de revisão/integração antes de executar o smoke autenticado de produção.
 - [ ] Atualizar a lista novamente depois de cada evidência de execução e promoção; não marcar o projeto como fechado enquanto os itens acima seguirem pendentes.
 
 Apple/TestFlight permanece adiado, conforme decisão anterior.
