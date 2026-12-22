@@ -60,14 +60,14 @@ O workflow autentica a conta por HTTPS, mascara o token e usa a sessão temporá
 - [ ] Completar a evidência de entrega imutável, cache, retenção, segurança e rollback para todos os MFEs, não apenas o shell.
 - [ ] Confirmar o runtime Angular no Finance após sua promoção; os manifests dos repositórios já estão alinhados em Angular 22.3.4.
 
-### .NET 11
+### .NET e Lambda
 
-- [x] Confirmado pela política oficial que .NET `11.0.1` está ativo como STS; .NET 10 permanece ativo como LTS. A escolha do piloto é .NET 11, com prazo de suporte menor que LTS.
-- [ ] Provisionar uma API piloto .NET 11 isolada em Dev. A reauditoria não encontrou `vyracare-dotnet11-pilot-dev`; as 18 Lambdas das seis APIs existentes (Dev, HML e produção) estão em `dotnet10`.
-- [ ] Resolver permissões IAM mínimas para provisionamento e observabilidade; a identidade AWS local recebeu `AccessDenied` em `ssm:DescribeParameters`. A API de branch protection do GitHub também retornou 403 para este repositório privado no plano atual, impedindo conferir as regras por REST.
-- [ ] Integrar deploy OIDC, Terraform remoto com locking, artefato imutável, SSM SecureString/KMS e rollback.
-- [ ] Validar runtime, autenticação, autorização, tenant, integrações, logs/metrics e falhas no piloto; só depois avaliar as outras cinco APIs.
-- [ ] Promover uma API por vez Dev → HML → produção e confirmar o runtime das seis APIs.
+- [x] A política da Microsoft marca .NET `11.0.1` como STS ativo e `.NET 10.0.16` como LTS ativo. [Fonte Microsoft](https://dotnet.microsoft.com/pt-br/platform/support/policy).
+- [x] A AWS só disponibiliza managed runtimes Lambda quando a versão .NET chega à fase LTS. A lista atual oferece `dotnet10`, não `dotnet11`; portanto `.NET 10` é o runtime Lambda suportado mais novo. Não provisionar piloto .NET 11 em Lambda gerenciada. [Fonte AWS](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html).
+- [x] Os seis projetos principais em `main` declaram `net10.0` e `Microsoft.AspNetCore.Authentication.JwtBearer 10.0.16`: [Authentication](https://github.com/vyracare/vyracare-api-authentication/blob/main/Vyracare.Auth.csproj), [Finance](https://github.com/vyracare/vyracare-api-finance/blob/main/Vyracare.Api.Finance.csproj), [Proceedings](https://github.com/vyracare/vyracare-api-proceedings/blob/main/Vyracare.Api.Proceedings.csproj), [Client](https://github.com/vyracare/vyracare-api-client/blob/main/Vyracare.Api.Client.csproj), [Tenancy](https://github.com/vyracare/vyracare-api-tenancy/blob/main/Vyracare.Tenancy.csproj) e [Appointments](https://github.com/vyracare/vyracare-api-appointments/blob/main/Vyracare.Api.Appointments.csproj).
+- [x] A reauditoria AWS encontrou 18 Lambdas das seis APIs (Dev, HML e produção), todas em `dotnet10`. Os publishes mais recentes de cada API passaram em `main`; a API Finance também tem os pilotos .NET 10 de validação sem deploy [#50821098951](https://github.com/vyracare/vyracare-api-finance/actions/runs/50821098951) e [#50821136003](https://github.com/vyracare/vyracare-api-finance/actions/runs/50821136003).
+- [ ] Resolver permissões IAM para auditoria de SSM/CloudWatch; a identidade AWS local recebeu `AccessDenied` em `ssm:DescribeParameters`. Isso bloqueia auditoria detalhada, não a escolha do runtime `dotnet10`.
+- [ ] Validar autenticação, autorização, isolamento por empresa, integrações, logs/metrics e falhas parciais em cada API e ambiente. As versões de runtime já estão no alvo suportado; não há promoção major pendente.
 
 ### Tenants, convites e dados
 
