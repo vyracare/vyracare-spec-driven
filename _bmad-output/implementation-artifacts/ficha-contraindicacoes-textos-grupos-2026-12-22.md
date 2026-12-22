@@ -64,3 +64,20 @@ O smoke web de produção anterior, [run #51107744050](https://github.com/vyraca
 ## Critério do Design System
 
 Todo componente macro reutilizável deve ser criado e documentado no `vyracare-design-system`, depois consumido pelos MFEs. Esta alteração usa somente componentes já existentes e respeita esse padrão.
+
+## Evidência posterior de entrega nos ambientes (22/12/2026)
+
+A ficha complementar com os cinco grupos e 13 perguntas foi publicada pelo MFE Usuários com a seguinte ordem comprovada no mesmo SHA `ac274a056c1c7c70cda04e63196101b055704349`:
+
+- Dev: publicação [#51128649191](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/51128649191); smoke autenticado [#51129414310](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51129414310), cinco áreas.
+- HML: publicação [#51129676616](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/51129676616); smoke autenticado [#51130550598](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51130550598), cinco áreas.
+- Produção: promoção condicionada às evidências de HML [#51130789615](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/51130789615); smoke autenticado [#51131668875](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51131668875), cinco áreas.
+
+A promoção garante mesmo SHA de origem, não igualdade binária entre ambientes: a configuração compilada usa endpoints próprios. O smoke Chromium comprova autenticação e carregamento de rotas; a validação Android é separada e permanece pendente até o run [#51132217383](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51132217383) terminar. Nenhum segredo deve ser registrado nesta documentação.
+
+## Validação Android HML — 22/12/2026
+
+- [x] O emulador Android instalou o APK de diagnóstico e iniciou o app pelo workflow [#51138398692](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51138398692).
+- [x] Login do WebView e GET da lista Financeiro/Caixa responderam HTTP 200; a tela mostrou a lista vazia esperada. Este smoke não alterou dados de negócio.
+- [x] O smoke usou os secrets de teste de `native-hml-webview`; nenhum valor foi impresso. O usuário não precisa executar configuração manual agora.
+- [ ] Esta evidência é de Android HML. Android Dev e Android produção ainda precisam de smokes autenticados próprios se fizerem parte do aceite de cada ambiente.
