@@ -2,6 +2,17 @@
 
 Este documento substitui o checklist de 21/12 quando houver conflito. A sequência de promoção permanece Dev → HML → produção. HTTP 200, build e integração sintética não comprovam, isoladamente, uma operação autenticada real.
 
+## Evidências acrescentadas em 22/12/2026
+
+- [x] A PR de infraestrutura Angular [#52](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/52) foi integrada em 22/12, commit `5c27c5caf16b74908241c544f4332e5f4241fbe7`. Os três checks passaram; as esteiras Angular agora usam Node `26.15.1`, alinhado ao `engines.node` declarado pelos seis fronts.
+- [x] Em uma cópia limpa do Dashboard `main`, com Node `26.15.1` e `npm ci`, os 9 suites / 37 testes passaram. Essa evidência é específica do Dashboard; ainda não comprova os outros cinco fronts.
+- [ ] O `npm audit` nessa mesma cópia do Dashboard reportou 29 advisories (21 moderate, 7 high, 1 critical). Fazer triagem por dependência e impacto antes de qualquer atualização; não houve `npm audit fix`.
+- [ ] Testes executados anteriormente em checkouts locais desatualizados não são evidência da branch remota atual e não devem ser usados para marcar os outros fronts/APIs como verificados.
+- [x] A auditoria AWS read-only confirmou que `logs:DescribeLogGroups` está disponível; 18 grupos das APIs têm retenção de 14 dias. O grupo de log da sonda de Financeiro não tem retenção configurada.
+- [ ] A identidade AWS local recebeu `AccessDenied` em `ssm:DescribeParameters`, `cloudtrail:LookupEvents` e `access-analyzer:ListAnalyzers`; SSM, CloudTrail e Access Analyzer seguem sem auditoria completa.
+- [ ] No environment `native-production-webview` só foi encontrado `NATIVE_PRODUCTION_TEST_JWT`, expirado. Ainda faltam `NATIVE_PRODUCTION_TEST_EMAIL` e `NATIVE_PRODUCTION_TEST_PASSWORD` para um smoke Android autenticado com credenciais e token frescos. Os valores dos secrets não foram lidos.
+
+
 ## Evidências concluídas nesta interação
 
 ### Shell Native e esteira Angular
@@ -66,7 +77,7 @@ O workflow autentica a conta por HTTPS, mascara o token e usa a sessão temporá
 - [x] A AWS só disponibiliza managed runtimes Lambda quando a versão .NET chega à fase LTS. A lista atual oferece `dotnet10`, não `dotnet11`; portanto `.NET 10` é o runtime Lambda suportado mais novo. Não provisionar piloto .NET 11 em Lambda gerenciada. [Fonte AWS](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html).
 - [x] Os seis projetos principais em `main` declaram `net10.0` e `Microsoft.AspNetCore.Authentication.JwtBearer 10.0.16`: [Authentication](https://github.com/vyracare/vyracare-api-authentication/blob/main/Vyracare.Auth.csproj), [Finance](https://github.com/vyracare/vyracare-api-finance/blob/main/Vyracare.Api.Finance.csproj), [Proceedings](https://github.com/vyracare/vyracare-api-proceedings/blob/main/Vyracare.Api.Proceedings.csproj), [Client](https://github.com/vyracare/vyracare-api-client/blob/main/Vyracare.Api.Client.csproj), [Tenancy](https://github.com/vyracare/vyracare-api-tenancy/blob/main/Vyracare.Tenancy.csproj) e [Appointments](https://github.com/vyracare/vyracare-api-appointments/blob/main/Vyracare.Api.Appointments.csproj).
 - [x] A reauditoria AWS encontrou 18 Lambdas das seis APIs (Dev, HML e produção), todas em `dotnet10`. Os publishes mais recentes de cada API passaram em `main`; a API Finance também tem os pilotos .NET 10 de validação sem deploy [#50821098951](https://github.com/vyracare/vyracare-api-finance/actions/runs/50821098951) e [#50821136003](https://github.com/vyracare/vyracare-api-finance/actions/runs/50821136003).
-- [ ] Resolver permissões IAM para auditoria de SSM/CloudWatch; a identidade AWS local recebeu `AccessDenied` em `ssm:DescribeParameters`. Isso bloqueia auditoria detalhada, não a escolha do runtime `dotnet10`.
+- [ ] Resolver permissões IAM para auditoria de SSM, CloudTrail e Access Analyzer: foram negados `ssm:DescribeParameters`, `cloudtrail:LookupEvents` e `access-analyzer:ListAnalyzers`. `logs:DescribeLogGroups` funcionou e confirmou retenção de 14 dias nos 18 grupos das APIs; o grupo da sonda Finance não tem retenção. Isso bloqueia a auditoria completa, não a escolha do runtime `dotnet10`.
 - [ ] Validar autenticação, autorização, isolamento por empresa, integrações, logs/metrics e falhas parciais em cada API e ambiente. As versões de runtime já estão no alvo suportado; não há promoção major pendente.
 
 ### Tenants, convites e dados
