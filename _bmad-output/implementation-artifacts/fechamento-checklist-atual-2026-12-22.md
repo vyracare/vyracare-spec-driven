@@ -418,3 +418,12 @@ Se for necessário atualizar a conta de teste:
 
 - [x] Um novo smoke Android Dev foi solicitado com o artefato versionado atual do shell, mas o job falhou antes de iniciar steps. A anotação do check em [run #51067035852](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51067035852) informa falha recente de pagamento da conta ou limite de gastos. Nenhum emulator smoke foi iniciado.
 - [ ] Corrigir o bloqueio em Billing & plans / Payment information e Budgets and alerts da conta/organização GitHub; depois repetir os checks do PR mobile #41 e os smokes Android/web. Aumentar só o budget da organização não comprovou resolução do bloqueio de pagamento da conta.
+
+
+## Atualização Native OTA e billing — 22/12/2026
+
+- [x] A PR mobile [#41](https://github.com/vyracare/vyracare-app-mobile/pull/41) foi integrada em `main`, commit `37aab467c328a4fae57bae90fd00baff2fd0617f`. A seleção manual de canal agora exclui produção e o validador rejeita produção antes de baixar o artefato. Esta trava evita o fluxo inseguro enquanto a promoção HML → produção não está implementada.
+- [ ] Os checks remotos Android/iOS/contract não começaram por bloqueio de cobrança; a execução após merge [#51067780391](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51067780391) tem jobs sem steps. O diagnóstico Android [#51067035852](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51067035852) também não iniciou o APK/emulador.
+- [ ] A anotação de ambos os runs informa falha recente de pagamento ou limite de gastos. Resolver **Settings → Billing & licensing → Payment information** da conta pessoal `lenin123` e revisar orçamento de Actions na conta e organização. Depois reexecutar Mobile CI e Android diagnostic; não confundir o deploy API (que passou) com a disponibilidade geral dos runners mobile.
+- [ ] O smoke autenticado Android de produção continua pendente de `NATIVE_PRODUCTION_TEST_EMAIL` e `NATIVE_PRODUCTION_TEST_PASSWORD` no environment `native-production-webview`.
+- [ ] O gate atual protege contra publicação OTA insegura em produção, mas não comprova promoção sequencial automatizada. Continuam pendentes payload sem canal embutido, smoke HML vinculado ao mesmo SHA, rollback HML/produção, retenção S3 verificada e smoke autenticado após rollback.
