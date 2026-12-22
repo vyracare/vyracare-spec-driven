@@ -716,6 +716,15 @@ Esta seção substitui os estados pendentes antigos acima quando há evidência 
 - [x] O workflow financeiro existente chama-se `.NET 10 finance pilot (no deployment)`, instala SDK `10.0.405` e executa testes sintéticos sem publicar uma Lambda. Ele não comprova o piloto .NET 11. A máquina de validação também só tem SDKs .NET 8 e 10 instalados.
 - [ ] Não houve alteração de flags, lifecycle, pointer, dados de produção ou runtime Lambda nesta rechecagem.
 
+### Evidência de CI candidata .NET 11 — 22/12/2026
+
+- [x] Os seis workflows experimentais de CI .NET 11 concluíram com sucesso em 22/12: Authentication [#51037752065](https://github.com/vyracare/vyracare-api-authentication/actions/runs/51037752065), Appointments [#51037752988](https://github.com/vyracare/vyracare-api-appointments/actions/runs/51037752988), Client [#51037753460](https://github.com/vyracare/vyracare-api-client/actions/runs/51037753460), Proceedings [#51037752155](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/51037752155), Tenancy [#51037751910](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/51037751910) e Finance [#51037752948](https://github.com/vyracare/vyracare-api-finance/actions/runs/51037752948). São validações sintéticas “no deployment”; não comprovam runtime Lambda nem as refs atuais de produção.
+- [x] As branches candidatas comparadas com `main` estão defasadas: Authentication 51, Appointments 16, Client 33, Proceedings 17, Tenancy 20 e Finance 37 commits atrás. Não usar esses SHAs para deployment.
+- [x] A identidade AWS local confirmou por leitura que a Lambda Finance Dev continua em `dotnet10`; a candidata `vyracare-dotnet11-pilot-dev` não existe, não há roles com `dotnet11-pilot` e o GitHub Environment `dotnet11-dev-pilot` não existe no repositório Tenancy.
+- [x] O inventário SSM sem valor confirmou que parâmetros Dev existentes são SecureString; `kms:ListAliases` e `kms:DescribeKey` recebem AccessDenied. A simulação de permissões indica `ssm:GetParameter`, `ssm:PutParameter`, criação de Lambda/roles e upload no prefixo de artefato permitidos, mas não demonstra acesso a uma CMK dedicada.
+- [ ] Atualizar cada candidato a partir do `main` vigente, testar .NET 11 com artefato de código atual e só então preparar o deploy isolado.
+- [ ] Provisionar ou disponibilizar CMK de teste validada, os três SecureStrings dedicados e a workflow OIDC de deployment para o root isolado. Fazer smoke e rollback do alias candidato; manter as 18 funções atuais e a rota de produção em .NET 10 até aprovação dos gates.
+
 ### Critério de fechamento
 
 - [ ] Fechar este checklist somente com evidência por item acima, links de runs/PRs, resultados Dev → HML → produção, flags anotadas e rollback disponível. Até lá, o estado geral é **em andamento**, não concluído.
