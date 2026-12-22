@@ -471,3 +471,12 @@ Se for necessário atualizar a conta de teste:
 - [ ] Produção ficou fora do smoke e não foi executada. Esses runs não publicam na Play Store nem alteram ponteiros de OTA ou infraestrutura.
 - [ ] Falta integrar estes resultados aos gates da promoção Native e validar produção apenas quando o fluxo de promoção imutável, revisão e rollback estiver comprovado.
 - [ ] Atualizar a action de upload de artifact que ainda emite aviso de compatibilidade Node.js 20; o aviso não afetou os dois resultados verdes.
+
+
+## Fechamento da rodada de Native — 22/12/2026
+
+- [x] O shell [PR #207](https://github.com/vyracare/vyracare-app-shell/pull/207) foi integrado em `develop`, commit `a199830a02a036e962503b5ec36e9541e9013d8c`. O PR duplicado #209 foi encerrado. O pipeline [#51079077446](https://github.com/vyracare/vyracare-app-shell/actions/runs/51079077446) publicou o shell Native em Dev, atualizou CloudFront e concluiu com sucesso. A URL raiz `https://dnhcnj7sdnfel.cloudfront.net/` respondeu HTTP 200 `text/html` e serviu um script de módulo.
+- [x] O pipeline tentou abrir PR para a release versionada, mas verificou que `release/v2026.12.22.34` já continha o mesmo conteúdo. Nenhuma promoção HML ou produção ocorreu nessa execução. A esteira usou AWS access keys; o caminho de OIDC foi ignorado, portanto falta migrar essa publicação para OIDC.
+- [x] Smokes Android WebView autenticados Dev [#51076204892](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51076204892) e HML [#51077337799](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51077337799) passaram nos cinco MFEs, com login e chamadas autenticadas às APIs do respectivo ambiente.
+- [ ] O smoke Android autenticado de produção [#51080044497](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51080044497) validou o artefato e construiu o APK, mas parou no preflight: o login da conta de teste foi recusado com HTTP 401. Nenhuma rota foi testada. Os nomes dos três secrets do environment foram verificados sem leitura dos valores. Corrigir a conta/credenciais de teste de produção e repetir antes de marcar produção como autenticada.
+- [ ] Permanecem pendentes smoke web autenticado em três ambientes, promoção Native com gate HML verificável, política de lifecycle e rollback real com smoke durante reversão. Não tratar os smokes Dev/HML como prova desses itens.
