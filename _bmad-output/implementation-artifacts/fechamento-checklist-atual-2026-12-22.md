@@ -330,3 +330,37 @@ Se for necessário atualizar a conta de teste:
 - [ ] Após configurar esses dois secrets no GitHub, executar o workflow **Native Federation Android WebView diagnostic** com **target-environment=production** e confirmar o smoke no emulador Android.
 - [x] Apple/TestFlight segue adiado conforme decisão do usuário.
 
+## Reauditoria de fechamento — 22/12/2026
+
+### Financeiro: promoção e CORS
+
+- [x] A execução HML da API Financeira [#50920569921](https://github.com/vyracare/vyracare-api-finance/actions/runs/50920569921) concluiu build, testes e publicação HML com sucesso.
+- [ ] O PR automático [#76](https://github.com/vyracare/vyracare-api-finance/pull/76) continua aberto para `main`; portanto, esta versão não foi promovida à produção. Os checks do PR passaram, mas a revisão independente e a promoção ainda faltam.
+- [ ] O read-back do API Gateway mostrou que as origens CloudFront previstas estão configuradas, mas o header `x-finance-entry-client-version` ainda não consta na allowlist de CORS. Os preflights observados responderam HTTP 204 sem headers `Access-Control-Allow-*`; quando o preflight inclui esse header, o cliente V2 não consegue prosseguir no browser.
+- [ ] Causa em investigação: o contrato de deploy envia `cors-extra-allow-headers`, mas a configuração live não reflete o header solicitado. Não marcar escrita V2 como disponível até corrigir no código, publicar primeiro em Dev e validar um preflight real. Depois repetir em HML e produção.
+- [ ] Sem token de sessão, Dev e HML retornam 401 em `/entries` e `/entries/creation-policy`, conforme esperado para rotas protegidas. Em produção, `/entries` retorna 401, porém `/entries/creation-policy` retorna 404; o endpoint ainda não foi publicado nesse ambiente.
+- [x] O MFE [run #50962006157](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50962006157) passou os testes de armazenamento, Chromium/Web Locks/IndexedDB e integração sintética com API/Mongo descartáveis.
+- [ ] O teste sintético não cobre escrita financeira autenticada em AWS, recebimentos/pagamentos reais, reconciliação, falha parcial, resposta perdida ou Android.
+
+### Native Federation e Android
+
+- [x] A auditoria read-only Native [#51056051258](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/51056051258) passou em 15/15 combinações de microfrontend e ambiente (cinco MFEs × Dev/HML/produção), validando pointers e entradas Native atuais, cache e CORS. Isso comprova disponibilidade dos artefatos; não substitui smoke web autenticado.
+- [x] Os smokes Android autenticados Dev [#51052306428](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51052306428) e HML [#51052991381](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51052991381) validaram o shell, compilaram APK diagnóstico, autenticaram e carregaram cinco MFEs.
+- [x] O rollback do índice shell em Dev [#51051369742](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/51051369742) foi exercitado e o índice original foi restaurado com verificação de hash.
+- [ ] Ainda faltam smoke autenticado web nos cinco MFEs, rollback equivalente do shell em HML/produção, rollback coordenado dos cinco pointers com smoke, política de retenção dos artefatos e prova da promoção sequencial de OTA.
+- [ ] Android produção segue aguardando `NATIVE_PRODUCTION_TEST_EMAIL` e `NATIVE_PRODUCTION_TEST_PASSWORD` como Environment secrets em `native-production-webview`. O token antigo expirou. Não enviar secrets pelo chat.
+
+### .NET
+
+- [x] Read-back somente leitura: as 18 Lambdas continuam em `dotnet10`; o piloto `vyracare-dotnet11-pilot-dev` não existe, não há roles próprias do piloto, os parâmetros SSM do prefixo estão ausentes e não foi identificado bucket de artefato do piloto.
+- [ ] O state bucket geral existe com versionamento, bloqueio público e SSE-S3, mas falta definir state key e mecanismo de locking específicos do piloto. Também faltam parâmetros SecureString/KMS, roles/trust OIDC, bucket versionado de artefato e workflow de release isolado.
+- [ ] O CD genérico ainda bloqueia .NET 11 antes do deploy; o workflow específico valida o pacote sem publicar Lambda. Nenhum teste de endpoint, observabilidade ou rollback real foi executado.
+- [x] Na data desta auditoria, .NET 11.0.1 é a versão STS ativa mais recente e .NET 10.0.16 é LTS ativo, segundo a [política oficial da Microsoft](https://dotnet.microsoft.com/en-us/platform/support/policy). AWS Lambda mantém `dotnet10` como runtime gerenciado atual e indica .NET 12 para dezembro de 2027; executar .NET 11 no Lambda exigiria runtime customizado/container, não `dotnet10` gerenciado, conforme a [lista de runtimes Lambda](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html).
+- [ ] Manter as APIs em .NET 10 até implementar e validar o piloto isolado .NET 11 em Dev, com teste autenticado, observabilidade e rollback. Só então decidir e promover Dev → HML → produção.
+
+### Governança e outros bloqueios
+
+- [ ] Convite → aceite → membership → JWT renovado → autorização/isolamento ainda não foi comprovado nos três ambientes.
+- [ ] A aprovação obrigatória independente segue pendente. O GitHub App conectado não tem permissão para ler branch protection; a organização continua com plano Free e uma pessoa, então não há revisor independente disponível para aprovar PRs criadas por `lenin123`.
+- [x] Apple/TestFlight continua adiado por decisão do usuário.
+
