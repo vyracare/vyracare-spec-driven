@@ -735,7 +735,7 @@ Esta seção substitui os estados pendentes antigos acima quando há evidência 
 - [x] A auditoria pública Native [#51185778088](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/51185778088) passou em 15/15 entradas (cinco MFEs × Dev/HML/produção), validando ponteiro, entrada Native, cache e CORS.
 - [x] Read-back dos 15 `current.json` confirma que cada MFE aponta ao mesmo source SHA nos três ambientes:
   - Dashboard: `da0317f38f39d8f4f471597c77bf8633abc1eb97`
-  - Usuários: `9fced89a87ea` (prefixo observado nos 15 ponteiros; completar SHA integral permanece somente documental se necessário)
+  - Usuários: `9fced89a87ea` (prefixo de 12 caracteres registrado na tabela de read-back)
   - Perfil: `a2b5242d8aae606444f2f4441a088f48e9fbde7c`
   - Atendimentos: `52c0acc2179069e10bd4e74565baf467f78cfa19`
   - Financeiro: `eba945250afba3f3a1f20a27ef9dad4b5dcee538`
