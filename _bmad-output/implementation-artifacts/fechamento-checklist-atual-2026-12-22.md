@@ -261,3 +261,36 @@ Criar como **Environment secrets** em `native-dev-webview`, `native-hml-webview`
 
 - [x] Confirmação do gatilho atual: `.github/workflows/publish.yml` do shell roda em push para `main` com `publish-mobile-update: true`. O workflow reutilizável de CD mapeia `main` a `MOBILE_CHANNEL=production`. Isso explica o deploy OTA em produção antes dos republish Dev/HML da rodada anterior.
 - [ ] A allowlist de branch `main` no environment impede origem fora de `main`, mas não comprova a sequência de canais. Corrigir o caminho para ligar promoções de mobile ao gate Dev → HML → produção e validar o gate com runs, sem perder a atualização WebView pretendida.
+
+
+## Fechamento incremental — rollout CORS e APIs .NET — 22/12/2026
+
+### CORS e validação das 18 APIs
+
+- [x] A correção de origens CORS já integrada em infraestrutura foi aplicada em sequência Dev → HML → produção às seis APIs por ambiente. Dev: Appointments [#51041730749](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/51041730749), Authentication [#51041730655](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/51041730655), Client [#51041731027](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/51041731027), Finance [#51041730724](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/51041730724), Proceedings [#51041730794](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/51041730794), Tenancy [#51041730734](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/51041730734); os seis runs passaram.
+- [x] Em HML, os seis runs passaram: Appointments [#51043041945](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/51043041945), Authentication [#51043041809](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/51043041809), Client [#51043042068](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/51043042068), Finance [#51043042013](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/51043042013), Proceedings [#51043042995](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/51043042995), Tenancy [#51043042619](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/51043042619).
+- [x] Em produção, Finance [#51044308008](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/51044308008) passou como piloto; depois passaram Appointments [#51044898442](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/51044898442), Authentication [#51044898170](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/51044898170), Client [#51044898095](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/51044898095), Proceedings [#51044898226](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/51044898226) e Tenancy [#51044897973](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/51044897973).
+- [x] Read-back no API Gateway confirmou allowlists explícitas em todas as 18 APIs. Dev permite o CloudFront `https://dnhcnj7sdnfel.cloudfront.net`, `https://localhost` e `http://localhost:4200`; HML permite `https://d2ukbrzje889m2.cloudfront.net` e `https://localhost`; produção permite `https://d13ugmrrfi5a31.cloudfront.net` e `https://localhost`. Nenhuma API do VyraCare permanece com origem `*`.
+- [x] Os seis endpoints públicos de verificação responderam HTTP 200 em cada ambiente depois dos deploys (18 respostas): Auth/Client/Tenancy Swagger; Appointments/Finance/Proceedings `/health`. Em produção, o preflight CORS de cada API também respondeu permitindo exatamente a origem CloudFront de produção.
+- [x] O read-back das 18 Lambdas confirma runtime `dotnet10`. A publicação atualizou a configuração mantendo o runtime gerenciado .NET 10.
+- [ ] Esse smoke prova disponibilidade e CORS; ainda não prova chamadas autenticadas, CRUD financeiro, autorização, isolamento por tenant, integrações MongoDB nem operação Android real. Esses testes permanecem no checklist acima.
+
+### Esteira manual de produção
+
+- [x] A PR de workflow [#47](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/47) foi integrada (commit `22ebc86b0e22ae4c2655a9c0d70dec0407000a0d`). O dispatch do workflow Dev/HML com o alvo prod foi rejeitado pelo GitHub com HTTP 422 e não iniciou deploy; não foi usado para alterar produção.
+- [x] A PR [#48](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/48), commit `b26a3c3fe9e409f0871cee1288b8f19db812e117`, adicionou workflow dedicado para uma API de cada vez, sempre da branch `main`, exigindo a confirmação `DEPLOY-PROD`. Os seis deploys de produção acima foram executados nesse workflow.
+
+## Checklist de fechamento após rollout CORS
+
+- [x] CORS aplicado e confirmado nas 18 APIs em Dev → HML → produção.
+- [x] Disponibilidade dos 18 endpoints públicos confirmada com HTTP 200.
+- [x] Runtime `dotnet10` confirmado nas 18 Lambdas.
+- [ ] Smokes autenticados web nas cinco áreas nos três ambientes.
+- [ ] Smokes reais do Financeiro: recebimento/pagamento, falha parcial, confirmação perdida, retry idempotente, reconciliação, isolamento e recuperação no browser/Android; compatibilidade de clientes antigos e rollback.
+- [ ] Smoke Android autenticado de produção; falta uma credencial de teste renovável no GitHub Environment `native-production-webview` (o JWT encontrado anteriormente expirou). Dev/HML já têm smoke Android autenticado aprovado.
+- [ ] Native: política de retenção/lifecycle dos artefatos e exercício de rollback com smoke durante/depois.
+- [ ] Native: promoção automática sequencial comprovada; o Live Update manual passou, mas o gatilho de main ainda pode promover produção fora da ordem.
+- [ ] Piloto .NET 11 isolado em Lambda Dev, observabilidade e rollback; bloqueado até configurar state/backend, bucket de artefato, parâmetros SecureString/KMS e roles/trust IAM. As 18 APIs permanecem em .NET 10 gerenciado.
+- [ ] Tenancy: convite → aceite → membership → JWT renovado → autorização/isolamento em cada ambiente.
+- [ ] Governança GitHub: habilitar plano compatível para proteção de branch privada e cadastrar um revisor independente; restaurar uma aprovação obrigatória nos oito repositórios.
+- [x] Apple/TestFlight permanece adiado, conforme decisão do usuário.
