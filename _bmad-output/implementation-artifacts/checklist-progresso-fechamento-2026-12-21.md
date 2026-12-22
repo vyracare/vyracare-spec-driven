@@ -370,7 +370,8 @@ A configuração local do app não define `server.url` nem `iosScheme`; Android 
 
 - [x] Identificada a falha no run [#50931890263](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50931890263): o teste consultava o banco legado e não o banco separado usado pelo adapter cifrado.
 - [x] Commit `fa66885a962dca2f15265714d8311b772286df33` atualiza as verificações de persistência e remoção para `vyracare-finance-pending-encrypted`; alteração enviada ao PR Finance #115.
-- [ ] Aguardar o run de CI [#50932828153](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50932828153), ainda na fila no momento desta atualização.
+- [x] O run de CI [#50932828153](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50932828153) passou nos três jobs: store, Chromium e Angular/Jest com API e MongoDB sintéticos. O cenário confirmou rollback do lote rejeitado, retry idempotente e reconciliação de resposta perdida após reload.
+- [ ] Integrar o PR #115 após revisão apropriada. CI verde não substitui revisão independente nem validação em ambiente.
 - [ ] Depois de CI verde e revisão independente, integrar o PR #115. Ainda faltam validação autenticada, recuperação operacional, Android/rollback e promoção sequencial; nenhum ambiente foi alterado.
 
 ### Revalidação de integrações e promoção — 21/12/2026
