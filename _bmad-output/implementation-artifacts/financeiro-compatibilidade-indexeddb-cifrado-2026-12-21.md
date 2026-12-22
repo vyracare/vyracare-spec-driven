@@ -26,7 +26,8 @@ O PR [#115](https://github.com/vyracare/vyracare-app-finance-mfe/pull/115), comm
 - Type-check estrito com TypeScript 6.0.3 passou para os arquivos da store e da migração.
 - A suíte Chromium real passou 8/8 testes em execução serial, incluindo clientes antigos em schema v1, cópia de pendência, retenção do dado de origem em caso de corrupção e limpeza depois da resolução.
 - O teste do adaptador passou 2/2 e `git diff --check` passou.
-- O workflow do PR [#115, run #50931110554](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50931110554) estava em execução durante este registro. A suíte Jest Angular depende do resultado do CI; não foi declarada aprovada localmente.
+- No run inicial do PR [#115, #50931110554](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50931110554), type-check e Chromium passaram; o build Angular passou, mas Jest detectou mocks que não separavam os bancos e comparavam `ArrayBuffer` de realms diferentes. Os mocks foram ajustados no commit `79702c9b6813cb251d40ef0c68c1917c69424665` para modelar bancos IndexedDB separados e clonar valores como o browser.
+- O run atualizado [#50931890263](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50931890263) está em execução. A suíte Jest ainda não foi confirmada como aprovada.
 
 Essas evidências não cobrem uma sessão autenticada com a API, resposta perdida API/browser, Android, perda real do perfil do navegador nem rollback de uma versão implantada. Não autorizam a ativação dos flags.
 

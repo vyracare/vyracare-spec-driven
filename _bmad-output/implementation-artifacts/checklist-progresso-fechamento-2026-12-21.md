@@ -360,7 +360,7 @@ A configuração local do app não define `server.url` nem `iosScheme`; Android 
 - [x] Corrigir o risco de quebrar clientes IndexedDB v1: armazenamento cifrado em banco separado, sem elevar o schema legado.
 - [x] Preservar pendências legadas: cópia v1→cifrado confirmada; cópia de origem permanece até resolução; remoção ordenada impede reaparecimento após interrupção.
 - [x] TypeScript 6.0.3 passou e a suíte Chromium serializada passou 8/8; `git diff --check` passou. O teste do adaptador passou 2/2. Evidência local, ainda sujeita aos checks remotos e Jest do PR.
-- [x] PR Finance [#115](https://github.com/vyracare/vyracare-app-finance-mfe/pull/115) aberto contra `develop`; run do experimento [#50931110554](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50931110554) estava em execução no registro.
+- [x] PR Finance [#115](https://github.com/vyracare/vyracare-app-finance-mfe/pull/115) aberto contra `develop`. O primeiro run [#50931110554](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50931110554) aprovou store e Chromium, mas Jest encontrou mocks incompletos; atualizei os mocks no commit `79702c9` e o run de reteste [#50931890263](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50931890263) está em execução.
 - [ ] Concluir CI/Jest e revisão independente do PR #115; integrar pelo fluxo normal.
 - [ ] Definir e testar recuperação acionável para chave ausente/corrompida e falhas parciais. Manter gates desligados até essa validação.
 - [ ] Testar cliente e API juntos com resposta perdida e reconciliação em Dev; validar Android e rollback; depois HML → produção.
