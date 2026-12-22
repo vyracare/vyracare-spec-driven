@@ -531,7 +531,7 @@ Se for necessário atualizar a conta de teste:
 - [x] API Client promovida a produção pela PR [#64](https://github.com/vyracare/vyracare-api-client/pull/64), merge commit `1163a4e6adea118e9a2e93df9d1a92f76003e61a`; [run #51102095308](https://github.com/vyracare/vyracare-api-client/actions/runs/51102095308) concluiu Terraform Apply e atualização do alias `live`.
 - [x] Read-only em produção: `/health` respondeu 200 e a rota protegida de notas do paciente, sem credenciais, respondeu 401. O teste não criou nem alterou paciente.
 - [x] [Histórico superado] User MFE #78 foi integrado por bypass administrativo e a ficha está publicada nos três ambientes (ver trilha do SHA `ac274a...` abaixo); persistência create/update/read permanece pendente.
-- [ ] Executar create/update/read com paciente sintético autenticado em Dev e HML. Não criar dados de teste em produção.
+- [x] Create/update/read autenticado da ficha foi exercitado com pacientes sintéticos em Dev [#51201283342](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51201283342) e HML [#51201399731](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51201399731). O smoke verificou as 13 respostas, detalhes e CORS POST/PUT; não gravou em produção.
 - [x] [Histórico superado] A UI foi integrada e o build/testes de release passaram com Node 26.15.1; a persistência autenticada continua pendente.
 
 ### Financeiro
@@ -653,8 +653,8 @@ Esta seção substitui os estados pendentes antigos acima quando há evidência 
 
 ### Concluído com evidência
 
-- [x] A ficha complementar de contraindicações (5 grupos, 13 perguntas e campo de observação) está integrada no MFE Usuários e publicada na mesma trilha Native em Dev, HML e produção: SHA `ac274a056c1c7c70cda04e63196101b055704349`, PR [#80](https://github.com/vyracare/vyracare-app-user-mfe/pull/80), publicações Dev [#51128649191](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/51128649191), HML [#51129676616](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/51129676616) e promoção Prod [#51130789615](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/51130789615).
-- [x] Rechecagem desta solicitação: os cinco grupos e 13 perguntas são idênticos ao texto pedido e já estão descritos em `02-architecture/patient-management.md`; Dev, HML e produção usam o mesmo SHA acima. Os smokes autenticados são somente leitura, então a persistência autenticada create/update/read permanece pendente abaixo.
+- [x] A ficha complementar (cinco grupos, 13 perguntas e detalhes) está integrada no MFE Usuários e publicada em Dev, HML e produção no SHA `ac274a056c1c7c70cda04e63196101b055704349`: PR [#80](https://github.com/vyracare/vyracare-app-user-mfe/pull/80), Dev [#51128649191](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/51128649191), HML [#51129676616](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/51129676616) e produção [#51130789615](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/51130789615). A persistência autenticada passou em Dev [#51201283342](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51201283342) e HML [#51201399731](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51201399731).
+- [x] Rechecagem: os cinco grupos e 13 perguntas correspondem ao texto solicitado e estão documentados em `02-architecture/patient-management.md`; Dev, HML e produção usam o mesmo SHA. A persistência autenticada passou em Dev [#51201283342](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51201283342) e HML [#51201399731](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51201399731).
 - [x] As PRs duplicadas e baseadas em checkout antigo [API Client #65](https://github.com/vyracare/vyracare-api-client/pull/65) e [MFE Usuários #81](https://github.com/vyracare/vyracare-app-user-mfe/pull/81) foram fechadas sem merge; a revisão vigente já contém a ficha e o contrato.
 - [x] Smokes web autenticados do mesmo SHA passaram nas cinco áreas em Dev [#51129414310](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51129414310), HML [#51130550598](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51130550598) e produção [#51131668875](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51131668875). São smokes de navegação/consulta, não testes de escrita de anamnese.
 - [x] Android WebView HML autenticado passou no [#51138398692](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51138398692): login 200, leitura Financeiro/Caixa 200, sem escrita de dados de negócio.
@@ -691,7 +691,7 @@ Esta seção substitui os estados pendentes antigos acima quando há evidência 
 ### Pendente — Tenants, ficha e governança
 
 - [ ] Com dados sintéticos, provar empresa → convite → aceite → membership → JWT renovado → autorização e negação cross-tenant em Dev e HML. Confirmar que usuário sem vínculo não lê registros de outra empresa.
-- [ ] Validar persistência create/update/read da ficha de contraindicações em Dev e HML com paciente sintético autenticado; os smokes existentes só confirmam navegação das áreas.
+- [x] Validar persistência create/update/read da ficha em Dev e HML com paciente sintético autenticado: [Dev #51201283342](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51201283342) e [HML #51201399731](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51201399731). Os 13 campos, detalhes e CORS POST/PUT passaram.
 - [ ] Depois dos gates funcionais, restaurar uma única aprovação obrigatória de deployment de `lenin123` nos oito environments temporariamente alterados e ler a configuração de volta pela API. O GitHub não permite a um autor aprovar o próprio PR; aprovação de environment é gate de deployment, não review de PR.
 - [x] Apple/TestFlight continua adiado por decisão do usuário.
 
@@ -706,7 +706,7 @@ Esta seção substitui os estados pendentes antigos acima quando há evidência 
 - [x] PR Mobile [#55](https://github.com/vyracare/vyracare-app-mobile/pull/55), merge `c43c5ae439bee33602a025babf709a8fecddf1a0`, moveu os checkpoints de requisição/exceção para antes da navegação; checks Android, iOS e contrato passaram em [run #51174290497](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51174290497). O smoke [#51174656629](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51174656629) ainda falhou, e motivou a captura segura do estado da página.
 - [x] PR Mobile [#56](https://github.com/vyracare/vyracare-app-mobile/pull/56), merge `6b8749057cd83384af981d258c0ed32a26817004`, adicionou diagnóstico sanitizado de página, recursos e erros do console. O run [#51176657471](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51176657471) confirmou que a rota Dashboard carregava e não havia erro JavaScript; o teste ainda comparava o manifest ao domínio legado.
 - [x] PR Mobile [#57](https://github.com/vyracare/vyracare-app-mobile/pull/57), merge `1c1955e924ce639377f7112dde038f0637fd5dd8`, passou os checks CI no [run #51180060242](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51180060242). O script agora resolve cada entry pelo ponteiro `/pointers/production/current.json` e compara o `remoteEntry.json` versionado exato. O smoke Android de produção [#51180420169](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51180420169) passou Dashboard, Usuários, Perfil, Atendimentos e Financeiro, com preflight autenticado e sem escrita de dados.
-- [x] A ficha de contraindicações já está integrada no MFE Usuários e publicada em Dev, HML e produção no SHA `ac274a056c1c7c70cda04e63196101b055704349`; PR [#80](https://github.com/vyracare/vyracare-app-user-mfe/pull/80), runs Dev [#51128649191](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/51128649191), HML [#51129676616](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/51129676616) e produção [#51130789615](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/51130789615). A tela contém os cinco grupos, 13 perguntas, opções Sim/Não e campo para detalhar respostas positivas. A persistência autenticada create/update/read continua pendente no checklist.
+- [x] A ficha de contraindicações está integrada no MFE Usuários e publicada nos três ambientes no SHA `ac274a056c1c7c70cda04e63196101b055704349`; PR [#80](https://github.com/vyracare/vyracare-app-user-mfe/pull/80), Dev [#51128649191](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/51128649191), HML [#51129676616](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/51129676616) e produção [#51130789615](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/51130789615). A persistência autenticada create/update/read das 13 respostas passou em Dev [#51201283342](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51201283342) e HML [#51201399731](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51201399731).
 
 ## Rechecagem técnica — 22/12/2026
 
@@ -751,7 +751,7 @@ Esta seção substitui os estados pendentes antigos acima quando há evidência 
 - [ ] Tenancy: comprovar convite → aceite → membership → JWT renovado → autorização/isolamento, e validar dados/perfis permitidos por ambiente.
 - [ ] Web: smoke autenticado nas rotas das cinco MFEs nos três ambientes.
 - [ ] GitHub: plano Free impede proteção obrigatória no repositório privado Finance; ainda é preciso um segundo revisor para PRs de `lenin123`. Os secrets de login Android existem nos três environments, mas a validade das credenciais de produção e o smoke Android de produção precisam de confirmação.
-- [x] Ficha complementar de contraindicações foi publicada nos três ambientes pelo MFE Perfil (`ac274a056c1c7c70cda04e63196101b055704349`), contendo cinco grupos, treze perguntas Sim/Não e campo para detalhar respostas afirmativas. Falta validar create/update/read autenticado em pacientes sintéticos Dev e HML.
+- [x] Ficha complementar de contraindicações está publicada nos três ambientes pelo MFE Usuários (`ac274a056c1c7c70cda04e63196101b055704349`), com cinco grupos, treze perguntas Sim/Não e campo de detalhes. Create/update/read autenticado com sintéticos passou em Dev [#51201283342](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51201283342) e HML [#51201399731](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51201399731).
 - [x] Apple/TestFlight continua adiado conforme decisão do usuário.
 
 
@@ -771,7 +771,7 @@ Esta seção substitui os estados pendentes antigos acima quando há evidência 
 
 - [x] O antigo erro de cobrança/limite de Actions não bloqueou os workflows mais recentes: o smoke Android de produção [#51180420169](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51180420169) e a auditoria Native [#51185778088](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/51185778088) iniciaram e concluíram com sucesso. Isto confirma que esses workflows já executam; não comprova o status de pagamento da conta GitHub.
 - [x] SHA integral do User MFE, completando o prefixo da tabela anterior: `9fced89a87eaec2b97c7ca06a51ac3ed7b11b9f8`. Os cinco remotes Native mantêm o mesmo source SHA entre Dev/HML/produção.
-- [ ] A rota e as APIs de contraindicações foram publicadas, porém create/update/read autenticado ainda não foi exercitado com paciente sintético. Manter essa distinção até executar o fluxo sem tocar dados reais.
+- [x] Create/update/read autenticado de contraindicações passou com pacientes sintéticos em Dev [#51201283342](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51201283342) e HML [#51201399731](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51201399731), sem escrita de validação em produção.
 
 
 ## Smoke web autenticado concluído — 22/12/2026
@@ -780,16 +780,16 @@ Esta seção substitui os estados pendentes antigos acima quando há evidência 
 - [x] HML: [#51191745600](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51191745600) passou nas mesmas cinco rotas e APIs autenticadas.
 - [x] Produção: [#51191928356](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51191928356) passou nas mesmas cinco rotas e APIs autenticadas.
 - [x] Smokes web e Android autenticados agora passaram nos cinco MFEs nos três ambientes. Estes fluxos são de leitura e não gravaram dados.
-- [ ] Permanecem os testes que escrevem dados: financeiro pela UI/WebView, anamnese create/update/read com paciente sintético, compatibilidade/recuperação do armazenamento financeiro, e operações/isolamento que ainda não foram cobertos. Não atualizar pacientes ou contas financeiras reais para fechar esses itens.
+- [ ] Permanecem testes que escrevem dados do Financeiro pela UI/WebView, compatibilidade/recuperação do armazenamento financeiro em HML, operações e isolamento ainda não cobertos, e limpeza de dados sintéticos identificados. A anamnese create/update/read passou em Dev/HML; não usar pacientes nem contas reais para fechar os demais itens.
 
 ## Atualização — OIDC do smoke financeiro e ficha de anamnese (22/12/2026)
 
 - [x] O PR Financeiro [#131](https://github.com/vyracare/vyracare-app-finance-mfe/pull/131) foi integrado. O trust OIDC do role de leitura CodeArtifact agora permite o subject exato da branch main deste repositório; as permissões anexadas ao role não foram ampliadas e continuam sem acesso de deploy.
 - [x] O workflow de recuperação Dev obteve sessão STS via OIDC em [#51194915564](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51194915564). A API confirmou a criação de três parcelas sintéticas e a resposta do browser foi descartada para simular confirmação perdida.
 - [ ] A primeira verificação falhou por inconsistência do harness: a fixture já habilitava IndexedDB criptografado antes da migração, mas a asserção procurava no banco IndexedDB antigo em texto claro. Ela não comprovou a migração e não indicou falha na persistência do app. O marcador sintético registrado no log é `smokefin-dev-recovery-789107d3fce7`; esse tenant e suas três parcelas Dev ainda precisam ser removidos por fluxo autenticado de limpeza.
-- [ ] A correção do harness está na [PR Financeiro #132](https://github.com/vyracare/vyracare-app-finance-mfe/pull/132): a fixture começa em localStorage legado, muda para IndexedDB criptografado e decifra apenas o metadata sintético dentro do browser para conferir a mesma chave. O CI integrado continua pendente; não marcar recuperação/migração como concluídas antes de passar e repetir o smoke de API Dev.
+- [x] A correção do harness foi integrada pela [PR Financeiro #132](https://github.com/vyracare/vyracare-app-finance-mfe/pull/132), e o smoke de recuperação/migração Dev passou em [#51199201881](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51199201881). A migração sintética localStorage → IndexedDB criptografado, retenção da chave e recuperação das três parcelas foram confirmadas.
 - [x] A ficha complementar com cinco grupos, 13 perguntas Sim/Não e texto de detalhamento está publicada em Dev, HML e produção pelo MFE Usuários e contrato da API Client. Os runs estão registrados na seção anterior; não houve gravação de paciente real.
-- [ ] Falta testar criação, edição e leitura autenticadas da ficha num paciente sintético Dev e HML. Produção deve continuar sem escrita de validação em paciente real.
+- [x] Criação, edição e leitura autenticadas da ficha passaram com paciente sintético em Dev [#51201283342](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51201283342) e HML [#51201399731](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51201399731). Produção permaneceu sem escrita de validação.
 
 
 
@@ -801,3 +801,10 @@ Esta seção substitui os estados pendentes antigos acima quando há evidência 
 - [x] A ficha complementar de contraindicações já foi integrada pelos PRs [Usuários #78](https://github.com/vyracare/vyracare-app-user-mfe/pull/78) e [API Client #62](https://github.com/vyracare/vyracare-api-client/pull/62), e publicada em Dev, HML e produção. O contrato guarda as 13 respostas opcionais e o campo de detalhamento; o formulário exige resposta para cada pergunta e detalhamento quando alguma resposta é “Sim”.
 - [ ] Continuam pendentes as operações autenticadas create → edit → read da ficha com pacientes sintéticos separados em Dev e HML. Não usar pacientes reais em produção para validar escrita.
 
+
+
+## Revalidação de escrita da anamnese — 22/12/2026
+
+- [x] PR Mobile [#58](https://github.com/vyracare/vyracare-app-mobile/pull/58) adicionou smoke manual limitado a Dev/HML e foi integrado em `main` (merge `97a4948dced7c5531f8906c03ae4302b3ffe65da`). O workflow usa os secrets existentes nos environments; nenhum valor de credencial/token foi consultado ou registrado.
+- [x] Dev [#51201283342](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51201283342) e HML [#51201399731](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51201399731) passaram autenticação, CORS de POST/PUT e create/update/read dos 13 campos e detalhes.
+- [ ] Os smokes criaram um paciente sintético em cada ambiente e os deixaram identificados como registros QA. A API Client não oferece endpoint de exclusão; limpeza segura requer definir e implementar um fluxo autenticado de remoção restrito ao marcador de teste. Nenhum registro de produção foi criado ou alterado.
