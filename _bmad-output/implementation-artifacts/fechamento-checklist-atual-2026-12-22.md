@@ -728,3 +728,28 @@ Esta seção substitui os estados pendentes antigos acima quando há evidência 
 ### Critério de fechamento
 
 - [ ] Fechar este checklist somente com evidência por item acima, links de runs/PRs, resultados Dev → HML → produção, flags anotadas e rollback disponível. Até lá, o estado geral é **em andamento**, não concluído.
+
+
+## Reauditoria Native Federation — ponteiros e shell (22/12/2026)
+
+- [x] A auditoria pública Native [#51185778088](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/51185778088) passou em 15/15 entradas (cinco MFEs × Dev/HML/produção), validando ponteiro, entrada Native, cache e CORS.
+- [x] Read-back dos 15 `current.json` confirma que cada MFE aponta ao mesmo source SHA nos três ambientes:
+  - Dashboard: `da0317f38f39d8f4f471597c77bf8633abc1eb97`
+  - Usuários: `9fced89a87ea` (prefixo de 12 caracteres registrado na tabela de read-back)
+  - Perfil: `a2b5242d8aae606444f2f4441a088f48e9fbde7c`
+  - Atendimentos: `52c0acc2179069e10bd4e74565baf467f78cfa19`
+  - Financeiro: `eba945250afba3f3a1f20a27ef9dad4b5dcee538`
+- [x] Os builds versionados do shell passaram em Dev [#51029155558](https://github.com/vyracare/vyracare-app-shell/actions/runs/51029155558), HML [#51029155479](https://github.com/vyracare/vyracare-app-shell/actions/runs/51029155479) e produção [#51029155508](https://github.com/vyracare/vyracare-app-shell/actions/runs/51029155508). Cada workflow declara explicitamente `Deployment: not performed`; produzir artefato não atualizou o shell publicado.
+- [ ] Os três artefatos do shell vieram do source `dd9ceb8913707a593b82ea1462dbaa908da71382`, branch `native-five-route-loader-20261220`. Esse commit e o merge em main de #206 (`881d4040b63d3a484c2179102bae1776823904d4`) têm árvores diferentes. Não promover esses artefatos como se fossem o main atual.
+- [ ] Falta gerar e validar artefatos do shell a partir de `main`, então publicar e conferir os ponteiros do shell em Dev → HML → produção. Só depois marcar parity de source SHA do shell.
+- [ ] Permanecem pendentes a promoção Native sequencial comprovada (incluindo OTA), rollback com smoke em HML/produção e política de retenção segura. A auditoria AWS read-only anterior encontrou 15 buckets Native sem lifecycle; nenhuma expiração foi configurada.
+
+### Demais itens ativos
+
+- [ ] Financeiro: testes de escrita autenticada UI/Android, retry/idempotência com confirmação perdida, falha parcial, reconciliação e isolamento; compatibilidade com cliente antigo, recuperação de armazenamento e rollback; limpeza de tenants/documentos sintéticos Dev/HML.
+- [ ] .NET: smoke autenticado e observabilidade das seis APIs nos ambientes; piloto .NET 11 isolado continua bloqueado por state/artefato/SSM/KMS/IAM OIDC. As APIs gerenciadas permanecem .NET 10.
+- [ ] Tenancy: comprovar convite → aceite → membership → JWT renovado → autorização/isolamento, e validar dados/perfis permitidos por ambiente.
+- [ ] Web: smoke autenticado nas rotas das cinco MFEs nos três ambientes.
+- [ ] GitHub: plano Free impede proteção obrigatória no repositório privado Finance; ainda é preciso um segundo revisor para PRs de `lenin123`. Os secrets de login Android existem nos três environments, mas a validade das credenciais de produção e o smoke Android de produção precisam de confirmação.
+- [x] Ficha complementar de contraindicações foi publicada nos três ambientes pelo MFE Perfil (`ac274a056c1c7c70cda04e63196101b055704349`), contendo cinco grupos, treze perguntas Sim/Não e campo para detalhar respostas afirmativas. Falta validar create/update/read autenticado em pacientes sintéticos Dev e HML.
+- [x] Apple/TestFlight continua adiado conforme decisão do usuário.
