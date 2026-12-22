@@ -76,7 +76,7 @@ O workflow autentica a conta por HTTPS, mascara o token e usa a sessão temporá
 - [x] Histórico de versões dos pointers pointers/{ambiente}/current.json: os cinco de Dev têm versões anteriores; em HML, somente Perfil tem duas versões e os outros quatro têm uma; em produção, cada um dos cinco tem uma versão. Nenhum delete marker foi encontrado.
 - [ ] Falta política de lifecycle/expiração para os artefatos Native, então versões antigas ficam retidas sem prazo e podem elevar custo. O rollback real ainda não foi exercitado; os pointers de produção com uma versão não comprovam que há versão anterior restaurável.
 - [x] Amostra dos roles de publicação/promote do Dashboard em Dev/HML/produção: roles de upload leem/escrevem apenas releases/{ambiente}/*; roles de promote leem/escrevem apenas o objeto pointer do ambiente; não foi concedido DeleteObject nesses roles amostrados. O trust OIDC está limitado à branch de experimento exata, ao GitHub Environment e ao SHA/ref do reusable workflow configurado. As branch policies dos três environments também só permitem as branches de experimento.
-- [ ] Essa amostra de IAM é somente do Dashboard, não dos 30 roles dos cinco MFEs. A publicação Native atual não aceita a branch main: os workflows remotos e as allowlists estão presos às branches de experimento. É necessário construir a esteira controlada para main e atualizar trust/branch policies com os mesmos limites antes da promoção dos commits atuais.
+- [ ] Essa amostra de IAM é somente do Dashboard, não dos 30 roles dos cinco MFEs. Os workflows de publicação Native inspecionados não aceitam a branch main e as allowlists dos environments vistos estão presas às branches de experimento. É necessário construir a esteira controlada para main e atualizar trust/branch policies com os mesmos limites antes da promoção dos commits atuais.
 - [x] Confirmado: manifests do Finance estão em Angular `22.3.4` e o build Angular de produção passou no [run #50965167687](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50965167687).
 
 ### .NET e Lambda
@@ -96,7 +96,8 @@ O workflow autentica a conta por HTTPS, mascara o token e usa a sessão temporá
 ### CORS e acesso
 
 - [x] Preflight CORS `OPTIONS` das cinco APIs retornou `204` em Dev, HML e produção para a origem web de cada ambiente; também retornou `204` para `https://localhost` nas cinco APIs de produção. Os headers permitem `authorization` e `content-type`. Em produção, quatro APIs retornam origem `*` e Financeiro retorna a origem CloudFront do shell.
-- [x] Chamadas GET autenticadas aos cinco MFEs passaram no smoke Android Dev e HML. - [ ] Falta repetir as chamadas autenticadas em produção após renovar a sessão e executar smoke web autenticado nas origens Dev, HML e produção.
+- [x] Chamadas GET autenticadas aos cinco MFEs passaram no smoke Android Dev e HML.
+- [ ] Falta repetir as chamadas autenticadas em produção após renovar a sessão e executar smoke web autenticado nas origens Dev, HML e produção.
 - [ ] Conferir permissões IAM combinadas e obter auditoria CloudTrail/Access Analyzer; a identidade AWS local ainda não possui leitura necessária.
 
 ### Governança do GitHub
@@ -105,4 +106,3 @@ O workflow autentica a conta por HTTPS, mascara o token e usa a sessão temporá
 - [ ] Depois da mudança de plano, configurar uma aprovação obrigatória e verificar as regras via API e uma PR de teste. `lenin123` pode aprovar PRs de outros autores, mas GitHub não permite que aprove uma PR criada pela própria conta; é necessário adicionar ao menos um segundo revisor independente para esse caso.
 
 Apple/TestFlight continua adiado.
-
