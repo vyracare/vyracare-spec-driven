@@ -397,3 +397,24 @@ Se for necessário atualizar a conta de teste:
 - [x] Reconsulta do workflow `deploy-api-dev-hml.yml`: GitHub o lista como ativo no branch padrão `main` (workflow ID `462778257`), e o YAML publicado contém `workflow_dispatch`.
 - [ ] Novo dispatch somente para Financeiro Dev (`api=finance`, `target_environment=dev`, `source_ref=develop`), usando o ID numérico e a API REST, foi recusado duas vezes com HTTP 422: `Workflow does not have 'workflow_dispatch' trigger`. O run de push [#51059240738](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/51059240738) terminou sem jobs. Nenhum apply ou deploy AWS ocorreu.
 - [ ] Investigar a divergência entre o YAML/API de workflow e o endpoint de dispatch antes de tentar publicar a correção CORS da API Finance em Dev. Não repetir o dispatch em HML/produção enquanto Dev não passar.
+
+
+## Fechamento incremental — Financeiro Dev/HML/produção e novo diagnóstico Actions — 22/12/2026
+
+### Correção CORS Financeiro e promoção
+
+- [x] O dispatcher Dev/HML antigo continuava listado como ativo, mas seus dispatches davam HTTP 422. O workflow foi recriado em caminho novo e integrado pela PR [infra .NET #51](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/51), commit `ff3cb738358379894c881f0cf42fe0c4d0058ed8`. Os checks de CORS, Terraform e piloto .NET 11 passaram.
+- [x] Dispatch diagnóstico com pairing inválido [#51063206377](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/51063206377) iniciou o novo workflow e parou na validação, sem deploy.
+- [x] Financeiro Dev publicado via [run #51063328914](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/51063328914) com API Gateway `mspd7uj8ne` e source `develop`.
+- [x] Financeiro HML publicado via [run #51064259607](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/51064259607) com API Gateway `u93rhr9p30` e source `release/v2026.12.21.30`.
+- [x] PR API Finance [#76](https://github.com/vyracare/vyracare-api-finance/pull/76) foi promovida para `main`, commit `bdd3aed7694fa30db78abb4959bf7fe2f204581b`; publicação automática em produção passou no [run #51065128315](https://github.com/vyracare/vyracare-api-finance/actions/runs/51065128315).
+- [x] A PR API Finance [#77](https://github.com/vyracare/vyracare-api-finance/pull/77) foi integrada com teste de regressão dos três callers CORS, commit `1e7e9b8ab9ef201bad95848a637f318206f96288`; publicação repetida de produção passou em [#51066092905](https://github.com/vyracare/vyracare-api-finance/actions/runs/51066092905).
+- [x] Preflight real de Dev, origem `https://dnhcnj7sdnfel.cloudfront.net`, retornou HTTP 204 e permitiu `x-finance-entry-client-version`, `idempotency-key` e `content-type`. `/health` retornou 200; `/api/finance/entries` sem sessão retornou 401.
+- [x] Preflight real de HML, origem `https://d2ukbrzje889m2.cloudfront.net`, retornou HTTP 204 com os mesmos headers. `/health` retornou 200; `/api/finance/entries` sem sessão retornou 401.
+- [x] Preflight real final de produção, origem `https://d13ugmrrfi5a31.cloudfront.net`, retornou HTTP 204 com os headers V2/idempotência. `/health` retornou 200; `/api/finance/entries` e `/api/finance/entries/creation-policy` sem sessão retornaram 401.
+- [ ] Os testes anteriores confirmam CORS, disponibilidade e proteção de autenticação, mas não substituem escrita financeira autenticada, retry idempotente, recuperação, autorização e isolamento por empresa. Os gates de adoção de cliente V2 continuam desligados por padrão até essa validação.
+
+### Bloqueio atual do runner GitHub Actions
+
+- [x] Um novo smoke Android Dev foi solicitado com o artefato versionado atual do shell, mas o job falhou antes de iniciar steps. A anotação do check em [run #51067035852](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51067035852) informa falha recente de pagamento da conta ou limite de gastos. Nenhum emulator smoke foi iniciado.
+- [ ] Corrigir o bloqueio em Billing & plans / Payment information e Budgets and alerts da conta/organização GitHub; depois repetir os checks do PR mobile #41 e os smokes Android/web. Aumentar só o budget da organização não comprovou resolução do bloqueio de pagamento da conta.
