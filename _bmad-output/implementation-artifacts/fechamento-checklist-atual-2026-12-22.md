@@ -765,3 +765,10 @@ Esta seção substitui os estados pendentes antigos acima quando há evidência 
 - [x] Os smokes Android autenticados de Dev [#51160981486](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51160981486) e HML [#51162189772](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51162189772) também passaram. Os três ambientes agora têm smoke de leitura Android; isso não substitui os fluxos de escrita ainda pendentes.
 - [x] Os secrets de login de teste já existem nos três environments Android. O workflow de produção usou a conta de teste configurada e gerou sessão temporária; não foi necessário obter credenciais do banco nem alterar secrets.
 - [ ] O shell Native permanece fora da paridade comprovada: os builds #51029155558/#51029155479/#51029155508 declararam que não publicaram. Além disso, vieram do commit de branch `dd9ceb8913707a593b82ea1462dbaa908da71382`, cuja árvore difere da revisão main `881d4040b63d3a484c2179102bae1776823904d4`. A etapa seguinte é criar/usar builds versionados de main e publicar em ordem Dev → HML → produção, verificando o índice de cada ambiente.
+
+
+## Revalidação de bloqueios — 22/12/2026
+
+- [x] O antigo erro de cobrança/limite de Actions não bloqueou os workflows mais recentes: o smoke Android de produção [#51180420169](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51180420169) e a auditoria Native [#51185778088](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/51185778088) iniciaram e concluíram com sucesso. Isto confirma que esses workflows já executam; não comprova o status de pagamento da conta GitHub.
+- [x] SHA integral do User MFE, completando o prefixo da tabela anterior: `9fced89a87eaec2b97c7ca06a51ac3ed7b11b9f8`. Os cinco remotes Native mantêm o mesmo source SHA entre Dev/HML/produção.
+- [ ] A rota e as APIs de contraindicações foram publicadas, porém create/update/read autenticado ainda não foi exercitado com paciente sintético. Manter essa distinção até executar o fluxo sem tocar dados reais.
