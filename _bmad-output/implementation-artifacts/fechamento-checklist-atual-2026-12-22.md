@@ -490,3 +490,24 @@ Se for necessário atualizar a conta de teste:
 - [x] O diagnóstico não ativou OTA, não moveu ponteiros e não publicou na Play Store.
 - [ ] O smoke Android de produção [#51080044497](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51080044497) continua bloqueado no login por HTTP 401; atualizar as credenciais de teste de produção no GitHub e repetir.
 - [ ] Continuam pendentes os smokes web autenticados nos três ambientes, o gate de promoção Native Dev → HML → produção, a retenção/lifecycle e o rollback real acompanhado de smoke.
+
+
+## Auditoria incremental — Financeiro, secrets mobile e piloto .NET 11 — 22/12/2026
+
+### Financeiro: atomicidade e recuperação sintética
+
+- [x] O workflow isolado [#51085215835](https://github.com/vyracare/vyracare-api-finance/actions/runs/51085215835) terminou `success`; o job `test-replica-set` passou nos cenários: endpoint/repositório atômico, gate de versão, transações indisponíveis sem gravação parcial, retry de commit ambíguo e perda da resposta após commit confirmado. O MongoDB foi descartável e removido no cleanup.
+- [ ] Este teste não usou sessão de usuário, API AWS ou dados reais; permanecem pendentes os fluxos autenticados de recebimento/pagamento, reconciliação, isolamento de tenant, falhas e retry no cliente real em Dev e HML, mais recuperação/rollback de dados antigos e validação Android.
+
+### Secrets e smoke do Android
+
+- [x] A listagem de nomes no repositório `vyracare-app-mobile` confirma `NATIVE_DEV_TEST_EMAIL`, `NATIVE_DEV_TEST_PASSWORD` e `NATIVE_DEV_TEST_JWT` em `native-dev-webview`, e os equivalentes `NATIVE_HML_TEST_*` em `native-hml-webview`; nenhum valor foi lido.
+- [x] Não é necessário cadastrar esses dois JWTs novamente: o workflow tenta obter um JWT de sessão novo com email/senha, e usa o JWT armazenado como fallback. O smoke Dev [#51083125544](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51083125544) exercitou com sucesso esse preflight e as cinco áreas no WebView após a atualização de `upload-artifact`.
+- [ ] A validade do login de produção continua sem comprovação: a execução [#51080044497](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51080044497) falhou no preflight com HTTP 401. Dev e HML não precisam de novos secrets; corrigir e validar a conta de teste de produção permanece pendente.
+
+### Auditoria read-only do piloto .NET 11 em AWS
+
+- [x] Em 22/12 foi reconsultado o inventário das 18 Lambdas VyraCare; todas continuam em runtime gerenciado `dotnet10` com pacote ZIP.
+- [x] Os dois roles esperados do piloto Dev (`vyracare-dotnet11-pilot-dev-exec` e `vyracare-dotnet11-pilot-dev-deploy`) não existem, e não há parâmetros SSM sob `/vyracare/dotnet11-pilot-dev/`.
+- [ ] A leitura da lista ECR foi negada por IAM (`ecr:DescribeRepositories`); não se infere ausência de repositório de imagem. Nenhuma consulta ou alteração de valor secreto foi feita.
+- [ ] Não existe evidência de piloto .NET 11 implantado em Lambda nem de integração real com API Gateway/alias. Falta aprovisionar os pré-requisitos aprovados do piloto e executar a validação Dev; somente depois avaliar HML e produção. Nenhum recurso AWS foi criado ou alterado nesta auditoria.
