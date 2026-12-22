@@ -38,3 +38,10 @@ Essas evidências não cobrem uma sessão autenticada com a API, resposta perdid
 3. Aprovar a política de bloqueio de clientes anteriores e a UX de recuperação antes de habilitar armazenamento cifrado.
 4. Executar a validação autenticada do cliente/API primeiro em Dev, depois HML e por último produção, mantendo os gates desligados até cada etapa ser aprovada.
 5. Validar Android e rollback em cada etapa; preservar dados reais e manter procedimento de suporte para registros legados.
+
+## Reteste da integração sintética — 21/12/2026
+
+- O run [#50931890263](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50931890263) passou pelos jobs de store, Chromium, build Angular e Jest, mas falhou na integração sintética API/MongoDB. A investigação mostrou que o harness verificava a pendência no banco legado `vyracare-invoice-operations`, enquanto o adapter cifrado grava em `vyracare-finance-pending-encrypted`.
+- Atualizei as duas verificações do harness (pendência durável e limpeza após reconciliação) para abrir o banco cifrado v1. Commit `fa66885a962dca2f15265714d8311b772286df33`, já enviado ao PR #115.
+- O run disparado pelo novo commit [#50932828153](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50932828153) ainda está na fila. Portanto, a integração sintética não está aprovada ainda; o PR continua sem merge e os flags de rollout permanecem desligados.
+- Esta correção altera a observação do teste; ela não comprova por si só recuperação real, Android, promoção de ambiente ou rollback implantado.

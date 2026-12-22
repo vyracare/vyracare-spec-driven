@@ -366,3 +366,10 @@ A configuração local do app não define `server.url` nem `iosScheme`; Android 
 - [ ] Testar cliente e API juntos com resposta perdida e reconciliação em Dev; validar Android e rollback; depois HML → produção.
 - [ ] Somente após promoção por etapas, avaliar a ativação de `financePendingEncryptedStorage`, `invoiceSafeCreation` e barreira server-side de clientes antigos. Nenhum flag mudou nesta etapa.
 
+### Reteste do harness financeiro após separar o IndexedDB — 21/12/2026
+
+- [x] Identificada a falha no run [#50931890263](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50931890263): o teste consultava o banco legado e não o banco separado usado pelo adapter cifrado.
+- [x] Commit `fa66885a962dca2f15265714d8311b772286df33` atualiza as verificações de persistência e remoção para `vyracare-finance-pending-encrypted`; alteração enviada ao PR Finance #115.
+- [ ] Aguardar o run de CI [#50932828153](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50932828153), ainda na fila no momento desta atualização.
+- [ ] Depois de CI verde e revisão independente, integrar o PR #115. Ainda faltam validação autenticada, recuperação operacional, Android/rollback e promoção sequencial; nenhum ambiente foi alterado.
+
