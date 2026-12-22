@@ -134,30 +134,44 @@ Para prontuarios anteriores a essa regra, `GET /api/client/patients/{id}/notes` 
 - `vyracare-api-authentication`: claims de autorizacao;
 - `vyracare-app-shell`: rotas e navegacao lateral.
 
-## Ficha complementar de contraindicacoes
+## Ficha complementar de contraindicações
 
-A ficha de cadastro do paciente pode enviar o objeto opcional `contraindications`. O objeto tem 13 respostas tri-state (`true`, `false` ou `null`) e `details`:
+A ficha complementar apresenta cinco grupos e 13 perguntas com as respostas Sim/Não. O formulário usa os campos persistidos existentes no objeto opcional `contraindications`; a mudança textual e visual não altera nomes de propriedades nem o contrato da API.
 
-- alergia a cosmeticos ou produtos botanicos (`cosmeticsOrBotanicalAllergy`);
-- sensibilidade da pele (`skinSensitivity`);
-- pele facial sensibilizada ou feridas (`sensitizedFacialSkinOrWounds`);
-- uso de acidos ou tratamento dermatologico (`usesAcidsOrDermatologicTreatment`);
-- marca-passo ou dispositivo implantado (`pacemakerOrImplantedDevice`);
-- epilepsia, convulsoes ou problema cardiaco (`epilepsySeizuresOrCardiacIssue`);
-- implantes metalicos na area (`metalImplantsInTreatmentArea`);
-- fotossensibilidade ou epilepsia desencadeada por luz (`photosensitivityOrLightTriggeredEpilepsy`);
-- medicamento fotossensibilizante (`usesPhotosensitizingMedication`);
-- condicao ocular que requer cuidado com luz (`ocularConditionRequiringLightPrecautions`);
-- condicao dermatologica ativa (`activeDermatologicCondition`);
-- procedimento facial recente (`recentFacialProcedure`);
-- gravidez ou possibilidade de gravidez (`pregnantOrPossiblePregnancy`).
+### 1. Alergias e sensibilidades
 
-No formulario novo, cada resposta deve ser marcada como Sim ou Nao; se qualquer resposta for Sim, `details` deve descrever a condicao, alergia, medicamento ou tratamento informado. Na API, a propriedade e opcional para compatibilidade com clientes antigos. Valores `null` representam uma resposta ainda desconhecida ou nao coletada e nao devem ser convertidos para `false`.
+1. Possui alergia a cosméticos, camomila ou extratos vegetais?
+2. Sua pele apresenta sensibilidade, irritação ou vermelhidão com facilidade?
 
-`POST /api/client/patients` persiste o objeto no documento do paciente sob `contraindications`. `PUT /api/client/patients/{id}` substitui esse objeto somente quando a propriedade e enviada; quando um cliente antigo a omite, o handler conserva o valor existente. Documentos antigos sem o objeto continuam validos e nao precisam de migracao destrutiva.
+### 2. Emoliente com trietanolamina
 
-No MFE, as perguntas usam os componentes existentes `vc-select` e `vc-textarea` do Design System. Essa ficha nao introduz um novo componente macro; qualquer macro reutilizavel futuro deve ser implementado no `vyracare-design-system` antes de ser consumido pelos MFEs.
+3. Possui pele sensibilizada, feridas ou irritações no rosto?
+4. Utiliza ácidos ou realiza tratamentos dermatológicos?
 
-O campo booleano legado `pregnantOrBreastfeeding` permanece no contrato. Quando um prontuario antigo ainda nao tem `contraindications`, esse valor pode sugerir uma resposta positiva na pergunta de gravidez, mas nao deve preencher as outras 12 respostas.
+### 3. Alta frequência
 
-Implementacao e evidencias da rodada: [ficha complementar de contraindicacoes — 22/12/2026](../_bmad-output/implementation-artifacts/ficha-complementar-contraindicacoes-2026-12-22.md).
+5. Possui marca-passo ou dispositivo eletrônico implantado?
+6. Possui epilepsia, convulsões ou problemas cardíacos?
+7. Possui implantes metálicos na região tratada?
+
+### 4. Máscara de LED
+
+8. Possui fotossensibilidade ou epilepsia desencadeada por luz?
+9. Utiliza medicamentos que aumentam a sensibilidade à luz?
+10. Possui alguma condição ocular que exige cuidados com exposição à luz?
+
+### 5. Histórico dermatológico
+
+11. Possui rosácea, dermatite, psoríase ou herpes ativa?
+12. Realizou peeling, laser ou outro procedimento facial recentemente?
+13. Está grávida ou existe possibilidade de gravidez?
+
+Após as perguntas, o campo obrigatório quando houver pelo menos uma resposta Sim é: “Se respondeu SIM, informe qual condição, alergia, medicamento ou tratamento:”. No contrato, cada resposta aceita `true`, `false` ou `null`; a interface do cadastro novo exige Sim ou Não e nunca deve converter desconhecido em Não.
+
+A propriedade `contraindications` é opcional para compatibilidade com clientes antigos. `POST /api/client/patients` persiste o objeto no documento. `PUT /api/client/patients/{id}` substitui o objeto somente quando a propriedade é enviada; quando um cliente antigo a omite, o handler conserva os valores existentes. Documentos antigos sem o objeto não precisam de migração destrutiva.
+
+O MFE usa os componentes existentes `vc-select` e `vc-textarea` do Design System. Nenhum componente macro novo foi criado. Componentes macro reutilizáveis por mais de uma aplicação devem ser implementados e documentados no `vyracare-design-system` antes de serem consumidos pelos MFEs.
+
+O campo legado `pregnantOrBreastfeeding` permanece no contrato. Quando um prontuário antigo ainda não tem `contraindications`, esse valor pode sugerir resposta positiva somente à pergunta de gravidez; não preenche as outras 12 respostas.
+
+A implementação da API e a primeira versão da ficha estão descritas em [ficha complementar de contraindicações — implementação e validação](../_bmad-output/implementation-artifacts/ficha-complementar-contraindicacoes-2026-12-22.md). A atualização dos textos e dos cinco grupos, incluindo seu estado de promoção, está em [atualização de textos e grupos da ficha — 22/12/2026](../_bmad-output/implementation-artifacts/ficha-contraindicacoes-textos-grupos-2026-12-22.md).
