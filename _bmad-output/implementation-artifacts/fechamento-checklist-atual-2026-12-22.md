@@ -427,3 +427,17 @@ Se for necessário atualizar a conta de teste:
 - [ ] A anotação de ambos os runs informa falha recente de pagamento ou limite de gastos. Resolver **Settings → Billing & licensing → Payment information** da conta pessoal `lenin123` e revisar orçamento de Actions na conta e organização. Depois reexecutar Mobile CI e Android diagnostic; não confundir o deploy API (que passou) com a disponibilidade geral dos runners mobile.
 - [ ] O smoke autenticado Android de produção continua pendente de `NATIVE_PRODUCTION_TEST_EMAIL` e `NATIVE_PRODUCTION_TEST_PASSWORD` no environment `native-production-webview`.
 - [ ] O gate atual protege contra publicação OTA insegura em produção, mas não comprova promoção sequencial automatizada. Continuam pendentes payload sem canal embutido, smoke HML vinculado ao mesmo SHA, rollback HML/produção, retenção S3 verificada e smoke autenticado após rollback.
+
+
+## Revalidação de secrets e branch protection — 22/12/2026
+
+- [x] A listagem de nomes do GitHub confirma `NATIVE_DEV_TEST_EMAIL`, `NATIVE_DEV_TEST_PASSWORD` e `NATIVE_DEV_TEST_JWT` no environment `native-dev-webview`; os valores não foram lidos.
+- [x] A listagem de nomes confirma `NATIVE_HML_TEST_EMAIL`, `NATIVE_HML_TEST_PASSWORD` e `NATIVE_HML_TEST_JWT` em `native-hml-webview`; os valores não foram lidos.
+- [x] A listagem de nomes também confirma `NATIVE_PRODUCTION_TEST_EMAIL`, `NATIVE_PRODUCTION_TEST_PASSWORD` e `NATIVE_PRODUCTION_TEST_JWT` em `native-production-webview`. Corrige a anotação anterior que indicava ausência dos secrets de e-mail/senha de produção. Isso comprova existência dos nomes, não validade das credenciais.
+- [x] O workflow usa e-mail/senha para obter sessão JWT nova e validar membership. O JWT persistido é fallback quando o par e-mail/senha não está configurado.
+- [x] Read-back confirmou uma aprovação obrigatória e dismiss de reviews obsoletas em sete repositórios públicos: `vyracare-app-shell`, `vyracare-app-dashboard-mfe`, `vyracare-app-user-mfe`, `vyracare-app-profile-mfe`, `vyracare-app-proceedings-mfe`, `vyracare-infra-pipes-angular` e `vyracare-infra-pipes-dot-net`. `enforce_admins=false` mantém bypass administrativo, que não conta como review aprovado.
+- [ ] O repo privado `vyracare-app-finance-mfe` não permite branch protection no plano atual: GitHub API devolveu 403 exigindo upgrade do plano ou tornar o repo público. Manter privado; revisar plano ou aceitar a exceção documentada.
+- [ ] A organização tem apenas `lenin123` como membro; não há revisor independente disponível e GitHub não permite autoaprovação do próprio PR. Adicionar outro revisor confiável para enforcement de review.
+- [ ] Corrigir billing GitHub Actions antes do próximo smoke. Os jobs Android mais recentes foram impedidos de iniciar; as credenciais do environment ainda não foram exercitadas.
+- [ ] Depois de desbloquear Actions, executar smoke Android autenticado Dev → HML → produção. Apple/TestFlight continua adiado por decisão do usuário.
+- [x] Evidência e instruções detalhadas foram registradas na PR [spec-driven #306](https://github.com/vyracare/vyracare-spec-driven/pull/306).
