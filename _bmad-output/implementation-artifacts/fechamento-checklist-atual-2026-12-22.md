@@ -124,3 +124,12 @@ O workflow autentica a conta por HTTPS, mascara o token e usa a sessão temporá
 - [ ] Depois da mudança de plano, configurar uma aprovação obrigatória e verificar as regras via API e uma PR de teste. `lenin123` pode aprovar PRs de outros autores, mas GitHub não permite que aprove uma PR criada pela própria conta; é necessário adicionar ao menos um segundo revisor independente para esse caso.
 
 Apple/TestFlight continua adiado.
+
+## Evidência de Native Federation Dev — 22/12/2026
+
+- [x] PRs #91, #92 e #93 do Dashboard foram integradas para descobrir o output real do Angular, empacotar Webpack e Native Federation juntos e gerar hashes/proveniência. Commits main: `68b274d`, `9d2fbe7` e `2edcaf9`.
+- [x] A execução [50995215298](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/50995215298) concluiu build Webpack, build Native Federation, validação do pacote, upload OIDC imutável e promoção condicional do ponteiro em Dev.
+- [x] O ponteiro Dev contém a revisão `2edcaf9ed996fef13533e1b4dbd1dfd2e77e9010`; a entrada Native é `https://d2pa8v44197z59.cloudfront.net/releases/dev/2edcaf9ed996fef13533e1b4dbd1dfd2e77e9010/80a569b68436d13792eab44329547f4f38b5cab9b8b663bc3ef7b6fa814f5b3a/native/remoteEntry.json`.
+- [x] Leituras HTTPS da entrada `native/remoteEntry.json` e do `native/importmap.json` retornaram 200; o manifesto é v4 e declara dois módulos expostos. As entradas Webpack `remoteEntry.js` e `index.html` do mesmo pacote retornaram 200 com MIME JavaScript e HTML.
+- [ ] Ainda falta validar carregamento por navegador autenticado e Android, integrar a URL ao shell, repetir a entrega em HML e produção e demonstrar rollback. A evidência atual cobre somente o artefato do Dashboard em Dev; não conclui as cinco aplicações Native.
+- [x] Secrets de teste Android Dev e HML existem nos Environments `native-dev-webview` e `native-hml-webview`, incluindo e-mail, senha e JWT. Em `native-production-webview`, existe somente `NATIVE_PRODUCTION_TEST_JWT`; faltam `NATIVE_PRODUCTION_TEST_EMAIL` e `NATIVE_PRODUCTION_TEST_PASSWORD` para o smoke renovar a sessão.
