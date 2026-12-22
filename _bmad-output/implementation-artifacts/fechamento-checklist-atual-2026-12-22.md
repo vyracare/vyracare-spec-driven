@@ -204,3 +204,16 @@ Esta seção é a evidência mais recente e substitui as pendências de smoke An
 - [ ] Tenancy: comprovar convite → aceite → membership ativa → JWT renovado → autorização/isolamento em cada ambiente e confirmar paridade de empresas/perfis sem copiar dados de teste para produção.
 - [ ] Governança GitHub: a organização continua no Free e com um único membro. Aprovação obrigatória em repositórios privados depende de plano compatível e de um revisor independente para PRs criadas por `lenin123`; a API de rulesets não permitiu concluir a configuração.
 - [x] Apple/TestFlight continua adiado conforme decisão do usuário.
+
+
+## Atualização de segurança Live Update — 22/12/2026
+
+- [x] Os GitHub Environments `dev`, `hml` e `production` do repositório mobile agora permitem deployments somente a partir da branch `main`. A API confirmou `custom_branch_policies=true`, policy `main` em cada environment e zero aprovadores configurados.
+- [x] A publicação foi repetida após a restrição e passou na sequência: Dev [#51035304272](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51035304272), HML [#51035563072](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51035563072), produção [#51035815393](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51035815393). Read-back dos manifests e HEAD dos bundles retornaram HTTP 200:
+  - Dev: `manual-51035304272-1`
+  - HML: `manual-51035563072-1`
+  - Produção: `manual-51035815393-1`
+- [ ] A policy limita a branch de origem, mas não força a sequência de aprovações/testes Dev → HML → produção. O shell ainda pode disparar publicação de produção quando publica `main`; implementar e provar a condição de promoção ordenada continua pendente.
+- [ ] Aprovação de deployment nos três Environments segue sem configurada. Um workflow disparado pela própria conta revisora não pode ser aprovado por essa mesma conta; não ativar uma regra que bloqueie a publicação sem um segundo revisor independente.
+- [ ] Para produção, faltam `NATIVE_PRODUCTION_TEST_EMAIL` e `NATIVE_PRODUCTION_TEST_PASSWORD` em `native-production-webview`; o JWT existente está expirado.
+- [ ] .NET 11 continua sendo a versão STS mais recente e .NET 10 é LTS. A AWS oferece `dotnet10` como runtime gerenciado, mas aceita imagens/container customizados. O piloto .NET 11 e sua esteira/observabilidade/rollback continuam pendentes; a escolha entre adotar STS via imagem própria e manter LTS gerenciado deve ser registrada antes de promover a mudança para produção. [Política Microsoft](https://dotnet.microsoft.com/en-us/platform/support/policy) · [runtimes Lambda](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) · [imagens .NET Lambda](https://docs.aws.amazon.com/lambda/latest/dg/csharp-image.html)
