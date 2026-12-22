@@ -363,4 +363,11 @@ Se for necessário atualizar a conta de teste:
 - [ ] Convite → aceite → membership → JWT renovado → autorização/isolamento ainda não foi comprovado nos três ambientes.
 - [ ] A aprovação obrigatória independente segue pendente. O GitHub App conectado não tem permissão para ler branch protection; a organização continua com plano Free e uma pessoa, então não há revisor independente disponível para aprovar PRs criadas por `lenin123`.
 - [x] Apple/TestFlight continua adiado por decisão do usuário.
+### Evidência Native adicional — 22/12/2026
+
+- [x] A rota pública `/dashboard` do shell e o bundle JavaScript responderam HTTP 200 nos hosts Dev, HML e produção; o bundle contém marcadores Native Federation. Isso demonstra bootstrap público do shell, não uma sessão autenticada.
+- [x] Os manifests OTA e ZIPs foram lidos nos três ambientes com HEAD HTTP 200 após a publicação: Dev [#51035304272](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51035304272), HML [#51035563072](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51035563072) e produção [#51035815393](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51035815393).
+- [x] O código de release cria artefatos com source/package SHA e caminho imutável; troca de pointer e root do shell usa ETag precondicional; o rollback valida o backup e assets antes da troca.
+- [ ] As configurações S3 Lifecycle efetivas não foram confirmadas. Não configurar expiração automática até definir e registrar a janela mínima de retenção que preserve releases e backups necessários para rollback.
+- [ ] A PR experimental [infra Angular #46](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/46) ainda está aberta na branch experimental de OIDC. Não é pré-requisito para os releases Native atuais e não deve ser contada como promoção pendente.
 
