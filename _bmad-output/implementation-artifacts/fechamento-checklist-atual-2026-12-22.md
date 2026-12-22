@@ -772,3 +772,12 @@ Esta seção substitui os estados pendentes antigos acima quando há evidência 
 - [x] O antigo erro de cobrança/limite de Actions não bloqueou os workflows mais recentes: o smoke Android de produção [#51180420169](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51180420169) e a auditoria Native [#51185778088](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/51185778088) iniciaram e concluíram com sucesso. Isto confirma que esses workflows já executam; não comprova o status de pagamento da conta GitHub.
 - [x] SHA integral do User MFE, completando o prefixo da tabela anterior: `9fced89a87eaec2b97c7ca06a51ac3ed7b11b9f8`. Os cinco remotes Native mantêm o mesmo source SHA entre Dev/HML/produção.
 - [ ] A rota e as APIs de contraindicações foram publicadas, porém create/update/read autenticado ainda não foi exercitado com paciente sintético. Manter essa distinção até executar o fluxo sem tocar dados reais.
+
+
+## Smoke web autenticado concluído — 22/12/2026
+
+- [x] Dev: [#51191541284](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51191541284) autenticou com credenciais do environment Dev e passou no Chromium para Dashboard, Usuários, Perfil, Atendimentos e Financeiro. Cada rota carregou o manifesto Native e executou GET autenticado.
+- [x] HML: [#51191745600](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51191745600) passou nas mesmas cinco rotas e APIs autenticadas.
+- [x] Produção: [#51191928356](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51191928356) passou nas mesmas cinco rotas e APIs autenticadas.
+- [x] Smokes web e Android autenticados agora passaram nos cinco MFEs nos três ambientes. Estes fluxos são de leitura e não gravaram dados.
+- [ ] Permanecem os testes que escrevem dados: financeiro pela UI/WebView, anamnese create/update/read com paciente sintético, compatibilidade/recuperação do armazenamento financeiro, e operações/isolamento que ainda não foram cobertos. Não atualizar pacientes ou contas financeiras reais para fechar esses itens.
