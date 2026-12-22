@@ -65,7 +65,7 @@ O workflow autentica a conta por HTTPS, mascara o token e usa a sessão temporá
 - [x] Integração sintética e publicação Native passaram em Dev, HML e produção: [#50961769623](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50961769623), [#50963156456](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50963156456) e [#50965167687](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50965167687).
 - [ ] Executar com sessão real testes de recebimentos, pagamentos, falha parcial, resposta perdida, retry idempotente, reconciliação e isolamento por empresa em Dev; repetir em HML.
 - [ ] Validar migração de dados no cliente antigo, armazenamento corrompido, recuperação e rollback com uma versão anterior. Manter flags de ativação desligadas até a evidência passar.
-- [ ] Validar as operações autenticadas do Financeiro em Android WebView. Preflight/CORS não equivale a uma operação real.
+- [x] Validar a leitura autenticada do Financeiro em Android WebView: Dev [#51160981486](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51160981486), HML [#51162189772](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51162189772) e produção [#51180420169](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51180420169) carregaram `/financeiro` e confirmaram GET autenticado à API; não houve escrita de dados. Operações de escrita, idempotência e reconciliação permanecem pendentes no checklist.
 
 ### Native Federation e versões Angular
 
