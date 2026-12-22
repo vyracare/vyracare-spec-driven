@@ -692,6 +692,17 @@ Esta seção substitui os estados pendentes antigos acima quando há evidência 
 - [ ] Depois dos gates funcionais, restaurar uma única aprovação obrigatória de deployment de `lenin123` nos oito environments temporariamente alterados e ler a configuração de volta pela API. O GitHub não permite a um autor aprovar o próprio PR; aprovação de environment é gate de deployment, não review de PR.
 - [x] Apple/TestFlight continua adiado por decisão do usuário.
 
+
+## Smoke Android de produção e rechecagem da ficha — 22/12/2026
+
+- [x] O smoke autenticado Dev com o artefato versionado do shell SHA `dd9ceb8913707a593b82ea1462dbaa908da71382` passou no [run #51160981486](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51160981486).
+- [x] O smoke autenticado HML com o mesmo SHA passou no [run #51162189772](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51162189772).
+- [x] PR Mobile [#54](https://github.com/vyracare/vyracare-app-mobile/pull/54), merge `75fa22c486117588c3662a43b30a0e991ba3846e`, corrigiu o empacotamento do shell de produção no APK: o prefixo `production` agora é removido corretamente antes de carregar os assets. Os checks Android, iOS e contrato passaram em [run #51172552588](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51172552588).
+- [x] As credenciais de produção foram verificadas pelo preflight autenticado do [run #51172961683](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51172961683): autenticação e sessão temporária passaram. Nenhum valor de secret ou JWT foi lido ou incluído em logs/documentação.
+- [ ] O smoke Android de produção ainda não passou. No [run #51172961683](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51172961683), o app abriu a rota Dashboard, mas a espera pelo manifest do CDN e pela API expirou. O diagnóstico inicial não capturou requisições porque o checkpoint era criado depois de iniciar a navegação.
+- [x] PR Mobile [#55](https://github.com/vyracare/vyracare-app-mobile/pull/55), merge `c43c5ae439bee33602a025babf709a8fecddf1a0`, moveu os checkpoints de requisição/exceção para antes da navegação; checks Android, iOS e contrato passaram em [run #51174290497](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51174290497). O novo smoke de produção está em andamento no [run #51174656629](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51174656629).
+- [x] A ficha de contraindicações já está integrada no MFE Usuários e publicada em Dev, HML e produção no SHA `ac274a056c1c7c70cda04e63196101b055704349`; PR [#80](https://github.com/vyracare/vyracare-app-user-mfe/pull/80), runs Dev [#51128649191](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/51128649191), HML [#51129676616](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/51129676616) e produção [#51130789615](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/51130789615). A tela contém os cinco grupos, 13 perguntas, opções Sim/Não e campo para detalhar respostas positivas. A persistência autenticada create/update/read continua pendente no checklist.
+
 ### Critério de fechamento
 
 - [ ] Fechar este checklist somente com evidência por item acima, links de runs/PRs, resultados Dev → HML → produção, flags anotadas e rollback disponível. Até lá, o estado geral é **em andamento**, não concluído.
