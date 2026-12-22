@@ -441,3 +441,11 @@ Se for necessário atualizar a conta de teste:
 - [ ] Corrigir billing GitHub Actions antes do próximo smoke. Os jobs Android mais recentes foram impedidos de iniciar; as credenciais do environment ainda não foram exercitadas.
 - [ ] Depois de desbloquear Actions, executar smoke Android autenticado Dev → HML → produção. Apple/TestFlight continua adiado por decisão do usuário.
 - [x] Evidência e instruções detalhadas foram registradas na PR [spec-driven #306](https://github.com/vyracare/vyracare-spec-driven/pull/306).
+
+
+## Reteste do bloqueio de Actions após ajuste de orçamento — 22/12/2026
+
+- [x] Após o orçamento de Actions ser ajustado na conta, foi feita uma nova tentativa de reexecução não-publicadora da Mobile CI, run [#51067780391, tentativa 2](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51067780391/attempts/2). O GitHub aceitou a solicitação, mas os três jobs terminaram em poucos segundos sem iniciar steps.
+- [x] As anotações dos jobs Android, iOS e contract repetem: “recent account payments have failed or your spending limit needs to be increased”. Não houve runner, build, smoke ou consumo normal de minutos; o diagnóstico não chegou aos secrets.
+- [ ] O orçamento da conta/organização não removeu o bloqueio. Ainda é necessário revisar `https://github.com/settings/billing/payment_information` e a informação de cobrança da organização, corrigir qualquer pagamento/autorização recusada ou resolver pendência e reexecutar depois. Não compartilhar dados de pagamento.
+- [ ] Só quando Mobile CI iniciar steps deve ser repetido o diagnóstico Android, na sequência Dev → HML → produção.
