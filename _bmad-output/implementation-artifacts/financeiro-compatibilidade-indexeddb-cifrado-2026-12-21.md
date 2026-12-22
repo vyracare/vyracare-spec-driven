@@ -46,3 +46,10 @@ O CI sintético cobre a interação browser/API com falha parcial, resposta perd
 - O run disparado pelo novo commit [#50932828153](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50932828153) passou nos três jobs. A integração sintética registrou sequência POST `500,201,201`, três parcelas persistidas em um único lote e duas consultas de reconciliação; o teste confirmou retry com a mesma chave e recuperação após resposta perdida/reload.
 - O PR #115 continua aberto, sem merge. A revisão/integração do PR e a validação em ambiente real continuam pendentes; os flags de rollout permanecem desligados.
 - Esta correção altera a observação do teste; ela não comprova por si só recuperação real, Android, promoção de ambiente ou rollback implantado.
+
+### Fechamento de testes do adapter cifrado — 22/12/2026
+
+- [x] O PR [#115](https://github.com/vyracare/vyracare-app-finance-mfe/pull/115), commit `cae5eb728fb531a7df146097402139703d33eb5d`, recebeu sete cenários de teste de migração para cobrir caminhos ausentes no CI. O Jest local passou 16 suites/94 testes, com branches globais em 80,46% (limite: 80%).
+- [x] O CI remoto Angular/Jest [#50940366659](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50940366659) e o CI da operação sintética [#50940374117](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50940374117) passaram. Builds, cobertura, IndexedDB cifrado, cliente/API sintéticos, retry idempotente e recuperação após perda de resposta ficaram verdes.
+- [ ] O PR #115 continua sem revisão independente e sem merge. Não ativar os flags; o armazenamento cifrado ainda não foi promovido para ambiente.
+- [ ] Permanecem pendentes uma recuperação acionável para chave/dado corrompido, prova de rollback e testes autenticados com API implantada nos três ambientes.
