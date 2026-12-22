@@ -373,3 +373,12 @@ A configuração local do app não define `server.url` nem `iosScheme`; Android 
 - [ ] Aguardar o run de CI [#50932828153](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50932828153), ainda na fila no momento desta atualização.
 - [ ] Depois de CI verde e revisão independente, integrar o PR #115. Ainda faltam validação autenticada, recuperação operacional, Android/rollback e promoção sequencial; nenhum ambiente foi alterado.
 
+### Revalidação de integrações e promoção — 21/12/2026
+
+- [x] Shell PR [#194](https://github.com/vyracare/vyracare-app-shell/pull/194) foi integrado em `develop`; a promoção automática [#195](https://github.com/vyracare/vyracare-app-shell/pull/195) também foi integrada no branch `release/v2026.12.21.31`. Isso não prova integração do Native Shell em `main` nem publicação em produção.
+- [x] Infra PR CORS [#43](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/43) foi integrado no commit `05500a9308ed4c0783294800b7480296f10490b1`. O merge não aplica Terraform; continuam necessários os deploys e testes OPTIONS/autenticados por ambiente.
+- [x] Infra PR [#44](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/44) foi integrado no commit `3f6d3d658bb6abc2f22f618b1f0e37049cd99d16`, adicionando workflow manual limitado a Dev/HML. Nenhum dispatch de API foi executado; as seis APIs ainda não foram promovidas por esse workflow.
+- [ ] Native Federation: levar o shell da linha de release até `main`, verificar source/digest/pointer dos cinco remotes e cumprir Dev → HML → produção com smoke autenticado em cada etapa.
+- [ ] CORS: executar o apply controlado em Dev, validar preflight e autorização, repetir em HML e só então produção. Não confundir PR integrado com configuração live.
+- [ ] .NET 11: o workflow manual agora está integrado, mas falta piloto real em Dev das seis APIs, validações e promoção sequencial. Não há evidência de Lambdas em .NET 11 nesta atualização.
+
