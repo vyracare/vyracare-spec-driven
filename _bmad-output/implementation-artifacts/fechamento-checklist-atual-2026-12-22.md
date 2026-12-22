@@ -236,3 +236,28 @@ O smoke Android autenticado de Dev [#51032412099](https://github.com/vyracare/vy
 3. Abrir `native-hml-webview` e salvar `NATIVE_HML_TEST_JWT` com um JWT de teste válido de HML.
 4. Não usar um token Dev em HML, nem copiar token para conversa/issue/log. Depois de salvar, disparar os smokes Android correspondentes e registrar os run IDs.
 5. Para o smoke de produção ainda diferente desse fluxo, o environment `native-production-webview` precisa de `NATIVE_PRODUCTION_TEST_EMAIL` e `NATIVE_PRODUCTION_TEST_PASSWORD`; usar conta de teste dedicada, jamais enviar esses valores no chat.
+
+
+## Correções e evidências de fechamento — 22/12/2026
+
+### Pré-requisitos observados no AWS CLI
+
+- [x] A credencial AWS configurada no CLI pode consultar STS e a conta possui um provider OIDC para GitHub Actions.
+- [ ] Na mesma conta/região `us-east-1`, a Lambda `vyracare-dotnet11-pilot-dev` não existe; também não existem os dois papéis IAM de execução/deploy com os nomes previstos no módulo isolado.
+- [ ] O bucket calculado para o artefato do piloto não teve acesso confirmado por `HeadBucket`. A leitura da lista sob `/vyracare/dotnet11-pilot-dev/` retornou AccessDenied. Não inferir que os parâmetros não existem: a credencial atual não pôde listá-los.
+- [ ] Não aplicar Terraform até confirmar bucket/versão imutável, backend remoto e lock, parâmetros SecureString/KMS, trust OIDC com subject/environment/branch exatos e permissões mínimas de deploy. A existência do provider OIDC sozinha não libera o piloto.
+
+### Secrets do smoke Android
+
+O workflow `android-native-hml.yml` usa `preflight-native-smoke-jwt.mjs`. Em cada environment, é suficiente fornecer um JWT compacto válido e ainda não expirado **ou** configurar e-mail e senha juntos para o workflow obter um token novo via login. Um par incompleto (somente e-mail ou somente senha) falha. Em qualquer opção, o token precisa conter membership ativa de empresa e passar `GET employees/manage?limit=1` na API auth desse ambiente.
+
+- Dev: `NATIVE_DEV_TEST_JWT`, ou o par `NATIVE_DEV_TEST_EMAIL` + `NATIVE_DEV_TEST_PASSWORD`.
+- HML: `NATIVE_HML_TEST_JWT`, ou o par `NATIVE_HML_TEST_EMAIL` + `NATIVE_HML_TEST_PASSWORD`.
+- Produção: `NATIVE_PRODUCTION_TEST_JWT`, ou o par `NATIVE_PRODUCTION_TEST_EMAIL` + `NATIVE_PRODUCTION_TEST_PASSWORD`.
+
+Criar como **Environment secrets** em `native-dev-webview`, `native-hml-webview` e `native-production-webview`, respectivamente. Nunca registrar valores em issues, logs, documentação ou conversa. JWT isolado é o caminho mais simples para repetir os smokes já verdes de Dev e HML; para produção, o JWT configurado foi identificado como expirado, então deve ser renovado antes do smoke.
+
+### Gatilho de Live Update do shell
+
+- [x] Confirmação do gatilho atual: `.github/workflows/publish.yml` do shell roda em push para `main` com `publish-mobile-update: true`. O workflow reutilizável de CD mapeia `main` a `MOBILE_CHANNEL=production`. Isso explica o deploy OTA em produção antes dos republish Dev/HML da rodada anterior.
+- [ ] A allowlist de branch `main` no environment impede origem fora de `main`, mas não comprova a sequência de canais. Corrigir o caminho para ligar promoções de mobile ao gate Dev → HML → produção e validar o gate com runs, sem perder a atualização WebView pretendida.
