@@ -390,3 +390,10 @@ Se for necessário atualizar a conta de teste:
 - [x] PR de testes isolados [#49](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/49) foi integrado sem escrita AWS (merge commit `ac2690984dfafd225a1cca8ae56883bb9e01f288`). Acrescenta dois testes mocked: ARN SSM fora do prefixo de piloto e bucket de artefato fora da região Dev são rejeitados.
 - [ ] Integração e runtime reais continuam pendentes dos pré-requisitos já listados. As 18 Lambdas permanecem `dotnet10`.
 
+
+
+## Revalidação do dispatch Financeiro — 22/12/2026
+
+- [x] Reconsulta do workflow `deploy-api-dev-hml.yml`: GitHub o lista como ativo no branch padrão `main` (workflow ID `462778257`), e o YAML publicado contém `workflow_dispatch`.
+- [ ] Novo dispatch somente para Financeiro Dev (`api=finance`, `target_environment=dev`, `source_ref=develop`), usando o ID numérico e a API REST, foi recusado duas vezes com HTTP 422: `Workflow does not have 'workflow_dispatch' trigger`. O run de push [#51059240738](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/51059240738) terminou sem jobs. Nenhum apply ou deploy AWS ocorreu.
+- [ ] Investigar a divergência entre o YAML/API de workflow e o endpoint de dispatch antes de tentar publicar a correção CORS da API Finance em Dev. Não repetir o dispatch em HML/produção enquanto Dev não passar.
