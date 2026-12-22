@@ -330,3 +330,63 @@ Se for necessário atualizar a conta de teste:
 - [ ] Após configurar esses dois secrets no GitHub, executar o workflow **Native Federation Android WebView diagnostic** com **target-environment=production** e confirmar o smoke no emulador Android.
 - [x] Apple/TestFlight segue adiado conforme decisão do usuário.
 
+## Reauditoria de fechamento — 22/12/2026
+
+### Financeiro: promoção e CORS
+
+- [x] A execução HML da API Financeira [#50920569921](https://github.com/vyracare/vyracare-api-finance/actions/runs/50920569921) concluiu build, testes e publicação HML com sucesso.
+- [ ] O PR automático [#76](https://github.com/vyracare/vyracare-api-finance/pull/76) continua aberto para `main`; portanto, esta versão não foi promovida à produção. Os checks do PR passaram, mas a revisão independente e a promoção ainda faltam.
+- [ ] O read-back do API Gateway mostrou que as origens CloudFront previstas estão configuradas, mas o header `x-finance-entry-client-version` ainda não consta na allowlist de CORS. Os preflights observados responderam HTTP 204 sem headers `Access-Control-Allow-*`; quando o preflight inclui esse header, o cliente V2 não consegue prosseguir no browser.
+- [ ] Causa em investigação: o contrato de deploy envia `cors-extra-allow-headers`, mas a configuração live não reflete o header solicitado. Não marcar escrita V2 como disponível até corrigir no código, publicar primeiro em Dev e validar um preflight real. Depois repetir em HML e produção.
+- [ ] Sem token de sessão, Dev e HML retornam 401 em `/entries` e `/entries/creation-policy`, conforme esperado para rotas protegidas. Em produção, `/entries` retorna 401, porém `/entries/creation-policy` retorna 404; o endpoint ainda não foi publicado nesse ambiente.
+- [x] O MFE [run #50962006157](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50962006157) passou os testes de armazenamento, Chromium/Web Locks/IndexedDB e integração sintética com API/Mongo descartáveis.
+- [ ] O teste sintético não cobre escrita financeira autenticada em AWS, recebimentos/pagamentos reais, reconciliação, falha parcial, resposta perdida ou Android.
+
+### Native Federation e Android
+
+- [x] A auditoria read-only Native [#51056051258](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/51056051258) passou em 15/15 combinações de microfrontend e ambiente (cinco MFEs × Dev/HML/produção), validando pointers e entradas Native atuais, cache e CORS. Isso comprova disponibilidade dos artefatos; não substitui smoke web autenticado.
+- [x] Os smokes Android autenticados Dev [#51052306428](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51052306428) e HML [#51052991381](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51052991381) validaram o shell, compilaram APK diagnóstico, autenticaram e carregaram cinco MFEs.
+- [x] O rollback do índice shell em Dev [#51051369742](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/51051369742) foi exercitado e o índice original foi restaurado com verificação de hash.
+- [ ] Ainda faltam smoke autenticado web nos cinco MFEs, rollback equivalente do shell em HML/produção, rollback coordenado dos cinco pointers com smoke, política de retenção dos artefatos e prova da promoção sequencial de OTA.
+- [ ] Android produção segue aguardando `NATIVE_PRODUCTION_TEST_EMAIL` e `NATIVE_PRODUCTION_TEST_PASSWORD` como Environment secrets em `native-production-webview`. O token antigo expirou. Não enviar secrets pelo chat.
+
+### .NET
+
+- [x] Read-back somente leitura: as 18 Lambdas continuam em `dotnet10`; o piloto `vyracare-dotnet11-pilot-dev` não existe, não há roles próprias do piloto, os parâmetros SSM do prefixo estão ausentes e não foi identificado bucket de artefato do piloto.
+- [ ] O state bucket geral existe com versionamento, bloqueio público e SSE-S3, mas falta definir state key e mecanismo de locking específicos do piloto. Também faltam parâmetros SecureString/KMS, roles/trust OIDC, bucket versionado de artefato e workflow de release isolado.
+- [ ] O CD genérico ainda bloqueia .NET 11 antes do deploy; o workflow específico valida o pacote sem publicar Lambda. Nenhum teste de endpoint, observabilidade ou rollback real foi executado.
+- [x] Na data desta auditoria, .NET 11.0.1 é a versão STS ativa mais recente e .NET 10.0.16 é LTS ativo, segundo a [política oficial da Microsoft](https://dotnet.microsoft.com/en-us/platform/support/policy). AWS Lambda mantém `dotnet10` como runtime gerenciado atual e indica .NET 12 para dezembro de 2027; executar .NET 11 no Lambda exigiria runtime customizado/container, não `dotnet10` gerenciado, conforme a [lista de runtimes Lambda](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html).
+- [ ] Manter as APIs em .NET 10 até implementar e validar o piloto isolado .NET 11 em Dev, com teste autenticado, observabilidade e rollback. Só então decidir e promover Dev → HML → produção.
+
+### Governança e outros bloqueios
+
+- [ ] Convite → aceite → membership → JWT renovado → autorização/isolamento ainda não foi comprovado nos três ambientes.
+- [ ] A aprovação obrigatória independente segue pendente. O GitHub App conectado não tem permissão para ler branch protection; a organização continua com plano Free e uma pessoa, então não há revisor independente disponível para aprovar PRs criadas por `lenin123`.
+- [x] Apple/TestFlight continua adiado por decisão do usuário.
+### Evidência Native adicional — 22/12/2026
+
+- [x] A rota pública `/dashboard` do shell e o bundle JavaScript responderam HTTP 200 nos hosts Dev, HML e produção; o bundle contém marcadores Native Federation. Isso demonstra bootstrap público do shell, não uma sessão autenticada.
+- [x] Os manifests OTA e ZIPs foram lidos nos três ambientes com HEAD HTTP 200 após a publicação: Dev [#51035304272](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51035304272), HML [#51035563072](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51035563072) e produção [#51035815393](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51035815393).
+- [x] O código de release cria artefatos com source/package SHA e caminho imutável; troca de pointer e root do shell usa ETag precondicional; o rollback valida o backup e assets antes da troca.
+- [ ] As configurações S3 Lifecycle efetivas não foram confirmadas. Não configurar expiração automática até definir e registrar a janela mínima de retenção que preserve releases e backups necessários para rollback.
+- [ ] A PR experimental [infra Angular #46](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/46) ainda está aberta na branch experimental de OIDC. Não é pré-requisito para os releases Native atuais e não deve ser contada como promoção pendente.
+## Atualização final desta reauditoria — 22/12/2026
+
+### Financeiro e execução Dev
+
+- [x] PR de infraestrutura [#50](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/50) integrado em `main` (merge commit `29956dbd14aa9f22dd66362f9882ee705ec5a6a9`). Corrige os callers manuais Finance de Dev/HML e Prod para enviar `x-finance-entry-client-version`; Terraform e regressões passaram antes da integração.
+- [x] API [PR #77](https://github.com/vyracare/vyracare-api-finance/pull/77) corrige os callers automáticos de Dev/HML/Prod e passou o check de regressão. Continua aberto porque o merge de `publish.yml` em `main` dispara publicação em produção; só integrar na fase Prod.
+- [ ] O primeiro disparo manual da API Finance em Dev após #50 foi recusado pelo GitHub com HTTP 422: “Workflow does not have 'workflow_dispatch' trigger”. Não houve apply nem mudança AWS. Confirmar por que o Actions API não reconhece o gatilho, corrigir e só então validar preflight real em Dev. Nenhuma promoção para HML/Prod foi iniciada.
+
+### Native OTA e cobrança do GitHub Actions
+
+- [x] PR mobile [#41](https://github.com/vyracare/vyracare-app-mobile/pull/41) foi criado para falhar fechado em novas publicações OTA de produção via disparo manual e `repository_dispatch`, mantendo Dev/HML. Não altera bundles/pointers já publicados.
+- [x] Testes locais do PR #41 passaram em 3/3 casos. Os checks GitHub não iniciaram; a anotação informa que houve falha recente de pagamento da conta ou o limite de gastos precisa ser aumentado. Sem CI remoto, o PR permanece aberto e não foi integrado.
+- [ ] Conferir **Billing → Payment information** e **Budgets and alerts** da organização/conta GitHub, corrigir eventual pagamento pendente e liberar orçamento de Actions. O limite de Actions criado anteriormente não eliminou este erro. Depois, rerodar os checks do PR #41.
+- [ ] A etapa 2 de promoção OTA continua pendente: o payload atual embute canal e URL do manifesto. Para preservar ordem, o futuro fluxo precisa verificar o smoke HML do mesmo source SHA e montar configuração de produção segura antes de permitir a publicação Prod.
+
+### .NET 11
+
+- [x] PR de testes isolados [#49](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/49) foi integrado sem escrita AWS (merge commit `ac2690984dfafd225a1cca8ae56883bb9e01f288`). Acrescenta dois testes mocked: ARN SSM fora do prefixo de piloto e bucket de artefato fora da região Dev são rejeitados.
+- [ ] Integração e runtime reais continuam pendentes dos pré-requisitos já listados. As 18 Lambdas permanecem `dotnet10`.
+
