@@ -28,8 +28,8 @@ Este documento substitui o checklist de 21/12 quando houver conflito. A sequênc
 - [x] O PR mobile [#40](https://github.com/vyracare/vyracare-app-mobile/pull/40) foi integrado no commit `48f14028ea5131e6dffec9f35b294f8b6575f51c`; os checks Android, iOS e contrato passaram. O commit `e02d18c` corrigiu os cinco endereços CloudFront de produção, e os manifests alvo verificados respondem HTTP 200.
 - [x] A validação usa login de teste para obter JWT recente quando email/senha estão configurados; mantém JWT como fallback. O artefato padrão do workflow foi alinhado ao run `50911496048` e ao artefato Native de produção correspondente.
 - [x] O smoke Android autenticado de Dev passou, incluindo o job `emulator-dev-smoke`, em [run #50962940056](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50962940056).
-- [ ] O smoke Android autenticado de HML está em andamento em [run #50963976632](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50963976632); produção depende dos secrets descritos abaixo.
-- [ ] O ambiente `native-production-webview` ainda não possui `NATIVE_PRODUCTION_TEST_EMAIL` e `NATIVE_PRODUCTION_TEST_PASSWORD`; configurar ambos como secrets do environment. Não copiar seus valores para issues, PRs ou chat.
+- [x] O smoke Android autenticado HML passou no job `emulator-hml-smoke`, que carregou os cinco MFEs Native e suas APIs autenticadas em [run #50963976632](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50963976632).
+- [x] O environment `native-production-webview` tem `NATIVE_PRODUCTION_TEST_JWT`; os valores não foram lidos. `NATIVE_PRODUCTION_TEST_EMAIL` e `NATIVE_PRODUCTION_TEST_PASSWORD` não existem; são opcionais para login fresco. O smoke de produção ainda não foi executado.
 - [x] Os environments `native-dev-webview` e `native-hml-webview` já têm os secrets de email, senha e JWT necessários; os valores não foram lidos.
 
 Passos para cadastrar os dois secrets de produção:
@@ -55,7 +55,7 @@ O workflow autentica essa conta por HTTPS, mascara o token e usa a sessão tempo
 ### Native Federation e versões Angular
 
 - [x] Integrar o PR mobile #40; os checks Android, iOS e contrato passaram.
-- [x] Smoke Android autenticado Dev passou; HML está em andamento em [run #50963976632](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50963976632). [ ] Configurar os dois secrets de produção e executar o smoke de produção.
+- [x] Smokes Android autenticados Dev e HML passaram em [#50962940056](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50962940056) e [#50963976632](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50963976632). [ ] Após integrar Financeiro em produção, executar o smoke autenticado de produção com o JWT secret existente; se expirado, cadastrar email e senha como secrets.
 - [ ] Executar smoke web autenticado nas rotas dos cinco MFEs em Dev → HML → produção.
 - [ ] Completar a evidência de entrega imutável, cache, retenção, segurança e rollback para todos os MFEs, não apenas o shell.
 - [ ] Confirmar o runtime Angular no Finance após sua promoção; os manifests dos repositórios já estão alinhados em Angular 22.3.4.
@@ -63,7 +63,7 @@ O workflow autentica essa conta por HTTPS, mascara o token e usa a sessão tempo
 ### .NET 11
 
 - [x] Confirmado pela política oficial que .NET `11.0.1` está ativo como STS; .NET 10 permanece ativo como LTS. A escolha do piloto é .NET 11, com prazo de suporte menor que LTS.
-- [ ] Provisionar uma API piloto .NET 11 isolada em Dev. A reauditoria não encontrou `vyracare-dotnet11-pilot-dev`; as 18 Lambdas das seis APIs existentes estão em `dotnet10`.
+- [ ] Provisionar uma API piloto .NET 11 isolada em Dev. A reauditoria não encontrou `vyracare-dotnet11-pilot-dev`; as 18 Lambdas das seis APIs existentes (Dev, HML e produção) estão em `dotnet10`.
 - [ ] Resolver permissões IAM mínimas para provisionamento e observabilidade; a identidade AWS local recebeu `AccessDenied` em `ssm:DescribeParameters`. A API de branch protection do GitHub também retornou 403 para este repositório privado no plano atual, impedindo conferir as regras por REST.
 - [ ] Integrar deploy OIDC, Terraform remoto com locking, artefato imutável, SSM SecureString/KMS e rollback.
 - [ ] Validar runtime, autenticação, autorização, tenant, integrações, logs/metrics e falhas no piloto; só depois avaliar as outras cinco APIs.
