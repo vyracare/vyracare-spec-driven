@@ -21,7 +21,7 @@ Este documento substitui o checklist de 21/12 quando houver conflito. A sequênc
 - [x] O PR [#119](https://github.com/vyracare/vyracare-app-finance-mfe/pull/119), commit `b31d3dcc7ae99314a010a1c2ad5f55bccdf9d403`, corrigiu o harness sintético para encontrar a saída Native `dist/native-finance/browser` e a saída histórica Webpack.
 - [x] A integração sintética com API de teste, MongoDB descartável e navegador passou em [run #50960845696](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50960845696). Não houve acesso à base real.
 - [x] O run atualizado da operação sintética no release atual, [#50962006157](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50962006157), passou nos três jobs.
-- [x] O PR [#120](https://github.com/vyracare/vyracare-app-finance-mfe/pull/120) foi integrado em `release/v2026.12.22.53`; CI e publicação HML passaram em [run #50963156456](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50963156456). O PR de produção [#121](https://github.com/vyracare/vyracare-app-finance-mfe/pull/121) está aberto; todos os checks passaram e falta revisão/merge para publicar em produção.
+- [x] O PR de produção [#121](https://github.com/vyracare/vyracare-app-finance-mfe/pull/121) foi aprovado e integrado em `main` (`b0d62c54df1302dd6d8ea6e66ab59d187e69b48a`); a publicação Dev/HML/produção passou em [runs #50961769623](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50961769623), [#50963156456](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50963156456) e [#50965167687](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50965167687).
 
 ### Smoke Android autenticado
 
@@ -47,7 +47,7 @@ O workflow autentica essa conta por HTTPS, mascara o token e usa a sessão tempo
 
 ### Financeiro
 
-- [x] Integração sintética e publicação Native em Dev e HML passaram; HML: [run #50963156456](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50963156456). [ ] Produção aguarda revisão e merge do [PR #121](https://github.com/vyracare/vyracare-app-finance-mfe/pull/121).
+- [x] Integração sintética e publicação Native passaram em Dev, HML e produção: [#50961769623](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50961769623), [#50963156456](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50963156456) e [#50965167687](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50965167687).
 - [ ] Executar com sessão real testes de recebimentos, pagamentos, falha parcial, resposta perdida, retry idempotente, reconciliação e isolamento por empresa em Dev; repetir em HML.
 - [ ] Validar migração de dados no cliente antigo, armazenamento corrompido, recuperação e rollback com uma versão anterior. Manter flags de ativação desligadas até a evidência passar.
 - [ ] Validar as operações autenticadas do Financeiro em Android WebView. Preflight/CORS não equivale a uma operação real.
@@ -55,7 +55,7 @@ O workflow autentica essa conta por HTTPS, mascara o token e usa a sessão tempo
 ### Native Federation e versões Angular
 
 - [x] Integrar o PR mobile #40; os checks Android, iOS e contrato passaram.
-- [x] Smokes Android autenticados Dev e HML passaram em [#50962940056](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50962940056) e [#50963976632](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50963976632). [ ] Após integrar Financeiro em produção, executar o smoke autenticado de produção com o JWT secret existente; se expirado, cadastrar email e senha como secrets.
+- [x] Smokes Android autenticados Dev e HML passaram em [#50962940056](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50962940056) e [#50963976632](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50963976632). [ ] O smoke de produção está em andamento em [run #50965412572](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50965412572), usando o JWT do environment; se expirado, cadastrar email e senha como secrets.
 - [ ] Executar smoke web autenticado nas rotas dos cinco MFEs em Dev → HML → produção.
 - [ ] Completar a evidência de entrega imutável, cache, retenção, segurança e rollback para todos os MFEs, não apenas o shell.
 - [ ] Confirmar o runtime Angular no Finance após sua promoção; os manifests dos repositórios já estão alinhados em Angular 22.3.4.
