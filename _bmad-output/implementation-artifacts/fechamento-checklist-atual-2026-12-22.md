@@ -791,3 +791,13 @@ Esta seção substitui os estados pendentes antigos acima quando há evidência 
 - [x] A ficha complementar com cinco grupos, 13 perguntas Sim/Não e texto de detalhamento está publicada em Dev, HML e produção pelo MFE Usuários e contrato da API Client. Os runs estão registrados na seção anterior; não houve gravação de paciente real.
 - [ ] Falta testar criação, edição e leitura autenticadas da ficha num paciente sintético Dev e HML. Produção deve continuar sem escrita de validação em paciente real.
 
+
+
+## Revalidação — financeiro e anamnese (22/12/2026)
+
+- [x] O Financeiro #132 foi integrado em `main` (merge commit `41fa22eeb36c71a5e49a505fc6f29007cd2bce57`). O harness agora começa com o armazenamento legado em localStorage, migra para IndexedDB criptografado e compara a mesma chave sem registrar valores sensíveis.
+- [x] O smoke real sintético de recuperação em Dev passou em [run #51199201881](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51199201881): uma criação e duas consultas de recuperação confirmaram a resposta perdida; as três parcelas originais foram encontradas e a chave de idempotência permaneceu disponível após a migração local. O resultado valida somente o cenário exercitado em Dev.
+- [ ] Os tenants e seis lançamentos sintéticos dos runs anteriores ainda precisam de limpeza segura: `smokefin-dev-recovery-789107d3fce7` e `smokefin-dev-recovery-d79f6f99c9c6` (três parcelas por marcador). Não remover manualmente nem ampliar o escopo da limpeza para outros dados. É necessário usar um endpoint/fluxo de exclusão autenticado que confira esses identificadores sintéticos.
+- [x] A ficha complementar de contraindicações já foi integrada pelos PRs [Usuários #78](https://github.com/vyracare/vyracare-app-user-mfe/pull/78) e [API Client #62](https://github.com/vyracare/vyracare-api-client/pull/62), e publicada em Dev, HML e produção. O contrato guarda as 13 respostas opcionais e o campo de detalhamento; o formulário exige resposta para cada pergunta e detalhamento quando alguma resposta é “Sim”.
+- [ ] Continuam pendentes as operações autenticadas create → edit → read da ficha com pacientes sintéticos separados em Dev e HML. Não usar pacientes reais em produção para validar escrita.
+
