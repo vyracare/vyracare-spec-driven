@@ -781,3 +781,13 @@ Esta seção substitui os estados pendentes antigos acima quando há evidência 
 - [x] Produção: [#51191928356](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51191928356) passou nas mesmas cinco rotas e APIs autenticadas.
 - [x] Smokes web e Android autenticados agora passaram nos cinco MFEs nos três ambientes. Estes fluxos são de leitura e não gravaram dados.
 - [ ] Permanecem os testes que escrevem dados: financeiro pela UI/WebView, anamnese create/update/read com paciente sintético, compatibilidade/recuperação do armazenamento financeiro, e operações/isolamento que ainda não foram cobertos. Não atualizar pacientes ou contas financeiras reais para fechar esses itens.
+
+## Atualização — OIDC do smoke financeiro e ficha de anamnese (22/12/2026)
+
+- [x] O PR Financeiro [#131](https://github.com/vyracare/vyracare-app-finance-mfe/pull/131) foi integrado. O trust OIDC do role de leitura CodeArtifact agora permite o subject exato da branch main deste repositório; as permissões anexadas ao role não foram ampliadas e continuam sem acesso de deploy.
+- [x] O workflow de recuperação Dev obteve sessão STS via OIDC em [#51194915564](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51194915564). A API confirmou a criação de três parcelas sintéticas e a resposta do browser foi descartada para simular confirmação perdida.
+- [ ] A primeira verificação falhou por inconsistência do harness: a fixture já habilitava IndexedDB criptografado antes da migração, mas a asserção procurava no banco IndexedDB antigo em texto claro. Ela não comprovou a migração e não indicou falha na persistência do app. O marcador sintético registrado no log é `smokefin-dev-recovery-789107d3fce7`; esse tenant e suas três parcelas Dev ainda precisam ser removidos por fluxo autenticado de limpeza.
+- [ ] A correção do harness está na [PR Financeiro #132](https://github.com/vyracare/vyracare-app-finance-mfe/pull/132): a fixture começa em localStorage legado, muda para IndexedDB criptografado e decifra apenas o metadata sintético dentro do browser para conferir a mesma chave. O CI integrado continua pendente; não marcar recuperação/migração como concluídas antes de passar e repetir o smoke de API Dev.
+- [x] A ficha complementar com cinco grupos, 13 perguntas Sim/Não e texto de detalhamento está publicada em Dev, HML e produção pelo MFE Usuários e contrato da API Client. Os runs estão registrados na seção anterior; não houve gravação de paciente real.
+- [ ] Falta testar criação, edição e leitura autenticadas da ficha num paciente sintético Dev e HML. Produção deve continuar sem escrita de validação em paciente real.
+
