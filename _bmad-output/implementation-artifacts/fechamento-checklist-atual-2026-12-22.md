@@ -598,3 +598,12 @@ Se for necessário atualizar a conta de teste:
 - [x] Auditoria read-only identificou as oito regras temporárias de revisão de publicação: `vyracare-app-dashboard-mfe/nf-oidc-production-pilot`; `vyracare-app-user-mfe/nf-oidc-production-pilot`; `vyracare-app-profile-mfe/nf-oidc-production-pilot`; `vyracare-app-proceedings-mfe/nf-oidc-production-pilot`; `vyracare-app-finance-mfe/nf-oidc-production-pilot`; `vyracare-app-dashboard-mfe/production`; `vyracare-app-mobile/production`; e `vyracare-infra-pipes-angular/native-shell-production`. O environment `native-production-webview` do Mobile é de smoke read-only e não integra esse conjunto de oito gates de publicação.
 - [x] A API do GitHub retorna somente `branch_policy` nesses oito environments; não há `required_reviewers` ativo. A API de rulesets da organização retorna 403 porque esse recurso requer GitHub Team; a auditoria ficou limitada às proteções de branch e environments acessíveis.
 - [ ] Depois de fechar os gates funcionais e a publicação, restaurar nesses oito environments um único revisor obrigatório, `lenin123`, conforme a decisão do usuário. Não criar autoaprovação de PR nem contar bypass administrativo como review.
+
+## Atualização da ficha de contraindicações — 22/12/2026
+
+- [x] O MFE foi atualizado para os cinco grupos e os 13 textos solicitados; commit `24a0363` está no PR [#78](https://github.com/vyracare/vyracare-app-user-mfe/pull/78).
+- [x] Jest (10 suítes/40 testes) e build Angular passaram localmente com Node 26.15.1. O build mantém um aviso do orçamento SCSS da página de pacientes.
+- [x] A especificação de pacientes foi atualizada e a evidência desta rodada foi registrada.
+- [ ] O PR #78 segue aguardando revisão, sem checks publicados; não integrado à `main`.
+- [ ] Publicar e validar Dev → HML → produção, após integração e validação em cada ambiente.
+- [ ] Smoke autenticado de produção permanece bloqueado: o run [#51107744050](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51107744050) falhou no preflight com HTTP 401. As tentativas de recuperar/atualizar uma conta sintética não produziram login HTTP 200. Não declarar credenciais ou smoke válidos antes de reconciliação comprovada.
