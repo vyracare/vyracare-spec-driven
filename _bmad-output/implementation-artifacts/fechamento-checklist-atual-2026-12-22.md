@@ -78,6 +78,7 @@ O workflow autentica a conta por HTTPS, mascara o token e usa a sessão temporá
 - [x] Amostra dos roles de publicação/promote do Dashboard em Dev/HML/produção: roles de upload leem/escrevem apenas releases/{ambiente}/*; roles de promote leem/escrevem apenas o objeto pointer do ambiente; não foi concedido DeleteObject nesses roles amostrados. O trust OIDC está limitado à branch de experimento exata, ao GitHub Environment e ao SHA/ref do reusable workflow configurado. As branch policies dos três environments também só permitem as branches de experimento.
 - [ ] Essa amostra de IAM é somente do Dashboard, não dos 30 roles dos cinco MFEs. Os workflows de publicação Native inspecionados não aceitam a branch main e as allowlists dos environments vistos estão presas às branches de experimento.
 - [x] Leitura read-only dos 15 pointers S3 em 22/12 extraiu o source commit da URL de cada nativeEntry. Nenhum ambiente está no source commit atual de main dos cinco MFEs:
+
 | MFE | main atual | Dev | HML | Produção |
 |---|---|---|---|---|
 | Dashboard | 4a35f28e22c2 | 8c156422d77f | 0be1cff5b934 | 0be1cff5b934 |
