@@ -1,0 +1,89 @@
+# Fechamento VyraCare — checklist atualizado (22/12/2026)
+
+Este documento substitui o checklist de 21/12 quando houver conflito. A sequência de promoção permanece Dev → HML → produção. HTTP 200, build e integração sintética não comprovam, isoladamente, uma operação autenticada real.
+
+## Evidências concluídas nesta interação
+
+### Shell Native e esteira Angular
+
+- [x] O PR de infraestrutura [#51](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/51), commit `4a40b3da643b238789ec774b5ee42a254c5ed3c0`, integra o resolvedor de saída Native/Angular e valida `remoteEntry.json` e bundles Native.
+- [x] O shell Native foi integrado e publicado na ordem Dev → HML → produção: [PR #203](https://github.com/vyracare/vyracare-app-shell/pull/203), [PR #204](https://github.com/vyracare/vyracare-app-shell/pull/204), [PR #205](https://github.com/vyracare/vyracare-app-shell/pull/205); publicação de produção [#50958287340](https://github.com/vyracare/vyracare-app-shell/actions/runs/50958287340). `/`, `/login`, `/dashboard`, `/remoteEntry.json` e o `main-*.js` do shell responderam HTTP 200 nos ambientes verificados.
+- [x] Os cinco MFEs usam o builder Native como `build` padrão em `develop`. PRs integrados: [Dashboard #83](https://github.com/vyracare/vyracare-app-dashboard-mfe/pull/83), [Usuários #69](https://github.com/vyracare/vyracare-app-user-mfe/pull/69), [Perfil #66](https://github.com/vyracare/vyracare-app-profile-mfe/pull/66), [Atendimentos #56](https://github.com/vyracare/vyracare-app-proceedings-mfe/pull/56) e [Financeiro #117](https://github.com/vyracare/vyracare-app-finance-mfe/pull/117).
+- [x] Publicação Dev dos cinco MFEs passou nos runs [Dashboard #50959453115](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/50959453115), [Usuários #50959464539](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/50959464539), [Perfil #50959475271](https://github.com/vyracare/vyracare-app-profile-mfe/actions/runs/50959475271), [Atendimentos #50959486712](https://github.com/vyracare/vyracare-app-proceedings-mfe/actions/runs/50959486712) e [Financeiro #50961769623](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50961769623).
+- [x] Dashboard, Usuários, Perfil e Atendimentos passaram HML e produção. HML: [Dashboard #50960020880](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/50960020880), [Usuários #50960031754](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/50960031754), [Perfil #50960042635](https://github.com/vyracare/vyracare-app-profile-mfe/actions/runs/50960042635) e [Atendimentos #50960053783](https://github.com/vyracare/vyracare-app-proceedings-mfe/actions/runs/50960053783). A publicação inicial de Usuários falhou ao buscar Google Fonts e fez rollback; a nova tentativa passou.
+- [x] Produção passou para Dashboard [#50961178992](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/50961178992), Usuários [#50961191299](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/50961191299), Perfil [#50961201224](https://github.com/vyracare/vyracare-app-profile-mfe/actions/runs/50961201224) e Atendimentos [#50961213297](https://github.com/vyracare/vyracare-app-proceedings-mfe/actions/runs/50961213297).
+- [x] Os manifestos `/remoteEntry.json` e `/native/remoteEntry.json` responderam HTTP 200 para os cinco MFEs em Dev, HML e produção. Isso confirma disponibilidade pública dos artefatos, sem provar carregamento autenticado de cada rota.
+- [x] Auditoria dos manifests dos seis repositórios Front (shell + cinco MFEs): Angular Core `22.3.4`, Angular CLI `22.3.2` e TypeScript `6.0.3`; Finance declara `~6.0.3`. O código está alinhado na mesma linha de Angular 22.
+
+### Financeiro
+
+- [x] O PR financeiro [#115](https://github.com/vyracare/vyracare-app-finance-mfe/pull/115) foi integrado em `develop`; o PR [#117](https://github.com/vyracare/vyracare-app-finance-mfe/pull/117) tornou Native o build padrão.
+- [x] O PR [#119](https://github.com/vyracare/vyracare-app-finance-mfe/pull/119), commit `b31d3dcc7ae99314a010a1c2ad5f55bccdf9d403`, corrigiu o harness sintético para encontrar a saída Native `dist/native-finance/browser` e a saída histórica Webpack.
+- [x] A integração sintética com API de teste, MongoDB descartável e navegador passou em [run #50960845696](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50960845696). Não houve acesso à base real.
+- [x] O run atualizado da operação sintética no release atual, [#50962006157](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50962006157), passou nos três jobs.
+- [x] O PR de produção [#121](https://github.com/vyracare/vyracare-app-finance-mfe/pull/121) foi aprovado e integrado em `main` (`b0d62c54df1302dd6d8ea6e66ab59d187e69b48a`); a publicação Dev/HML/produção passou em [runs #50961769623](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50961769623), [#50963156456](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50963156456) e [#50965167687](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50965167687).
+
+### Smoke Android autenticado
+
+- [x] O PR mobile [#40](https://github.com/vyracare/vyracare-app-mobile/pull/40) foi integrado no commit `48f14028ea5131e6dffec9f35b294f8b6575f51c`; os checks Android, iOS e contrato passaram. O commit `e02d18c` corrigiu os cinco endereços CloudFront de produção, e os manifests alvo verificados respondem HTTP 200.
+- [x] O workflow suporta login de teste para gerar JWT recente e mantém JWT como fallback; o fallback de produção atual está expirado. O artefato Native de produção foi alinhado ao shell run `50911496048`.
+- [x] O smoke Android autenticado de Dev passou, incluindo o job `emulator-dev-smoke`, em [run #50962940056](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50962940056).
+- [x] O smoke Android autenticado HML passou no job `emulator-hml-smoke`, que carregou os cinco MFEs Native e suas APIs autenticadas em [run #50963976632](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50963976632).
+- [ ] O environment `native-production-webview` tem `NATIVE_PRODUCTION_TEST_JWT`, mas o preflight da [run #50965717088](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50965717088) confirmou que ele expirou. `NATIVE_PRODUCTION_TEST_EMAIL` e `NATIVE_PRODUCTION_TEST_PASSWORD` ainda não existem; precisam ser cadastrados para obter uma sessão fresca.
+- [x] Os environments `native-dev-webview` e `native-hml-webview` já têm os secrets de email, senha e JWT necessários; os valores não foram lidos.
+
+Passos para cadastrar os dois secrets de produção:
+
+1. Abrir `https://github.com/vyracare/vyracare-app-mobile/settings/environments`.
+2. Abrir o environment `native-production-webview`.
+3. Em **Environment secrets**, escolher **Add environment secret**.
+4. Criar `NATIVE_PRODUCTION_TEST_EMAIL` com o email da conta de teste de produção.
+5. Repetir para `NATIVE_PRODUCTION_TEST_PASSWORD` com a senha dessa conta.
+6. Usar uma conta com membership ativa e permissão de leitura das cinco áreas. Não enviar os valores pelo chat.
+
+O workflow autentica a conta por HTTPS, mascara o token e usa a sessão temporária no emulador. O JWT atual está expirado, então o fallback não serve até ser renovado.
+
+## Checklist restante para fechar
+
+### Financeiro
+
+- [x] Integração sintética e publicação Native passaram em Dev, HML e produção: [#50961769623](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50961769623), [#50963156456](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50963156456) e [#50965167687](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50965167687).
+- [ ] Executar com sessão real testes de recebimentos, pagamentos, falha parcial, resposta perdida, retry idempotente, reconciliação e isolamento por empresa em Dev; repetir em HML.
+- [ ] Validar migração de dados no cliente antigo, armazenamento corrompido, recuperação e rollback com uma versão anterior. Manter flags de ativação desligadas até a evidência passar.
+- [ ] Validar as operações autenticadas do Financeiro em Android WebView. Preflight/CORS não equivale a uma operação real.
+
+### Native Federation e versões Angular
+
+- [x] Integrar o PR mobile #40; os checks Android, iOS e contrato passaram.
+- [x] Smokes Android autenticados Dev e HML passaram em [#50962940056](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50962940056) e [#50963976632](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50963976632). A primeira tentativa de produção [#50965412572](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50965412572) foi bloqueada pela allowlist do environment. Foi permitido `main`, mantendo a branch experimental; a segunda [#50965717088](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50965717088) chegou ao preflight e falhou porque o JWT estava expirado.
+- [ ] Executar smoke web autenticado nas rotas dos cinco MFEs em Dev → HML → produção.
+- [ ] Completar a evidência de entrega imutável, cache, retenção, segurança e rollback para todos os MFEs, não apenas o shell.
+- [x] Confirmado: manifests do Finance estão em Angular `22.3.4` e o build Angular de produção passou no [run #50965167687](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50965167687).
+
+### .NET e Lambda
+
+- [x] A política da Microsoft marca .NET `11.0.1` como STS ativo e `.NET 10.0.16` como LTS ativo. [Fonte Microsoft](https://dotnet.microsoft.com/pt-br/platform/support/policy).
+- [x] A AWS só disponibiliza managed runtimes Lambda quando a versão .NET chega à fase LTS. A lista atual oferece `dotnet10`, não `dotnet11`; portanto `.NET 10` é o runtime Lambda suportado mais novo. Não provisionar piloto .NET 11 em Lambda gerenciada. [Fonte AWS](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html).
+- [x] Os seis projetos principais em `main` declaram `net10.0` e `Microsoft.AspNetCore.Authentication.JwtBearer 10.0.16`: [Authentication](https://github.com/vyracare/vyracare-api-authentication/blob/main/Vyracare.Auth.csproj), [Finance](https://github.com/vyracare/vyracare-api-finance/blob/main/Vyracare.Api.Finance.csproj), [Proceedings](https://github.com/vyracare/vyracare-api-proceedings/blob/main/Vyracare.Api.Proceedings.csproj), [Client](https://github.com/vyracare/vyracare-api-client/blob/main/Vyracare.Api.Client.csproj), [Tenancy](https://github.com/vyracare/vyracare-api-tenancy/blob/main/Vyracare.Tenancy.csproj) e [Appointments](https://github.com/vyracare/vyracare-api-appointments/blob/main/Vyracare.Api.Appointments.csproj).
+- [x] A reauditoria AWS encontrou 18 Lambdas das seis APIs (Dev, HML e produção), todas em `dotnet10`. Os publishes mais recentes de cada API passaram em `main`; a API Finance também tem os pilotos .NET 10 de validação sem deploy [#50821098951](https://github.com/vyracare/vyracare-api-finance/actions/runs/50821098951) e [#50821136003](https://github.com/vyracare/vyracare-api-finance/actions/runs/50821136003).
+- [ ] Resolver permissões IAM para auditoria de SSM/CloudWatch; a identidade AWS local recebeu `AccessDenied` em `ssm:DescribeParameters`. Isso bloqueia auditoria detalhada, não a escolha do runtime `dotnet10`.
+- [ ] Validar autenticação, autorização, isolamento por empresa, integrações, logs/metrics e falhas parciais em cada API e ambiente. As versões de runtime já estão no alvo suportado; não há promoção major pendente.
+
+### Tenants, convites e dados
+
+- [ ] Repetir em contas não produtivas de cada ambiente o fluxo convite → aceite → membership ativa → JWT novo → autorização e isolamento.
+- [ ] Confirmar paridade de empresas, memberships e perfis autorizados sem copiar contas de teste ou secrets de HML para produção.
+
+### CORS e acesso
+
+- [x] Preflight CORS `OPTIONS` das cinco APIs retornou `204` em Dev, HML e produção para a origem web de cada ambiente; também retornou `204` para `https://localhost` nas cinco APIs de produção. Os headers permitem `authorization` e `content-type`. Em produção, quatro APIs retornam origem `*` e Financeiro retorna a origem CloudFront do shell.
+- [x] Chamadas GET autenticadas nos cinco MFEs passaram no smoke Android Dev e HML. [ ] Repetir GETs autenticados em produção após renovar a sessão e executar smoke web autenticado nas três origens.
+- [ ] Conferir permissões IAM combinadas e obter auditoria CloudTrail/Access Analyzer; a identidade AWS local ainda não possui leitura necessária.
+
+### Governança do GitHub
+
+- [ ] Habilitar plano com branch protection para repositórios privados e configurar uma revisão obrigatória (GitHub Pro, Team ou Enterprise); o plano atual retornou 403 ao consultar proteção. Não tornar os repositórios públicos para contornar isso.
+- [ ] Configurar uma aprovação obrigatória e verificar as regras via API e uma PR de teste. A revisão de `lenin123` não pode aprovar uma PR criada pela própria conta; use um segundo revisor quando `lenin123` for autor.
+
+Apple/TestFlight continua adiado.
+

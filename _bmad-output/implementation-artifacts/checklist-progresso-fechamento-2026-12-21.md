@@ -355,3 +355,79 @@ A configuração local do app não define `server.url` nem `iosScheme`; Android 
 - [ ] Corrigir a cadeia Native HML e produzir um artifact a partir do source aprovado do branch de release. Validar artifact, pointer e smoke HML antes de abrir promoção para `main`.
 - [ ] CORS segue pendente de deploy sequencial Dev → HML → produção, com validação OPTIONS/autenticada e allowlist por ambiente.
 
+### Compatibilidade IndexedDB durante a preparação do armazenamento cifrado — 21/12/2026
+
+- [x] Corrigir o risco de quebrar clientes IndexedDB v1: armazenamento cifrado em banco separado, sem elevar o schema legado.
+- [x] Preservar pendências legadas: cópia v1→cifrado confirmada; cópia de origem permanece até resolução; remoção ordenada impede reaparecimento após interrupção.
+- [x] TypeScript 6.0.3 passou e a suíte Chromium serializada passou 8/8; `git diff --check` passou. O teste do adaptador passou 2/2. Evidência local, ainda sujeita aos checks remotos e Jest do PR.
+- [x] PR Finance [#115](https://github.com/vyracare/vyracare-app-finance-mfe/pull/115) aberto contra `develop`; o run de CI [#50932828153](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50932828153) passou nos jobs de store, Chromium e Angular/Jest com API/MongoDB sintéticos.
+- [ ] Concluir revisão independente e integrar o PR #115 pelo fluxo normal.
+- [ ] Definir e testar recuperação acionável para chave ausente/corrompida e falhas parciais. Manter gates desligados até essa validação.
+- [ ] Testar cliente e API juntos com resposta perdida e reconciliação em Dev; validar Android e rollback; depois HML → produção.
+- [ ] Somente após promoção por etapas, avaliar a ativação de `financePendingEncryptedStorage`, `invoiceSafeCreation` e barreira server-side de clientes antigos. Nenhum flag mudou nesta etapa.
+
+### Reteste do harness financeiro após separar o IndexedDB — 21/12/2026
+
+- [x] Identificada a falha no run [#50931890263](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50931890263): o teste consultava o banco legado e não o banco separado usado pelo adapter cifrado.
+- [x] Commit `fa66885a962dca2f15265714d8311b772286df33` atualiza as verificações de persistência e remoção para `vyracare-finance-pending-encrypted`; alteração enviada ao PR Finance #115.
+- [x] O run de CI [#50932828153](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50932828153) passou nos três jobs: store, Chromium e Angular/Jest com API e MongoDB sintéticos. O cenário confirmou rollback do lote rejeitado, retry idempotente e reconciliação de resposta perdida após reload.
+- [ ] Integrar o PR #115 após revisão apropriada. CI verde não substitui revisão independente nem validação em ambiente.
+- [ ] Depois da revisão independente, integrar o PR #115. Ainda faltam validação autenticada em ambiente, recuperação operacional, Android/rollback e promoção sequencial; nenhum ambiente foi alterado.
+
+### Revalidação de integrações e promoção — 21/12/2026
+
+- [x] Shell PR [#194](https://github.com/vyracare/vyracare-app-shell/pull/194) foi integrado em `develop`; a promoção automática [#195](https://github.com/vyracare/vyracare-app-shell/pull/195) também foi integrada no branch `release/v2026.12.21.31`. Isso não prova integração do Native Shell em `main` nem publicação em produção.
+- [x] Infra PR CORS [#43](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/43) foi integrado no commit `05500a9308ed4c0783294800b7480296f10490b1`. O merge não aplica Terraform; continuam necessários os deploys e testes OPTIONS/autenticados por ambiente.
+- [x] Infra PR [#44](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/44) foi integrado no commit `3f6d3d658bb6abc2f22f618b1f0e37049cd99d16`, adicionando workflow manual limitado a Dev/HML. Nenhum dispatch de API foi executado; as seis APIs ainda não foram promovidas por esse workflow.
+- [ ] Native Federation: levar o shell da linha de release até `main`, verificar source/digest/pointer dos cinco remotes e cumprir Dev → HML → produção com smoke autenticado em cada etapa.
+- [ ] CORS: executar o apply controlado em Dev, validar preflight e autorização, repetir em HML e só então produção. Não confundir PR integrado com configuração live.
+- [ ] .NET 11: o workflow manual agora está integrado, mas falta piloto real em Dev das seis APIs, validações e promoção sequencial. Não há evidência de Lambdas em .NET 11 nesta atualização.
+
+
+### Execução sequencial Dev → HML — atualização em 22/12/2026
+
+- [x] Aplicada a política CORS em Dev para as seis APIs pelo workflow controlado: Appointments [#50934414099](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/50934414099), Authentication [#50935020779](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/50935020779), Client [#50935697868](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/50935697868), Finance [#50936334464](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/50936334464), Proceedings [#50936893872](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/50936893872) e Tenancy [#50937474769](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/50937474769). Cada Lambda publicou versão no alias `live`; health check foi 200 e preflight OPTIONS 204 para a origem Dev `https://dnhcnj7sdnfel.cloudfront.net`. As seis continuam em `dotnet10`; estes runs não são piloto .NET 11.
+- [x] Smoke autenticado Native Android Dev repetido com o artifact Dev mais recente [#50911496119](https://github.com/vyracare/vyracare-app-shell/actions/runs/50911496119), run [#50939408047](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50939408047): passou APK, autenticação e carregamento dos cinco microfrontends. O run anterior [#50938159311](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50938159311) falhou porque recebeu um artifact de shell mais antigo, vindo de um build de produção; não houve falha de CORS nem alteração de pointer. Nenhuma promoção Native foi feita nesta repetição.
+- [x] Corrigida a cobertura de branches do PR financeiro #115 com sete cenários de migração; commit `cae5eb728fb531a7df146097402139703d33eb5d`. Jest local passou em 16 suites/94 testes, cobertura global de branches 80,46%; build e testes do workflow remoto estão registrados no run [#50940366659](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50940366659) e a integração sintética em [#50940374117](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50940374117), ambos ainda em execução no momento desta atualização. O PR continua aberto, sem revisão independente; flags permanecem desligados.
+- [ ] HML começou pelo deploy de Appointments no run [#50940580039](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/50940580039), ainda em execução no momento desta atualização. Os cinco APIs HML restantes, seus health checks e preflights ainda precisam de conclusão antes de qualquer produção.
+- [ ] Continuam pendentes em todas as frentes a integração Native ao shell padrão, piloto real .NET 11, revisão independente dos PRs, recuperação operacional do financeiro e promoção/validação em HML e produção.
+
+### HML fechado para as seis APIs — 22/12/2026
+
+- [x] Appointments HML: workflow [#50940580039](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/50940580039), API `dvlrcs8lg0`, Lambda `dotnet10`, health 200 e OPTIONS 204 para a origem HML.
+- [x] Authentication HML: workflow [#50941083972](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/50941083972), API `jkvfvgsw4l`, Lambda `dotnet10`, health 200 e OPTIONS 204 para POST `/api/auth/login`.
+- [x] Client HML: workflow [#50941684412](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/50941684412), API `1vd2y2p3ni`, Lambda `dotnet10`, health 200 e OPTIONS 204 para GET `/api/client/patients`.
+- [x] Finance HML: workflow [#50942167091](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/50942167091), API `u93rhr9p30`, Lambda `dotnet10`, health 200 e OPTIONS 204. O response permite `idempotency-key` e `x-invoice-client-version`.
+- [x] Proceedings HML: workflow [#50942703345](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/50942703345), API `lsh2vmjq8k`, Lambda `dotnet10`, health 200 e OPTIONS 204.
+- [x] Tenancy HML: workflow [#50943139906](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/50943139906), API `3f4mxyjcub`, Lambda `dotnet10`, health 200 e OPTIONS 204 para POST `/api/tenancy/tenants/test/invitations`.
+- [ ] Smoke Android autenticado HML [#50943918680](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50943918680) está em execução com o artifact HML versionado e verificado; produção continua bloqueada até seu resultado.
+- [ ] Os seis serviços ainda não são .NET 11. O workflow de deploy usado mantém o runtime `dotnet10`; a promoção CORS não é evidência de migração de runtime.
+
+### Revalidacao final dos secrets e smoke Android HML — 22/12/2026
+
+- [x] Confirmei, sem ler ou expor valores, que os environments native-dev-webview e native-hml-webview no repositorio vyracare-app-mobile possuem NATIVE_DEV_TEST_EMAIL, NATIVE_DEV_TEST_PASSWORD, NATIVE_DEV_TEST_JWT, NATIVE_HML_TEST_EMAIL, NATIVE_HML_TEST_PASSWORD e NATIVE_HML_TEST_JWT. Nao e necessario recadastrar secrets. Para manutencao futura: Settings → Environments → selecionar o ambiente → Environment secrets → Add environment secret; inserir o nome correspondente e colar o valor diretamente no GitHub.
+- [x] Smoke Android HML autenticado [#50943918680](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50943918680) concluido com sucesso em 22/12/2026 UTC. O job autenticou a conta de teste, construiu APK diagnostico e validou Dashboard, User, Profile, Proceedings e Finance no WebView do emulador.
+- [x] A evidencia substitui o estado em execucao registrado anteriormente para esse workflow. Smoke Android Dev tambem esta verde em [#50939408047](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50939408047). Isso valida Dev e HML; producao ainda nao foi testada.
+- [ ] O shell Native ainda precisa chegar ao branch principal e a URL web padrao. O PR Shell #202 esta aberto, com checks verdes, mas sem revisao independente; a configuracao do build padrao ainda usa o bootstrap legado.
+- [ ] A publicacao de CORS em Dev/HML foi verificada, mas producao nao foi promovida. A API Financeiro continua sem allowlist para capacitor://localhost e http://localhost:4200 em Dev, conforme a auditoria anterior.
+- [ ] O PR Finance #115 tem CI verde, mas aguarda revisao independente e merge. Recuperacao acionavel de chave/dado corrompido, rollback implantado e testes reais autenticados dos tres ambientes continuam pendentes; flags permanecem desligados.
+- [ ] Nenhuma Lambda foi migrada para .NET 11: as seis APIs Dev/HML verificadas seguem em dotnet10. O PR de infraestrutura .NET 11 #42 foi integrado, mas falta piloto real em Dev, observabilidade/rollback e promocao sequencial.
+- [ ] Permanecem pendentes a paridade final de empresas/convites, a promocao/validacao de producao e uma revisao independente obrigatoria nas oito regras. Apple/TestFlight segue adiado.
+### Auditoria dos pointers Native e do piloto real .NET 11 — 22/12/2026
+
+- [x] Auditoria read-only dos 15 pointers atuais (cinco MFEs em Dev, HML e produção): os 15 documentos responderam, cada um declarou o ambiente correto, cada remoteEntry foi baixado com sucesso, expôs ./Routes e declarou Angular como singleton estrito.
+- [x] Os cinco remotes Dev estão em Angular 22.3.4. Os cinco remotes HML e os cinco de produção estão em Angular 22.3.0. HML e produção estão funcionais no smoke anterior, mas não equalizados com o artifact Dev atual.
+- [x] No branch main do shell, angular.json usa src/main.ts no build padrão e src/main.native.ts somente no alvo build-native. main.ts importa bootstrap.ts, que injeta o loader legado @angular-architects/module-federation. O PR Shell #202 está verde e aberto, mas sua única mudança é timeoutMs em environments.dev.ts; ele não integra Native ao build web padrão.
+- [x] O workflow de release Native .NET atualmente disponível para execução valida Terraform e pacotes em modo sintético; não faz deploy. O módulo Terraform isolado documenta uma Lambda descartável vyracare-dotnet11-pilot-dev, separada das seis APIs e sem API Gateway.
+- [x] Verificação read-only AWS: a conta não tem a Lambda de piloto. A identidade local_aws_user recebeu AccessDenied para ssm:DescribeParameters ao consultar /vyracare/dotnet11-pilot-dev/. Não consultei valores de parâmetros nem alterei IAM.
+- [ ] Para executar o piloto real, ainda faltam uma role de provisionamento e acesso IAM autorizado, bucket privado/versionado para o pacote, três parâmetros SSM SecureString dedicados e suas chaves KMS, configuração de state Terraform remoto e workflow de deploy isolado. Depois: publicar apenas a função de piloto, executar smoke e provar rollback do alias. As seis APIs atuais permanecem em dotnet10.
+- [ ] Native Federation permanece parcialmente concluído: os cinco remotes estão carregando e Android passou em Dev/HML; falta integrar o Native ao build web padrão do shell, alinhar os artifacts por Dev → HML → produção, testar a URL web e executar smoke autenticado de produção. Nenhum pointer foi alterado nesta auditoria.
+- [ ] Não promovi produção: o gate de igualdade ainda não passou, o shell web padrão segue legado e não há smoke autenticado de produção no workflow atual.
+### Auditoria Native automatizada e CORS live de produção — 22/12/2026
+
+- [x] Auditoria automatizada read-only [#50947578315](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/50947578315) passou: testes da auditoria e verificação dos cinco remotes públicos nos três ambientes.
+- [x] A auditoria dos 15 remoteEntry.json atuais confirmou nome de remote, versão Angular e exposição de ./Routes. Dev usa 22.3.4; HML e produção usam 22.3.0.
+- [x] A leitura atual do API Gateway confirmou CORS explícito em todas as 6 APIs Dev e 6 HML para as origens web do shell e https://localhost. As APIs Dev também permitem http://localhost:4200. O smoke Android autenticado Dev/HML passou.
+- [ ] A leitura atual de produção encontrou wildcard em cinco APIs: Authentication (bj6riwfeni), Appointments (clsyv1me94), Client (4uh1kerr9a), Proceedings (ya4lnham1d) e Tenancy (kq720t2ryg). Financeiro (e60pd8ki1b) já permite o shell de produção https://d13ugmrrfi5a31.cloudfront.net e https://localhost. Produção ainda não foi alterada.
+- [ ] A esteira genérica existente aplica Terraform da API junto com o deploy da Lambda; o workflow manual CORS atual limita-se a Dev/HML. Falta uma etapa de produção com revisão/gate explícito que aplique a allowlist sem promover runtime/código não validado.
+- [ ] Os pointers Native funcionais não comprovam que o shell web publicado os usa: o build padrão de main continua Webpack. A migração do shell e dos MFEs para os builders Native padrão, com publicação gradual e rollback real, continua pendente.
