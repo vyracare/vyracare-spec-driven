@@ -1,6 +1,6 @@
 # Fechamento VyraCare — checklist atualizado (22/12/2026)
 
-Este documento substitui o checklist de 21/12 quando houver conflito. A sequência de promoção permanece Dev → HML → produção. HTTP 200, build e integração sintética não comprovam, isoladamente, uma operação autenticada real.
+Este documento mantém o registro cronológico de 22/12/2026. A seção mais recente, “Checklist ativo consolidado”, é a fonte de verdade quando um item histórico divergir. A sequência permanece Dev → HML → produção. HTTP 200, build e integração sintética não comprovam, isoladamente, uma operação autenticada real.
 
 ## Evidências acrescentadas em 22/12/2026
 - [x] No Dashboard, o environment GitHub `dev` passou a permitir `develop` e `main`; a allowlist anterior continha apenas `develop`. Na leitura imediatamente antes da mudança, esse environment não tinha secrets nem variables.
@@ -530,9 +530,9 @@ Se for necessário atualizar a conta de teste:
 - [x] API Client publicada em Dev e HML pelos runs [Dev #51099183222](https://github.com/vyracare/vyracare-api-client/actions/runs/51099183222) e [HML #51100314423](https://github.com/vyracare/vyracare-api-client/actions/runs/51100314423).
 - [x] API Client promovida a produção pela PR [#64](https://github.com/vyracare/vyracare-api-client/pull/64), merge commit `1163a4e6adea118e9a2e93df9d1a92f76003e61a`; [run #51102095308](https://github.com/vyracare/vyracare-api-client/actions/runs/51102095308) concluiu Terraform Apply e atualização do alias `live`.
 - [x] Read-only em produção: `/health` respondeu 200 e a rota protegida de notas do paciente, sem credenciais, respondeu 401. O teste não criou nem alterou paciente.
-- [ ] A interface está na PR [User MFE #78](https://github.com/vyracare/vyracare-app-user-mfe/pull/78), ainda aberta com `REVIEW_REQUIRED`; não afirmar que a ficha nova foi publicada em nenhum ambiente.
-- [ ] Depois da revisão e do merge da UI, executar create/update/read com paciente sintético autenticado em Dev e HML. Não criar dados de teste em produção.
-- [ ] Testes locais reportados para UI: build e 39 testes passaram numa cópia de validação com Node 25.2.1, fora da versão declarada 26.15.1; ainda falta CI verde do PR para release.
+- [x] [Histórico superado] User MFE #78 foi integrado por bypass administrativo e a ficha está publicada nos três ambientes (ver trilha do SHA `ac274a...` abaixo); persistência create/update/read permanece pendente.
+- [ ] Executar create/update/read com paciente sintético autenticado em Dev e HML. Não criar dados de teste em produção.
+- [x] [Histórico superado] A UI foi integrada e o build/testes de release passaram com Node 26.15.1; a persistência autenticada continua pendente.
 
 ### Financeiro
 
@@ -576,7 +576,7 @@ Se for necessário atualizar a conta de teste:
 ### Acesso, empresas e releases
 
 - [x] Sete repositórios públicos têm branch protection com uma aprovação exigida; o repositório Finance privado continua sem proteção equivalente por limitação do plano GitHub.
-- [ ] A organização ainda não tem revisor independente disponível. O autor não pode aprovar o próprio PR; User MFE #78 requer aprovação independente. Mobile #46 foi integrado porque seus checks passaram e o PR não exigiu revisão.
+- [x] [Histórico superado] User MFE #78 já foi integrada por bypass. O gate de governança continua pendente; autoaprovação de PR não é permitida.
 - [ ] Completar smoke autenticado dos fluxos de empresas/convites e confirmar isolamento por tenant nos três ambientes; não marcar essa área com base em health checks.
 - [ ] Revisar configuração de retenção e rollback Native antes de liberar a promoção de produção.
 - [ ] Apple/TestFlight permanece adiado conforme decisão do usuário; a publicação pública Google Play também não é comprovada por estes runs de Dev.
@@ -586,11 +586,11 @@ Se for necessário atualizar a conta de teste:
 
 - [x] Smoke web autenticado Native em Dev [#51105546724](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51105546724) e HML [#51106852603](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51106852603): PASS nas cinco áreas; os testes são somente leitura (`GET`/`OPTIONS`).
 - [x] Shell publicado em produção pelo run [#51107491587](https://github.com/vyracare/vyracare-app-shell/actions/runs/51107491587).
-- [ ] Smoke web autenticado de produção [#51107744050](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51107744050): falhou antes de navegar, pois a API de autenticação recusou o login com HTTP 401. Nenhuma operação de escrita ocorreu.
+- [x] [Histórico superado] Smoke Prod #51107744050 falhou no login; reteste autenticado das cinco áreas passou em [#51131668875](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51131668875), sem escrita de negócio.
 - [x] A composição móvel disparada pela publicação Shell de produção foi recusada pela proteção fail-closed no run [#51107670405](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51107670405): produção OTA continua bloqueada até existir promoção HML→produção segura e validada do mesmo digest.
 - [x] Leitura dos nomes de secrets (sem ler valores): `native-dev-webview` e `native-hml-webview` já têm `NATIVE_{DEV,HML}_TEST_EMAIL`, `PASSWORD` e `JWT`; não há necessidade de cadastrar JWT manualmente para esses ambientes, pois o workflow tenta gerar sessão fresca pelo par email/senha. `native-production-webview` também tem os três nomes, mas o login atual retornou 401.
-- [ ] Para renovar o smoke de produção, atualizar no GitHub `NATIVE_PRODUCTION_TEST_EMAIL` e `NATIVE_PRODUCTION_TEST_PASSWORD` com credenciais de uma conta de teste realmente ativa em produção, com vínculo de tenant e permissão de leitura das cinco áreas; não copiar credenciais de Dev/HML nem colar segredos em issue, PR ou chat. Depois executar novamente o workflow “Native Federation authenticated web smoke” para o alvo Production. O JWT pode ser gerado pelo preflight; se for usar fallback, atualizar `NATIVE_PRODUCTION_TEST_JWT` com token ainda válido.
-- [ ] PR User MFE [#78](https://github.com/vyracare/vyracare-app-user-mfe/pull/78) continua `REVIEW_REQUIRED`; precisa de revisão por outra conta ou de bypass administrativo autorizado antes da integração.
+- [x] [Histórico superado] As credenciais de produção foram atualizadas diretamente nos Environment Secrets e o smoke web passou em [#51131668875](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51131668875); nenhum segredo foi registrado no checklist.
+- [x] [Histórico superado] A PR User MFE #78 foi integrada por bypass administrativo autorizado. Não houve revisão independente; isso não satisfaz o gate de governança.
 - [ ] Pendências de Financeiro, lifecycle/rollback Native, fluxos de empresa/convite e testes de integração/isolamento das seis APIs permanecem como marcadas acima. Este checklist não deve ser fechado como “tudo concluído” enquanto esses itens não tiverem evidência.
 
 ### Revisão obrigatória dos deploy environments
@@ -622,21 +622,21 @@ Esta seção atualiza evidências anteriores que indicavam promoção de produç
 - [x] Smoke web autenticado de produção passou nas cinco áreas em [run #51131668875](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51131668875). O fluxo é somente leitura para os dados de negócio.
 - [x] Os dados compilados de cada ambiente possuem digests diferentes porque URLs de API são específicas por ambiente; a trilha garante o mesmo SHA de código e valida cada artefato antes da promoção.
 - [x] O fluxo automatizado já conseguiu obter sessão por credenciais de teste guardadas em GitHub Environment Secrets em Dev, HML e produção. Não é preciso enviar ou copiar JWT no chat. Se uma credencial expirar no futuro: abrir `Settings → Environments → native-<ambiente>-webview → Environment secrets` no repositório `vyracare-app-mobile` e atualizar os secrets correspondentes diretamente no GitHub.
-- [ ] Smoke em emulador Android HML disparado em [run #51132217383](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51132217383); aguardando conclusão. Esse run cria dados sintéticos isolados de teste e valida login e carregamento do Financeiro no WebView.
+- [x] [Histórico superado] As tentativas Android HML #51132217383, #51134504122 e #51136491356 não concluíram o fluxo autenticado; a validação final passou no [#51138398692](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51138398692).
 - [ ] Esta evidência fecha apenas a publicação Native e smoke web do MFE Usuários, incluindo os textos da ficha complementar. Não fecha os itens amplos de Financeiro, Native Federation de todos os remotes, piloto .NET 11, isolamento/convites, rollback/retention nem a revisão obrigatória de todos os ambientes.
 
 ### Validação Android HML e correção do harness (22/12/2026)
 
 - [x] O run [#51132217383](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51132217383) gerou e instalou o APK no emulador e confirmou que a tela de login aparece. O teste antigo criou uma conta sintética (registro HTTP 201), mas falhou ao completar/observar o login no WebView; não valida o acesso autenticado nem o Financeiro.
 - [x] PR [#47](https://github.com/vyracare/vyracare-app-mobile/pull/47), merge `e429a61df59709b834ebcc4618cfe975862b4964`, alterou o teste para usar as credenciais já armazenadas em `native-hml-webview`, deixou de criar contas por execução e incluiu diagnóstico de rede sanitizado. Os checks Mobile CI passaram em [run #51134082663](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51134082663) (Android, iOS e contrato).
-- [ ] Reteste Android HML com a correção integrado está em andamento em [run #51134504122](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51134504122). Só marcar a validação Android como concluída se login e leitura do fluxo Financeiro passarem.
+- [x] [Histórico superado] O run #51134504122 foi bloqueado pelo diálogo do Pixel Launcher antes do login; o smoke final autenticado HML passou em #51138398692.
 - [x] A execução [#51134504122](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51134504122) falhou antes do fluxo autenticado: o APK abriu, mas o diálogo "Pixel Launcher isn't responding" bloqueou o preflight UIAutomator. Isso não indica falha da API de autenticação e não chegou a enviar login.
 - [x] PR [#48](https://github.com/vyracare/vyracare-app-mobile/pull/48), merge `8afdc51723f0891befb0b056e28b0280ecb0aa40`, aumentou o emulador para quatro cores e removeu a dependência da leitura de texto por UIAutomator; o formulário será validado via WebView DevTools. Checks Android/iOS/contrato passaram no [run #51136115078](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51136115078).
-- [ ] Reteste Android HML após o ajuste de emulador está em andamento em [run #51136491356](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51136491356).
+- [x] [Histórico superado] O run #51136491356 expirou no WebView antes da autenticação; o smoke final autenticado HML passou em #51138398692.
 - [x] O run [#51136491356](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51136491356) confirmou que o APK inicia e que o processo Android existe, mas a primeira avaliação do runtime JavaScript do WebView expirou durante a tela de splash. Nenhuma chamada de login ou API de negócio foi observada; a validação autenticada continuou pendente.
-- [ ] PR [#49](https://github.com/vyracare/vyracare-app-mobile/pull/49) amplia a espera da inicialização do WebView e o timeout de inspeção. Checks em execução; o novo smoke Android ainda não foi disparado.
+- [x] [Histórico superado] PR Mobile #49 foi integrada; checks Android/iOS/contrato passaram em [#51138010921](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51138010921) e smoke final passou em #51138398692.
 - [x] PR #49 foi integrado no merge `60bd4019897864aca2938c28e729a6766695561a`; os checks Android, iOS e contrato passaram em [run #51138010921](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51138010921).
-- [ ] Novo smoke com os três ajustes está em andamento em [run #51138398692](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51138398692).
+- [x] O smoke final com os três ajustes passou em [#51138398692](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51138398692); detalhes na seção seguinte.
 
 ## Resultado final do smoke Android HML — 22/12/2026
 
@@ -646,3 +646,49 @@ Esta seção atualiza evidências anteriores que indicavam promoção de produç
 - [x] Com Dev [#51128649191](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/51128649191), HML [#51129676616](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/51129676616) e produção [#51130789615](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/51130789615) no mesmo SHA `ac274a056c1c7c70cda04e63196101b055704349`, e smoke web autenticado nos três ambientes (#51129414310, #51130550598, #51131668875), a entrega da ficha complementar e o MFE Usuários estão validados em Dev → HML → produção.
 
 A validação Android executada foi HML. Não equivale a smoke Android autenticado em Dev e produção, nem fecha itens gerais de estabilidade/rollback da plataforma móvel.
+
+## Checklist ativo consolidado — atualização 22/12/2026
+
+Esta seção substitui os estados pendentes antigos acima quando há evidência posterior. As caixas abaixo são o checklist vigente para fechamento; itens de histórico ficam marcados como superados. A ordem de publicação continua Dev → homologação → produção. Não usar contas ou dados reais para testes de escrita.
+
+### Concluído com evidência
+
+- [x] A ficha complementar de contraindicações (5 grupos, 13 perguntas e campo de observação) está integrada no MFE Usuários e publicada na mesma trilha Native em Dev, HML e produção: SHA `ac274a056c1c7c70cda04e63196101b055704349`, PR [#80](https://github.com/vyracare/vyracare-app-user-mfe/pull/80), publicações Dev [#51128649191](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/51128649191), HML [#51129676616](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/51129676616) e promoção Prod [#51130789615](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/51130789615).
+- [x] Smokes web autenticados do mesmo SHA passaram nas cinco áreas em Dev [#51129414310](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51129414310), HML [#51130550598](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51130550598) e produção [#51131668875](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51131668875). São smokes de navegação/consulta, não testes de escrita de anamnese.
+- [x] Android WebView HML autenticado passou no [#51138398692](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51138398692): login 200, leitura Financeiro/Caixa 200, sem escrita de dados de negócio.
+- [x] A camada de armazenamento cifrado pendente do Financeiro está integrada no MFE atual ([PR #111](https://github.com/vyracare/vyracare-app-finance-mfe/pull/111)); a política do cliente V2 e barreira compatível com cliente antigo estão no MFE/API atuais ([PR Finance MFE #112](https://github.com/vyracare/vyracare-app-finance-mfe/pull/112), [API Finance #74](https://github.com/vyracare/vyracare-api-finance/pull/74), promoção de API [#76](https://github.com/vyracare/vyracare-api-finance/pull/76)). As flags de adoção continuam desligadas até prova integrada.
+- [x] CORS por origem e disponibilidade pública das 18 APIs passaram em Dev, HML e produção. A auditoria confirmou .NET 10 gerenciado nas 18 Lambdas (seis APIs × três ambientes); falta validação funcional autenticada, indicada abaixo.
+- [x] Os secrets de smoke por ambiente existem e foram usados pelo workflow sem expor valores no chat/documentação. Não é necessário criar ou copiar credenciais agora.
+- [x] AWS Lambda lista atualmente `dotnet10` (Amazon Linux 2023) como runtime gerenciado .NET e recomenda runtime gerenciado pelo cliente para versões sem suporte gerenciado. O inventário das 18 funções está em `dotnet10`; a documentação oficial foi revalidada em 22/12 ([runtime list](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html), [anúncio .NET 10](https://aws.amazon.com/about-aws/whats-new/2026/01/aws-lambda-dot-net-10/)).
+
+### Pendente — Financeiro
+
+- [ ] Executar o MFE atual e API atual juntos com tenant sintético descartável em Dev: recebimento, pagamento, compra/saída, idempotência, resposta perdida, falha parcial e reconciliação; provar que retry não duplica e que não há vazamento entre tenants.
+- [ ] Repetir a matriz integrada em HML com conta/tenant sintético separado. Cobrir navegador e Android WebView; manter produção somente leitura até aprovação explícita do teste de escrita.
+- [ ] Testar legado V1, cliente antigo, payload/cópia cifrada corrompida, chave indisponível, recuperação e rollback para versão anterior. Preservar o caminho de recuperação existente até validar restauração; confirmar que nenhum dado pendente some.
+- [ ] Só depois dos testes, ativar gradualmente `entrySafeCreation`, `entryTenantPolicy` e `financePendingEncryptedStorage` em Dev → HML → produção, com observação e rollback em cada passo.
+
+### Pendente — Native Federation e Android
+
+- [ ] Demonstrar promoção encadeada do mesmo source SHA por Shell e cinco MFEs: deploy/validação Dev, promoção HML, promoção Prod com evidência HML vinculada. A promoção do MFE Usuários está comprovada; o fluxo completo dos seis artefatos ainda não.
+- [ ] Configurar lifecycle/retention dos 15 buckets Native e testar restauração do pointer e smoke autenticado em HML e produção. O exercício existente cobre só rollback do índice do shell em Dev.
+- [ ] Reexecutar smoke Android autenticado com os artefatos Native vigentes em Dev e produção. HML está concluído; a evidência Dev anterior não cobre o shell/artefato final desta rodada.
+- [ ] Fechar o fluxo OTA: promoção sequencial de bundle, digest verificável entre canais, bloqueio de publicação fora de ordem, rollback e smoke pós-rollback. Manter fail-closed para produção até demonstrar o fluxo.
+- [ ] Exercitar os workflows reais de upload/promoção em cada ambiente e confirmar claims OIDC, permissions IAM e isolamento de bucket/distribuição; auditoria read-only de roles, por si só, não substitui a execução do fluxo.
+
+### Pendente — APIs .NET e piloto .NET 11
+
+- [ ] Para as seis APIs (Authentication, Appointments, Client, Proceedings, Finance e Tenancy), executar em Dev testes autenticados de integração, autorização por papel, tenant correto/incorreto, MongoDB, falhas parciais e recuperação. Repetir os testes sem escrita de dados reais em HML e validar produção com health/rotas read-only.
+- [ ] Concluir o piloto isolado das seis APIs em runtime customer-managed .NET 11 em Dev: provisionar state/backend, artefato, parâmetros/KMS e IAM mínimo; medir startup/erros, comparar contratos e demonstrar rollback para `dotnet10`. Não alterar a rota de produção durante o piloto.
+- [ ] Se o piloto .NET 11 passar, promover em sequência Dev → HML → produção com tráfego controlado e rollback. Hoje .NET 10 é o runtime gerenciado disponível no Lambda; .NET 11 exige runtime mantido pela equipe.
+
+### Pendente — Tenants, ficha e governança
+
+- [ ] Com dados sintéticos, provar empresa → convite → aceite → membership → JWT renovado → autorização e negação cross-tenant em Dev e HML. Confirmar que usuário sem vínculo não lê registros de outra empresa.
+- [ ] Validar persistência create/update/read da ficha de contraindicações em Dev e HML com paciente sintético autenticado; os smokes existentes só confirmam navegação das áreas.
+- [ ] Depois dos gates funcionais, restaurar uma única aprovação obrigatória de deployment de `lenin123` nos oito environments temporariamente alterados e ler a configuração de volta pela API. O GitHub não permite a um autor aprovar o próprio PR; aprovação de environment é gate de deployment, não review de PR.
+- [x] Apple/TestFlight continua adiado por decisão do usuário.
+
+### Critério de fechamento
+
+- [ ] Fechar este checklist somente com evidência por item acima, links de runs/PRs, resultados Dev → HML → produção, flags anotadas e rollback disponível. Até lá, o estado geral é **em andamento**, não concluído.
