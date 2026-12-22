@@ -29,7 +29,7 @@ Este documento substitui o checklist de 21/12 quando houver conflito. A sequênc
 - [x] A validação usa login de teste para obter JWT recente quando email/senha estão configurados; mantém JWT como fallback. O artefato padrão do workflow foi alinhado ao run `50911496048` e ao artefato Native de produção correspondente.
 - [x] O smoke Android autenticado de Dev passou, incluindo o job `emulator-dev-smoke`, em [run #50962940056](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50962940056).
 - [x] O smoke Android autenticado HML passou no job `emulator-hml-smoke`, que carregou os cinco MFEs Native e suas APIs autenticadas em [run #50963976632](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50963976632).
-- [x] O environment `native-production-webview` tem `NATIVE_PRODUCTION_TEST_JWT`; os valores não foram lidos. `NATIVE_PRODUCTION_TEST_EMAIL` e `NATIVE_PRODUCTION_TEST_PASSWORD` não existem; são opcionais para login fresco. O smoke de produção ainda não foi executado.
+- [ ] O environment `native-production-webview` tem `NATIVE_PRODUCTION_TEST_JWT`, mas o preflight da [run #50965717088](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50965717088) confirmou que ele expirou. `NATIVE_PRODUCTION_TEST_EMAIL` e `NATIVE_PRODUCTION_TEST_PASSWORD` ainda não existem; precisam ser cadastrados para obter uma sessão fresca.
 - [x] Os environments `native-dev-webview` e `native-hml-webview` já têm os secrets de email, senha e JWT necessários; os valores não foram lidos.
 
 Passos para cadastrar os dois secrets de produção:
@@ -41,7 +41,7 @@ Passos para cadastrar os dois secrets de produção:
 5. Repetir para `NATIVE_PRODUCTION_TEST_PASSWORD` com a senha dessa conta.
 6. Usar uma conta com membership ativa e permissão de leitura das cinco áreas. Não enviar os valores pelo chat.
 
-O workflow autentica essa conta por HTTPS, mascara o token e usa a sessão temporária no emulador. `NATIVE_PRODUCTION_TEST_JWT` fica como fallback caso o par email/senha não esteja definido.
+O workflow autentica a conta por HTTPS, mascara o token e usa a sessão temporária no emulador. O JWT atual está expirado, então o fallback não serve até ser renovado.
 
 ## Checklist restante para fechar
 
@@ -55,7 +55,7 @@ O workflow autentica essa conta por HTTPS, mascara o token e usa a sessão tempo
 ### Native Federation e versões Angular
 
 - [x] Integrar o PR mobile #40; os checks Android, iOS e contrato passaram.
-- [x] Smokes Android autenticados Dev e HML passaram em [#50962940056](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50962940056) e [#50963976632](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50963976632). [ ] O smoke de produção está em andamento em [run #50965412572](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50965412572), usando o JWT do environment; se expirado, cadastrar email e senha como secrets.
+- [x] Smokes Android autenticados Dev e HML passaram em [#50962940056](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50962940056) e [#50963976632](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50963976632). A primeira tentativa de produção [#50965412572](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50965412572) foi bloqueada pela allowlist do environment. Foi permitido `main`, mantendo a branch experimental; a segunda [#50965717088](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50965717088) chegou ao preflight e falhou porque o JWT estava expirado.
 - [ ] Executar smoke web autenticado nas rotas dos cinco MFEs em Dev → HML → produção.
 - [ ] Completar a evidência de entrega imutável, cache, retenção, segurança e rollback para todos os MFEs, não apenas o shell.
 - [ ] Confirmar o runtime Angular no Finance após sua promoção; os manifests dos repositórios já estão alinhados em Angular 22.3.4.
@@ -76,12 +76,14 @@ O workflow autentica essa conta por HTTPS, mascara o token e usa a sessão tempo
 
 ### CORS e acesso
 
-- [ ] Revalidar preflight e chamadas autenticadas das cinco APIs por origem web e Android em Dev e HML; promover alterações em ordem para produção.
+- [x] Preflight CORS `OPTIONS` das cinco APIs retornou `204` em Dev, HML e produção para a origem web de cada ambiente; também retornou `204` para `https://localhost` nas cinco APIs de produção. Os headers permitem `authorization` e `content-type`. Em produção, quatro APIs retornam origem `*` e Financeiro retorna a origem CloudFront do shell.
+- [x] Chamadas GET autenticadas nos cinco MFEs passaram no smoke Android Dev e HML. [ ] Repetir GETs autenticados em produção após renovar a sessão e executar smoke web autenticado nas três origens.
 - [ ] Conferir permissões IAM combinadas e obter auditoria CloudTrail/Access Analyzer; a identidade AWS local ainda não possui leitura necessária.
 
 ### Governança do GitHub
 
-- [ ] Definir um plano que ofereça revisão obrigatória nos repositórios privados e adicionar um revisor independente. A REST API reportou que branch protection exige GitHub Pro ou repositório público.
+- [ ] Habilitar plano com branch protection para repositórios privados e configurar uma revisão obrigatória (GitHub Pro, Team ou Enterprise); o plano atual retornou 403 ao consultar proteção. Não tornar os repositórios públicos para contornar isso.
+- [ ] Configurar a aprovação exigida e verificar as regras via API e uma PR de teste. A revisão de `lenin123` não pode aprovar uma PR criada pela própria conta; use um segundo revisor quando `lenin123` for autor. Não remover checks para contornar a revisão.
 - [ ] Configurar e testar uma aprovação obrigatória nas regras aplicáveis; `lenin123` não aprova uma PR própria.
 - [ ] Verificar as regras via API e uma PR de teste. Não remover checks para contornar a revisão.
 
