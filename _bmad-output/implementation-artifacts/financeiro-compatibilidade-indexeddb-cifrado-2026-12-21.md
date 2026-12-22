@@ -1,7 +1,7 @@
 ---
 title: Financeiro — compatibilidade IndexedDB v1 e armazenamento cifrado
 type: implementation-progress
-status: pull-request-open-ci-running-rollout-disabled
+status: pull-request-open-ci-passed-rollout-disabled
 date: 2026-12-21
 ---
 
@@ -27,14 +27,14 @@ O PR [#115](https://github.com/vyracare/vyracare-app-finance-mfe/pull/115), comm
 - A suíte Chromium real passou 8/8 testes em execução serial, incluindo clientes antigos em schema v1, cópia de pendência, retenção do dado de origem em caso de corrupção e limpeza depois da resolução.
 - O teste do adaptador passou 2/2 e `git diff --check` passou.
 - No run inicial do PR [#115, #50931110554](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50931110554), type-check e Chromium passaram; o build Angular passou, mas Jest detectou mocks que não separavam os bancos e comparavam `ArrayBuffer` de realms diferentes. Os mocks foram ajustados no commit `79702c9b6813cb251d40ef0c68c1917c69424665` para modelar bancos IndexedDB separados e clonar valores como o browser.
-- O run atualizado [#50931890263](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50931890263) está em execução. A suíte Jest ainda não foi confirmada como aprovada.
+- O run [#50932828153](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50932828153) passou nos três jobs, incluindo build Angular, Jest e integração sintética API/MongoDB.
 
-Essas evidências não cobrem uma sessão autenticada com a API, resposta perdida API/browser, Android, perda real do perfil do navegador nem rollback de uma versão implantada. Não autorizam a ativação dos flags.
+O CI sintético cobre a interação browser/API com falha parcial, resposta perdida, retry idempotente e reconciliação após reload. Ainda não comprova uma sessão autenticada em ambiente real, Android, perda real do perfil do navegador, UX de recuperação em operação nem rollback de uma versão implantada. Não autoriza a ativação dos flags.
 
 ## Próximos critérios
 
-1. Aguardar checks completos do PR #115 e revisão independente antes de integrar.
-2. Validar, com conta de teste e dados sintéticos, criação, resposta perdida, reconciliação, registro corrompido, chave ausente e recuperação da pendência sem descarte.
+1. Concluir revisão independente e integrar o PR #115 pelo fluxo normal.
+2. A cobertura sintética de criação, resposta perdida e reconciliação passou no CI; os testes do adapter também cobrem registro corrompido e chave ausente mantendo a cópia legada. Continua pendente desenhar e validar uma recuperação acionável para usuário/suporte.
 3. Aprovar a política de bloqueio de clientes anteriores e a UX de recuperação antes de habilitar armazenamento cifrado.
 4. Executar a validação autenticada do cliente/API primeiro em Dev, depois HML e por último produção, mantendo os gates desligados até cada etapa ser aprovada.
 5. Validar Android e rollback em cada etapa; preservar dados reais e manter procedimento de suporte para registros legados.
