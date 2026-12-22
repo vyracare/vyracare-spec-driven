@@ -1,7 +1,7 @@
 ---
 title: Configuração dos secrets do smoke Android Native Federation
 type: operations-guide
-status: awaiting-user-github-configuration
+status: dev-hml-smoke-passed; production-authenticated-smoke-pending
 date: 2026-12-21
 ---
 
@@ -39,3 +39,12 @@ Se e-mail e senha estiverem configurados juntos, o script faz login e usa o toke
 O workflow é `Native Federation Android WebView diagnostic`, no repositório `vyracare-app-mobile`, branch `main`. A execução deve começar em Dev e só avançar a HML após Dev passar. O workflow compõe um APK diagnóstico a partir do artefato Native identificado e executa o emulator smoke; não ativa OTA nem promove produção. Antes de disparar, confirmar os identificadores atuais do run/artifact Native de cada ambiente. A configuração dos secrets sozinha não prova o smoke.
 
 Resultado esperado no workflow: preflight autentica a conta, recebe HTTP 200 em `/api/auth/employees/manage?limit=1`, e o emulador valida a abertura dos cinco microfrontends no WebView. Nenhum JWT deve aparecer em logs ou artifacts.
+
+## Atualização de execução — 21/12/2026
+
+Os environments `native-dev-webview` e `native-hml-webview` agora têm secrets de autenticação configurados. Os valores não foram lidos nem registrados. Os smokes autenticados passaram:
+
+- Dev: [run #50939408047](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50939408047).
+- HML: [run #50943918680](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50943918680).
+
+O environment `native-production-webview` também contém `NATIVE_PRODUCTION_TEST_JWT`, mas a workflow estável da branch `main` ainda não oferece a opção de produção. O smoke de produção [run #50283155253](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50283155253) veio de branch experimental e não executou o preflight autenticado. O [PR mobile #40](https://github.com/vyracare/vyracare-app-mobile/pull/40) adiciona o caminho autenticado para produção; depois da integração, será necessário executar o workflow com o artefato Native atual e verificar a validade do JWT.
