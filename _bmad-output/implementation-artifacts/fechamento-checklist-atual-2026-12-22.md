@@ -294,3 +294,28 @@ Criar como **Environment secrets** em `native-dev-webview`, `native-hml-webview`
 - [ ] Tenancy: convite → aceite → membership → JWT renovado → autorização/isolamento em cada ambiente.
 - [ ] Governança GitHub: habilitar plano compatível para proteção de branch privada e cadastrar um revisor independente; restaurar uma aprovação obrigatória nos oito repositórios.
 - [x] Apple/TestFlight permanece adiado, conforme decisão do usuário.
+
+
+## Evidência de rollback do shell Native (2026-12-22)
+
+- [x] O workflow de verificação somente leitura passou em Dev ([run #51047991999](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/51047991999)), confirmando o índice ativo e as rotas públicas.
+- [x] O exercício de rollback em Dev ([run #51048301584](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/51048301584)) trocou temporariamente o índice pelo backup **04b71e3bcf0750e0847daaac496aa732a16d836a0881bd78aaa3e05e070fcffe**; as rotas **/**, **/login** e **/dashboard** responderam com o mesmo índice. O índice original foi preservado como backup.
+- [x] A tentativa inicial de restaurar o índice original foi bloqueada antes da gravação porque o validador não reconhecia links modulepreload com especificadores de módulo e a entrada Angular com hash no nome. PR [#56](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/56), commit **94588990143e01f91e4d3c6bad0cf3de6ca6514f**, corrigiu o parser e adicionou teste de regressão.
+- [x] PR [#57](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/57) fixou o dispatcher no SHA imutável corrigido.
+- [x] O dispatcher atualizado então revelou a condição OIDC antiga: a role confiava apenas no SHA anterior **27dea56945a10bb322e870193bb2d2af755c86b0**. PR [#58](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/58), commit **e81c7a589eea9454f31e4412e81ad52d9fb67eaa**, atualizou as três trust policies na IaC e o trust ativo das roles Dev, HML e produção para o novo SHA, sem ampliar o escopo de ambiente ou permissões de recurso.
+- [x] A restauração final passou em [run #51051369742](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/51051369742). Read-back do objeto S3 e da CDN confirmou o SHA original **f1f31f1718e75941490e37685dc8ec6c54d7bb150fd75a3817cf964c3a3a8686** em **/**, **/login** e **/dashboard**.
+- [ ] Este exercício validou rollback do índice do shell em Dev. Ainda faltam exercícios equivalentes em HML e produção, e rollback coordenado dos cinco microfrontends com fluxo autenticado.
+- [ ] O CI das PRs #56, #57 e #58 passou; os três PRs foram integrados.
+
+## Passo a passo dos secrets para smoke Android
+
+- [x] Verificação dos nomes no GitHub confirmou que os environments **native-dev-webview** e **native-hml-webview** já possuem os secrets de e-mail, senha e JWT. Os valores não foram lidos.
+- [x] O preflight Android usa e-mail e senha para chamar o login do próprio ambiente e criar um JWT novo a cada execução. O secret de JWT é uma alternativa de fallback; não é preciso adicionar outro token estático se as credenciais de login estiverem válidas.
+
+Se for necessário atualizar a conta de teste:
+
+1. Abra [Settings → Environments do app mobile](https://github.com/vyracare/vyracare-app-mobile/settings/environments).
+2. Abra **native-dev-webview**. Em **Environment secrets**, edite **NATIVE_DEV_TEST_EMAIL** e **NATIVE_DEV_TEST_PASSWORD** com a conta de teste de Dev. O secret de JWT pode permanecer como fallback.
+3. Abra **native-hml-webview** e atualize **NATIVE_HML_TEST_EMAIL** e **NATIVE_HML_TEST_PASSWORD** com a conta de teste de HML.
+4. Salve os secrets sem compartilhá-los em issue, PR ou conversa. Depois informe apenas que a conta de teste foi atualizada ou que os secrets já estavam configurados.
+
