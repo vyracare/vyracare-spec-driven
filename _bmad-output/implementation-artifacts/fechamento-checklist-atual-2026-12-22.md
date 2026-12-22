@@ -82,8 +82,8 @@ O workflow autentica a conta por HTTPS, mascara o token e usa a sessão temporá
 
 ### Governança do GitHub
 
-- [ ] Habilitar plano com branch protection para repositórios privados e configurar uma revisão obrigatória (GitHub Pro, Team ou Enterprise); o plano atual retornou 403 ao consultar proteção. Não tornar os repositórios públicos para contornar isso.
-- [ ] Configurar uma aprovação obrigatória e verificar as regras via API e uma PR de teste. A revisão de `lenin123` não pode aprovar uma PR criada pela própria conta; use um segundo revisor quando `lenin123` for autor.
+- [ ] A organização `vyracare` está no plano GitHub Free, com 17 repositórios públicos, 4 privados e somente um membro (`lenin123`). O plano Free de organização permite branch protection em repositórios públicos, mas não nos privados; para os privados será preciso GitHub Team ou Enterprise Cloud. Não tornar os repositórios públicos para contornar isso. [Documentação do GitHub](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches).
+- [ ] Depois da mudança de plano, configurar uma aprovação obrigatória e verificar as regras via API e uma PR de teste. `lenin123` pode aprovar PRs de outros autores, mas GitHub não permite que aprove uma PR criada pela própria conta; é necessário adicionar ao menos um segundo revisor independente para esse caso.
 
 Apple/TestFlight continua adiado.
 
