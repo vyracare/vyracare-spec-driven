@@ -70,7 +70,8 @@ O workflow autentica a conta por HTTPS, mascara o token e usa a sessão temporá
 - [x] Integrar o PR mobile #40; os checks Android, iOS e contrato passaram.
 - [x] Smokes Android autenticados Dev e HML passaram em [#50962940056](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50962940056) e [#50963976632](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50963976632). A primeira tentativa de produção [#50965412572](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50965412572) foi bloqueada pela allowlist do environment. Foi permitido `main`, mantendo a branch experimental; a segunda [#50965717088](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50965717088) chegou ao preflight e falhou porque o JWT estava expirado.
 - [ ] Executar smoke web autenticado nas rotas dos cinco MFEs em Dev → HML → produção.
-- [ ] Completar a evidência de entrega imutável, cache, retenção, segurança e rollback para todos os MFEs, não apenas o shell.
+- [x] Auditoria remota atual [#50975996445](https://github.com/vyracare/vyracare-infra-pipes-angular/actions/runs/50975996445) passou em 15/15 combinações (cinco MFEs × Dev/HML/produção): pointer e entry HTTP 200; pointer revalidável sem `immutable`; entry versionada em caminho por ambiente com SHA de 64 hex e `immutable`/max-age de ao menos um dia; CORS e manifest `./App`/ `./Routes` válidos.
+- [ ] Ainda provar retenção/lifecycle do armazenamento, permissões de escrita e rollback real dos artefatos dos cinco MFEs; a auditoria HTTP não verifica essas operações administrativas.
 - [x] Confirmado: manifests do Finance estão em Angular `22.3.4` e o build Angular de produção passou no [run #50965167687](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50965167687).
 
 ### .NET e Lambda
