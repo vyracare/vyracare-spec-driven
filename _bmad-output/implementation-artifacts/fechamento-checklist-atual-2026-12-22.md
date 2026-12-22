@@ -511,3 +511,12 @@ Se for necessário atualizar a conta de teste:
 - [x] Os dois roles esperados do piloto Dev (`vyracare-dotnet11-pilot-dev-exec` e `vyracare-dotnet11-pilot-dev-deploy`) não existem, e não há parâmetros SSM sob `/vyracare/dotnet11-pilot-dev/`.
 - [ ] A leitura da lista ECR foi negada por IAM (`ecr:DescribeRepositories`); não se infere ausência de repositório de imagem. Nenhuma consulta ou alteração de valor secreto foi feita.
 - [ ] Não existe evidência de piloto .NET 11 implantado em Lambda nem de integração real com API Gateway/alias. Falta aprovisionar os pré-requisitos aprovados do piloto e executar a validação Dev; somente depois avaliar HML e produção. Nenhum recurso AWS foi criado ou alterado nesta auditoria.
+
+
+## Reteste Android HML com artifact atualizado — 22/12/2026
+
+- [x] O smoke HML [#51086961367](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51086961367) foi executado depois da integração da PR Mobile #42, com `upload-artifact@v7.0.2`. O APK diagnóstico foi criado, enviado e baixado no mesmo run; o artifact Native HML foi validado por run `51029155479`, artifact `17534167055`, SHA-256 `871ad7037377218854509657756b786db775ed58386b37898cd9b4242bd27ff4`.
+- [x] O preflight de HML gerou/validou uma sessão do próprio ambiente, sem imprimir o JWT. Dashboard, Usuários, Perfil, Atendimentos e Financeiro passaram ao carregar os manifests Native e as APIs autenticadas no Android WebView; job `emulator-hml-smoke` concluiu `success`.
+- [x] Para Dev e HML, os nomes dos três secrets por environment existem e o fluxo atualizado funciona. Não é necessária ação do usuário para adicionar JWT nesses dois environments.
+- [x] O fluxo Android voltou a iniciar jobs após os alertas de cobrança anteriores; o run HML executou build e emulador completos. Isso confirma a disponibilidade deste workflow, sem afirmar que toda pendência de billing de todos os produtos foi corrigida.
+- [ ] O smoke de produção segue pendente por HTTP 401 na autenticação da conta de teste; não houve navegação autenticada das cinco áreas em produção.
