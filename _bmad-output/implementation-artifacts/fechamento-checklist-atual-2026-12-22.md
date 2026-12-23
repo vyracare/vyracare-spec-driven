@@ -1176,3 +1176,12 @@ O checklist geral segue **em andamento**. A limpeza legada passou localmente; ai
 - [ ] Falta repetir o piloto em HML e produção com artefato imutável e gates por ambiente. A política oficial classifica .NET 11 como STS e .NET 10 como LTS; AWS Lambda lista `dotnet10`, mas não `dotnet11`, então .NET 11 usa runtime customizado. Detalhes em [dotnet11-pilot-reaudit-2026-12-23.md](dotnet11-pilot-reaudit-2026-12-23.md).
 
 O checklist geral continua **em andamento**. O bloqueio de billing impede CI e smokes atuais; os gates de promoção Native e a prova end-to-end do piloto .NET 11 também permanecem pendentes.
+
+### Angular e Native Federation — versões em `main`
+
+- [x] Shell e cinco MFEs usam Angular Core `22.3.4` e CLI `22.3.2` no manifest e lockfile; o Design System usa Core/Compiler `22.3.4` e CLI `22.3.2`.
+- [ ] Os seis MFEs ainda fixam Native Federation `22.3.2`, um patch abaixo do `22.3.3` estável no registro npm. Atualizar e validar os lockfiles.
+- [ ] `templates-angular` ainda fixa Angular Core, CLI e Build `22.3.0`; alinhar às estáveis atuais e fornecer uma base Native Federation.
+- [ ] A migração Native permanece em transição dual: Webpack e Native são publicados; a promoção HML não consome o mesmo artefato validado em Dev, e produção Native segue fail-closed. A auditoria de versões está em [angular-native-version-audit-2026-12-23.md](angular-native-version-audit-2026-12-23.md).
+
+O checklist não considera a migração Angular/Native fechada até as atualizações de patch/template, a retirada planejada do output Webpack, os checks hospedados e a promoção sequencial estarem validados.
