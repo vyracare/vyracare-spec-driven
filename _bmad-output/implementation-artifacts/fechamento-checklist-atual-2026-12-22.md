@@ -1202,3 +1202,9 @@ O checklist não considera a migração Angular/Native fechada até as atualiza�
 - [ ] A presença dos secrets não prova validade dos valores. Os smokes Dev/HML e os smokes web anteriores passaram, mas o valor atual de produção não foi validado. Reexecutar o smoke Android Dev → HML → produção depois que o GitHub Actions da conta pagadora voltar a iniciar jobs; manter as credenciais isoladas por environment.
 
 O bloqueio dos jobs permanece billing da conta pagadora: o limite Actions da organização foi ajustado, porém os runs recentes ainda recebem a anotação de pagamento recusado ou limite insuficiente.
+
+## Armazenamento financeiro — testes locais de corrupção e recuperação — 23/12/2026
+
+- [x] Em Node `25.2.1`, `node --test experiments/invoice-operation/operation-key.test.mjs experiments/invoice-operation/storage-migration.test.mjs experiments/invoice-operation/migrating-storage.test.mjs` passou 17/17.
+- [x] A suíte cobre rejeição de armazenamento indisponível/corrompido, retenção da fonte em conflito ou falha de cópia, limpeza interrompida com recuperação durável, confirmação perdida sem duplicar operação e preservação do registro corrompido para investigação.
+- [ ] Esta evidência é local e sintética. Não comprova rollback real de versão, falha parcial injetada em AWS ou fluxo autenticado escrito no Android; esses gates continuam pendentes.
