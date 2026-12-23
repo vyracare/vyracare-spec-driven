@@ -939,8 +939,8 @@ Os testes locais são evidência de compatibilidade do código-fonte com o SDK e
 ### Ainda pendente
 
 - [ ] Usuário corrigir a forma de pagamento/pagamento recusado ou o limite na conta que paga GitHub Actions em **Settings → Billing & plans**; os limites de orçamento vistos na organização não eliminam a anotação de cobrança da conta.
-- [ ] Depois do desbloqueio, rerodar CI do API Tenancy #55, Mobile #59 e Financeiro; exigir steps concluídos e resultados de teste reais.
-- [ ] Aprovação independente e merge dos PRs #53 e #55; não fazer bypass da revisão requerida.
+- [ ] Depois do desbloqueio, repetir a validação remota .NET 11 de Tenancy, CI do Mobile #59 e Financeiro; exigir steps concluídos e resultados de teste reais.
+- [x] O PR Tenancy #55 já foi integrado; [ ] ainda falta aprovação independente e merge do PR #53. Não fazer bypass da revisão requerida.
 - [ ] Configurar o GitHub Environment `dotnet11-dev-pilot`, regras de revisão necessárias e workflow OIDC de deploy; executar CI/deploy fail-closed e validar autorização/isolamento de Tenancy no piloto.
 - [ ] Fechar Financeiro: escrita/retirada pela UI e Android, cliente antigo, idempotência, falhas parciais/confirmação perdida, reconciliação, recuperação/rollback e rollout gradual das flags.
 - [ ] Fechar Native Federation: CI real da PR #59, publicação imutável OTA Dev → HML → produção, mesma proveniência/digest, retenção, rollback e smoke Android autenticado com shell atual.
@@ -970,9 +970,10 @@ Não compartilhar dados de cartão, tokens ou senhas no chat.
 ### Compatibilidade do release .NET 11 — 23/12/2026
 
 - [x] A reauditoria confirmou que `publish.yml` da API Tenancy chama o CD genérico sem informar `lambda-runtime-mode`; o default atual é `managed-dotnet10` e o workflow instala SDK `10.0.405`.
-- [x] A PR Tenancy #55 altera o projeto para `net11.0`; integrá-la a `main` antes de um caminho de CD próprio .NET 11 causaria incompatibilidade no release existente. Ela foi retornada a draft e não deve ser integrada ainda.
-- [ ] Criar e validar um workflow de deploy do piloto em Dev, com GitHub Environment `dotnet11-dev-pilot`, OIDC mínimo, artefato imutável, health, logs e rollback; só depois habilitar o caminho .NET 11 para Tenancy.
-- [ ] Não integrar a PR #55 nem iniciar retarget das outras cinco APIs até o CD piloto, runtime, smoke autenticado e rollback serem aprovados.
+- [x] A PR Tenancy #55 alterou o projeto para `net11.0` e foi integrada em `main` no commit `ebdd0164b41520faf4cb6c6afcb942a99683b315`. A antiga validação remota do PR não iniciou por billing; o `PUBLISH` de main #51259438744 também falhou antes dos steps e não fez deploy.
+- [x] Pós-merge, restore da API/testes com NuGet audit, 28 testes e publish local `linux-x64` passaram usando SDK temporário `11.0.101`; isso não substitui o CI GitHub nem prova runtime de Lambda. Detalhes em [`dotnet11-tenancy-local-validation-2026-12-23.md`](dotnet11-tenancy-local-validation-2026-12-23.md).
+- [ ] Criar e validar o workflow de deploy do piloto em Dev, com GitHub Environment `dotnet11-dev-pilot` ou subject OIDC exato de branch, artefato imutável, health, logs e rollback; só depois habilitar o caminho .NET 11 para Tenancy.
+- [ ] Não retargetar as outras cinco APIs nem promover Tenancy .NET 11 até o CI remoto, trust OIDC, piloto AWS, smoke autenticado e rollback serem aprovados.
 ### Revisão independente dos PRs atuais — 23/12/2026
 
 - [x] A consulta do GitHub confirmou que os PRs #53, #55 e #348 foram abertos pela conta `lenin123`; o PR #53 está com `REVIEW_REQUIRED`.
@@ -984,3 +985,28 @@ Não compartilhar dados de cartão, tokens ou senhas no chat.
 - [x] A role AWS atual confia em `repo:vyracare/vyracare-api-tenancy:environment:dotnet11-dev-pilot`, então ela não pode ser assumida por uma esteira enquanto esse environment não puder ser criado.
 - [ ] Para o piloto Dev, escolher entre habilitar um plano que permita Environments nesse repositório ou trocar a trust policy para um subject OIDC limitado à branch exata do piloto e usar uma variável/secret de repositório para o ARN da role. Não deixar trust ampla por organização/repositório.
 - [ ] Para approval gates dentro de environments privados, a documentação do GitHub restringe `required_reviewers` fora de GitHub Enterprise Cloud. A organização precisa de plano compatível ou de um gate alternativo; o orçamento de Actions não altera essa capacidade.
+
+## Revalidação de fechamento — 23/12/2026
+
+### Concluído nesta interação
+
+- [x] O shell PR [#220](https://github.com/vyracare/vyracare-app-shell/pull/220) corrigiu a validação dual-format (alvo `build-webpack:dev` e caminho de saída explícito), integrado apenas em `experiment/native-five-remote-ci` no commit `eccf5cd6d928ad3d4fdc85d1389a037ca394e01c`.
+- [x] O run [#51259077369](https://github.com/vyracare/vyracare-app-shell/actions/runs/51259077369) passou build/proveniência dos cinco Native e dos cinco Webpack remotes, planos locais versionados de Dev e smoke Chromium nos dois formatos. `upload_artifact=false`: não houve retenção, upload, deploy ou promoção.
+- [x] A documentação do dual-format foi integrada pelo spec PR [#351](https://github.com/vyracare/vyracare-spec-driven/pull/351), merge `80ede734ad99fa609132f9a15d8b58f42d59bf99`.
+- [x] O PR Tenancy [#55](https://github.com/vyracare/vyracare-api-tenancy/pull/55) foi integrado em `main` no commit `ebdd0164b41520faf4cb6c6afcb942a99683b315`. Com SDK temporário 11.0.101, restore com NuGet audit, 28 testes e publish local `linux-x64` passaram; um aviso xUnit2031 continua pendente e nenhum deploy AWS ocorreu.
+- [x] A ficha complementar de anamnese com 13 perguntas já está em Dev, HML e produção, com create/update/read autenticado sintético em Dev e HML; segue pendente apenas a remoção segura dos registros sintéticos identificados em evidências anteriores.
+- [x] Os nomes de email, senha e JWT de teste existem nos três GitHub Environments Mobile. Valores não foram lidos; não foi necessário criar usuário nem copiar credenciais entre ambientes.
+
+### Pendências após a revalidação
+
+- [ ] Desbloquear billing/runner: Tenancy #51247409004 tentativa 3, Mobile #51238787538 tentativa 5 e smoke autenticado Dev #51260768995 falharam antes de qualquer step com o aviso de pagamento/limite. O budget organizacional Actions mostra US$ 0/10, mas a conta pagadora e budgets aplicáveis ainda precisam ser verificados; seguir [_bmad-output/implementation-artifacts/github-actions-billing-recheck-2026-12-23.md](github-actions-billing-recheck-2026-12-23.md).
+- [ ] Obter revisão independente do PR Infra [#53](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/53), aplicar trust OIDC mínima e provar `AssumeRoleWithWebIdentity`; sem isso não há deploy real .NET 11.
+- [ ] Executar piloto .NET 11 em Lambda e validar as seis APIs, autorização, isolamento, integração real e rollback; só então promover Dev → HML → produção. PR #55 integrado e validação local não provam runtime/deploy AWS.
+- [ ] Financeiro: validar cliente e API autenticados, retirada e demais operações pela UI/WebView, replay/conflito/idempotência, isolamento, falhas parciais, reconciliação, compatibilidade, recuperação/rollback e rollout das flags em Dev → HML → produção.
+- [ ] Native Federation: levar o conjunto aprovado ao branch de entrega, substituir os pins históricos, criar artifact imutável/retido, validar upload/promote OIDC e cache em Dev → HML → produção, executar Android autenticado e provar rollback.
+- [ ] Tenancy: validar convite → aceite → membership → JWT renovado e negação cross-tenant nos ambientes, após CI remoto.
+- [ ] Remover apenas os dados sintéticos identificados de Dev/HML por procedimento auditável; não fazer exclusão ampla nem tocar em registros reais.
+- [ ] Restaurar aprovação obrigatória de deployment onde o plano permite; environments privados requerem plano compatível ou gate alternativo. PR #53 precisa de revisor independente, pois `lenin123` é autor e não pode autoaprovar.
+- [x] Apple/TestFlight permanece adiado.
+
+O checklist geral continua **em andamento**. O smoke Chromium dual-format e os testes locais .NET 11 avançaram; billing e revisão independente continuam bloqueando CI autenticado e promoções.
