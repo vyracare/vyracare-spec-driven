@@ -967,3 +967,9 @@ Não compartilhar dados de cartão, tokens ou senhas no chat.
 - [x] A organização `vyracare` está no plano Free. Os environments de dashboard, user, profile, proceedings e infra são de repositórios públicos; `vyracare-app-finance-mfe/production` e `vyracare-app-mobile/production` são privados.
 - [ ] Para os seis environments públicos, restaurar `lenin123` como único revisor obrigatório quando os gates funcionais forem fechados.
 - [ ] Para os dois environments privados, a proteção `required_reviewers` não está disponível nos planos Free/Pro/Team segundo a documentação do GitHub. Será necessário adotar um plano que habilite a regra em repo privado (Enterprise Cloud) ou decidir um gate alternativo de publicação. Não alterar a visibilidade dos repositórios para contornar isso.
+### Compatibilidade do release .NET 11 — 23/12/2026
+
+- [x] A reauditoria confirmou que `publish.yml` da API Tenancy chama o CD genérico sem informar `lambda-runtime-mode`; o default atual é `managed-dotnet10` e o workflow instala SDK `10.0.405`.
+- [x] A PR Tenancy #55 altera o projeto para `net11.0`; integrá-la a `main` antes de um caminho de CD próprio .NET 11 causaria incompatibilidade no release existente. Ela foi retornada a draft e não deve ser integrada ainda.
+- [ ] Criar e validar um workflow de deploy do piloto em Dev, com GitHub Environment `dotnet11-dev-pilot`, OIDC mínimo, artefato imutável, health, logs e rollback; só depois habilitar o caminho .NET 11 para Tenancy.
+- [ ] Não integrar a PR #55 nem iniciar retarget das outras cinco APIs até o CD piloto, runtime, smoke autenticado e rollback serem aprovados.
