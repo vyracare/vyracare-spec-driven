@@ -44,8 +44,8 @@ Os runs abaixo eram execuções bem-sucedidas do publisher Native em `main`; cad
 
 - `node --test scripts/native-rollback-target.test.mjs`: 7/7 em cada um dos cinco MFEs.
 - `git diff --check`: passou nos cinco worktrees.
+- YAML dos cinco workflows foi analisado localmente; o contrato também foi verificado contra os grupos de concorrência, buckets Dev, roles, distribuições e pin do reusable workflow.
 - Metadados de run e artefatos consultados somente por leitura na API GitHub.
-- Uma tentativa de obter parser YAML com npm não foi autenticada pela registry; por isso, a sintaxe ainda precisa ser confirmada por CI/Actions após integração.
 - O teste acima confirmou que Actions ainda falha antes do runner mesmo após a alteração de orçamento vista na interface; validar a seção de billing/pagamento da conta pagadora continua pendente.
 - Nenhum PR foi aprovado ou integrado nesta etapa, e nenhum rollback foi disparado. A execução real exige CI disponível, revisão independente quando requerida e uma janela controlada em Dev.
 - Ainda faltam retenção lifecycle dos objetos, validação de recuperação/rollback da política, smoke autenticado após o rollback e configuração de rollback equivalente para HML e produção.
