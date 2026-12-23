@@ -5,10 +5,13 @@
 Apesar do orçamento Actions da organização estar configurado em US$ 10 e mostrar US$ 0 usados na captura fornecida, três execuções foram bloqueadas antes do primeiro step com a anotação: “The job was not started because recent account payments have failed or your spending limit needs to be increased.”
 
 - API Tenancy [run #51247409004, tentativa 3](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/51247409004/attempts/3): job `validate`, sem steps executados.
+- API Tenancy, validação manual sem deploy [run #51262910265](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/51262910265): job `validate`, sem steps executados.
 - Mobile [run #51238787538, tentativa 5](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51238787538/attempts/5): jobs Android, iOS e contrato falharam antes de iniciar.
 - Smoke autenticado Dev [run #51260768995](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51260768995): job `smoke-dev` falhou antes de executar qualquer step; nenhum endpoint foi chamado e nenhum secret foi consumido pelo job.
 
 O run manual do shell [#51259077369](https://github.com/vyracare/vyracare-app-shell/actions/runs/51259077369) foi executado com sucesso no mesmo período. Portanto, os dados observados não sustentam uma indisponibilidade geral de Actions; ainda há um bloqueio que afeta alguns repos/execuções e cuja causa de billing precisa ser verificada pela conta e pela organização.
+
+O `PUBLISH` do Tenancy em `main` usa o reusable workflow genérico que fixa SDK `10.0.404`, enquanto o merge do PR #55 selecionou SDK `11.0.101` e `net11.0`. Além da falha de billing que impediu o job de iniciar, o pipeline genérico precisa ser substituído/adequado a um caminho .NET 11 antes de se tentar publicar Tenancy na AWS.
 
 ## Secrets de smoke
 
