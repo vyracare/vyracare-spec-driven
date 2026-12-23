@@ -26,6 +26,8 @@ A etapa de promoção reutiliza a validação de artefato e o compare-and-swap p
 
 Na consulta, os cinco PRs estavam abertos. Os PRs 102, 82, 75 e 65 informavam `REVIEW_REQUIRED`; o PR 135 estava `CLEAN`, mas ainda sem checks reportados. Os workflows de rollback não rodam em PR, pois são `workflow_dispatch`; a integração não foi validada em Actions. Outros workflows da organização seguem sujeitos ao bloqueio de billing descrito em [rechecagem de billing](./github-actions-billing-recheck-2026-12-23.md).
 
+Às 09:04 UTC foi executado o smoke autenticado somente leitura de Dev [#51293513406](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51293513406). O GitHub não alocou runner (`runner_id: 0`, zero steps) e anotou: pagamentos recentes da conta falharam ou o spending limit precisa aumentar. O orçamento de Actions de US$ 10 exibido na organização não removeu esse bloqueio. Nenhuma credencial foi avaliada e nenhuma chamada da aplicação ocorreu.
+
 ## Artefatos Dev observados
 
 Os runs abaixo eram execuções bem-sucedidas do publisher Native em `main`; cada um tinha um artefato `angular-dist` íntegro e não expirado na leitura. O prazo de retenção indicado é o devolvido pela API em 2026-12-23 e pode expirar. O workflow aceita runs válidos mais recentes, então não depende destes candidatos.
@@ -44,5 +46,6 @@ Os runs abaixo eram execuções bem-sucedidas do publisher Native em `main`; cad
 - `git diff --check`: passou nos cinco worktrees.
 - Metadados de run e artefatos consultados somente por leitura na API GitHub.
 - Uma tentativa de obter parser YAML com npm não foi autenticada pela registry; por isso, a sintaxe ainda precisa ser confirmada por CI/Actions após integração.
+- O teste acima confirmou que Actions ainda falha antes do runner mesmo após a alteração de orçamento vista na interface; validar a seção de billing/pagamento da conta pagadora continua pendente.
 - Nenhum PR foi aprovado ou integrado nesta etapa, e nenhum rollback foi disparado. A execução real exige CI disponível, revisão independente quando requerida e uma janela controlada em Dev.
 - Ainda faltam retenção lifecycle dos objetos, validação de recuperação/rollback da política, smoke autenticado após o rollback e configuração de rollback equivalente para HML e produção.
