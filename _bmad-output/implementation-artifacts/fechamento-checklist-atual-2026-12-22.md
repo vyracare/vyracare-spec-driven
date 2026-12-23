@@ -1203,6 +1203,12 @@ O checklist não considera a migração Angular/Native fechada até as atualiza�
 
 O bloqueio dos jobs permanece billing da conta pagadora: o limite Actions da organização foi ajustado, porém os runs recentes ainda recebem a anotação de pagamento recusado ou limite insuficiente.
 
+## Reexecução após ajuste do budget Actions — 23/12/2026 11:28 UTC
+
+- [x] O run sintético do Financeiro [#51313601367](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51313601367) foi reexecutado após o budget da organização ser ajustado. Os três jobs voltaram a falhar antes de qualquer step (`steps=[]`), em cerca de oito segundos.
+- [x] As anotações dos jobs continuam informando pagamento recusado recentemente ou limite de gastos insuficiente. Isso confirma que o ajuste no budget da organização, sozinho, não liberou o runner e que o resultado não avaliou os testes do código.
+- [ ] Verificar e resolver Payment information/Payment history na conta pagadora e na organização; repetir os checks somente após a execução de jobs deixar de ser bloqueada.
+
 ## Armazenamento financeiro — testes locais de corrupção e recuperação — 23/12/2026
 
 - [x] Em Node `25.2.1`, `node --test experiments/invoice-operation/operation-key.test.mjs experiments/invoice-operation/storage-migration.test.mjs experiments/invoice-operation/migrating-storage.test.mjs` passou 17/17.
