@@ -1026,7 +1026,7 @@ O estado geral não muda para concluído. Permanecem pendentes os gates remotos,
 ### Native Federation
 
 - [x] Os PRs do shell [#214](https://github.com/vyracare/vyracare-app-shell/pull/214) e [#215](https://github.com/vyracare/vyracare-app-shell/pull/215) foram integrados em `develop` pelo merge commit `85727069d3324f15146ecb52dfc624fae4dab254`. Eles habilitam builds imutáveis do shell em branches de release e `workflow_dispatch`; o escopo não inclui upload, promoção ou deploy.
-- [ ] Os PRs Native [#217](https://github.com/vyracare/vyracare-app-shell/pull/217) e [#219](https://github.com/vyracare/vyracare-app-shell/pull/219) continuam abertos e conflitando com `develop` (`mergeable_state=dirty`). Ambos têm o mesmo diff amplo de 60 arquivos (+4.631/−420) e foram gerados por branches diferentes; não foram integrados para evitar incorporar o piloto experimental duplicado sem reconstruir e validar o destino correto.
+- [x] A comparação de histórico mostrou que os PRs [#217](https://github.com/vyracare/vyracare-app-shell/pull/217) e [#219](https://github.com/vyracare/vyracare-app-shell/pull/219) pertenciam ao piloto experimental, não a `develop`. Foram retargetados para `experiment/native-five-remote-ci` e integrados lá; os detalhes atualizados aparecem na seção de 23/12 ao final deste checklist.
 - [ ] Continuam pendentes integração limpa do conjunto Native, artefatos imutáveis retidos, upload/promoção OIDC, cache, smoke web/Android autenticado e rollback real nos três ambientes.
 
 ### Financeiro
@@ -1039,3 +1039,14 @@ O estado geral não muda para concluído. Permanecem pendentes os gates remotos,
 
 - [x] O PR desta atualização documental está limpo para merge segundo a API do GitHub. A aprovação independente e a execução remota de workflows seguem sujeitas às limitações já registradas acima.
 - [ ] O checklist geral permanece em andamento; esta revalidação não declara fechamento de Native Federation ou Financeiro.
+
+## Native Federation — PRs do piloto corrigidos e integrados — 23/12/2026
+
+- [x] O PR [#217](https://github.com/vyracare/vyracare-app-shell/pull/217) foi retargetado de `develop` para `experiment/native-five-remote-ci` e integrado no commit `4910c04d7eab902fb4ae1d2ca321f9ec7819c80a`. A mudança configura refs existentes para os cinco MFEs e adiciona cobertura ao auditor de source refs.
+- [x] O PR [#219](https://github.com/vyracare/vyracare-app-shell/pull/219) foi integrado na mesma branch experimental, no commit `221028b57f0461900965796a84771f4d521b3656`, alinhando a validação do empacotador ao mapa Dashboard `develop` e demais MFEs `main`.
+- [x] Os checks de Angular build/test e testes de pacote passaram em #217 (runs [#51254284887](https://github.com/vyracare/vyracare-app-shell/actions/runs/51254284887), [#51254292522](https://github.com/vyracare/vyracare-app-shell/actions/runs/51254292522), [#51254292690](https://github.com/vyracare/vyracare-app-shell/actions/runs/51254292690)) e #219 (runs [#51255515954](https://github.com/vyracare/vyracare-app-shell/actions/runs/51255515954), [#51255523615](https://github.com/vyracare/vyracare-app-shell/actions/runs/51255523615)). Jobs de captura/build agregado ficaram skipped por serem manuais, portanto esses merges não produziram, publicaram ou promoveram artefatos.
+- [x] O PR de documentação [#356](https://github.com/vyracare/vyracare-spec-driven/pull/356) foi integrado em `main` no merge `0e3fd622ab853c3fc9c35328074a90f9bde76763`, registrando o smoke integrado de Finance e a situação anterior de PRs Native.
+- [ ] Isso fecha as correções de código do piloto Native, mas não o Native Federation de produção: permanecem artefatos imutáveis publicados, retenção/lifecycle, upload/promoção OIDC, smoke web e Android autenticados e rollback real em Dev → HML → produção.
+- [ ] A publicação do PR Finance #134 continua aguardando checks remotos. Runs #51271045008 e #51271035992 foram bloqueados antes do primeiro step por billing/limite de GitHub Actions; o teste local sintético aprovado não substitui esses checks.
+
+O checklist geral continua **em andamento**. Os PRs de correção Native foram integrados somente ao branch de piloto; nenhum novo deploy foi iniciado por esta atualização.
