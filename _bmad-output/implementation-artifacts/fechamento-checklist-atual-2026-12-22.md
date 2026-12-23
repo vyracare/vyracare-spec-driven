@@ -951,3 +951,13 @@ Os testes locais são evidência de compatibilidade do código-fonte com o SDK e
 - [x] Apple/TestFlight continua adiado conforme decisão anterior.
 
 A conclusão total permanece bloqueada principalmente pelo billing de Actions e por gates de CI/revisão ainda não executados. Não houve promoção .NET 11, Native OTA ou Financeiro para HML/produção nesta etapa.
+
+### Ação necessária para desbloquear GitHub Actions
+
+1. No GitHub, clique no avatar e selecione a conta que paga o uso: conta pessoal `lenin123` ou a organização `vyracare`.
+2. Abra **Settings → Billing & Licensing → Payment information** e confira a forma de pagamento. Se houver pagamento recusado, atualize o cartão/PayPal e conclua a cobrança pendente; depois confira **Payment history**.
+3. Confira também **Budgets and alerts → Actions** na mesma conta pagadora. O orçamento da organização não substitui uma cobrança recusada ou um bloqueio de billing da conta pessoal.
+4. Se pagamento e método estiverem normais mas os jobs continuarem bloqueados, abra chamado no GitHub Support para revisão do bloqueio de billing.
+5. Quando o GitHub liberar a conta, rerode os workflows dos PRs #55, #59 e Financeiro. O desbloqueio após pagamento aprovado pode levar até 24 horas.
+
+Não compartilhar dados de cartão, tokens ou senhas no chat.

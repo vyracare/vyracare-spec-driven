@@ -246,3 +246,7 @@ Esta seção atualiza os achados read-only anteriores: depois do inventário, o 
 - O health do piloto não cobre autenticação, autorização, isolamento de tenants, operações, telemetria completa ou recuperação de dados. As seis APIs continuam nos runtimes e branches atuais. Não promover para HML/Prod nem declarar a migração concluída.
 
 **Status da especificação: em andamento.** Dev tem um piloto isolado com health e rollback básico comprovados; billing, CI, revisão, OIDC deploy, testes autenticados e promoções Dev → HML → Prod continuam pendentes.
+
+### Procedimento documentado para billing de GitHub Actions
+
+A anotação de bloqueio deve ser resolvida na conta que paga o consumo: avatar do GitHub → selecionar conta pessoal `lenin123` ou organização `vyracare` → **Settings → Billing & Licensing → Payment information**. Conferir pagamento recusado e forma de pagamento, atualizar cartão/PayPal e concluir cobrança pendente; revisar também **Payment history** e **Budgets and alerts → Actions**. Um orçamento da organização não corrige cobrança recusada da conta pagadora. Se os dados de pagamento estiverem regulares e persistir o bloqueio, solicitar revisão ao GitHub Support. Após liberação, reexecutar CI dos PRs de Tenancy, Mobile e Financeiro; a reativação após aprovação do pagamento pode levar até 24 horas. Não registrar dados de pagamento, tokens ou senhas na documentação.
