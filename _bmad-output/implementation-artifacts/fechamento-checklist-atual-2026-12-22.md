@@ -1238,3 +1238,24 @@ Os workflows atuais de PR #53 e #136 iniciaram e concluíram checks; a antiga fa
 - [x] Trust atual está limitada ao repositório `vyracare-api-tenancy`, environment `dotnet11-dev-pilot` e branch `develop`.
 - [x] A role existente é de deploy e pode alterar Lambda e IAM dentro do escopo do piloto; não a expor num smoke de consulta.
 - [ ] Criar via Terraform role separada, somente leitura, e workflow `workflow_dispatch` em `develop`; obter revisão independente antes do teste OIDC real.
+
+## Atualização de fechamento — 23/12/2026
+
+### Concluído nesta rodada
+
+- [x] O workflow de preflight OIDC .NET 11, somente leitura e manual, foi integrado em Tenancy develop pelo PR [#56](https://github.com/vyracare/vyracare-api-tenancy/pull/56), merge commit 0fc126e7760fe453e6db65b6c1d2be6e5f68fb3a. A validação do workflow passou em [run #51364359842](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/51364359842). Ele é restrito a develop, environment dotnet11-dev-pilot, e consulta apenas configuração da Lambda e alias.
+- [x] O PR Infra .NET [#53](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/53) agora inclui a role preflight separada e de leitura mínima, além da role de deploy existente. O check Terraform completo passou no último commit 63bd407787d746d9aa3d56f31c010df37b4b6e20, [run #51365448601](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/51365448601).
+- [x] A ficha complementar de contraindicações permanece publicada em Dev → HML → produção na MFE User e na API Client; smokes autenticados web e Android desses ambientes passaram (evidência e links em [revalidação da anamnese](revalidacao-anamnese-smoke-dotnet-2026-12-23.md)).
+- [x] Os nomes dos secrets de autenticação de teste existem nos environments Android Dev, HML e produção. Os smokes mais recentes passaram; não é necessário cadastrar ou copiar credenciais agora. Os valores não foram lidos.
+
+### Ainda bloqueado / pendente
+
+- [ ] O PR Infra .NET #53 continua aberto e bloqueado por REVIEW_REQUIRED. O check verde não substitui uma aprovação independente. Após a revisão, integrar e aplicar a infraestrutura pela esteira autorizada para criar a role read-only.
+- [ ] Só depois da role existir, executar o workflow OIDC de Tenancy em develop, confirmar a identidade assumida, runtime provided.al2023, alias e versão, e verificar que nenhuma função ou alias foi alterado.
+- [ ] Concluir o piloto .NET 11 autenticado, rastrear artefato e SHA-256, observabilidade, isolamento entre tenants e rollback real em Dev antes de promover para HML e produção. As 18 Lambdas de negócio continuam em dotnet10; não publicar Tenancy usando a diferença atual entre branches.
+- [ ] Financeiro: embora os três checks da PR MFE #136 estejam verdes, a PR mira main e não foi integrada. Ainda faltam revisar o caminho de promoção, validar compatibilidade/corrupção/recuperação, falha parcial e confirmação perdida ponta a ponta, CORS/origens, permissões/isolamento e rollback real em Dev → HML → produção.
+- [ ] Native Federation: integrar as atualizações pendentes com revisão independente, comprovar promoção do mesmo artefato imutável Dev → HML → produção, retenção/cache, rollback operacional e validação OTA em aparelho físico.
+- [ ] Restaurar revisão independente para as PRs que protegem main; o autor lenin123 não pode aprovar a própria PR. Não contornar a regra de proteção.
+- [ ] Apple/TestFlight permanece adiado.
+
+Esta seção é o estado mais recente do checklist em 23/12/2026. Os registros anteriores permanecem como histórico e devem ser interpretados à luz deste estado.
