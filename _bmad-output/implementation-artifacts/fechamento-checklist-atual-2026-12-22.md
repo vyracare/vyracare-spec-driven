@@ -1214,3 +1214,22 @@ O bloqueio dos jobs permanece billing da conta pagadora: o limite Actions da org
 - [x] Em Node `25.2.1`, `node --test experiments/invoice-operation/operation-key.test.mjs experiments/invoice-operation/storage-migration.test.mjs experiments/invoice-operation/migrating-storage.test.mjs` passou 17/17.
 - [x] A suíte cobre rejeição de armazenamento indisponível/corrompido, retenção da fonte em conflito ou falha de cópia, limpeza interrompida com recuperação durável, confirmação perdida sem duplicar operação e preservação do registro corrompido para investigação.
 - [ ] Esta evidência é local e sintética. Não comprova rollback real de versão, falha parcial injetada em AWS ou fluxo autenticado escrito no Android; esses gates continuam pendentes.
+## Estado consolidado mais recente — 23/12/2026
+
+### Concluído
+
+- [x] A ficha complementar de contraindicações está no MFE User e no contrato/API Client: cinco grupos, 13 perguntas numeradas, Sim/Não e detalhe obrigatório para resposta positiva. A publicação do MFE concluiu em Dev #51128649191, HML #51129676616 e produção #51130789615; a API Client concluiu os releases de Dev #51215621436, HML #51216269031 e produção #51217254920. Detalhes em [revalidação da anamnese](revalidacao-anamnese-smoke-dotnet-2026-12-23.md).
+- [x] Os checks correntes da PR Finance MFE #136 concluíram com sucesso: `browser-store`, `angular-and-synthetic-integration` e `operation-store`. Isso valida esses checks de CI; não promove a PR, pois sua base `main` aciona produção e ainda falta demonstrar a sequência de ambiente para esse incremento.
+- [x] O check `validate-dotnet11-release-path` da PR Infra .NET #53 concluiu com sucesso.
+- [x] As oito regras de `main` auditadas mantêm uma aprovação obrigatória cada.
+
+### Pendências
+
+- [ ] Integrar e promover a atualização Native 22.3.3. Shell #224, Dashboard #106, User #83, Profile #76, Proceedings #66 e Infra .NET #53 estão mergeable, mas aguardam revisão independente (`REVIEW_REQUIRED`). Os PRs de rollback Native User #82, Profile #75, Proceedings #65 e Dashboard #102 também seguem abertos; rollback real e publicação coordenada ainda não foram demonstrados.
+- [ ] Concluir a entrega Native com o mesmo artefato imutável de Dev para HML e produção, retenção/cache, rollback operacional e validação OTA em aparelho físico. Os smokes web e emulador existentes não demonstram OTA num aparelho instalado.
+- [ ] Concluir o Financeiro ponta a ponta em Dev → HML → produção: a CI de #136 passou, mas integração no shell, CORS/origens, permissões/isolamento, falhas parciais e rollback real por ambiente ainda precisam de evidência.
+- [ ] Concluir o piloto .NET 11: a validação Tenancy #51262910265 passou sem deploy; o publish automático #51259438744 parou antes de qualquer step. As 18 Lambdas de negócio continuam em `dotnet10`, a Lambda isolada do piloto usa `provided.al2023`, e `main` de Tenancy declara `net11.0` enquanto `develop` continua `net10.0`. Falta revisão independente do PR #53, assunção OIDC real, artefato rastreável, smoke autenticado/isolamento, observabilidade e rollback em Dev antes de HML/produção.
+- [ ] Resolver a leitura negada de CloudTrail se ela continuar necessária para provar origem e histórico do artefato; outras leituras AWS read-only foram liberadas, mas não substituem essa trilha.
+- [ ] Apple/TestFlight permanece adiado.
+
+Os workflows atuais de PR #53 e #136 iniciaram e concluíram checks; a antiga falha de billing continua registrada como evento histórico, mas não foi observada nesses checks recentes. Isso não comprova que todos os workflows e environments estejam livres do bloqueio.
