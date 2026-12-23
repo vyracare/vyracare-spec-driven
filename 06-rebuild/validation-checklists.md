@@ -200,3 +200,12 @@ Detalhes: [`financeiro-idempotencia-lancamentos-api-2026-12-21.md`](../_bmad-out
 - [x] PR #191 altera somente workflow de captura, empacotador e testes; não altera pins, URLs ou publicação e continua aberto para revisão independente
 - [x] `pilot-release-promote.yml` é um piloto restrito a Dev. O teste de rollback desse fluxo usa store em memória; o rollback real do Dashboard Dev na run #50713126752 continua válido, mas não comprova rollback geral nem em HML/Prod
 - [ ] Construir e registrar proveniência dos cinco heads atuais e obter revisão independente do PR #191; manter `NAO PUBLICAR` até validar OIDC real, HML, produção, cache e rollback operacional
+
+### Piloto .NET 11: OIDC para repositório privado — 2026-12-23
+
+- [x] O PR [#53 de infraestrutura](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/53) restringe a trust OIDC ao repositório exato e à branch exata `develop`, sem depender de GitHub Environment privado indisponível no plano atual. Commit `7e787ca`; workflow [#51251802773](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/51251802773) passou.
+- [x] Plano Terraform remoto com `develop`: somente atualização in-place da role `aws_iam_role.pilot_deploy`, zero recursos para criar ou destruir. Nenhuma alteração foi aplicada à AWS nesta etapa.
+- [x] Validação local do módulo: `terraform fmt -check`, `terraform validate` e seis testes Terraform passaram; oito testes Python passaram e quatro testes dependentes de shell Unix foram ignorados no Windows.
+- [ ] Obter revisão independente e integrar o PR #53; só depois aplicar a atualização da trust na role e provar `AssumeRoleWithWebIdentity` em workflow real da branch `develop`.
+- [ ] O PR [#55 da API Tenancy](https://github.com/vyracare/vyracare-api-tenancy/pull/55) permanece draft. Após o orçamento Actions da organização ser configurado para US$ 10, os reruns #51247409004 (Tenancy), #51238787538 (Mobile) e #51219794130 (Finance) ainda foram bloqueados antes de iniciar com a mensagem de pagamento recente falho ou limite de gastos. O orçamento não registra uso (`US$ 0/10` na captura enviada); verificar pagamento/histórico da organização ou abrir chamado com GitHub, e só então repetir CI.
+- [ ] Depois do merge do piloto Tenancy, executar o deploy isolado .NET 11 em Lambda, validar os seis endpoints de saúde/contrato, autorização, isolamento por empresa, falhas e rollback; não considerar .NET 11 concluído nos ambientes por enquanto.
