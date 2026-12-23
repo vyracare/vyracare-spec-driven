@@ -46,3 +46,12 @@ date: 2026-12-23
 - [x] A auditoria read-only das proteções `main` encontrou exatamente uma aprovação obrigatória nos oito repositórios `vyracare-app-dashboard-mfe`, `vyracare-app-shell`, `vyracare-app-proceedings-mfe`, `vyracare-app-profile-mfe`, `vyracare-app-user-mfe`, `vyracare-infra-pipes-angular`, `vyracare-infra-pipes-dot-net` e `templates-angular`.
 - [ ] Os PRs Native/infra atuais de produção são de autoria `lenin123`, então essa conta não pode aprová-los. A identidade `codex` tem somente leitura nos repositórios; para integrar os PRs é preciso adicionar/atribuir outra pessoa com acesso de escrita como revisora independente.
 - [ ] Apple/TestFlight continua adiado por decisão anterior.
+
+## Rechecagem de builds e validações locais — 23/12/2026 13:48 UTC
+
+- [x] Builds locais dos candidatos Native Federation `22.3.3` passaram para User, Profile, Proceedings e Finance usando Node 26.15.1; Shell e Dashboard já têm CI e publicação HML aprovados nesta rodada. User e Profile ainda apresentam avisos de orçamento CSS de 615 B e 774 B, respectivamente; não são falhas de build.
+- [x] O pacote `@angular-architects/native-federation` `22.3.3` foi confirmado publicado no npm registry; isso confirma a disponibilidade do pacote, mas não promove os PRs por si só.
+- [x] Oito testes locais de persistência/migração do Financeiro passaram no Chromium: sobrevivência a encerramento abrupto, IndexedDB, migração entre abas, rejeição de dados adulterados/corrompidos e preservação de operação pendente.
+- [x] O workflow de rollback Financeiro #135 passou a validação offline em [run #51295689956](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51295689956). Os jobs `validate-target` e `rollback` foram ignorados por ser um evento de PR; não comprova reversão real em Dev.
+- [ ] O job integrado do Finance MFE #136 foi cancelado pelo timeout configurado de 35 minutos em [run #51325246618](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51325246618), no passo de navegador/API/Mongo. Os builds e jobs de armazenamento passaram, mas os testes de navegador não produziram resultado; o diagnóstico permanece pendente.
+- [ ] Os PRs que levam os candidatos Native a `main` continuam sem revisão independente, e o piloto .NET 11 ainda depende de acesso AWS mínimo e de integração da infraestrutura. As provas locais/CI não substituem aprovação, promoção ou rollback de ambiente.
