@@ -20,7 +20,7 @@ Reexecução isolada do cenário de parcelas, resposta perdida e migração do a
 
 ## Checks remotos e limites
 
-No head anterior `aca98b148ad73970b78bfd661ada905fa93082f7` do PR #134, os jobs de experimentos Finance e build Angular falharam antes de executar steps. A anotação do GitHub diz que pagamentos recentes falharam ou o limite de gasto precisa aumentar. O run [#51300830036](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51300830036) mostra `steps=[]`; os checks não executaram os testes. A correção local do harness ainda precisa de CI hospedada após o push.
+No head anterior `aca98b148ad73970b78bfd661ada905fa93082f7` do PR #134, os jobs falharam antes de executar steps. Após o push corretivo `5da1ebdeb18d3a1a364a8dc65998c4ed0f6ea949`, os runs Angular [#51313591704](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51313591704) e integrado [#51313601367](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51313601367) também terminaram com `steps=[]`. A anotação diz que pagamentos recentes falharam ou que o limite de gasto precisa aumentar. A correção local do harness foi enviada, mas a CI hospedada ainda não executou os testes.
 
 O smoke de entrada de lançamentos relatado em [finance-ui-api-integrated-browser-smoke-2026-12-23.md](finance-ui-api-integrated-browser-smoke-2026-12-23.md) continua sendo evidência apenas daquele cenário de criação/reconciliação. A remoção da cópia legada foi coberta separadamente pela reexecução sintética descrita acima; compatibilidade, segurança e rollback nos ambientes ainda não estão fechados.
 
