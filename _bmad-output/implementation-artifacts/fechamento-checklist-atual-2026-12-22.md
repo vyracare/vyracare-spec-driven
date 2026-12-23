@@ -647,7 +647,7 @@ Esta seção atualiza evidências anteriores que indicavam promoção de produç
 
 A validação Android executada foi HML. Não equivale a smoke Android autenticado em Dev e produção, nem fecha itens gerais de estabilidade/rollback da plataforma móvel.
 
-## Checklist ativo consolidado — atualização 23/12/2026
+## Checklist ativo consolidado — atualização 22/12/2026
 
 Esta seção substitui os estados pendentes antigos acima quando há evidência posterior. As caixas abaixo são o checklist vigente para fechamento; itens de histórico ficam marcados como superados. A ordem de publicação continua Dev → homologação → produção. Não usar contas ou dados reais para testes de escrita.
 
