@@ -24,7 +24,9 @@ A etapa de promoção reutiliza a validação de artefato e o compare-and-swap p
 | Procedimentos | [#65](https://github.com/vyracare/vyracare-app-proceedings-mfe/pull/65) | `12e5b64` |
 | Financeiro | [#135](https://github.com/vyracare/vyracare-app-finance-mfe/pull/135) | `4b2c226` |
 
-Na consulta, os cinco PRs estavam abertos. Os PRs 102, 82, 75 e 65 informavam `REVIEW_REQUIRED`; o PR 135 estava `CLEAN`, mas ainda sem checks reportados. Os workflows de rollback não rodam em PR, pois são `workflow_dispatch`; a integração não foi validada em Actions. Outros workflows da organização seguem sujeitos ao bloqueio de billing descrito em [rechecagem de billing](./github-actions-billing-recheck-2026-12-23.md).
+Na consulta, os cinco PRs estavam abertos. Os PRs 102, 82, 75 e 65 informavam `REVIEW_REQUIRED`. A validação offline de PR passou em quatro repositórios públicos: [Dashboard #51295640115](https://github.com/vyracare/vyracare-app-dashboard-mfe/actions/runs/51295640115), [User #51295653644](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/51295653644), [Profile #51295668323](https://github.com/vyracare/vyracare-app-profile-mfe/actions/runs/51295668323) e [Procedimentos #51295677268](https://github.com/vyracare/vyracare-app-proceedings-mfe/actions/runs/51295677268); em todos, os jobs que poderiam validar/deployar artefato foram ignorados como esperado no evento de PR.
+
+No [Financeiro privado #51295689956](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51295689956), o job de validação não recebeu runner (`runner_id: 0`, zero steps) e foi bloqueado por billing. Portanto, o check ainda não está aprovado. Os fluxos de PR testam só o preflight offline; nem o preflight de artefato via API nem a promoção OIDC foram exercitados em Actions. Ver [rechecagem de billing](./github-actions-billing-recheck-2026-12-23.md).
 
 Às 09:04 UTC foi executado o smoke autenticado somente leitura de Dev [#51293513406](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51293513406). O GitHub não alocou runner (`runner_id: 0`, zero steps) e anotou: pagamentos recentes da conta falharam ou o spending limit precisa aumentar. O orçamento de Actions de US$ 10 exibido na organização não removeu esse bloqueio. Nenhuma credencial foi avaliada e nenhuma chamada da aplicação ocorreu.
 
@@ -46,6 +48,6 @@ Os runs abaixo eram execuções bem-sucedidas do publisher Native em `main`; cad
 - `git diff --check`: passou nos cinco worktrees.
 - YAML dos cinco workflows foi analisado localmente; o contrato também foi verificado contra os grupos de concorrência, buckets Dev, roles, distribuições e pin do reusable workflow.
 - Metadados de run e artefatos consultados somente por leitura na API GitHub.
-- O teste acima confirmou que Actions ainda falha antes do runner mesmo após a alteração de orçamento vista na interface; validar a seção de billing/pagamento da conta pagadora continua pendente.
+- O smoke privado acima confirmou que o bloqueio por cobrança permanece após a alteração de orçamento vista na interface; validar a seção de billing/pagamento da conta pagadora continua pendente.
 - Nenhum PR foi aprovado ou integrado nesta etapa, e nenhum rollback foi disparado. A execução real exige CI disponível, revisão independente quando requerida e uma janela controlada em Dev.
 - Ainda faltam retenção lifecycle dos objetos, validação de recuperação/rollback da política, smoke autenticado após o rollback e configuração de rollback equivalente para HML e produção.
