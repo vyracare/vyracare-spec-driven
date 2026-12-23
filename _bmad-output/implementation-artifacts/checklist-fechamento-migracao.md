@@ -593,3 +593,41 @@ Os cinco MFE package.json em main/develop declaram Angular Core 22.3.4, CLI 22.3
 - [x] Integrar PR mobile #19 para registrar diagnóstico de rede sanitizado. Checks de contrato, Android e iOS passaram; merge `783bf8bc5c090d3f0cf70b666be51b5d808c98eb`.
 - [x] Reconstruir APK diagnóstico e executar o smoke no emulador API 35 contra o artefato Native atual de Dev. A compilação e instalação passaram; APIs responderam 401 para a sessão JWT armazenada. Isso substitui o diagnóstico antigo de ausência do secret, mas não fecha o smoke autenticado. [Execução](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50723889609), [evidência](native-android-dev-token-401-2026-12-21.md).
 - [ ] Atualizar `NATIVE_DEV_TEST_JWT` com sessão de teste válida, sem expor o valor, e repetir o smoke Dev; depois validar HML, promoção Native para produção, smoke e rollback em ordem.
+
+## Revalidação de fechamento — 23/12/2026
+
+Este registro posterior substitui os bloqueios históricos abaixo que apontavam ausência de credenciais. Os registros de 20–21/12 permanecem como histórico.
+
+- [x] Confirmar somente nomes/metadados, sem ler valores: os Environments `native-dev-webview`, `native-hml-webview` e `native-production-webview` têm e-mail, senha e JWT de teste próprios. Não é necessário adicionar secrets. O login/senha obtém token fresco; o JWT persistido é fallback e pode expirar.
+- [x] Publicar a MFE User com o formulário de contraindicações no mesmo commit `ac274a056c1c7c70cda04e63196101b055704349`: Dev [#51128649191](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/51128649191), HML [#51129676616](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/51129676616), produção [#51130789615](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/51130789615); os três builds, uploads e promoções passaram.
+- [x] Confirmar o contrato de dados integrado por API Client #62 e o smoke sintético de gravação [#51201399731](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51201399731). O formulário contém os cinco grupos, 13 perguntas numeradas, Sim/Não e detalhes obrigatórios quando há resposta positiva. [Evidência](revalidacao-anamnese-smoke-dotnet-2026-12-23.md).
+- [x] Executar os smokes web autenticados das cinco rotas em Dev [#51293513406](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51293513406), HML [#51331579762](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51331579762) e produção [#51331847971](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51331847971); todos passaram.
+- [x] Smoke Android Dev [#51332253394](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51332253394) passou: APK diagnóstico, conta autenticada e cinco microfrontends no emulador.
+- [x] Smokes autenticados Android Dev [#51332253394](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51332253394), HML pós-publicação [#51339844055](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51339844055) e produção [#51334518250](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51334518250) passaram nas cinco MFEs. O diagnóstico não ativa OTA nem publica app nas lojas.
+- [x] Corrigir o template .NET: PR [#27](https://github.com/vyracare/template-dot-net-api/pull/27), merge `79140e6c8c2af259e9c87cc103ea6c073d38059a`, atualizou JwtBearer e fixou `Microsoft.Bcl.Cryptography` em 10.0.16. Restore e auditoria de vulnerabilidades passaram; a CI do PR passou.
+- [ ] Continuam pendentes o piloto .NET 11 real nas seis APIs Lambda, as pendências de segurança/rollback do Financeiro, o rollout Native Federation restante e as demais validações do checklist. Não tratar os smokes web como prova de Android, runtime .NET 11 ou rollback.
+
+## Revalidação pós-publicação HML — 23/12/2026
+
+Este bloco atualiza o estado operacional dos itens acima. Os registros anteriores continuam como histórico.
+
+- [x] Formulário de contraindicações: cinco grupos e 13 perguntas Sim/Não, com campo de condição/alergia/medicamento/tratamento quando alguma resposta for Sim. MFE User publicada em Dev, HML e produção no mesmo commit `ac274a056c1c7c70cda04e63196101b055704349`; contrato API Client #62 e gravação sintética #51201399731 aprovados.
+- [x] Smoke web autenticado das cinco rotas: Dev #51293513406, HML após shell/dashboard atualizados #51339844237 e produção #51331847971.
+- [x] Smoke Android autenticado das cinco MFEs: Dev #51332253394, HML #51339844055 e produção #51334518250.
+- [x] Republicação Native HML do shell #51336601300 e dashboard #51336679744 concluída; o smoke web HML posterior passou. PR mobile #59 foi integrado em `60086babaee9351e741fcb948f5321025d21ba64`.
+- [x] Finance MFE PR #134 integrado em `5c299e73225c125b093fb3d1de2d58d0c1163ff4`.
+- [ ] Finance MFE PR #136: `operation-store` e `browser-store` passaram; a reexecução integrada #51325246618 foi cancelada pelo timeout de 35 minutos durante o passo de navegador/API/Mongo. O job chega até a montagem do bundle do teste e depois não emite resultado; investigar e corrigir o teste antes de promover.
+- [ ] Promoção Native de produção: shell #224 e dashboard #106 bloqueados por revisão obrigatória; user #83, profile #76 e proceedings #66 também aguardam revisão independente. Não contornar branch protection.
+- [ ] Financeiro: validar cliente/API com falhas parciais e confirmação perdida, versão antiga, recuperação de dados corrompidos, migração/rollback, CORS, isolamento e permissões; manter as flags desligadas até evidência completa.
+- [ ] .NET 11: piloto isolado `/health` respondeu 200 e o artefato foi relacionado ao commit/hash esperado. Consulta AWS read-only confirmou as 18 funções das seis APIs nos três ambientes ainda em `dotnet10`; nenhuma foi migrada. Faltam validações autenticadas/isolamento, observabilidade e rollback do piloto e promoção gradual Dev → HML → produção. PR infra #53 exige revisão e `cloudtrail:DescribeTrails` permanece negado para a identidade AWS atual; nenhum deploy das seis APIs foi feito.
+- [x] Secrets dos ambientes `native-dev-webview`, `native-hml-webview` e `native-production-webview` confirmados por nome/metadados; e-mail/senha iniciam autenticação fresca e o JWT é fallback. Não copiar credencial de produção para outros ambientes nem compartilhar valores em chat/logs.
+- [x] Revalidar as oito proteções GitHub: `vyracare-app-dashboard-mfe`, `vyracare-app-shell`, `vyracare-app-proceedings-mfe`, `vyracare-app-profile-mfe`, `vyracare-app-user-mfe`, `vyracare-infra-pipes-angular`, `vyracare-infra-pipes-dot-net` e `templates-angular` exigem exatamente uma aprovação em `main`.
+- [ ] Os PRs atuais de produção foram abertos por `lenin123`, que não pode aprovar os próprios PRs. A identidade `codex` tem permissão somente de leitura; atribuir um segundo colaborador com escrita como revisor para integrar os PRs bloqueados. Apple/TestFlight segue adiado.
+
+## Evidência adicional de fechamento — 23/12/2026 13:48 UTC
+
+- [x] Os builds locais Native Federation `22.3.3` de User, Profile, Proceedings e Finance passaram em Node 26.15.1; Shell e Dashboard passaram nos workflows e publicações HML já referenciados acima. User/Profile têm apenas avisos de orçamento CSS (615 B/774 B acima do limite configurado).
+- [x] O pacote `@angular-architects/native-federation@22.3.3` existe no registry npm. A versão não está ainda integrada/promovida nos PRs bloqueados por revisão.
+- [x] Oito testes locais Chromium de persistência/migração financeira passaram, incluindo cenários de queda abrupta, migração, corrupção/divergência e recuperação de pendências.
+- [x] Finance rollback PR #135 passou apenas no preflight offline [run #51295689956](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51295689956); a validação de target e o rollback foram `skipped`, sem alteração em ambiente.
+- [ ] Finance PR #136: `operation-store` e `browser-store` passaram; o job integrado foi cancelado pelo timeout de 35 minutos no teste de navegador/API/Mongo [run #51325246618](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51325246618). O log final mostra dois builds Angular sintéticos concluídos antes do travamento; corrigir/instrumentar o teste e obter resultado verde antes de ativar flags ou promover.

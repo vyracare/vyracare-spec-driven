@@ -24,6 +24,14 @@ Esta nota substitui os estados anteriores descritos abaixo quando houver diferen
 
 # Smoke autenticado Native no Android
 
+## Rechecagem Dev, HML e Produção — 23/12/2026
+
+- [x] Web autenticado: Dev [#51293513406](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51293513406), HML [#51339844237](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51339844237) e produção [#51331847971](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51331847971) passaram no job correspondente.
+- [x] Android WebView autenticado em emulador: Dev [#51332253394](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51332253394), HML [#51339844055](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51339844055) e produção [#51334518250](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51334518250) passaram no job correspondente.
+- [x] Os environments `native-dev-webview` e `native-hml-webview` possuem os nomes dos secrets JWT e dos pares e-mail/senha esperados. Valores nunca foram lidos ou exibidos.
+- [ ] Esses smokes executam no emulador de CI. Ainda falta observar, em um aparelho Android físico com o app instalado, a busca e aplicação de um OTA WebView.
+- [ ] Os smokes validam os pointers Native selecionados por ambiente; não liberam os PRs de integração em `REVIEW_REQUIRED` nem comprovam o rollout de um candidato diferente.
+
 ## Estado observado em 2026-12-21
 
 O workflow `Native Federation Android WebView diagnostic`, execução [50906900309](https://github.com/vyracare/vyracare-app-mobile/actions/runs/50906900309), executou o preflight de autenticação e montou o APK de diagnóstico com sucesso. O teste do emulador Dev falhou ao carregar `/dashboard`; a etapa de HML foi ignorada porque a execução selecionou Dev.
