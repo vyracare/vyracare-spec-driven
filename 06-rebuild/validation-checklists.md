@@ -206,6 +206,18 @@ Detalhes: [`financeiro-idempotencia-lancamentos-api-2026-12-21.md`](../_bmad-out
 - [x] O run manual [#51259077369](https://github.com/vyracare/vyracare-app-shell/actions/runs/51259077369) passou build Native e Webpack dos cinco remotes, planos de publicação versionada locais e smokes Chromium dos dois formatos. `plan_dual_release=true`, `upload_artifact=false`: nenhum upload ou deploy ocorreu.
 - [ ] Ainda falta integrar o conjunto Native em `main`, capturar/pinar um release imutável, exercitar upload e promoção com OIDC real, validar shell/MFEs autenticados em HML e produção, Android, cache e rollback. Manter `NAO PUBLICAR` até esses gates passarem.
 
+### Fluxos guardados de rollback Native Dev — 2026-12-23
+
+- [x] Criados fluxos manuais de rollback com preflight fail-closed nos cinco MFEs, serializados com o publisher Dev e usando `pilot-release-promote.yml` pinado, com `expected: current`.
+- [x] A validação exige run anterior concluído com sucesso em `main`, publisher Native Dev, SHA exato e um único `angular-dist` não expirado, não vazio e pertencente ao run selecionado.
+- [x] Sete testes locais passaram em cada MFE (35/35); `git diff --check` passou nos cinco worktrees.
+- [x] Os cinco alvos históricos foram lidos pela API do GitHub; todos ainda tinham um artefato retido durante a inspeção. Esses runs são exemplos temporários, não pins permanentes.
+- [ ] Integrar os PRs [Dashboard #102](https://github.com/vyracare/vyracare-app-dashboard-mfe/pull/102), [User #82](https://github.com/vyracare/vyracare-app-user-mfe/pull/82), [Profile #75](https://github.com/vyracare/vyracare-app-profile-mfe/pull/75), [Procedimentos #65](https://github.com/vyracare/vyracare-app-proceedings-mfe/pull/65) e [Financeiro #135](https://github.com/vyracare/vyracare-app-finance-mfe/pull/135) após revisão e checks aplicáveis. Nenhum rollback foi despachado nem ponteiro alterado.
+- [ ] Validar os workflows no GitHub e executar uma reversão controlada em Dev após desbloquear Actions; depois verificar ponteiro, `remoteEntry.js` e smoke web/Android.
+- [ ] Implementar e verificar retenção segura de artefatos/pointers, recuperação e rollback em HML e produção antes de considerar os gates multiambiente concluídos.
+
+Detalhes: [`native-dev-rollback-guard-2026-12-23.md`](../_bmad-output/implementation-artifacts/native-dev-rollback-guard-2026-12-23.md).
+
 ### Piloto .NET 11: OIDC para repositório privado — 2026-12-23
 
 - [x] O PR [#53 de infraestrutura](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/53) restringe a trust OIDC ao repositório exato e à branch exata `develop`, sem depender de GitHub Environment privado indisponível no plano atual. Commit `7e787ca`; workflow [#51251802773](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/51251802773) passou.
