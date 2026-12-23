@@ -1011,3 +1011,31 @@ Não compartilhar dados de cartão, tokens ou senhas no chat.
 - [x] Apple/TestFlight permanece adiado.
 
 O checklist geral continua **em andamento**. O smoke Chromium dual-format e os testes locais .NET 11 avançaram; billing e revisão independente continuam bloqueando CI autenticado e promoções.
+
+## Smoke financeiro UI/API — 23/12/2026
+
+- [x] Corrigido o teste vazio `experiments/finance-entry/entry-backend.test.cjs`; ele agora percorre o formulário Angular e a API Finance sintética. O achado e o resultado estão em [`finance-ui-api-integrated-browser-smoke-2026-12-23.md`](finance-ui-api-integrated-browser-smoke-2026-12-23.md).
+- [x] No teste local descartável, Retirada em dinheiro, Pró-labore via Pix e Compra de produtos chegaram à API com bearer sintético, idempotency keys e header v2. Duas receberam HTTP 201; a terceira teve resposta 502 simulada pós-commit e foi recuperada pelo recibo original sem duplicar POST. A leitura confirmou os três registros e o Mongo foi removido depois.
+- [x] PR [Finance MFE #134](https://github.com/vyracare/vyracare-app-finance-mfe/pull/134) foi criado com essa correção. No head atual, os workflows [#51271045008](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51271045008) e [#51271035992](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51271035992) falharam antes de qualquer step (`steps=[]`); não executaram o teste novo. Repetir depois de liberar Actions.
+- [ ] Financeiro ainda precisa repetir essa validação nos checks remotos, testar desconexão real/reload, falhas parciais, retry/reconciliação, cliente antigo, isolamento por tenant, navegador/Android autenticados e rollback antes do rollout das flags Dev → HML → produção.
+
+O estado geral não muda para concluído. Permanecem pendentes os gates remotos, publicação e rollback Native, piloto Lambda .NET 11, fluxos de convite/tenancy, limpeza auditável de registros sintéticos e restauração das revisões dos environments.
+
+## Revalidação de PRs Native e Finance — 23/12/2026
+
+### Native Federation
+
+- [x] Os PRs do shell [#214](https://github.com/vyracare/vyracare-app-shell/pull/214) e [#215](https://github.com/vyracare/vyracare-app-shell/pull/215) foram integrados em `develop` pelo merge commit `85727069d3324f15146ecb52dfc624fae4dab254`. Eles habilitam builds imutáveis do shell em branches de release e `workflow_dispatch`; o escopo não inclui upload, promoção ou deploy.
+- [ ] Os PRs Native [#217](https://github.com/vyracare/vyracare-app-shell/pull/217) e [#219](https://github.com/vyracare/vyracare-app-shell/pull/219) continuam abertos e conflitando com `develop` (`mergeable_state=dirty`). Ambos têm o mesmo diff amplo de 60 arquivos (+4.631/−420) e foram gerados por branches diferentes; não foram integrados para evitar incorporar o piloto experimental duplicado sem reconstruir e validar o destino correto.
+- [ ] Continuam pendentes integração limpa do conjunto Native, artefatos imutáveis retidos, upload/promoção OIDC, cache, smoke web/Android autenticado e rollback real nos três ambientes.
+
+### Financeiro
+
+- [x] A execução local sintética do PR [Finance #134](https://github.com/vyracare/vyracare-app-finance-mfe/pull/134) passou 1/1, incluindo recuperação de confirmação perdida pelo recibo idempotente, sem segundo POST.
+- [ ] Os checks remotos do PR #134 não foram executados: os runs [#51271045008](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51271045008) e [#51271035992](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51271035992) falharam antes do primeiro step por bloqueio de pagamento/limite de GitHub Actions. Não integrar o PR com base apenas no teste local.
+- [ ] Para avançar, corrigir o bloqueio na conta pagadora de GitHub Actions e repetir os checks; depois validar os cenários autenticados de ambiente, Android, isolamento, compatibilidade e rollback antes de promover flags Dev → HML → produção.
+
+### Evidência de governança
+
+- [x] O PR desta atualização documental está limpo para merge segundo a API do GitHub. A aprovação independente e a execução remota de workflows seguem sujeitas às limitações já registradas acima.
+- [ ] O checklist geral permanece em andamento; esta revalidação não declara fechamento de Native Federation ou Financeiro.
