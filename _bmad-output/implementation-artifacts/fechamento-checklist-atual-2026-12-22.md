@@ -894,3 +894,60 @@ O checklist geral permanece **em andamento**. Esta revalidação fecha a publica
 - [ ] Implementar uma promoção de produção que exija evidência HML do mesmo source SHA, estabelecer retenção dos bundles/manifestos e testar rollback com smoke antes de desbloquear OTA Prod.
 
 A falha recente de alocação é compatível com os bloqueios de billing/runner já vistos no Financeiro, mas a execução Mobile não trouxe anotação específica que permita atribuir uma causa mais precisa. O status do checklist permanece **em andamento**.
+
+## Revalidação .NET 11 e bloqueio de billing Actions — 23/12/2026
+
+- [x] O piloto isolado de Tenancy em AWS Dev foi criado com Terraform remoto e state/lock S3. O apply criou somente 11 recursos do piloto, sem alterar as APIs existentes.
+- [x] O ZIP foi publicado no bucket versionado `vyracare-terraform-state-510253726006`, chave `dotnet11/dev/vyracare-dotnet11-pilot-dev/cb3c0c109d748849bf8a4c6bf900338dbac368c7b77926b214eccdd686378779.zip`, versão S3 `F3MHSYvJnlmkWKVSSaUJeFvs5h4zPgKS`; checksum lido de volta corresponde ao SHA-256 `cb3c0c109d748849bf8a4c6bf900338dbac368c7b77926b214eccdd686378779`.
+- [x] Foram criados três parâmetros SecureString exclusivos de Dev (`/vyracare/dotnet11-pilot-dev/mongo`, `/jwt` e `/internal-api-key`) usando as credenciais já existentes em parâmetros de Dev. Os valores não foram exibidos. Nenhum parâmetro de HML ou produção foi alterado.
+- [x] A Lambda isolada `vyracare-dotnet11-pilot-dev` está ativa em `provided.al2023`. A invocação HTTP API v2 `GET /health` pela versão/alias candidata respondeu 200 com `{"status":"ok","service":"vyracare-api-tenancy"}`; o bootstrap leu os parâmetros e iniciou a aplicação.
+- [x] A versão 2 foi publicada e testada por `/health`, o alias foi revertido para a versão 1 e `/health` respondeu 200 novamente. Nenhum endpoint de negócio, API Gateway existente ou dado de paciente foi usado.
+- [x] O PR de infraestrutura [.NET 11 #53](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/53) foi marcado pronto para revisão. O workflow real [#51246572435](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/51246572435) passou em todos os passos. O plano remoto com override do alias para versão `1` não indicou mudanças.
+- [x] O PR de Tenancy [#55](https://github.com/vyracare/vyracare-api-tenancy/pull/55) inclui workflow de validação sem deploy para .NET `11.0.101` e PRs para `main`; os 28 testes locais do candidato passaram.
+- [ ] O CI do PR #55 [run #51247409004](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/51247409004) e o reteste da Mobile [run #51238787538](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51238787538) foram bloqueados antes de executar steps. A anotação do GitHub diz que pagamentos recentes falharam ou que o limite de gasto precisa ser aumentado; jobs têm `runner_id=0`. Não é falha de compilação nem de login.
+- [ ] A mesma anotação de billing aparece no workflow financeiro [run #51219794130](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51219794130). Para retomar CI nesses repositórios privados, é necessário resolver a cobrança/limite em GitHub **Settings → Billing & plans** da conta que paga Actions; elevar somente o orçamento da organização não remove uma cobrança recusada na conta pagadora.
+- [ ] O PR #53 ainda depende de aprovação independente e merge. Até isso ocorrer, a configuração principal do Terraform não inclui o novo override explícito de rollback.
+- [ ] O PR #55 ainda depende de CI executado e aprovação independente; Tenancy continua no piloto, sem integração em `main`.
+- [ ] A role OIDC do piloto existe, restrita ao repo `vyracare/vyracare-api-tenancy`, `refs/heads/develop` e environment `dotnet11-dev-pilot`; esse GitHub Environment ainda não existe. Também falta workflow de implantação que use a role, com os gates e observabilidade definidos.
+- [ ] O health do piloto não comprova autenticação, autorização, isolamento de tenant, operações, telemetria completa nem recuperação de falhas. Não promover para HML/produção nem considerar a migração das seis APIs concluída.
+
+**Status geral continua em andamento.** O piloto .NET 11 está implantado e tem health/rollback básico observado em Dev; falta destravar Actions Billing, completar CI e revisão, criar/configurar a integração OIDC de deploy e testar os fluxos autenticados antes de qualquer promoção.
+## Pré-piloto: revalidação .NET 11 sobre as fontes atuais — 23/12/2026
+
+> Este registro captura o estado antes da implantação isolada feita mais tarde no mesmo dia. As linhas que afirmam ausência de recursos AWS são históricas; a situação atual está na “Matriz de fechamento” ao final.
+
+- [x] Em worktrees descartáveis baseados no `main` atual, com somente os arquivos de projeto/teste e `global.json` retargetados no worktree para o piloto, os testes .NET 11 passaram: Authentication 51; Appointments 7; Client 17; Proceedings 11; Finance 45 (8 testes de integração Mongo ignorados por exigirem serviço); Tenancy 28. Bases: Auth `f020c798eb614990413c730a66d0348d3a396416`, Appointments `29ac2458617474ee98f35fe34097d5684817713f`, Client `25f7f35b1600a697724b9b0e255dbb16e5c49ced`, Proceedings `70c2988fa4ff3675499ec9a61ef2272f4843fb8c`, Finance `1e7e9b8ab9ef201bad95848a637f318206f96288`, Tenancy `966eccbb293d500b811ecd0b5abd074f0dcdf1b9`. SDK `11.0.101`; pacote runtime `11.0.1`.
+- [x] A API Tenancy do `main` foi publicada localmente como self-contained `linux-x64` e passou o validador de staging do root piloto: 369 arquivos, 159.862.156 bytes descompactados, zero links simbólicos e nenhum `appsettings*.json` copiado.
+- [x] O ZIP candidato foi verificado por CRC e inventário, abaixo do limite descompactado de 250 MiB, com `bootstrap` executável (`0755`), 369 entradas e 67.769.419 bytes compactados. SHA-256 `cb3c0c109d748849bf8a4c6bf900338dbac368c7b77926b214eccdd686378779`. Artefato permanece local em `%TEMP%`; não foi enviado à AWS.
+- [x] Inventário AWS read-only em `us-east-1`: a identidade ativa é `local_aws_user`; não há Lambda `vyracare-dotnet11-pilot*`, roles com esse prefixo nem parâmetros com prefixo `/vyracare/dotnet11-pilot-`. O bucket de state `vyracare-terraform-state-510253726006` existe, tem versionamento ligado, bloqueio de acesso público e SSE-S3 AES256. O provider GitHub OIDC da conta existe.
+- [x] Existem metadados de parâmetros SecureString separados para Mongo e JWT de Dev/HML/Prod e para a chave interna de Tenancy dos três ambientes. Foram consultados apenas nomes, tipo e KMS key ID; nenhum valor foi lido. A existência desses parâmetros não prova que o role candidato consiga lê-los nem que um piloto esteja implantado.
+- [ ] Ainda não existe artefato em S3, role de execução/deploy, workflow de implantação do piloto nem versão/alias Lambda candidato. Não houve `terraform apply`, upload, invocação, escrita de dados ou alteração das seis APIs em `main`.
+- [ ] Para concluir o piloto Dev, validar o backend/lock Terraform, publicar o ZIP com versionamento e digest, restringir IAM/OIDC e o GitHub Environment, implantar somente a Lambda isolada, testar startup/health, autorização, isolamento, logs e rollback. Só depois avaliar HML e Prod na ordem Dev → HML → Prod.
+
+Os testes locais são evidência de compatibilidade do código-fonte com o SDK e runtime .NET 11; não substituem execução em Lambda nem validação de operação nos ambientes. O checklist geral segue **em andamento**.
+
+## Matriz de fechamento — estado confirmado em 23/12/2026
+
+### Feito nesta sequência
+
+- [x] Formulário complementar de anamnese com 13 perguntas e persistência foi promovido a Dev → HML → produção; CRUD autenticado passou com dados sintéticos em Dev/HML.
+- [x] Compatibilidade local temporária .NET 11 verificada nas seis APIs, com os resultados e limitações acima.
+- [x] Piloto .NET 11 isolado em Dev criado; health 200 e rollback básico do alias observados.
+- [x] CI da infraestrutura rollback [#51246572435](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/51246572435) passou e o PR #53 está pronto para revisão.
+- [x] O bloqueio real de Actions foi identificado por anotação: falha de cobrança recente ou limite de gasto insuficiente na conta pagadora.
+
+### Ainda pendente
+
+- [ ] Usuário corrigir a forma de pagamento/pagamento recusado ou o limite na conta que paga GitHub Actions em **Settings → Billing & plans**; os limites de orçamento vistos na organização não eliminam a anotação de cobrança da conta.
+- [ ] Depois do desbloqueio, rerodar CI do API Tenancy #55, Mobile #59 e Financeiro; exigir steps concluídos e resultados de teste reais.
+- [ ] Aprovação independente e merge dos PRs #53 e #55; não fazer bypass da revisão requerida.
+- [ ] Configurar o GitHub Environment `dotnet11-dev-pilot`, regras de revisão necessárias e workflow OIDC de deploy; executar CI/deploy fail-closed e validar autorização/isolamento de Tenancy no piloto.
+- [ ] Fechar Financeiro: escrita/retirada pela UI e Android, cliente antigo, idempotência, falhas parciais/confirmação perdida, reconciliação, recuperação/rollback e rollout gradual das flags.
+- [ ] Fechar Native Federation: CI real da PR #59, publicação imutável OTA Dev → HML → produção, mesma proveniência/digest, retenção, rollback e smoke Android autenticado com shell atual.
+- [ ] Concluir a migração das seis APIs para .NET 11 somente depois do piloto e gates; rodar testes/integrations, atualizar esteiras/runtime/observabilidade/rollback e promover Dev → HML → produção.
+- [ ] Validar fluxo de convite → aceite → membership → JWT renovado → autorização e negação cross-tenant em Dev/HML.
+- [ ] Remover de modo seletivo os pacientes/tenants sintéticos de Dev/HML; falta endpoint seguro de exclusão, então não fazer limpeza ampla nem direta no banco sem procedimento auditável.
+- [ ] Restaurar uma aprovação obrigatória nos oito GitHub Environments temporariamente alterados, após revisão independente da configuração final.
+- [x] Apple/TestFlight continua adiado conforme decisão anterior.
+
+A conclusão total permanece bloqueada principalmente pelo billing de Actions e por gates de CI/revisão ainda não executados. Não houve promoção .NET 11, Native OTA ou Financeiro para HML/produção nesta etapa.
