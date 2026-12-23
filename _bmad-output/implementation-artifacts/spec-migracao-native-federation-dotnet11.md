@@ -231,6 +231,7 @@ Esta seção atualiza os achados read-only anteriores: depois do inventário, o 
 - Foram criados somente em Dev os parâmetros SecureString `/vyracare/dotnet11-pilot-dev/mongo`, `/jwt` e `/internal-api-key`, preenchidos a partir dos parâmetros Dev já existentes. Valores não foram exibidos. Nenhum parâmetro HML/Prod foi consultado ou alterado.
 - O `terraform apply` remoto criou 11 recursos, alterou zero e removeu zero: Lambda/alias/log group e roles/policies exclusivos do piloto. O backend S3 usa versionamento, acesso público bloqueado e SSE-S3; o lock foi adquirido e liberado.
 - A role OIDC `vyracare-dotnet11-pilot-dev-deploy` restringe o subject ao repositório Tenancy, environment `dotnet11-dev-pilot` e `refs/heads/develop`. Em 23/12/2026 o environment foi criado no repositório privado com política de branch personalizada limitada a `develop`. Ainda não há workflow de deploy do piloto em `develop` nem evidência de `AssumeRoleWithWebIdentity` pelo GitHub; a role não está pronta para promoção.
+- A rechecagem read-only de 23/12 confirmou que `ssm:DescribeParameters` e `access-analyzer:ListAnalyzers` são permitidos ao usuário AWS local e que os nomes dos parâmetros SecureString do piloto existem, sem revelar os valores. `cloudtrail:DescribeTrails` permanece negado. A PR #53 mantém o subject OIDC preso ao environment e branch; seu CI #51357296635 passou, mas ainda falta revisão independente e execução de um workflow real com OIDC.
 
 ### Health e rollback
 

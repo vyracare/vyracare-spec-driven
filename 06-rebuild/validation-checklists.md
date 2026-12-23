@@ -234,6 +234,9 @@ Detalhes: [`native-dev-rollback-guard-2026-12-23.md`](../_bmad-output/implementa
 - [ ] Obter revisão independente e integrar o PR [#53 de infraestrutura](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/53), depois aplicar a trust OIDC e provar `AssumeRoleWithWebIdentity` em workflow real da branch `develop`.
 - [x] O environment `dotnet11-dev-pilot` foi criado em `vyracare-api-tenancy` com política de branch personalizada limitada a `develop`, compatível com a trust OIDC planejada.
 - [ ] A branch `develop` ainda não contém workflow de deploy do piloto; nenhuma execução usou esse environment nem comprovou `AssumeRoleWithWebIdentity`.
+- [x] A trust atual da role AWS corresponde ao repositório `vyracare-api-tenancy`, environment `dotnet11-dev-pilot` e branch `develop`. A PR #53 foi atualizada para preservar as três condições e o CI [#51357296635](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/51357296635) passou; permanece `REVIEW_REQUIRED`.
+- [x] Rechecagem IAM read-only: `ssm:DescribeParameters` e `access-analyzer:ListAnalyzers` agora são permitidos; os três parâmetros SecureString exclusivos do piloto existem. Nenhum valor foi lido.
+- [ ] `cloudtrail:DescribeTrails` continua negado para `local_aws_user`. Essa consulta de auditoria segue pendente; nenhuma política IAM foi alterada nesta rechecagem.
 - [ ] Executar o piloto real .NET 11 em Lambda, validar as seis APIs, autorização, isolamento por empresa, integrações, falhas e rollback; promover somente `dev -> hml -> prod` e só após esses gates. A validação local de Tenancy não comprova deploy nem o runtime .NET 11 em AWS.
 
 Detalhes do smoke Native: [`native-current-heads-bundle-smoke-2026-12-23.md`](../_bmad-output/implementation-artifacts/native-current-heads-bundle-smoke-2026-12-23.md).
