@@ -55,3 +55,9 @@ Nenhuma credencial SSM foi exposta. A função não foi invocada nem alterada; o
 - [ ] O preflight OIDC real ainda não foi executado, porque a role proposta ainda não foi aplicada. Após isso, disparar manualmente o workflow em develop e registrar ARN assumida, runtime provided.al2023, estado Active, alias/versão e ausência de alterações.
 - [ ] Permanecem os gates do piloto: origem/digest do artefato ligado a commit/run, teste HTTP autenticado, autorização e isolamento entre tenants, observabilidade, rollback real em Dev e promoção do mesmo artefato em HML e produção.
 - [ ] As 18 funções de negócio das seis APIs continuam em dotnet10; o piloto permanece isolado em provided.al2023. Manter .NET 10 nas APIs de negócio até que o piloto customizado seja aprovado e os caminhos de build/release de cada API sejam compatíveis e testados.
+
+## Checagem AWS do preflight — 23/12/2026
+
+- [x] A identidade AWS read-only local foi confirmada como local_aws_user. A consulta IAM get-role para vyracare-dotnet11-pilot-dev-preflight retornou NoSuchEntity; a role proposta ainda não existe na conta.
+- [x] Nenhum workflow OIDC foi disparado e nenhuma configuração AWS foi alterada. A role de deploy existente não foi usada para uma sondagem read-only.
+- [ ] Aplicar a role somente após revisão independente e integração do PR Infra .NET #53. Depois executar o workflow manual de Tenancy #56 e registrar a identidade e estado reais da função/alias.
