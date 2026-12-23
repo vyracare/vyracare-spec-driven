@@ -1011,3 +1011,12 @@ Não compartilhar dados de cartão, tokens ou senhas no chat.
 - [x] Apple/TestFlight permanece adiado.
 
 O checklist geral continua **em andamento**. O smoke Chromium dual-format e os testes locais .NET 11 avançaram; billing e revisão independente continuam bloqueando CI autenticado e promoções.
+
+## Smoke financeiro UI/API — 23/12/2026
+
+- [x] Corrigido o teste vazio `experiments/finance-entry/entry-backend.test.cjs`; ele agora percorre o formulário Angular e a API Finance sintética. O achado e o resultado estão em [`finance-ui-api-integrated-browser-smoke-2026-12-23.md`](finance-ui-api-integrated-browser-smoke-2026-12-23.md).
+- [x] No teste local descartável, Retirada em dinheiro e Pró-labore via Pix receberam HTTP 201; bearer sintético, idempotency keys, header v2 e leitura posterior dos dois lançamentos foram confirmados. Mongo foi removido depois.
+- [x] PR [Finance MFE #134](https://github.com/vyracare/vyracare-app-finance-mfe/pull/134) foi criado com essa correção. A validação local não substitui os checks remotos, atualmente bloqueados pela cobrança/limite de GitHub Actions.
+- [ ] Financeiro ainda precisa de recuperação após resposta perdida no novo fluxo do formulário, falhas parciais, retry/reconciliação, cliente antigo, isolamento por tenant, navegador/Android autenticados e rollback antes do rollout das flags Dev → HML → produção.
+
+O estado geral não muda para concluído. Permanecem pendentes os gates remotos, publicação e rollback Native, piloto Lambda .NET 11, fluxos de convite/tenancy, limpeza auditável de registros sintéticos e restauração das revisões dos environments.
