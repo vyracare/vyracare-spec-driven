@@ -30,3 +30,5 @@ As duas chamadas passaram pela API com HTTP 201, bearer sintético, chave GUID d
 
 Esta execução local não comprova recuperação após resposta perdida, falha parcial, retry, compatibilidade de clientes antigos, isolamento com usuários reais, fluxo Android, CI GitHub, deploy ou promoção. Também não autoriza habilitar as flags financeiras nos ambientes. O PR #134 ainda precisa de checks remotos e integração na ordem acordada; os runners de Actions continuavam bloqueados por billing no momento da execução.
 
+Depois da abertura do PR, os workflows [Invoice operation experiment #51269521534](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51269521534) e [PR TO DEVELOP #51269449806](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51269449806) terminaram com `steps=[]`, sem alocar runner. Esses checks não executaram o novo teste e não indicam falha funcional do código; precisam ser repetidos após desbloquear Actions.
+
