@@ -10,6 +10,7 @@ Reexecução isolada do cenário de parcelas, resposta perdida e migração do a
 - A suíte Jest passou com 16 suites e 94 testes ao fornecer o `testMatch` explicitamente; a configuração padrão não encontrou specs no Windows por causa do padrão de caminho.
 - A API Finance compilou em Release, sem erros, no SDK local `10.0.301`. O workflow do repositório usa SDK `10.0.405`; portanto, a compilação local não substitui aquela versão de CI.
 - O cenário do navegador chegou ao commit de três parcelas após uma falha atômica induzida (HTTP 500), rejeitou o cliente sem chave (HTTP 426), repetiu a mesma chave/corpo, simulou resposta perdida após o commit e recebeu o recibo pelo GET de reconciliação. O Mongo sintético continha três parcelas e um recibo no ponto de falha final.
+- Um segundo fluxo integrado do navegador autenticado passou com gravações sintéticas de `Withdrawal`, `ProLabore` e `ProductPurchase`. O proxy perdeu uma confirmação após o commit; a reconciliação encontrou o resultado sem duplicar o lançamento. O Mongo descartável terminou com três registros.
 
 ## Revalidação da limpeza legada
 
