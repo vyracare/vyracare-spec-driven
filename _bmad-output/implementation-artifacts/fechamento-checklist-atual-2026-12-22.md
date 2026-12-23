@@ -1137,7 +1137,8 @@ A falha remota está separada da aprovação local: o comportamento da política
 - [x] O plano Terraform original da transição #46 teria substituído as duas declarações por uma regra experimental, removendo o trust de `main`. Nenhuma alteração foi aplicada à AWS.
 - [x] A correção [Infra Angular #59](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/59) foi integrada ao branch experimental em `51eb8698756bb0ae9aa8144e02bb2a763dca8047`. A função geradora e o contrato Terraform mantêm a allowlist de pins anterior/atual apenas na branch experimental e preservam `main` em uma declaração separada no pin atual.
 - [x] Testes locais: 18/18 passaram. O plano lido do backend remoto `native-federation/dev/remaining-release-roles/terraform.tfstate` mostrou 0 criações, 8 atualizações no lugar e 0 exclusões; cada uma das oito roles conserva explicitamente o statement de `main`.
+- [x] A suíte local estendida passou 44/44 nos seis arquivos de planejamento, trust, preflight, upload e promoção. `promote.test.cjs` simulou criação, promoção e retorno ao release anterior com ETag condicional, rejeição de ETag desatualizado, rejeição de conteúdo inválido e revisão distinta do ponteiro.
 - [ ] Nenhum `terraform apply` ou `AssumeRoleWithWebIdentity` real foi executado. Depois de liberar Actions, validar o workflow experimental real e claims OIDC, então aplicar pela esteira autorizada e conferir as oito roles novamente.
-- [ ] Rollback Native e lifecycle/retention S3 permanecem pendentes; esta correção só protege a transição do trust OIDC.
+- [ ] O rollback comprovado é somente uma simulação local do helper. Ainda não existe workflow de rollback Native validado nos ambientes nem teste real de disponibilidade do release anterior via CDN; lifecycle/retention S3 também permanece pendente.
 
 Evidências e limites desta correção estão em [native-oidc-main-preservation-2026-12-23.md](native-oidc-main-preservation-2026-12-23.md).
