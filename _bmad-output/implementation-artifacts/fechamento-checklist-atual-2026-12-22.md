@@ -1233,3 +1233,8 @@ O bloqueio dos jobs permanece billing da conta pagadora: o limite Actions da org
 - [ ] Apple/TestFlight permanece adiado.
 
 Os workflows atuais de PR #53 e #136 iniciaram e concluíram checks; a antiga falha de billing continua registrada como evento histórico, mas não foi observada nesses checks recentes. Isso não comprova que todos os workflows e environments estejam livres do bloqueio.
+## Preflight OIDC .NET 11 — menor privilégio — 23/12/2026
+
+- [x] Trust atual está limitada ao repositório `vyracare-api-tenancy`, environment `dotnet11-dev-pilot` e branch `develop`.
+- [x] A role existente é de deploy e pode alterar Lambda e IAM dentro do escopo do piloto; não a expor num smoke de consulta.
+- [ ] Criar via Terraform role separada, somente leitura, e workflow `workflow_dispatch` em `develop`; obter revisão independente antes do teste OIDC real.
