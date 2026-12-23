@@ -16,6 +16,8 @@ O teste `InvitationMongoRecoveryTests.cs:51` emite o aviso não fatal xUnit2031 
 
 ## Gates externos pendentes
 
-O CI do PR #55, tentativa 3 ([run #51247409004](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/51247409004/attempts/3)), foi bloqueado antes do primeiro step pela anotação de billing do GitHub. O `PUBLISH` em `main` ([run #51259438744](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/51259438744)) também não iniciou steps, portanto não implantou. Isso não substitui CI remoto nem comprova o runtime do Lambda.
+O CI do PR #55, tentativa 3 ([run #51247409004](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/51247409004/attempts/3)), foi bloqueado antes do primeiro step pela anotação de billing do GitHub. Após o merge, o `PUBLISH` em `main` ([run #51259438744](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/51259438744)) e uma execução manual sem deploy ([run #51262910265](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/51262910265)) também foram recusados antes de qualquer step. Nenhum deles implantou.
+
+O `publish.yml` atual chama `cd-generic-dot-net.yml` sem modo de runtime, cujo setup fixa .NET SDK `10.0.404`. Como `main` agora exige SDK `11.0.101`/`net11.0`, essa esteira genérica não é compatível com o piloto e não deve ser tratada como caminho de publicação .NET 11. É necessário implementar um workflow de piloto .NET 11 explícito e seguro antes de qualquer deploy.
 
 O PR [#53 de infraestrutura](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/53) continua aberto com `REVIEW_REQUIRED`. O plano Terraform anterior apenas propõe atualização in-place da role OIDC; nenhuma alteração foi aplicada. Sem revisão independente, role atualizada e `AssumeRoleWithWebIdentity` comprovado, o deploy .NET 11 em Lambda permanece pendente.
