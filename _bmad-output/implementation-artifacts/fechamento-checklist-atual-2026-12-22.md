@@ -1071,3 +1071,11 @@ O resultado confirma o pipeline de build e validação do piloto, mas não alter
 - [ ] O smoke web autenticado dos cinco MFEs e os smokes Android continuam sendo controles separados. A presença de secrets não substitui o resultado de execução e não prova que o APK instalado recebeu a versão publicada.
 
 O checklist permanece **em andamento**. A única nova tentativa web autenticada parou no provisionamento do runner; o smoke Native de build em Chromium continua verde e isolado, sem efeitos nos ambientes.
+
+## Native Federation — validação dual-format — 23/12/2026
+
+- [x] O workflow [#51276303852](https://github.com/vyracare/vyracare-app-shell/actions/runs/51276303852) passou em 5m12s com `plan_dual_release=true` e `upload_artifact=false`. Capturou as refs dos cinco MFEs, compilou Native e Webpack, validou o plano de publicação versionado de Dev e exercitou ambos os conjuntos de cinco remotes em Chromium.
+- [x] Esta evidência complementa o artifact Native do run #51274465970: a revisão atual valida dual-format, enquanto o artifact separado contém somente os bundles Native. Não foi feito upload ao storage/CDN nem promoção.
+- [ ] Smokes autenticados web e Android em Dev/HML/produção, workflow de upload/promoção OIDC, retenção/lifecycle de releases e rollback com verificação continuam pendentes; a tentativa web Dev #51275649979 foi bloqueada antes do primeiro step pelo billing/limite do Actions.
+
+O checklist segue **em andamento**. O piloto comprovou build Native e Webpack e smoke Chromium, sem alterar os ambientes.
