@@ -1181,7 +1181,14 @@ O checklist geral continua **em andamento**. O bloqueio de billing impede CI e s
 
 - [x] Shell e cinco MFEs usam Angular Core `22.3.4` e CLI `22.3.2` no manifest e lockfile; o Design System usa Core/Compiler `22.3.4` e CLI `22.3.2`.
 - [ ] Os seis MFEs ainda fixam Native Federation `22.3.2`, um patch abaixo do `22.3.3` estável no registro npm. Atualizar e validar os lockfiles.
-- [ ] `templates-angular` ainda fixa Angular Core, CLI e Build `22.3.0`; alinhar às estáveis atuais e fornecer uma base Native Federation.
+- [ ] `templates-angular` tem atualização Angular no PR [#26](https://github.com/vyracare/templates-angular/pull/26): Core/Compiler `22.3.4` e CLI/Build/SSR `22.3.2`; os dois checks passaram e o PR aguarda revisão independente. Ele ainda usa Webpack e não implementa Native Federation.
+- [ ] Integrar o PR #26 depois da revisão e migrar o template, seus workflows de geração e os projetos gerados para Native Federation.
 - [ ] A migração Native permanece em transição dual: Webpack e Native são publicados; a promoção HML não consome o mesmo artefato validado em Dev, e produção Native segue fail-closed. A auditoria de versões está em [angular-native-version-audit-2026-12-23.md](angular-native-version-audit-2026-12-23.md).
+
+### Financeiro — CI e integração browser/API — 23/12/2026
+
+- [x] O teste integrado Finance browser/API passou localmente com MongoDB descartável: retirada, pró-labore e compra de produto; confirmação perdida reconciliada sem duplicidade. O teste de armazenamento de recebimentos também passou localmente, incluindo cliente antigo (HTTP 426), recuperação de parcelas e limpeza assíncrona da chave legada.
+- [ ] PR [#134](https://github.com/vyracare/vyracare-app-finance-mfe/pull/134), commit `5da1ebd`, segue sem CI executada. Os runs [#51313591704](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51313591704) e [#51313601367](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51313601367) falharam antes dos steps; a anotação do GitHub diz que pagamentos recentes falharam ou que o limite de gastos precisa aumentar. O budget da organização em US$ 10 não removeu esse bloqueio da conta pagadora `lenin123`.
+- [ ] Corrigir o billing da conta pagadora e repetir os checks antes de integrar ou promover o PR #134. A aprovação local não substitui CI hospedada.
 
 O checklist não considera a migração Angular/Native fechada até as atualizações de patch/template, a retirada planejada do output Webpack, os checks hospedados e a promoção sequencial estarem validados.
