@@ -1142,3 +1142,14 @@ A falha remota está separada da aprovação local: o comportamento da política
 - [ ] O rollback comprovado é somente uma simulação local do helper. Ainda não existe workflow de rollback Native validado nos ambientes nem teste real de disponibilidade do release anterior via CDN; lifecycle/retention S3 também permanece pendente.
 
 Evidências e limites desta correção estão em [native-oidc-main-preservation-2026-12-23.md](native-oidc-main-preservation-2026-12-23.md).
+
+## Reauditoria do armazenamento financeiro de recebimentos — 23/12/2026
+
+- [x] Builds locais do MFE passaram em desenvolvimento e produção com Node 26.15.1; Jest passou 16 suites/94 testes com `testMatch` explícito. A API Finance compilou em Release com SDK local 10.0.301, abaixo do SDK 10.0.405 usado pelo workflow.
+- [x] O browser sintético confirmou rollback do lote rejeitado, bloqueio do cliente antigo por HTTP 426, repetição idempotente e reconciliação do commit com três parcelas e um recibo em Mongo descartável.
+- [ ] O teste de migração falha na remoção da cópia legada em `localStorage`: a remoção retorna `null` imediatamente e o IndexedDB fica sem a operação, mas a chave reaparece antes da asserção final. O rastreamento ainda não identificou a escrita concorrente; as alterações locais do teste não foram commitadas nem enviadas.
+- [ ] O run remoto do PR Finance #134 [#51300830036](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51300830036) não alocou runner (`steps=[]`); a anotação menciona pagamentos recentes ou limite de gasto. Repetir CI depois de resolver billing e corrigir a falha local.
+- [ ] Não habilitar flags financeiras nem promover o armazenamento. Continuam pendentes validação de clientes antigos, corrupção e recuperação, falhas parciais/confirmação perdida ponta a ponta, origens/CORS por ambiente, permissões/isolamento no browser e Android, e ativação Dev → HML → produção.
+- [x] A ficha complementar de contraindicações continua concluída: MFE Usuários #78 e API Client #62 integrados; publicação Dev/HML/produção e create/update/read autenticado sintético em Dev/HML estão registrados na seção de 22/12 deste checklist. Esta reauditoria não altera esse resultado.
+
+O checklist geral segue **em andamento**. Evidência detalhada em [finance-invoice-storage-browser-reaudit-2026-12-23.md](finance-invoice-storage-browser-reaudit-2026-12-23.md).
