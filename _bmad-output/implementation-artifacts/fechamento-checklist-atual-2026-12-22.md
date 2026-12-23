@@ -1280,3 +1280,8 @@ Esta seção é o estado mais recente do checklist em 23/12/2026. Os registros a
 - [x] Em main, publish-native-dev.yml e publish-native-hml.yml têm condição de execução exclusiva para refs/heads/main; os dois workflows não podem validar a branch candidata antes da integração.
 - [x] Integrar a PR #136 em main dispara o workflow PUBLISH de produção. O run [#51336242127](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51336242127) executou o deploy e os passos Swap CloudFront e Invalidate CloudFront cache com sucesso.
 - [ ] Não integrar #136 como atalho para testar Dev. Projetar e validar uma rota de release que publique a candidata em Dev e HML com artefato/digest rastreável e trust OIDC limitada antes de permitir promoção para produção; em seguida revalidar a PR e a sequência de ambientes.
+
+## Auditoria de colaboradores das PRs pendentes — 23/12/2026
+
+- [x] A listagem de colaboradores com permissão de escrita foi conferida para Shell, Dashboard, User, Profile, Proceedings, Finance e Infra .NET. Em todos, o único colaborador listado é lenin123.
+- [ ] Não há revisor independente já habilitado nesses repositórios. A integração das PRs protegidas de produção depende de o proprietário indicar uma segunda conta GitHub confiável e conceder-lhe Write somente nos repositórios necessários.
