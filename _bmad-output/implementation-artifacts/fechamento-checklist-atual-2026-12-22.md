@@ -1192,3 +1192,13 @@ O checklist geral continua **em andamento**. O bloqueio de billing impede CI e s
 - [ ] Corrigir o billing da conta pagadora e repetir os checks antes de integrar ou promover o PR #134. A aprovação local não substitui CI hospedada.
 
 O checklist não considera a migração Angular/Native fechada até as atualizações de patch/template, a retirada planejada do output Webpack, os checks hospedados e a promoção sequencial estarem validados.
+
+## Reauditoria dos secrets de smoke Android — 23/12/2026
+
+- [x] A API do GitHub confirmou os nomes `NATIVE_DEV_TEST_EMAIL`, `NATIVE_DEV_TEST_PASSWORD` e `NATIVE_DEV_TEST_JWT` no environment `native-dev-webview`.
+- [x] A API do GitHub confirmou os nomes `NATIVE_HML_TEST_EMAIL`, `NATIVE_HML_TEST_PASSWORD` e `NATIVE_HML_TEST_JWT` no environment `native-hml-webview`.
+- [x] A API do GitHub confirmou os nomes `NATIVE_PRODUCTION_TEST_EMAIL`, `NATIVE_PRODUCTION_TEST_PASSWORD` e `NATIVE_PRODUCTION_TEST_JWT` no environment `native-production-webview`.
+- [x] Foram consultados somente os nomes; valores, senhas, JWTs e dados de banco não foram lidos nem copiados entre ambientes. Como os três conjuntos de nomes existem, nenhum usuário de teste novo foi criado nesta reauditoria.
+- [ ] A presença dos secrets não prova validade dos valores. Os smokes Dev/HML e os smokes web anteriores passaram, mas o valor atual de produção não foi validado. Reexecutar o smoke Android Dev → HML → produção depois que o GitHub Actions da conta pagadora voltar a iniciar jobs; manter as credenciais isoladas por environment.
+
+O bloqueio dos jobs permanece billing da conta pagadora: o limite Actions da organização foi ajustado, porém os runs recentes ainda recebem a anotação de pagamento recusado ou limite insuficiente.
