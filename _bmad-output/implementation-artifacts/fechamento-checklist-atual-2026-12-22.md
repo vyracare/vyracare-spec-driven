@@ -882,3 +882,15 @@ Esta seção substitui os estados pendentes antigos acima quando há evidência 
 - [x] Apple/TestFlight segue adiado conforme decisão anterior do usuário.
 
 O checklist geral permanece **em andamento**. Esta revalidação fecha a publicação e os testes da ficha de contraindicações em Dev/HML/produção, mas não fecha as frentes acima.
+## Revalidação Native OTA — proveniência e execução do CI — 23/12/2026
+
+- [x] Builds versionados do shell Dev [#51235159198](https://github.com/vyracare/vyracare-app-shell/actions/runs/51235159198), HML [#51235159334](https://github.com/vyracare/vyracare-app-shell/actions/runs/51235159334) e produção [#51235159006](https://github.com/vyracare/vyracare-app-shell/actions/runs/51235159006) passaram a partir do mesmo source SHA `b12e7942a9e0db2cb144a6c40082589d426aa3ab`.
+- [x] Read-back GitHub Actions verificou em Dev/HML o workflow de build correto, SHA, nome derivado, ID do artefato, digest, vínculo ao run e ausência de expiração. Dev: artifact `17620743613`, digest `sha256:143edea5fac77ce140b894de0b3e0e9b5f7c8a5c79f9da0253083352772c1446`; HML: artifact `17622520437`, digest `sha256:05777e718cd4d6b14cc4bc465774e8f4e35df175e87006fe5dcf157fcddd36ec`.
+- [x] A PR [Mobile #59](https://github.com/vyracare/vyracare-app-mobile/pull/59) acrescenta verificação do run de origem, workflow Native específico do ambiente, branch/source SHA, artifact ID, nome esperado, digest e checksum do ZIP. O publisher continua fail-closed para produção.
+- [x] Validação local da PR #59: 3 testes focados passaram com Node `24.15.0`; `actionlint` e `git diff --check` passaram.
+- [ ] A PR #59 permanece aberta. Os checks remotos [run #51238557529](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51238557529) e [run #51238787538](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51238787538) falharam antes de qualquer step; os três jobs mostram `runner_id=0` e `steps=[]`. O CI não avaliou a mudança e não deve ser contado como falha do código. Não integrar por bypass enquanto os checks necessários não executarem.
+- [ ] O smoke Android de produção contra o shell atualizado [#51236877115](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51236877115) também não alocou runner (`runner_id=0`, sem steps). O smoke de produção anterior [#51180420169](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51180420169) passou na revisão anterior, mas não usou a versão atual do shell.
+- [ ] Aplicar e validar a publicação OTA real em Dev e HML com os artefatos vinculados acima, depois de liberar o Actions. A mudança de código ainda está apenas na PR #59.
+- [ ] Implementar uma promoção de produção que exija evidência HML do mesmo source SHA, estabelecer retenção dos bundles/manifestos e testar rollback com smoke antes de desbloquear OTA Prod.
+
+A falha recente de alocação é compatível com os bloqueios de billing/runner já vistos no Financeiro, mas a execução Mobile não trouxe anotação específica que permita atribuir uma causa mais precisa. O status do checklist permanece **em andamento**.
