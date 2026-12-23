@@ -1061,3 +1061,13 @@ O checklist geral continua **em andamento**. Os PRs de correção Native foram i
 - [ ] O artifact do GitHub expira após 30 dias e serve como evidência/pacote de piloto; ainda falta retenção durável e política de lifecycle/expiração dos releases no storage de cada ambiente.
 
 O resultado confirma o pipeline de build e validação do piloto, mas não altera os ambientes publicados nem fecha a entrega Native Federation.
+
+## Smoke web autenticado e secrets dos ambientes — 23/12/2026
+
+- [x] A listagem protegida do GitHub Actions confirmou que os nomes `NATIVE_DEV_TEST_EMAIL`, `NATIVE_DEV_TEST_PASSWORD`, `NATIVE_DEV_TEST_JWT`, `NATIVE_HML_TEST_EMAIL`, `NATIVE_HML_TEST_PASSWORD`, `NATIVE_HML_TEST_JWT`, `NATIVE_PRODUCTION_TEST_EMAIL`, `NATIVE_PRODUCTION_TEST_PASSWORD` e `NATIVE_PRODUCTION_TEST_JWT` existem nos environments correspondentes. Os valores não foram lidos, exibidos, copiados ou alterados.
+- [x] O workflow Native web smoke usa os secrets de email/senha para renovar a sessão e valida os cinco remotes via Chromium. O script de rotas limita chamadas autenticadas de negócio a GET; essa validação não grava dados financeiros ou de pacientes.
+- [x] A tentativa Dev [#51275649979](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51275649979) falhou antes de iniciar qualquer step. A anotação do GitHub Check [#158390758779](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51275649979/job/158390758779) informa bloqueio de pagamentos recentes ou limite de uso. Não houve login nem chamadas à aplicação; portanto, não é evidência de credencial inválida ou falha do endpoint.
+- [ ] Os smokes web HML e produção não foram iniciados porque o runner parou no mesmo bloqueio antes dos steps em Dev. Repetir a sequência Dev → HML → produção depois de corrigir billing/limite; os valores secretos continuam sem validação.
+- [ ] O smoke web autenticado dos cinco MFEs e os smokes Android continuam sendo controles separados. A presença de secrets não substitui o resultado de execução e não prova que o APK instalado recebeu a versão publicada.
+
+O checklist permanece **em andamento**. A única nova tentativa web autenticada parou no provisionamento do runner; o smoke Native de build em Chromium continua verde e isolado, sem efeitos nos ambientes.
