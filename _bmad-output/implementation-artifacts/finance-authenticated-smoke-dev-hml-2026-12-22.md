@@ -20,7 +20,7 @@ The check output contained only environment names, HTTP statuses, and aggregate 
 - This was a direct authenticated API smoke, not a write through the browser UI or Android WebView. The Android smokes validate authenticated Finance reads only.
 - The smoke covered Pix and cash receipts, product purchase, pro-labore, and installment reconciliation. It did not create a `Withdrawal` entry.
 - Invalid input and dropped-response retry were exercised. A deliberate mid-transaction Mongo failure was not injected into the AWS environment; the transaction-failure proof remains limited to the disposable Mongo test.
-- The existing encrypted pending-operation storage compatibility, corrupted payload/key recovery, old-client behavior, and gradual feature-flag rollout remain unverified.
+- Local unit/browser coverage for V1/old-client compatibility, migration, missing-key handling, tampering/corrupted durable data, and pending-operation recovery passed against the current Finance source. A real rollback to a previous app build with a pending operation and gradual feature-flag rollout remain unverified.
 - Eight synthetic tenant accounts and 26 synthetic financial documents are identified in Dev/HML: four accounts and 14 documents from the original API smoke, plus four recovery accounts with three invoices each. Recovery markers are `smokefin-dev-recovery-789107d3fce7`, `smokefin-dev-recovery-d79f6f99c9c6`, `smokefin-dev-recovery-4f30828b7162`, and `smokefin-hml-recovery-2302180b1d13`. Generated user IDs and credentials were ephemeral and were not retained. The protected Tenancy compensation route deletes invitations, memberships and the tenant record only; it does not delete the Authentication user or Finance documents. Full cleanup therefore requires an authorized, narrowly scoped maintenance process across Authentication, Tenancy and Finance; do not call tenant compensation as if it removed the finance records.
 
 ## Durable browser recovery smoke — HML
@@ -30,6 +30,14 @@ The check output contained only environment names, HTTP statuses, and aggregate 
 - Result: 1/1 passed. The API committed three installments before the browser response was intentionally discarded. The browser then reopened the encrypted IndexedDB state, migrated the key, performed two operation lookups and recovered the same three persisted installments.
 - Synthetic marker: `smokefin-hml-recovery-2302180b1d13`. No production data was written.
 - The equivalent GitHub Actions job did not start because GitHub reported a private-runner account payment/spending-limit block ([run #51205223291](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51205223291), [run #51208475031](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51208475031)). This local run validates client/API behavior but does not clear the Actions billing blocker.
+
+## Local storage migration validation — current Finance main
+
+- Source: `85f59c16d28cda9c83fb70f10fd3afa0ffaed3b2`; Node `26.15.1`; Chrome headless. These tests used synthetic in-memory/browser storage and did not write to AWS or production.
+- Jest: `invoice-indexeddb-storage.spec.ts`, `invoice-migrating-storage.spec.ts`, and `invoice-storage-migration.spec.ts` — 3 suites, 36 tests passed (`--runInBand --coverage=false`; this targeted run does not claim the repository-wide coverage threshold).
+- Chromium: `storage-migration-browser.test.cjs`, `indexeddb-adapter.test.cjs`, `migrating-storage-browser.test.cjs`, and `indexeddb-browser.test.cjs` — 6 tests passed. Coverage includes real IndexedDB v1 migration and old-client reads, encrypted-key persistence, ciphertext tampering/scope swaps, preserving legacy records on corruption, durable restart, and concurrent tabs.
+- Node: `storage-migration.test.mjs`, `migrating-storage.test.mjs`, and `operation-key.test.mjs` — 17 tests passed. Coverage includes conflicting/malformed records, failed durable writes/cleanup, lost-response reconciliation, and isolation.
+- Scope boundary: these tests confirm the migration/recovery behaviors listed above. They do not exercise rollback to a previous deployed app build, production feature-flag activation, or the private GitHub Actions wrapper.
 
 ## Reproducibility
 
