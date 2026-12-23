@@ -1090,3 +1090,23 @@ O checklist segue **em andamento**. O piloto comprovou build Native e Webpack e 
 - [ ] Não encontrei workflow de rollback Native nos seis repositórios. O workflow `ROLLBACK MANUAL` do shell ainda chama o rollback genérico de bundles Webpack/CloudFront; não deve ser usado para os pointers Native. Criar/validar o rollback Native via OIDC e executar rollback + restauração controlados, começando em Dev.
 
 Este read-back confirma versões Native publicadas e equalizadas, além de artefatos anteriores acessíveis. A promoção sequencial e o rollback operacional continuam sem prova; nenhum pointer foi alterado durante esta auditoria.
+
+## Confirmação da ficha complementar e rechecagem do runner autenticado — 23/12/2026
+
+### Ficha complementar de anamnese
+
+- [x] As 13 perguntas e os cinco grupos da solicitação correspondem ao texto implementado no MFE Usuários: alergias/sensibilidades, emoliente com trietanolamina, alta frequência, máscara de LED e histórico dermatológico. O campo de detalhes é exibido e obrigatório quando alguma resposta é Sim.
+- [x] O MFE foi publicado nos três ambientes a partir do SHA `ac274a056c1c7c70cda04e63196101b055704349`: Dev [#51128649191](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/51128649191), HML [#51129676616](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/51129676616) e produção [#51130789615](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/51130789615), todos concluídos com sucesso.
+- [x] O contrato API e a persistência Mongo estão incluídos na promoção do API Client: PR [#64](https://github.com/vyracare/vyracare-api-client/pull/64), build/publicação `PUBLISH` main [#51217254920](https://github.com/vyracare/vyracare-api-client/actions/runs/51217254920), com conclusão de sucesso. A leitura AWS `list-functions` observou as funções `vyracare-api-client-dev`, `vyracare-api-client-hml` e `vyracare-api-client` atualizadas em 23/12/2026 01:12, 01:17 e 01:21 UTC, respectivamente.
+- [x] Create/update/read autenticado com paciente sintético já passou em Dev [#51201283342](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51201283342) e HML [#51201399731](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51201399731). Não foram feitos writes de validação em produção.
+
+### Secrets e smoke autenticado
+
+- [x] Os nomes de secrets de e-mail, senha e JWT estão cadastrados nos environments Mobile `native-dev-webview`, `native-hml-webview` e `native-production-webview`. Os valores não foram lidos, enviados, criados nem alterados. Portanto, não há passo de configuração de secrets pendente.
+- [x] A reexecução Dev [#51280878873](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51280878873) falhou antes de alocar runner ou executar steps. A anotação continua sendo: pagamentos recentes recusados ou limite de gasto; nenhum login foi tentado e a validade dos tokens não foi avaliada.
+- [ ] HML e produção ainda não foram executados nessa sequência. O smoke Android WebView autenticado também não foi executado; não há ADB instalado no caminho padrão do computador. Esses itens dependem de runner Actions funcional para seguir Dev → HML → produção.
+- [ ] Regularizar o billing da conta pagadora, conferir Payment information e Payment history tanto na conta pessoal que paga quanto na organização `vyracare`. O budget Actions de US$ 10 foi configurado, mas o aviso de pagamento ainda bloqueia jobs. Se não houver pendência visível após verificar os dois escopos, abrir chamado no GitHub Support para revisar o bloqueio da conta.
+
+Referências oficiais: [desbloquear conta por problema de billing](https://docs.github.com/en/billing/how-tos/troubleshooting/locked-account) e [billing de GitHub Actions](https://docs.github.com/en/billing/concepts/product-billing/github-actions).
+
+O checklist geral permanece **em andamento**. A ficha já está implantada; o bloqueio de billing ainda impede os smokes web/Android autenticados mais recentes.
