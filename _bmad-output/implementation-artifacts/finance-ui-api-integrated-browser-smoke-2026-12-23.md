@@ -24,11 +24,11 @@ O navegador abriu o formulário de novo lançamento, selecionou Despesa e gravou
 1. Retirada, Dinheiro, valor sintético de R$ 42,75.
 2. Pró-labore, Pix, valor sintético de R$ 42,75.
 
-As duas chamadas passaram pela API com HTTP 201, bearer sintético, chave GUID de idempotência e header `X-Finance-Entry-Client-Version: 2`. A leitura posterior autenticada encontrou exatamente os dois tipos canônicos `Withdrawal` e `ProLabore`; não ocorreram erros de runtime no navegador.
+As três chamadas chegaram à API com bearer sintético, chave GUID de idempotência e header `X-Finance-Entry-Client-Version: 2`. As duas primeiras receberam HTTP 201. Na terceira, o proxy sintético deixou a API gravar a despesa e devolveu 502 ao navegador para simular confirmação ambígua; a tela exibiu a operação pendente, consultou o recibo pela chave original e confirmou o registro sem emitir outro POST. A leitura autenticada encontrou exatamente `Withdrawal`, `ProLabore` e `ProductPurchase`; não ocorreram erros de runtime no navegador.
 
 ## Limites e gates restantes
 
-Esta execução local não comprova recuperação após resposta perdida, falha parcial, retry, compatibilidade de clientes antigos, isolamento com usuários reais, fluxo Android, CI GitHub, deploy ou promoção. Também não autoriza habilitar as flags financeiras nos ambientes. O PR #134 ainda precisa de checks remotos e integração na ordem acordada; os runners de Actions continuavam bloqueados por billing no momento da execução.
+Esta execução local cobre uma falha sintética específica: 502 ao navegador depois do commit pela API. Ela não prova desconexão TCP real, recuperação após recarregar o navegador, concorrência entre dispositivos, corrupção do IndexedDB, falhas parciais de banco, cliente antigo, isolamento com usuários reais, Android, deploy ou promoção. Também não autoriza habilitar as flags financeiras. O PR #134 ainda precisa de checks remotos e integração na ordem acordada; os runners de Actions continuavam bloqueados por billing no momento da execução.
 
-Depois da abertura do PR, os workflows [Invoice operation experiment #51269521534](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51269521534) e [PR TO DEVELOP #51269449806](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51269449806) terminaram com `steps=[]`, sem alocar runner. Esses checks não executaram o novo teste e não indicam falha funcional do código; precisam ser repetidos após desbloquear Actions.
+No head atual do PR, os workflows [Invoice operation experiment #51271045008](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51271045008) e [PR TO DEVELOP #51271035992](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51271035992) terminaram com `steps=[]`, sem alocar runner. Esses checks não executaram o novo teste e não indicam falha funcional do código; precisam ser repetidos após desbloquear Actions.
 
