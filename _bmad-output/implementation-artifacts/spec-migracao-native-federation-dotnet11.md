@@ -259,3 +259,6 @@ A PR [Tenancy #55](https://github.com/vyracare/vyracare-api-tenancy/pull/55) ret
 ### Aprovação independente dos PRs
 
 O GitHub confirma `lenin123` como autor dos PRs #53 e #55; #53 está em `REVIEW_REQUIRED`. A organização possui um membro e GitHub não permite ao autor aprovar o próprio PR. A integração do PR #53 requer uma conta revisora independente com acesso de leitura ao repositório. A conta `lenin123` pode ser configurada como revisora de deployment quando o plano permitir, mas isso não transforma autoaprovação de PR em aprovação independente.
+### Correção de viabilidade: private repo no GitHub Free
+
+O repositório `vyracare-api-tenancy` é privado e a organização está no GitHub Free. O GitHub não expõe/configura environments para esse repositório nesse plano; por isso `dotnet11-dev-pilot` está ausente e a role OIDC atual, que exige subject `environment:dotnet11-dev-pilot`, não pode ser assumida pela esteira. Para o piloto Dev, resolver com um plano que habilite Environment ou, sem mudar o plano, restringir a trust policy AWS ao subject OIDC da branch exata do piloto e fornecer o ARN por variável de repositório. Para regras `required_reviewers` em ambientes privados, a documentação limita o recurso no Free/Pro/Team; será necessário GitHub Enterprise Cloud ou um gate alternativo. Não tornar repositórios privados públicos para obter esses recursos.

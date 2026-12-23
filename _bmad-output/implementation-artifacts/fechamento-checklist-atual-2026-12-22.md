@@ -978,3 +978,9 @@ Não compartilhar dados de cartão, tokens ou senhas no chat.
 - [x] A consulta do GitHub confirmou que os PRs #53, #55 e #348 foram abertos pela conta `lenin123`; o PR #53 está com `REVIEW_REQUIRED`.
 - [x] A organização tem um único membro. GitHub não permite que o autor aprove o próprio PR.
 - [ ] Para integrar o PR #53, adicionar/usar uma conta revisora independente com acesso de leitura ao repositório e obter a aprovação. `lenin123` pode continuar sendo o aprovador de deployments quando permitido pelo plano, mas não pode aprovar os PRs que ele próprio abriu.
+### Viabilidade do environment OIDC do piloto — 23/12/2026
+
+- [x] A API do GitHub confirmou que `vyracare-api-tenancy` é privado e que a organização está no plano Free; `dotnet11-dev-pilot` não existe.
+- [x] A role AWS atual confia em `repo:vyracare/vyracare-api-tenancy:environment:dotnet11-dev-pilot`, então ela não pode ser assumida por uma esteira enquanto esse environment não puder ser criado.
+- [ ] Para o piloto Dev, escolher entre habilitar um plano que permita Environments nesse repositório ou trocar a trust policy para um subject OIDC limitado à branch exata do piloto e usar uma variável/secret de repositório para o ARN da role. Não deixar trust ampla por organização/repositório.
+- [ ] Para approval gates dentro de environments privados, a documentação do GitHub restringe `required_reviewers` fora de GitHub Enterprise Cloud. A organização precisa de plano compatível ou de um gate alternativo; o orçamento de Actions não altera essa capacidade.
