@@ -187,9 +187,9 @@ O detalhe dos bloqueios e resultados parciais esta no relatorio vinculado. Nao c
 - [x] MFE publicado em Dev, HML e Prod após PRs #108, #109 e #110; runs #50733908051, #50734967637 e #50736132343 passaram. Os três `remoteEntry.js` retornaram 200.
 - [x] API Finance publicada em Dev, HML e Prod após PRs #69, #70 e #71; health 200, rota protegida sem JWT 401 e preflight CORS 204 com `idempotency-key` nos três ambientes.
 - [ ] Validar cliente/API autenticados com criação, replay, conflito de payload, isolamento tenant, confirmação perdida, recuperação e rollback. `entrySafeCreation` permanece desligado em Dev/HML/Prod.
-- [x] PR #111 testa migração real de banco IndexedDB v1 sem store `keys` para v2 com regravação cifrada; `operation-store` e `browser-store` passaram no [run #50766646633](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50766646633) com Node 26.15.1; PR continua aberto e não alterou gates nem publicou
-- [ ] Build Angular/Jest não executado: o design system privado exige CodeArtifact e a trust OIDC atual não aceita a ref `codex/*`; não ampliar a trust para contornar o bloqueio
-- [ ] Cadastrar os quatro secrets de credenciais de teste (`NATIVE_DEV_TEST_EMAIL`/`NATIVE_DEV_TEST_PASSWORD` e `NATIVE_HML_TEST_EMAIL`/`NATIVE_HML_TEST_PASSWORD`) nos environments Android e executar os smokes; secrets JWT ficam como fallback temporário
+- [x] PR #111 testa migração real de IndexedDB v1 sem store `keys` para v2 com regravação cifrada; foi integrado em `main` no merge `1e9acf6e4db2120fd79c7ac960b34625e988aaed`, e os checks `operation-store`, `browser-store` e `angular-and-synthetic-integration` passaram no [run #50794115783](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/50794115783). Isso não publicou nem habilitou `entrySafeCreation`.
+- [ ] Fluxo financeiro autenticado cliente/API segue pendente: criação, replay, payload conflitante, isolamento tenant, confirmação perdida, recuperação e rollback; `entrySafeCreation` continua desligado nos três ambientes.
+- [x] Nomes de secrets para smokes WebView existem nos environments `native-dev-webview`, `native-hml-webview` e `native-production-webview`; os valores não foram lidos. Os smokes ainda precisam executar autenticação e validação após desbloqueio do GitHub Actions.
 
 Detalhes: [`financeiro-idempotencia-lancamentos-api-2026-12-21.md`](../_bmad-output/implementation-artifacts/financeiro-idempotencia-lancamentos-api-2026-12-21.md).
 
@@ -197,9 +197,12 @@ Detalhes: [`financeiro-idempotencia-lancamentos-api-2026-12-21.md`](../_bmad-out
 
 - [x] Run #50761178621 concluiu testes offline do empacotador e Chromium smoke, sem upload de artefato nem publicação; a execução usou a branch base do experimento, não o head do PR #191
 - [x] Duas leituras estáveis confirmaram que os cinco pins atuais são históricos e divergem dos heads correntes; preservar os registros até reconstruir e verificar novos artefatos por SHA
-- [x] PR #191 altera somente workflow de captura, empacotador e testes; não altera pins, URLs ou publicação e continua aberto para revisão independente
+- [x] PR [#191](https://github.com/vyracare/vyracare-app-shell/pull/191) foi integrado somente em `experiment/native-five-remote-ci` no merge `6d4ad84f21df0dd2a5f79c11969ba89ae3336390`; `package-tests` passou, enquanto captura/build foram ignorados naquela execução. Isso não integrou o piloto em `main` nem publicou bundles.
 - [x] `pilot-release-promote.yml` é um piloto restrito a Dev. O teste de rollback desse fluxo usa store em memória; o rollback real do Dashboard Dev na run #50713126752 continua válido, mas não comprova rollback geral nem em HML/Prod
-- [ ] Construir e registrar proveniência dos cinco heads atuais e obter revisão independente do PR #191; manter `NAO PUBLICAR` até validar OIDC real, HML, produção, cache e rollback operacional
+- [x] PRs [#216](https://github.com/vyracare/vyracare-app-shell/pull/216) e [#218](https://github.com/vyracare/vyracare-app-shell/pull/218) corrigiram, na branch experimental, as refs de origem para branches existentes e a validação do empacotador. Os testes unitários, de pacote e Angular passaram.
+- [x] A execução manual [#51255857878](https://github.com/vyracare/vyracare-app-shell/actions/runs/51255857878) capturou duas vezes os cinco heads, construiu e verificou proveniência dos Native bundles e passou o smoke Chromium dos cinco remotes, com checagem de Financeiro. `plan_dual_release=false` e `upload_artifact=false`: nenhum bundle foi enviado ou publicado.
+- [x] O snapshot daquela execução apontou todos os cinco heads como `historical-pin` em relação aos commits do lock: Dashboard `develop` `38dbe95ed40c5f354859fef6178d2545884b1c7f`; User `main` `ac274a056c1c7c70cda04e63196101b055704349`; Profile `main` `06229924073cd0201c0262c959dc1a1304348179`; Proceedings `main` `a1d790d39429afc029b34f5f1406f1ec945e729f`; Finance `main` `85f59c16d28cda9c83fb70f10fd3afa0ffaed3b2`.
+- [ ] Ainda falta integrar o conjunto Native em `main`, capturar/pinar um release imutável, exercitar upload e promoção com OIDC real, validar shell/MFEs autenticados em HML e produção, Android, cache e rollback. Manter `NAO PUBLICAR` até esses gates passarem.
 
 ### Piloto .NET 11: OIDC para repositório privado — 2026-12-23
 
@@ -209,3 +212,5 @@ Detalhes: [`financeiro-idempotencia-lancamentos-api-2026-12-21.md`](../_bmad-out
 - [ ] Obter revisão independente e integrar o PR #53; só depois aplicar a atualização da trust na role e provar `AssumeRoleWithWebIdentity` em workflow real da branch `develop`.
 - [ ] O PR [#55 da API Tenancy](https://github.com/vyracare/vyracare-api-tenancy/pull/55) permanece draft. Após o orçamento Actions da organização ser configurado para US$ 10, os reruns #51247409004 (Tenancy), #51238787538 (Mobile) e #51219794130 (Finance) ainda foram bloqueados antes de iniciar com a mensagem de pagamento recente falho ou limite de gastos. O orçamento não registra uso (`US$ 0/10` na captura enviada); verificar pagamento/histórico da organização ou abrir chamado com GitHub, e só então repetir CI.
 - [ ] Depois do merge do piloto Tenancy, executar o deploy isolado .NET 11 em Lambda, validar os seis endpoints de saúde/contrato, autorização, isolamento por empresa, falhas e rollback; não considerar .NET 11 concluído nos ambientes por enquanto.
+
+Detalhes do smoke Native: [`native-current-heads-bundle-smoke-2026-12-23.md`](../_bmad-output/implementation-artifacts/native-current-heads-bundle-smoke-2026-12-23.md).
