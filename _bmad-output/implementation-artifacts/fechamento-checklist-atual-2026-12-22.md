@@ -1114,7 +1114,7 @@ O checklist geral permanece **em andamento**. A ficha já está implantada; o bl
 ## Native Dev — transição estreita dos pins OIDC — 23/12/2026
 
 - [x] O PR Infra Angular [#46](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/46) foi integrado no branch experimental `experiment/native-dev-release-role-contract-20261216`, merge `f30f4adf287a355b4b2f690bf26853ad94573f75`.
-- [x] O trust do piloto agora aceita somente o pin anterior observado e o pin atual `5e19c0bd18aa11962b035a6d1c3fedd9dd89d8b0`, preservando `StringEquals` para audience, repositório, environment e branch; uploader e promoter seguem separados.
+- [x] No branch experimental, o trust do piloto aceita somente os pins anterior observado e atual `5e19c0bd18aa11962b035a6d1c3fedd9dd89d8b0`; o trust de `main` é uma declaração separada que continua limitada ao pin atual. `StringEquals`, audience, subject, environment, branch e papéis distintos de upload/promoção são preservados.
 - [x] Os testes locais dos contratos de plano/trust passaram: `plan-dev-release-roles.test.cjs`, `plan-dev-remaining-release-roles.test.cjs` e `release-iam-design.test.cjs` — 18/18 em Node 25.2.1.
 - [ ] Nenhum apply Terraform/IAM nem `AssumeRoleWithWebIdentity` real ocorreu com este merge. A alteração está apenas no branch experimental; ainda é preciso validar o workflow OIDC de Dev após liberar Actions, comparar claims reais e só então aplicar pela esteira autorizada.
 - [ ] Esta transição de trust não cria rollback Native nem lifecycle de S3; esses itens continuam pendentes na seção de auditoria dos 15 buckets.
@@ -1130,3 +1130,14 @@ O resultado fecha uma correção de contrato IAM no código do piloto, não uma 
 - [ ] A PR #59 permanece aberta e instável até a CI remota executar. Não fazer merge nem publicar OTA baseado somente no teste local; após resolver billing, repetir os checks e validar Dev → HML antes de qualquer distribuição.
 
 A falha remota está separada da aprovação local: o comportamento da política passou localmente, mas ainda falta evidência de CI hospedada.
+
+## Native Dev — preservação do publisher main — 23/12/2026
+
+- [x] A reauditoria encontrou que os cinco workflows Native Dev em `main` chamam os reusable workflows de upload/promoção no SHA `5e19c0bd18aa11962b035a6d1c3fedd9dd89d8b0`. Quatro roles também tinham uma declaração distinta para `refs/heads/main` no pin atual.
+- [x] O plano Terraform original da transição #46 teria substituído as duas declarações por uma regra experimental, removendo o trust de `main`. Nenhuma alteração foi aplicada à AWS.
+- [x] A correção [Infra Angular #59](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/59) foi integrada ao branch experimental em `51eb8698756bb0ae9aa8144e02bb2a763dca8047`. A função geradora e o contrato Terraform mantêm a allowlist de pins anterior/atual apenas na branch experimental e preservam `main` em uma declaração separada no pin atual.
+- [x] Testes locais: 18/18 passaram. O plano lido do backend remoto `native-federation/dev/remaining-release-roles/terraform.tfstate` mostrou 0 criações, 8 atualizações no lugar e 0 exclusões; cada uma das oito roles conserva explicitamente o statement de `main`.
+- [ ] Nenhum `terraform apply` ou `AssumeRoleWithWebIdentity` real foi executado. Depois de liberar Actions, validar o workflow experimental real e claims OIDC, então aplicar pela esteira autorizada e conferir as oito roles novamente.
+- [ ] Rollback Native e lifecycle/retention S3 permanecem pendentes; esta correção só protege a transição do trust OIDC.
+
+Evidências e limites desta correção estão em [native-oidc-main-preservation-2026-12-23.md](native-oidc-main-preservation-2026-12-23.md).
