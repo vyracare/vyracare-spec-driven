@@ -1027,7 +1027,8 @@ O estado geral não muda para concluído. Permanecem pendentes os gates remotos,
 
 - [x] Os PRs do shell [#214](https://github.com/vyracare/vyracare-app-shell/pull/214) e [#215](https://github.com/vyracare/vyracare-app-shell/pull/215) foram integrados em `develop` pelo merge commit `85727069d3324f15146ecb52dfc624fae4dab254`. Eles habilitam builds imutáveis do shell em branches de release e `workflow_dispatch`; o escopo não inclui upload, promoção ou deploy.
 - [x] A comparação de histórico mostrou que os PRs [#217](https://github.com/vyracare/vyracare-app-shell/pull/217) e [#219](https://github.com/vyracare/vyracare-app-shell/pull/219) pertenciam ao piloto experimental, não a `develop`. Foram retargetados para `experiment/native-five-remote-ci` e integrados lá; os detalhes atualizados aparecem na seção de 23/12 ao final deste checklist.
-- [ ] Continuam pendentes integração limpa do conjunto Native, artefatos imutáveis retidos, upload/promoção OIDC, cache, smoke web/Android autenticado e rollback real nos três ambientes.
+- [x] As correções do piloto foram integradas e o build versionado do conjunto atual foi validado em Chromium; o artefato foi armazenado no GitHub Actions com retenção de 30 dias.
+- [ ] Continuam pendentes upload/promoção OIDC em storage/CDN, política de lifecycle para releases, cache, smoke web/Android autenticado e rollback real nos três ambientes.
 
 ### Financeiro
 
@@ -1046,7 +1047,17 @@ O estado geral não muda para concluído. Permanecem pendentes os gates remotos,
 - [x] O PR [#219](https://github.com/vyracare/vyracare-app-shell/pull/219) foi integrado na mesma branch experimental, no commit `221028b57f0461900965796a84771f4d521b3656`, alinhando a validação do empacotador ao mapa Dashboard `develop` e demais MFEs `main`.
 - [x] Os checks de Angular build/test e testes de pacote passaram em #217 (runs [#51254284887](https://github.com/vyracare/vyracare-app-shell/actions/runs/51254284887), [#51254292522](https://github.com/vyracare/vyracare-app-shell/actions/runs/51254292522), [#51254292690](https://github.com/vyracare/vyracare-app-shell/actions/runs/51254292690)) e #219 (runs [#51255515954](https://github.com/vyracare/vyracare-app-shell/actions/runs/51255515954), [#51255523615](https://github.com/vyracare/vyracare-app-shell/actions/runs/51255523615)). Jobs de captura/build agregado ficaram skipped por serem manuais, portanto esses merges não produziram, publicaram ou promoveram artefatos.
 - [x] O PR de documentação [#356](https://github.com/vyracare/vyracare-spec-driven/pull/356) foi integrado em `main` no merge `0e3fd622ab853c3fc9c35328074a90f9bde76763`, registrando o smoke integrado de Finance e a situação anterior de PRs Native.
-- [ ] Isso fecha as correções de código do piloto Native, mas não o Native Federation de produção: permanecem artefatos imutáveis publicados, retenção/lifecycle, upload/promoção OIDC, smoke web e Android autenticados e rollback real em Dev → HML → produção.
+- [ ] Isso fecha as correções de código do piloto Native, mas não o Native Federation de produção: permanecem upload imutável em storage/CDN, retenção de release, upload/promoção OIDC, smoke web e Android autenticados e rollback real em Dev → HML → produção.
 - [ ] A publicação do PR Finance #134 continua aguardando checks remotos. Runs #51271045008 e #51271035992 foram bloqueados antes do primeiro step por billing/limite de GitHub Actions; o teste local sintético aprovado não substitui esses checks.
 
 O checklist geral continua **em andamento**. Os PRs de correção Native foram integrados somente ao branch de piloto; nenhum novo deploy foi iniciado por esta atualização.
+
+## Native Federation — build e artefato do piloto — 23/12/2026
+
+- [x] O workflow manual Native [#51273749547](https://github.com/vyracare/vyracare-app-shell/actions/runs/51273749547) capturou duas vezes os source heads dos cinco MFEs, compilou os bundles Native, validou proveniência/hashes e exercitou os cinco remotes em Chromium. O workflow terminou com sucesso; upload ficou desligado nesse primeiro run.
+- [x] A repetição [#51274465970](https://github.com/vyracare/vyracare-app-shell/actions/runs/51274465970) terminou com sucesso e armazenou o artefato GitHub Actions `native-five-current-sources-51274465970`, 8.378.922 bytes, com `retention-days: 30`, até 22/01/2027. O artifact contém os bundles Native e o manifest versionado do build.
+- [x] Os workflows executaram a etapa de smoke Chromium Native. O plano opcional dual e o smoke dos remotes Webpack foram desligados explicitamente; a etapa de upload foi para o artifact do próprio run, não para S3/CloudFront.
+- [ ] Os remotes ainda não foram enviados aos buckets de releases nem promovidos por OIDC. Validar a esteira real de upload/pointer, cache, Android/web autenticados e rollback antes de afirmar entrega nos ambientes Dev → HML → produção.
+- [ ] O artifact do GitHub expira após 30 dias e serve como evidência/pacote de piloto; ainda falta retenção durável e política de lifecycle/expiração dos releases no storage de cada ambiente.
+
+O resultado confirma o pipeline de build e validação do piloto, mas não altera os ambientes publicados nem fecha a entrega Native Federation.
