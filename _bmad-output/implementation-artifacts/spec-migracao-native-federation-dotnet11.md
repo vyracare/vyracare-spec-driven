@@ -209,3 +209,47 @@ O PR de release 50 foi integrado a `release/v2026.12.11.14` em `b5496f9f`. A [es
 A comparação da release com `main` mostrou somente sete arquivos de workflows e testes experimentais adicionados, sem diferença em arquivos da API. A esteira abriu o [PR 51 para produção](https://github.com/vyracare/vyracare-api-proceedings/pull/51), que exige revisão independente; nenhum merge ou deploy de produção foi realizado nesta etapa. O piloto .NET 11 continua separado e não está publicado.
 
 O PR 51 foi integrado a `main` em `93ade005`. A [publicação de produção 48814819463](https://github.com/vyracare/vyracare-api-proceedings/actions/runs/48814819463) concluiu com sucesso; o alias `live` de procedimentos em produção estava ativo na versão 12 com `dotnet10`, e `/health` respondeu HTTP 200. As publicações corretivas ocorreram na ordem dev, homologação e produção. Essas verificações não cobrem operações autenticadas nem indicam implantação .NET 11.
+
+## Pré-piloto: revalidação local do candidato .NET 11 sobre `main` — 23/12/2026
+
+> O inventário AWS e o estado “artefato apenas local” descritos abaixo antecedem a implantação isolada feita mais tarde no mesmo dia. A atualização operacional no fim deste documento registra o estado atual.
+
+Foram criados worktrees temporários separados a partir dos SHAs atuais de `main` e alterados somente `.csproj`, projeto de testes e `global.json` para compilar/testar com `net11.0`, SDK `11.0.101` e pacotes do framework `11.0.1`. Resultados: Authentication 51/51, Appointments 7/7, Client 17/17, Proceedings 11/11, Finance 45 aprovados e 8 ignorados por dependência de Mongo de integração, Tenancy 28/28. As bases usadas foram, respectivamente, `f020c798eb614990413c730a66d0348d3a396416`, `29ac2458617474ee98f35fe34097d5684817713f`, `25f7f35b1600a697724b9b0e255dbb16e5c49ced`, `70c2988fa4ff3675499ec9a61ef2272f4843fb8c`, `1e7e9b8ab9ef201bad95848a637f318206f96288` e `966eccbb293d500b811ecd0b5abd074f0dcdf1b9`. São verificações temporárias de compatibilidade; não mudam os branches efetivos.
+
+A API Tenancy de `main` foi publicada como self-contained `linux-x64`, runtime/frameworks `11.0.1`, e passou o `stage_dotnet11_lambda.py` com ICU 67. O staging resultou em 369 arquivos, 159.862.156 bytes descompactados, sem symlinks ou `appsettings*.json`. Foi construído um ZIP local com CRC válido, 369 entradas, bootstrap `0755`, 67.769.419 bytes compactados (abaixo do limite descompactado Lambda de 250 MiB); SHA-256 `cb3c0c109d748849bf8a4c6bf900338dbac368c7b77926b214eccdd686378779`. O ZIP não foi enviado para S3 nem executado em Lambda.
+
+Na consulta AWS read-only de 23/12 em `us-east-1`, não há função nem roles com o prefixo `vyracare-dotnet11-pilot`, e não há parâmetro com prefixo `/vyracare/dotnet11-pilot-`. O bucket de state configurado pelo root existe, com versionamento, bloqueio público e SSE-S3 AES256; o provider GitHub OIDC também existe. Os metadados contêm parâmetros SecureString de Mongo/JWT para os ambientes e chave interna de Tenancy para Dev/HML/Prod, mas seus valores não foram lidos. Nenhuma aplicação .NET 11, role, parâmetro novo, artefato S3 ou estado Terraform foi criado nesta revalidação.
+
+Próximo gate: validar o lockfile remoto sem conflitar com o state existente; criar/passar apenas parâmetros dedicados e role OIDC de piloto Dev sob trust mínima; publicar o artefato por ID de versão/digest; implantar a Lambda isolada; verificar execução, logs, autorização, isolamento e rollback. A promoção só pode avançar sequencialmente Dev → HML → Prod depois de gates autenticados e aprovação independente. A ausência do piloto AWS mantém a migração sem conclusão.
+## Atualização operacional do piloto .NET 11 — 23/12/2026
+
+Esta seção atualiza os achados read-only anteriores: depois do inventário, o piloto foi provisionado somente em Dev, isolado das seis APIs ativas.
+
+### Artefato, segredos e state
+
+- O pacote Tenancy self-contained `linux-x64` foi enviado ao bucket de state versionado `vyracare-terraform-state-510253726006`, chave `dotnet11/dev/vyracare-dotnet11-pilot-dev/cb3c0c109d748849bf8a4c6bf900338dbac368c7b77926b214eccdd686378779.zip`, S3 VersionId `F3MHSYvJnlmkWKVSSaUJeFvs5h4zPgKS`. O checksum de read-back corresponde ao SHA-256 `cb3c0c109d748849bf8a4c6bf900338dbac368c7b77926b214eccdd686378779`.
+- Foram criados somente em Dev os parâmetros SecureString `/vyracare/dotnet11-pilot-dev/mongo`, `/jwt` e `/internal-api-key`, preenchidos a partir dos parâmetros Dev já existentes. Valores não foram exibidos. Nenhum parâmetro HML/Prod foi consultado ou alterado.
+- O `terraform apply` remoto criou 11 recursos, alterou zero e removeu zero: Lambda/alias/log group e roles/policies exclusivos do piloto. O backend S3 usa versionamento, acesso público bloqueado e SSE-S3; o lock foi adquirido e liberado.
+- A role OIDC `vyracare-dotnet11-pilot-dev-deploy` restringe o subject ao repositório Tenancy, environment `dotnet11-dev-pilot` e `refs/heads/develop`. A API do GitHub não encontra esse environment e ainda não existe workflow de deploy; portanto, a role não está pronta para uso pela esteira.
+
+### Health e rollback
+
+- A Lambda isolada `vyracare-dotnet11-pilot-dev` está `Active`, em `provided.al2023`. `GET /health` via integração HTTP API v2 respondeu 200 e `{"status":"ok","service":"vyracare-api-tenancy"}`, confirmando o bootstrap dos parâmetros SecureString/KMS.
+- A versão 2 foi publicada e testada; o alias `dotnet11-pilot` foi revertido para versão 1. `/health` respondeu 200 nas duas versões. Nenhuma rota de negócio/API Gateway existente foi usada e nenhum dado foi escrito.
+- O plano remoto com o candidato de infraestrutura e `pilot_alias_function_version="1"` mostrou zero mudanças. O PR [infra #53](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/53) adiciona esse alvo de rollback. Seu CI real [#51246572435](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/51246572435) passou em todos os steps; PR está pronto para revisão independente, mas ainda aberto.
+
+### PR de código e bloqueios
+
+- O candidato [API Tenancy #55](https://github.com/vyracare/vyracare-api-tenancy/pull/55) retargeta somente Tenancy para SDK `11.0.101`/framework `11.0.1` e inclui CI sem deploy direcionado a PRs para `main`. Os 28 testes locais passaram.
+- O CI [run #51247409004](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/51247409004), Mobile [#51238787538](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51238787538) e Financeiro [#51219794130](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51219794130) foram bloqueados antes de qualquer step. A anotação do GitHub informa falha de pagamentos recentes ou necessidade de elevar o limite de gasto; os jobs têm `runner_id=0`. O bloqueio está na cobrança/limite da conta que paga Actions, e não é resultado de teste do código.
+- As integrações dos PRs #53 e #55 exigem revisão independente. O PR #55 também precisa de CI remoto executado antes de ser contado como validado.
+- O health do piloto não cobre autenticação, autorização, isolamento de tenants, operações, telemetria completa ou recuperação de dados. As seis APIs continuam nos runtimes e branches atuais. Não promover para HML/Prod nem declarar a migração concluída.
+
+**Status da especificação: em andamento.** Dev tem um piloto isolado com health e rollback básico comprovados; billing, CI, revisão, OIDC deploy, testes autenticados e promoções Dev → HML → Prod continuam pendentes.
+
+### Procedimento documentado para billing de GitHub Actions
+
+A anotação de bloqueio deve ser resolvida na conta que paga o consumo: avatar do GitHub → selecionar conta pessoal `lenin123` ou organização `vyracare` → **Settings → Billing & Licensing → Payment information**. Conferir pagamento recusado e forma de pagamento, atualizar cartão/PayPal e concluir cobrança pendente; revisar também **Payment history** e **Budgets and alerts → Actions**. Um orçamento da organização não corrige cobrança recusada da conta pagadora. Se os dados de pagamento estiverem regulares e persistir o bloqueio, solicitar revisão ao GitHub Support. Após liberação, reexecutar CI dos PRs de Tenancy, Mobile e Financeiro; a reativação após aprovação do pagamento pode levar até 24 horas. Não registrar dados de pagamento, tokens ou senhas na documentação.
+## Regras de revisão de deployment nos GitHub Environments — 23/12/2026
+
+A rechecagem read-only dos oito environments confirmou apenas `branch_policy`, sem `required_reviewers`. A organização `vyracare` está no plano Free; seis environments pertencem a repositórios públicos, mas `vyracare-app-finance-mfe/production` e `vyracare-app-mobile/production` pertencem a repositórios privados. A documentação do GitHub informa que required reviewers são disponíveis em repositórios públicos para Free/Pro/Team, mas não em privados nesses planos. Portanto, para aplicar `lenin123` como único revisor obrigatório nos oito, será necessário um plano com essa proteção em repositórios privados (Enterprise Cloud) ou um gate alternativo. Não tornar os repositórios públicos para obter a regra. A restauração dos gates continua para depois da validação funcional.
