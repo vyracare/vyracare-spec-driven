@@ -256,3 +256,6 @@ A rechecagem read-only dos oito environments confirmou apenas `branch_policy`, s
 ### Compatibilidade com o CD existente — gate de merge
 
 A PR [Tenancy #55](https://github.com/vyracare/vyracare-api-tenancy/pull/55) retargeta o projeto para `net11.0`, mas o `publish.yml` atual não envia `lambda-runtime-mode` ao workflow genérico. O default em `cd-generic-dot-net.yml` é `managed-dotnet10`, que configura SDK `10.0.405`. Portanto, a PR de código não pode ser integrada a `main` ainda: isso faria o CD existente tentar publicar código .NET 11 pelo caminho .NET 10. O PR foi retornado a draft. Antes de integrá-lo, implementar e validar um workflow .NET 11 isolado em Dev usando Environment/OIDC, artefato com digest, health, telemetria e rollback. Não retargetar as outras cinco APIs até esse caminho ser aprovado.
+### Aprovação independente dos PRs
+
+O GitHub confirma `lenin123` como autor dos PRs #53 e #55; #53 está em `REVIEW_REQUIRED`. A organização possui um membro e GitHub não permite ao autor aprovar o próprio PR. A integração do PR #53 requer uma conta revisora independente com acesso de leitura ao repositório. A conta `lenin123` pode ser configurada como revisora de deployment quando o plano permitir, mas isso não transforma autoaprovação de PR em aprovação independente.

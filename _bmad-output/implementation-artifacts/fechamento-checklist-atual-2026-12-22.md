@@ -973,3 +973,8 @@ Não compartilhar dados de cartão, tokens ou senhas no chat.
 - [x] A PR Tenancy #55 altera o projeto para `net11.0`; integrá-la a `main` antes de um caminho de CD próprio .NET 11 causaria incompatibilidade no release existente. Ela foi retornada a draft e não deve ser integrada ainda.
 - [ ] Criar e validar um workflow de deploy do piloto em Dev, com GitHub Environment `dotnet11-dev-pilot`, OIDC mínimo, artefato imutável, health, logs e rollback; só depois habilitar o caminho .NET 11 para Tenancy.
 - [ ] Não integrar a PR #55 nem iniciar retarget das outras cinco APIs até o CD piloto, runtime, smoke autenticado e rollback serem aprovados.
+### Revisão independente dos PRs atuais — 23/12/2026
+
+- [x] A consulta do GitHub confirmou que os PRs #53, #55 e #348 foram abertos pela conta `lenin123`; o PR #53 está com `REVIEW_REQUIRED`.
+- [x] A organização tem um único membro. GitHub não permite que o autor aprove o próprio PR.
+- [ ] Para integrar o PR #53, adicionar/usar uma conta revisora independente com acesso de leitura ao repositório e obter a aprovação. `lenin123` pode continuar sendo o aprovador de deployments quando permitido pelo plano, mas não pode aprovar os PRs que ele próprio abriu.
