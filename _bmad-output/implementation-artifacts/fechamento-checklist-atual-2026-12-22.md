@@ -1120,3 +1120,13 @@ O checklist geral permanece **em andamento**. A ficha já está implantada; o bl
 - [ ] Esta transição de trust não cria rollback Native nem lifecycle de S3; esses itens continuam pendentes na seção de auditoria dos 15 buckets.
 
 O resultado fecha uma correção de contrato IAM no código do piloto, não uma mudança efetiva de permissões AWS nem uma promoção de artefatos.
+
+
+## Native OTA — validação local de proveniência — 23/12/2026
+
+- [x] Na PR Mobile [#59](https://github.com/vyracare/vyracare-app-mobile/pull/59), o teste local `test/ota-publication-policy.test.mjs` passou 3/3 em Node 25.2.1. Ele cobre publicação Dev/HML, bloqueio para produção e binding entre artifact versionado e ambiente selecionado.
+- [x] A PR modifica somente o workflow de publicação web update e a política/testes da OTA. O teste local não publica nem altera o app distribuído.
+- [ ] Os checks remotos Mobile CI Android, iOS e contract do run [#51238787538](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51238787538) terminaram antes de iniciar runner (`runner_name` vazio e `steps=[]`). Eles não executaram os testes da PR e não comprovam aprovação remota.
+- [ ] A PR #59 permanece aberta e instável até a CI remota executar. Não fazer merge nem publicar OTA baseado somente no teste local; após resolver billing, repetir os checks e validar Dev → HML antes de qualquer distribuição.
+
+A falha remota está separada da aprovação local: o comportamento da política passou localmente, mas ainda falta evidência de CI hospedada.
