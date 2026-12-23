@@ -30,3 +30,12 @@
 - [ ] Decidir se os seis APIs devem usar o runtime customizado .NET 11 ou permanecer em .NET 10 LTS até haver caminho gerenciado suportado; alinhar Tenancy antes de publicar novamente.
 
 Nenhuma credencial SSM foi exposta. A função não foi invocada nem alterada; os resultados são leitura de estado e métricas existentes.
+## Rechecagem remota de Tenancy e runtimes — 23/12/2026
+
+- [x] A execução de validação sem deploy de Tenancy [#51262910265](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/51262910265) passou restore com auditoria, testes e publicação self-contained Linux. Ela não assumiu a role AWS nem atualizou Lambda.
+- [x] O publish automático de Tenancy [#51259438744](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/51259438744) falhou antes de executar qualquer step (`steps=[]`); portanto não publicou artefato nem alterou o runtime. Não é evidência de falha de compilação.
+- [x] A inspeção das branches confirmou `main` com SDK `11.0.101`/`net11.0` e `develop` com SDK `10.0.405`/`net10.0`. Isso deixa uma diferença entre fonte de produção e fonte de desenvolvimento; nenhum deploy deve usar `main` até que a separação do piloto e o caminho de release estejam validados.
+- [x] A consulta read-only atual à AWS encontrou 18 Lambdas de negócio das seis APIs em `dotnet10`; a Lambda isolada `vyracare-dotnet11-pilot-dev` permanece em `provided.al2023`. Nenhuma função foi alterada ou invocada nesta leitura.
+- [x] O PR de infraestrutura [#53](https://github.com/vyracare/vyracare-infra-pipes-dot-net/pull/53) está `OPEN`, `MERGEABLE`, aguardando revisão independente (`REVIEW_REQUIRED`); seu check de validação passou no run [#51357296635](https://github.com/vyracare/vyracare-infra-pipes-dot-net/actions/runs/51357296635).
+- [ ] Ainda é necessário obter revisão independente do PR #53, validar a assunção OIDC por um workflow de piloto restrito a `develop` e ao environment `dotnet11-dev-pilot`, rastrear o pacote até commit/SHA-256, testar autenticação/isolamento/logs e demonstrar rollback real antes de avançar o piloto.
+- [ ] A migração das seis APIs e a promoção do runtime .NET 11 para HML/produção continuam pendentes. Manter as APIs de negócio em .NET 10 enquanto o piloto customizado não cumprir esses gates.
