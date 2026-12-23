@@ -1262,3 +1262,9 @@ Os workflows atuais de PR #53 e #136 iniciaram e concluíram checks; a antiga fa
 - [ ] Apple/TestFlight permanece adiado.
 
 Esta seção é o estado mais recente do checklist em 23/12/2026. Os registros anteriores permanecem como histórico e devem ser interpretados à luz deste estado.
+
+## Revalidação das revisões independentes — 23/12/2026
+
+- [x] A API GitHub confirmou uma aprovação obrigatória em cada uma das oito proteções de main: Dashboard, Shell, Proceedings, Profile, User, Infra Angular, Infra .NET e templates-angular.
+- [x] A organização tem somente o membro lenin123. Nos repositórios Infra .NET e Shell, a lista de colaboradores com acesso de escrita também contém somente lenin123.
+- [ ] O PR Infra .NET #53 e as PRs de release Native para main são de autoria lenin123 e não podem receber aprovação válida do próprio autor. Para destravar, é necessário adicionar um segundo usuário confiável com permissão Write nos repositórios correspondentes e solicitar a revisão; não precisa conceder Admin.
