@@ -1147,9 +1147,48 @@ Evidências e limites desta correção estão em [native-oidc-main-preservation-
 
 - [x] Builds locais do MFE passaram em desenvolvimento e produção com Node 26.15.1; Jest passou 16 suites/94 testes com `testMatch` explícito. A API Finance compilou em Release com SDK local 10.0.301, abaixo do SDK 10.0.405 usado pelo workflow.
 - [x] O browser sintético confirmou rollback do lote rejeitado, bloqueio do cliente antigo por HTTP 426, repetição idempotente e reconciliação do commit com três parcelas e um recibo em Mongo descartável.
-- [ ] O teste de migração falha na remoção da cópia legada em `localStorage`: a remoção retorna `null` imediatamente e o IndexedDB fica sem a operação, mas a chave reaparece antes da asserção final. O rastreamento ainda não identificou a escrita concorrente; as alterações locais do teste não foram commitadas nem enviadas.
-- [ ] O run remoto do PR Finance #134 [#51300830036](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51300830036) não alocou runner (`steps=[]`); a anotação menciona pagamentos recentes ou limite de gasto. Repetir CI depois de resolver billing e corrigir a falha local.
+- [x] A reauditoria local da migração passou 1/1 com builds histórico, pré-migração e durável, API local e Mongo descartável em replica set. A falha anterior era uma leitura imediata no harness após a limpeza assíncrona; o CDP observou uma remoção e nenhuma gravação concorrente. O teste agora espera a chave legada desaparecer e confirma zero operações no IndexedDB.
+- [x] O browser integrado Finance/API também passou 1/1 com lançamentos sintéticos de compra de produtos, retirada e pró-labore; a confirmação perdida foi reconciliada sem criar um lançamento duplicado (três registros no Mongo descartável).
+- [ ] Após o push `5da1ebd`, os novos runs do PR #134 — Angular [#51313591704](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51313591704) e experimento integrado [#51313601367](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51313601367) — também terminaram com `steps=[]`. A anotação diz que pagamentos recentes falharam ou o limite precisa aumentar; repetir os checks depois de corrigir billing.
 - [ ] Não habilitar flags financeiras nem promover o armazenamento. Continuam pendentes validação de clientes antigos, corrupção e recuperação, falhas parciais/confirmação perdida ponta a ponta, origens/CORS por ambiente, permissões/isolamento no browser e Android, e ativação Dev → HML → produção.
 - [x] A ficha complementar de contraindicações continua concluída: MFE Usuários #78 e API Client #62 integrados; publicação Dev/HML/produção e create/update/read autenticado sintético em Dev/HML estão registrados na seção de 22/12 deste checklist. Esta reauditoria não altera esse resultado.
 
-O checklist geral segue **em andamento**. Evidência detalhada em [finance-invoice-storage-browser-reaudit-2026-12-23.md](finance-invoice-storage-browser-reaudit-2026-12-23.md).
+O checklist geral segue **em andamento**. A limpeza legada passou localmente; ainda faltam checks hospedados, compatibilidade/corrupção, permissões, Android, rollback e promoção sequencial. Evidência detalhada em [finance-invoice-storage-browser-reaudit-2026-12-23.md](finance-invoice-storage-browser-reaudit-2026-12-23.md).
+
+## Reauditoria das frentes Native Federation e .NET 11 — 23/12/2026
+
+### Native Federation
+
+- [x] Os smokes autenticados web dos cinco remotes passaram em Dev [#51191541284](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51191541284), HML [#51191745600](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51191745600) e produção [#51191928356](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51191928356) em 22/12. O emulator Android HML [#51138398692](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51138398692) também passou.
+- [x] O PR Shell #46 foi integrado no branch experimental, mas não altera o trust ativo de `main`. O PR Shell #211 foi integrado e aciona o pipeline Webpack HML, separado dos pointers Native.
+- [x] Os PRs de rollback User #82, Profile #75, Proceedings #65 e Dashboard #102 têm validação offline aprovada; permanecem abertos aguardando revisão independente. Nenhum rollback foi executado.
+- [ ] As reexecuções web atuais [#51275649979](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51275649979), [#51280878873](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51280878873) e [#51293513406](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51293513406) foram bloqueadas antes de iniciar por billing. HML e produção atuais não executaram.
+- [ ] O publisher HML recompila `main` e não exige smoke Dev nem promove o mesmo artefato/digest; falta impor sequência Dev → HML. Os publishers Native de produção seguem fail-closed; falta definir o gate de produção para exigir HML aprovado.
+- [ ] Os 15 buckets Native não têm lifecycle configurado. Falta retenção e expiração segura, workflow de rollback Native e execução controlada Dev → HML → produção.
+- [ ] Mobile #59 (proveniência/OTA) está aberto e mergeable; CI não iniciou por billing. Finance rollback #135 também não obteve validação remota.
+
+### .NET 11
+
+- [x] A Lambda isolada `vyracare-dotnet11-pilot-dev` existe ativa em `provided.al2023`, versão 1/alias `dotnet11-pilot`; métricas observadas registram 3 invocações, 0 erros e 0 throttles. A função não foi invocada nesta auditoria.
+- [x] O PR Infra .NET #53 tem `validate-dotnet11-release-path` aprovado, mas aguarda revisão independente.
+- [ ] As 18 Lambdas dos seis APIs continuam `dotnet10`. Tenancy `main` agora declara `net11.0`, mas suas Lambdas continuam `dotnet10`; não publicar Tenancy até alinhar e validar source/runtime.
+- [ ] O artefato piloto não foi vinculado a commit e SHA-256; não há prova HTTP autenticada, isolamento de tenant, observabilidade útil ou rollback real.
+- [ ] Falta repetir o piloto em HML e produção com artefato imutável e gates por ambiente. A política oficial classifica .NET 11 como STS e .NET 10 como LTS; AWS Lambda lista `dotnet10`, mas não `dotnet11`, então .NET 11 usa runtime customizado. Detalhes em [dotnet11-pilot-reaudit-2026-12-23.md](dotnet11-pilot-reaudit-2026-12-23.md).
+
+O checklist geral continua **em andamento**. O bloqueio de billing impede CI e smokes atuais; os gates de promoção Native e a prova end-to-end do piloto .NET 11 também permanecem pendentes.
+
+### Angular e Native Federation — versões em `main`
+
+- [x] Shell e cinco MFEs usam Angular Core `22.3.4` e CLI `22.3.2` no manifest e lockfile; o Design System usa Core/Compiler `22.3.4` e CLI `22.3.2`.
+- [ ] Os seis MFEs ainda fixam Native Federation `22.3.2`, um patch abaixo do `22.3.3` estável no registro npm. Atualizar e validar os lockfiles.
+- [ ] `templates-angular` tem atualização Angular no PR [#26](https://github.com/vyracare/templates-angular/pull/26): Core/Compiler `22.3.4` e CLI/Build/SSR `22.3.2`; os dois checks passaram e o PR aguarda revisão independente. Ele ainda usa Webpack e não implementa Native Federation.
+- [ ] Integrar o PR #26 depois da revisão e migrar o template, seus workflows de geração e os projetos gerados para Native Federation.
+- [ ] A migração Native permanece em transição dual: Webpack e Native são publicados; a promoção HML não consome o mesmo artefato validado em Dev, e produção Native segue fail-closed. A auditoria de versões está em [angular-native-version-audit-2026-12-23.md](angular-native-version-audit-2026-12-23.md).
+
+### Financeiro — CI e integração browser/API — 23/12/2026
+
+- [x] O teste integrado Finance browser/API passou localmente com MongoDB descartável: retirada, pró-labore e compra de produto; confirmação perdida reconciliada sem duplicidade. O teste de armazenamento de recebimentos também passou localmente, incluindo cliente antigo (HTTP 426), recuperação de parcelas e limpeza assíncrona da chave legada.
+- [ ] PR [#134](https://github.com/vyracare/vyracare-app-finance-mfe/pull/134), commit `5da1ebd`, segue sem CI executada. Os runs [#51313591704](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51313591704) e [#51313601367](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51313601367) falharam antes dos steps; a anotação do GitHub diz que pagamentos recentes falharam ou que o limite de gastos precisa aumentar. O budget da organização em US$ 10 não removeu esse bloqueio da conta pagadora `lenin123`.
+- [ ] Corrigir o billing da conta pagadora e repetir os checks antes de integrar ou promover o PR #134. A aprovação local não substitui CI hospedada.
+
+O checklist não considera a migração Angular/Native fechada até as atualizações de patch/template, a retirada planejada do output Webpack, os checks hospedados e a promoção sequencial estarem validados.
