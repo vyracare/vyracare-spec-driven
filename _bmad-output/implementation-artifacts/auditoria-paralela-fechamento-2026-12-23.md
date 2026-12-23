@@ -30,16 +30,28 @@ O motivo foi confirmado nas anotações dos jobs, não inferido apenas pelo esta
 
 ## Ficha complementar — contraindicações
 
-As 13 perguntas e o campo de detalhe condicional já estão integrados pela [PR MFE #78](https://github.com/vyracare/vyracare-app-user-mfe/pull/78) e pela [PR API Client #62](https://github.com/vyracare/vyracare-api-client/pull/62). A documentação existente registra publicação e smoke web autenticado em Dev → HML → produção com o mesmo SHA, além do smoke autenticado Android em HML. Android Dev e Android produção continuam pendentes. A documentação funcional completa e os runs por ambiente permanecem em [ficha-complementar-contraindicacoes-2026-12-22.md](ficha-complementar-contraindicacoes-2026-12-22.md).
+As 13 perguntas e o campo de detalhe condicional já estão integrados pela [PR MFE #78](https://github.com/vyracare/vyracare-app-user-mfe/pull/78) e pela [PR API Client #62](https://github.com/vyracare/vyracare-api-client/pull/62). A documentação funcional completa e os runs de publicação permanecem em [ficha-complementar-contraindicacoes-2026-12-22.md](ficha-complementar-contraindicacoes-2026-12-22.md). A rechecagem mais recente confirmou smoke Web e Android autenticado em Dev, HML e produção (links na seção de rechecagem abaixo); resta validar a aplicação do OTA em aparelho físico.
 
 ## Bloqueios e próximos critérios de fechamento
 
-- Restabelecer billing/Actions para que os workflows executem seus steps e validem os PRs.
+- Revalidar billing da conta pagadora nos workflows que ainda foram recusados antes do runner; o CI Financeiro #51349899719 passou, então não há evidência de bloqueio universal de Actions nesta rechecagem.
 - Integrar as PRs Native e Financeiro após a revisão independente exigida; recuperar checks remotos, promover seus artefatos em Dev → HML → produção e verificar a mesma origem/digest.
-- Concluir smokes autenticados Android em Dev e produção, confirmando os secrets sem imprimir seus valores.
+- Os smokes autenticados Web e Android emulador passaram nos três ambientes; testar OTA em aparelho físico se o critério for validar atualização instalada.
 - Resolver a vulnerabilidade NuGet do template e completar piloto .NET 11 das seis APIs no runtime de destino, com autorização, isolamento, integrações, observabilidade e rollback.
 - Manter uma revisão obrigatória efetiva nas proteções GitHub. A API da branch `main` confirmou uma aprovação obrigatória em User, Profile e Proceedings; as respectivas PRs foram abertas por `lenin123`, que não pode aprovar a própria PR. A API de proteção Finance retornou 403 informando que o recurso requer GitHub Pro, e a API de rulesets da organização retornou 403 informando que exige GitHub Team. Não alterei proteções de branch nem configuração de revisores.
 
 ## Decisão
 
 Esta auditoria fecha apenas as verificações locais enumeradas. Financeiro, Native Federation e migração .NET 11 permanecem **em andamento** até que os bloqueios de CI, revisão, publicação e validação por ambiente sejam resolvidos.
+
+## Rechecagem após liberar Actions — 23/12/2026
+
+- O Financeiro #136 recebeu o commit `0d008de45b215943e710c95343766e2f94d39645`, que limita os testes de browser, Mongo e processos filhos. A execução anterior [#51325246618](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51325246618) chegou ao teste browser/API/Mongo e foi cancelada aos 35 minutos; não foi bloqueio de billing.
+- A nova execução [#51349899719](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51349899719) passou em `operation-store`, `browser-store` e `angular-and-synthetic-integration`. Os cenários são sintéticos; não validam conta real nem habilitam flags.
+- O deploy Financeiro [#51336242127](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51336242127) executou o workflow `PUBLISH` em `main` e trocou o CloudFront para o artefato do commit `5c299e7`. Merge em `main` publica Prod; manter #136 sem merge até validar a promoção em Dev e HML.
+- As PRs Shell #224 e Dashboard #106 passaram builds Native versionados para Dev/HML/Prod e jobs de publicação HML (`#51336601300` e `#51336679744`). Ambas seguem abertas com `REVIEW_REQUIRED`.
+- `dotnet11-dev-pilot` agora existe em `vyracare-api-tenancy` com allowlist `develop`. A branch `develop` não contém workflow de deploy do piloto; a validação manual Tenancy [#51262910265](https://github.com/vyracare/vyracare-api-tenancy/actions/runs/51262910265) passou restore/teste/artefato, sem deploy. As seis Lambdas de negócio consultadas seguem em `dotnet10`.
+- As quatro flags financeiras consultadas não estavam presentes no mapa `Environment.Variables` das Lambdas Dev/HML/Prod. Isso não prova o estado efetivo se a aplicação obtém flags de outra origem; confirmar o provider de configuração antes do rollout.
+- Smokes autenticados Web passaram em Dev [#51293513406](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51293513406), HML [#51339844237](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51339844237) e Prod [#51331847971](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51331847971). Smokes Android emulador passaram em Dev [#51332253394](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51332253394), HML [#51339844055](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51339844055) e Prod [#51334518250](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51334518250). Os nomes dos secrets Dev/HML existem; os valores não foram lidos.
+
+**Estado:** CI sintético Financeiro passou; smokes autenticados Web e Android emulator passaram nos três ambientes; documentação do environment .NET foi corrigida. Ainda bloqueiam o fechamento: revisão independente dos PRs, release Financeiro ordenado, validação financeira real e flags, Native candidato completo em HML/Prod com rollback, OTA em aparelho físico, e piloto .NET 11/OIDC com promoção das seis APIs.
