@@ -1256,6 +1256,9 @@ Os workflows atuais de PR #53 e #136 iniciaram e concluíram checks; a antiga fa
 - [ ] Financeiro: embora os três checks da PR MFE #136 estejam verdes, a PR mira main e não foi integrada. Ainda faltam revisar o caminho de promoção, validar compatibilidade/corrupção/recuperação, falha parcial e confirmação perdida ponta a ponta, CORS/origens, permissões/isolamento e rollback real em Dev → HML → produção.
 - [ ] Native Federation: integrar as atualizações pendentes com revisão independente, comprovar promoção do mesmo artefato imutável Dev → HML → produção, retenção/cache, rollback operacional e validação OTA em aparelho físico.
 - [ ] Restaurar revisão independente para as PRs que protegem main; o autor lenin123 não pode aprovar a própria PR. Não contornar a regra de proteção.
+- [ ] Tenancy: comprovar empresa → convite → aceite → membership ativa → JWT renovado → autorização e negação cross-tenant em Dev e HML; validar apenas leitura em produção sem transportar contas de teste.
+- [ ] Limpar seletivamente os tenants, usuários, pacientes e lançamentos sintéticos de Dev/HML descritos nas evidências anteriores. Falta um procedimento autenticado/auditável que cubra Authentication, Tenancy, Client e Finance; não fazer exclusão ampla nem apagar dados diretamente.
+- [ ] Manter desligadas entrySafeCreation, entryTenantPolicy e financePendingEncryptedStorage até concluir os testes autenticados de UI/Android, isolamento, falha parcial, recuperação e rollback por ambiente.
 - [ ] Apple/TestFlight permanece adiado.
 
 Esta seção é o estado mais recente do checklist em 23/12/2026. Os registros anteriores permanecem como histórico e devem ser interpretados à luz deste estado.
