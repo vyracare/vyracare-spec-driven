@@ -1154,3 +1154,25 @@ Evidências e limites desta correção estão em [native-oidc-main-preservation-
 - [x] A ficha complementar de contraindicações continua concluída: MFE Usuários #78 e API Client #62 integrados; publicação Dev/HML/produção e create/update/read autenticado sintético em Dev/HML estão registrados na seção de 22/12 deste checklist. Esta reauditoria não altera esse resultado.
 
 O checklist geral segue **em andamento**. A limpeza legada passou localmente; ainda faltam checks hospedados, compatibilidade/corrupção, permissões, Android, rollback e promoção sequencial. Evidência detalhada em [finance-invoice-storage-browser-reaudit-2026-12-23.md](finance-invoice-storage-browser-reaudit-2026-12-23.md).
+
+## Reauditoria das frentes Native Federation e .NET 11 — 23/12/2026
+
+### Native Federation
+
+- [x] Os smokes autenticados web dos cinco remotes passaram em Dev [#51191541284](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51191541284), HML [#51191745600](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51191745600) e produção [#51191928356](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51191928356) em 22/12. O emulator Android HML [#51138398692](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51138398692) também passou.
+- [x] O PR Shell #46 foi integrado no branch experimental, mas não altera o trust ativo de `main`. O PR Shell #211 foi integrado e aciona o pipeline Webpack HML, separado dos pointers Native.
+- [x] Os PRs de rollback User #82, Profile #75, Proceedings #65 e Dashboard #102 têm validação offline aprovada; permanecem abertos aguardando revisão independente. Nenhum rollback foi executado.
+- [ ] As reexecuções web atuais [#51275649979](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51275649979), [#51280878873](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51280878873) e [#51293513406](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51293513406) foram bloqueadas antes de iniciar por billing. HML e produção atuais não executaram.
+- [ ] O publisher HML recompila `main` e não exige smoke Dev nem promove o mesmo artefato/digest; falta impor sequência Dev → HML. Os publishers Native de produção seguem fail-closed; falta definir o gate de produção para exigir HML aprovado.
+- [ ] Os 15 buckets Native não têm lifecycle configurado. Falta retenção e expiração segura, workflow de rollback Native e execução controlada Dev → HML → produção.
+- [ ] Mobile #59 (proveniência/OTA) está aberto e mergeable; CI não iniciou por billing. Finance rollback #135 também não obteve validação remota.
+
+### .NET 11
+
+- [x] A Lambda isolada `vyracare-dotnet11-pilot-dev` existe ativa em `provided.al2023`, versão 1/alias `dotnet11-pilot`; métricas observadas registram 3 invocações, 0 erros e 0 throttles. A função não foi invocada nesta auditoria.
+- [x] O PR Infra .NET #53 tem `validate-dotnet11-release-path` aprovado, mas aguarda revisão independente.
+- [ ] As 18 Lambdas dos seis APIs continuam `dotnet10`. Tenancy `main` agora declara `net11.0`, mas suas Lambdas continuam `dotnet10`; não publicar Tenancy até alinhar e validar source/runtime.
+- [ ] O artefato piloto não foi vinculado a commit e SHA-256; não há prova HTTP autenticada, isolamento de tenant, observabilidade útil ou rollback real.
+- [ ] Falta repetir o piloto em HML e produção com artefato imutável e gates por ambiente. A política oficial classifica .NET 11 como STS e .NET 10 como LTS; AWS Lambda lista `dotnet10`, mas não `dotnet11`, então .NET 11 usa runtime customizado. Detalhes em [dotnet11-pilot-reaudit-2026-12-23.md](dotnet11-pilot-reaudit-2026-12-23.md).
+
+O checklist geral continua **em andamento**. O bloqueio de billing impede CI e smokes atuais; os gates de promoção Native e a prova end-to-end do piloto .NET 11 também permanecem pendentes.
