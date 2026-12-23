@@ -21,7 +21,7 @@ The check output contained only environment names, HTTP statuses, and aggregate 
 - The smoke covered Pix and cash receipts, product purchase, pro-labore, and installment reconciliation. It did not create a `Withdrawal` entry.
 - Invalid input and dropped-response retry were exercised. A deliberate mid-transaction Mongo failure was not injected into the AWS environment; the transaction-failure proof remains limited to the disposable Mongo test.
 - The existing encrypted pending-operation storage compatibility, corrupted payload/key recovery, old-client behavior, and gradual feature-flag rollout remain unverified.
-- Four synthetic tenants (two per environment) and 14 synthetic financial documents (four entries and three invoices per owner A, zero documents for owner B) remain in Dev/HML. Their generated credentials were ephemeral and were not retained. Cleanup requires the protected internal Tenancy API path or an authorized data-maintenance process.
+- Four synthetic tenant accounts (two per environment) and 14 synthetic financial documents (four entries and three invoices for owner A per environment; owner B had no documents) remain in Dev/HML. Their generated user IDs and credentials were ephemeral and were not retained. A later Dev recovery smoke also created user/tenant marker `smokefin-dev-recovery-4f30828b7162` with three invoices. The protected Tenancy compensation route deletes invitations, memberships and the tenant record only; it does not delete the Authentication user or Finance documents. Full cleanup therefore requires an authorized, narrowly scoped maintenance process across Authentication, Tenancy and Finance; do not call tenant compensation as if it removed the finance records.
 
 ## Reproducibility
 
