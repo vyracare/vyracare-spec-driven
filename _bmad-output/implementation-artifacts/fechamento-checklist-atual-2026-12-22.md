@@ -961,3 +961,9 @@ A conclusão total permanece bloqueada principalmente pelo billing de Actions e 
 5. Quando o GitHub liberar a conta, rerode os workflows dos PRs #55, #59 e Financeiro. O desbloqueio após pagamento aprovado pode levar até 24 horas.
 
 Não compartilhar dados de cartão, tokens ou senhas no chat.
+### Revisores dos oito environments — rechecagem read-only de 23/12/2026
+
+- [x] A API confirmou que os oito environments continuam somente com a regra `branch_policy` e nenhum `required_reviewers`.
+- [x] A organização `vyracare` está no plano Free. Os environments de dashboard, user, profile, proceedings e infra são de repositórios públicos; `vyracare-app-finance-mfe/production` e `vyracare-app-mobile/production` são privados.
+- [ ] Para os seis environments públicos, restaurar `lenin123` como único revisor obrigatório quando os gates funcionais forem fechados.
+- [ ] Para os dois environments privados, a proteção `required_reviewers` não está disponível nos planos Free/Pro/Team segundo a documentação do GitHub. Será necessário adotar um plano que habilite a regra em repo privado (Enterprise Cloud) ou decidir um gate alternativo de publicação. Não alterar a visibilidade dos repositórios para contornar isso.
