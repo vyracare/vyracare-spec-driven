@@ -851,3 +851,34 @@ Esta seção substitui os estados pendentes antigos acima quando há evidência 
 - [x] As políticas consultadas permitem Actions na organização e no repositório (`enabled=true`, `allowed_actions=all`); isso não descarta um bloqueio de faturamento. O budget de Actions foi configurado, mas não resolveu a falha observada.
 - [ ] Para liberar novos runners, o responsável pelo faturamento precisa verificar a conta pagadora em [Billing & plans da conta](https://github.com/settings/billing/payment_information) e em [Billing & licensing da organização VyraCare](https://github.com/organizations/vyracare/settings/billing/payment_information): conferir forma de pagamento, pagamentos recusados e limite de gastos de GitHub Actions. Não publicar dados de cartão em issue, PR, chat ou logs. Depois de regularizar a cobrança/limite, repetir somente um workflow HML e confirmar que ele inicia steps antes de considerar o bloqueio resolvido.
 - [ ] Até essa confirmação, manter o smoke integrado do Financeiro HML bloqueado e as flags `entrySafeCreation`, `entryTenantPolicy` e `financePendingEncryptedStorage` desligadas; os dois jobs que falharam não fizeram chamadas às APIs nem criaram novos registros.
+
+## Revalidação da ficha de contraindicações e fechamento — 23/12/2026
+
+### Ficha complementar de anamnese
+
+- [x] O formulário implementa os cinco grupos e as 13 perguntas fornecidas pelo usuário, com respostas Sim/Não: alergias e sensibilidades (2), emoliente com trietanolamina (2), alta frequência (3), máscara de LED (3) e histórico dermatológico (3). O campo “Se respondeu SIM, informe qual condição, alergia, medicamento ou tratamento” é obrigatório quando pelo menos uma resposta é positiva.
+- [x] O formulário permanece no MFE de pacientes e usa controles existentes do Design System; não foi criado componente macro reutilizável fora do Design System.
+- [x] A API Client persiste as respostas como campos opcionais anuláveis para manter compatibilidade com pacientes antigos; update que omite o objeto não apaga os dados já guardados.
+- [x] O MFE foi publicado em Dev [run #51128649191](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/51128649191), HML [run #51129676616](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/51129676616) e produção [run #51130789615](https://github.com/vyracare/vyracare-app-user-mfe/actions/runs/51130789615), todos na revisão `ac274a056c1c7c70cda04e63196101b055704349`.
+- [x] A API Client foi promovida na sequência Dev [run #51215621436](https://github.com/vyracare/vyracare-api-client/actions/runs/51215621436), HML [run #51216269031](https://github.com/vyracare/vyracare-api-client/actions/runs/51216269031) e produção [run #51217254920](https://github.com/vyracare/vyracare-api-client/actions/runs/51217254920); os três workflows concluíram com sucesso.
+- [x] Criação, edição e leitura autenticadas das 13 respostas e dos detalhes passaram com pacientes sintéticos em Dev [run #51201283342](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51201283342) e HML [run #51201399731](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51201399731). Não houve escrita de paciente em produção.
+- [ ] Pacientes/tenants sintéticos criados nos smokes Dev e HML ainda precisam de remoção segura, filtrada pelos marcadores e IDs descritos nas evidências anteriores. A API não expõe exclusão de paciente; não executar remoção manual ampla.
+
+### Credenciais e smoke Android
+
+- [x] Foram confirmados apenas os nomes dos secrets de email, senha e JWT nos environments `native-dev-webview`, `native-hml-webview` e `native-production-webview`. Nenhum valor foi lido, exportado ou copiado entre ambientes.
+- [x] O smoke Android autenticado anterior de produção passou em [run #51180420169](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51180420169), usando a conta de teste configurada naquele environment. Essa evidência confirma que as credenciais funcionaram naquela execução.
+- [x] Os builds Native versionados do shell a partir do `main` passaram em Dev [run #51235159198](https://github.com/vyracare/vyracare-app-shell/actions/runs/51235159198), HML [run #51235159334](https://github.com/vyracare/vyracare-app-shell/actions/runs/51235159334) e produção [run #51235159006](https://github.com/vyracare/vyracare-app-shell/actions/runs/51235159006), todos no source `b12e7942a9e0db2cb144a6c40082589d426aa3ab`.
+- [ ] O reteste Android de produção com o artefato shell atualizado foi despachado em [run #51236877115](https://github.com/vyracare/vyracare-app-mobile/actions/runs/51236877115), mas o job terminou com `runner_id=0` e lista de steps vazia. Nenhuma credencial foi testada e nenhum APK foi construído. Tratar como bloqueio de execução do Actions, não como falha de login.
+
+### Itens de fechamento ainda abertos
+
+- [ ] Repetir smokes Android com o artefato atual depois que GitHub Actions voltar a alocar runners; executar Dev → HML → produção.
+- [ ] Fechar Financeiro: a recuperação via workflow privado ainda não consegue alocar runner ([#51218049877](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51218049877), [#51219794130](https://github.com/vyracare/vyracare-app-finance-mfe/actions/runs/51219794130)); faltam operações de retirada e escrita pela UI/Android, compatibilidade com cliente antigo, falhas parciais/retentativas, reconciliação, cleanup e rollout das flags.
+- [ ] Fechar Native Federation: vincular a promoção de OTA ao mesmo source/digest validado, impor Dev → HML → produção, configurar retenção com período aprovado e testar rollback em HML/produção com smoke após reversão.
+- [ ] Fechar .NET 11: existe validação offline, mas não há piloto implantado. O piloto isolado precisa de state remoto/lock, artefato versionado, parâmetros SecureString/KMS, roles/trust OIDC, observabilidade e rollback em Dev antes de qualquer promoção. As APIs seguem no runtime gerenciado `dotnet10`.
+- [ ] Fechar Tenancy: provar convite → aceite → membership → JWT renovado → autorização e negação cross-tenant em Dev/HML; confirmar paridade dos dados permitidos sem levar usuários de teste para produção.
+- [ ] Restaurar uma aprovação obrigatória de deployment nos oito environments temporariamente alterados quando houver um revisor disponível. O ambiente GitHub não substitui a revisão independente de PR; o autor não pode autoaprovar.
+- [x] Apple/TestFlight segue adiado conforme decisão anterior do usuário.
+
+O checklist geral permanece **em andamento**. Esta revalidação fecha a publicação e os testes da ficha de contraindicações em Dev/HML/produção, mas não fecha as frentes acima.
