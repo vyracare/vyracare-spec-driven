@@ -1028,7 +1028,7 @@ O estado geral não muda para concluído. Permanecem pendentes os gates remotos,
 - [x] Os PRs do shell [#214](https://github.com/vyracare/vyracare-app-shell/pull/214) e [#215](https://github.com/vyracare/vyracare-app-shell/pull/215) foram integrados em `develop` pelo merge commit `85727069d3324f15146ecb52dfc624fae4dab254`. Eles habilitam builds imutáveis do shell em branches de release e `workflow_dispatch`; o escopo não inclui upload, promoção ou deploy.
 - [x] A comparação de histórico mostrou que os PRs [#217](https://github.com/vyracare/vyracare-app-shell/pull/217) e [#219](https://github.com/vyracare/vyracare-app-shell/pull/219) pertenciam ao piloto experimental, não a `develop`. Foram retargetados para `experiment/native-five-remote-ci` e integrados lá; os detalhes atualizados aparecem na seção de 23/12 ao final deste checklist.
 - [x] As correções do piloto foram integradas e o build versionado do conjunto atual foi validado em Chromium; o artefato foi armazenado no GitHub Actions com retenção de 30 dias.
-- [ ] Continuam pendentes upload/promoção OIDC em storage/CDN, política de lifecycle para releases, cache, smoke web/Android autenticado e rollback real nos três ambientes.
+- [ ] Para a branch experimental, o pacote do piloto ainda não foi enviado a storage/CDN. Os releases principais atuais já estão publicados; permanecem pendentes prova recente da sequência de promoção, lifecycle de releases, smokes autenticados e rollback executado pelo caminho Native aprovado.
 
 ### Financeiro
 
@@ -1047,7 +1047,7 @@ O estado geral não muda para concluído. Permanecem pendentes os gates remotos,
 - [x] O PR [#219](https://github.com/vyracare/vyracare-app-shell/pull/219) foi integrado na mesma branch experimental, no commit `221028b57f0461900965796a84771f4d521b3656`, alinhando a validação do empacotador ao mapa Dashboard `develop` e demais MFEs `main`.
 - [x] Os checks de Angular build/test e testes de pacote passaram em #217 (runs [#51254284887](https://github.com/vyracare/vyracare-app-shell/actions/runs/51254284887), [#51254292522](https://github.com/vyracare/vyracare-app-shell/actions/runs/51254292522), [#51254292690](https://github.com/vyracare/vyracare-app-shell/actions/runs/51254292690)) e #219 (runs [#51255515954](https://github.com/vyracare/vyracare-app-shell/actions/runs/51255515954), [#51255523615](https://github.com/vyracare/vyracare-app-shell/actions/runs/51255523615)). Jobs de captura/build agregado ficaram skipped por serem manuais, portanto esses merges não produziram, publicaram ou promoveram artefatos.
 - [x] O PR de documentação [#356](https://github.com/vyracare/vyracare-spec-driven/pull/356) foi integrado em `main` no merge `0e3fd622ab853c3fc9c35328074a90f9bde76763`, registrando o smoke integrado de Finance e a situação anterior de PRs Native.
-- [ ] Isso fecha as correções de código do piloto Native, mas não o Native Federation de produção: permanecem upload imutável em storage/CDN, retenção de release, upload/promoção OIDC, smoke web e Android autenticados e rollback real em Dev → HML → produção.
+- [ ] Isso fecha correções de código somente no piloto experimental. Os releases principais estão publicados; ainda faltam smoke web/Android autenticado, prova da promoção sequencial, lifecycle de releases e rollback Native real verificado em Dev → HML → produção.
 - [ ] A publicação do PR Finance #134 continua aguardando checks remotos. Runs #51271045008 e #51271035992 foram bloqueados antes do primeiro step por billing/limite de GitHub Actions; o teste local sintético aprovado não substitui esses checks.
 
 O checklist geral continua **em andamento**. Os PRs de correção Native foram integrados somente ao branch de piloto; nenhum novo deploy foi iniciado por esta atualização.
@@ -1057,7 +1057,7 @@ O checklist geral continua **em andamento**. Os PRs de correção Native foram i
 - [x] O workflow manual Native [#51273749547](https://github.com/vyracare/vyracare-app-shell/actions/runs/51273749547) capturou duas vezes os source heads dos cinco MFEs, compilou os bundles Native, validou proveniência/hashes e exercitou os cinco remotes em Chromium. O workflow terminou com sucesso; upload ficou desligado nesse primeiro run.
 - [x] A repetição [#51274465970](https://github.com/vyracare/vyracare-app-shell/actions/runs/51274465970) terminou com sucesso e armazenou o artefato GitHub Actions `native-five-current-sources-51274465970`, 8.378.922 bytes, com `retention-days: 30`, até 22/01/2027. O artifact contém os bundles Native e o manifest versionado do build.
 - [x] Os workflows executaram a etapa de smoke Chromium Native. O plano opcional dual e o smoke dos remotes Webpack foram desligados explicitamente; a etapa de upload foi para o artifact do próprio run, não para S3/CloudFront.
-- [ ] Os remotes ainda não foram enviados aos buckets de releases nem promovidos por OIDC. Validar a esteira real de upload/pointer, cache, Android/web autenticados e rollback antes de afirmar entrega nos ambientes Dev → HML → produção.
+- [ ] O artifact deste piloto não foi enviado aos buckets de release; ele não substitui nem altera os releases principais já publicados nos três ambientes.
 - [ ] O artifact do GitHub expira após 30 dias e serve como evidência/pacote de piloto; ainda falta retenção durável e política de lifecycle/expiração dos releases no storage de cada ambiente.
 
 O resultado confirma o pipeline de build e validação do piloto, mas não altera os ambientes publicados nem fecha a entrega Native Federation.
@@ -1076,6 +1076,17 @@ O checklist permanece **em andamento**. A única nova tentativa web autenticada 
 
 - [x] O workflow [#51276303852](https://github.com/vyracare/vyracare-app-shell/actions/runs/51276303852) passou em 5m12s com `plan_dual_release=true` e `upload_artifact=false`. Capturou as refs dos cinco MFEs, compilou Native e Webpack, validou o plano de publicação versionado de Dev e exercitou ambos os conjuntos de cinco remotes em Chromium.
 - [x] Esta evidência complementa o artifact Native do run #51274465970: a revisão atual valida dual-format, enquanto o artifact separado contém somente os bundles Native. Não foi feito upload ao storage/CDN nem promoção.
-- [ ] Smokes autenticados web e Android em Dev/HML/produção, workflow de upload/promoção OIDC, retenção/lifecycle de releases e rollback com verificação continuam pendentes; a tentativa web Dev #51275649979 foi bloqueada antes do primeiro step pelo billing/limite do Actions.
+- [ ] Smokes autenticados web e Android em Dev/HML/produção, prova da promoção sequencial, retenção/lifecycle de releases e rollback Native com verificação continuam pendentes; a tentativa web Dev #51275649979 foi bloqueada antes do primeiro step pelo billing/limite do Actions.
 
 O checklist segue **em andamento**. O piloto comprovou build Native e Webpack e smoke Chromium, sem alterar os ambientes.
+
+## Auditoria somente leitura dos releases Native publicados — 23/12/2026
+
+- [x] Usando a identidade AWS atual somente para leitura, foram obtidos os 15 objetos `pointers/{dev,hml,production}/current.json`, um para cada bucket Native de cinco MFEs em três ambientes.
+- [x] Os cinco source SHAs atuais são iguais entre Dev, HML e produção: Dashboard `da0317f38f39d8f4f471597c77bf8633abc1eb97`; Usuários `ac274a056c1c7c70cda04e63196101b055704349`; Perfil `a2b5242d8aae606444f2f4441a088f48e9fbde7c`; Atendimentos `52c0acc2179069e10bd4e74565baf467f78cfa19`; Financeiro `eba945250afba3f3a1f20a27ef9dad4b5dcee538`.
+- [x] Os 15 `native/remoteEntry.json` apontados responderam HTTP 200. Todos retornaram `Cache-Control: public, max-age=86400, immutable`.
+- [x] Todos os 15 objetos `current.json` têm versões S3 anteriores; a versão anterior mais recente de cada um pôde ser lida por version ID e seu `nativeEntry` respondeu HTTP 200. Isso identifica candidatos acessíveis para rollback, mas não comprova uma reversão executada.
+- [ ] Os 15 buckets continuam sem lifecycle (`GetBucketLifecycleConfiguration` retornou `NoSuchLifecycleConfiguration`). É necessária uma política que retenha os releases atuais e rollback candidates sem expirar a versão ainda apontada.
+- [ ] Não encontrei workflow de rollback Native nos seis repositórios. O workflow `ROLLBACK MANUAL` do shell ainda chama o rollback genérico de bundles Webpack/CloudFront; não deve ser usado para os pointers Native. Criar/validar o rollback Native via OIDC e executar rollback + restauração controlados, começando em Dev.
+
+Este read-back confirma versões Native publicadas e equalizadas, além de artefatos anteriores acessíveis. A promoção sequencial e o rollback operacional continuam sem prova; nenhum pointer foi alterado durante esta auditoria.
