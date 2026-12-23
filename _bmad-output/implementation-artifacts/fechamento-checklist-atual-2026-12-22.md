@@ -1268,3 +1268,8 @@ Esta seção é o estado mais recente do checklist em 23/12/2026. Os registros a
 - [x] A API GitHub confirmou uma aprovação obrigatória em cada uma das oito proteções de main: Dashboard, Shell, Proceedings, Profile, User, Infra Angular, Infra .NET e templates-angular.
 - [x] A organização tem somente o membro lenin123. Nos repositórios Infra .NET e Shell, a lista de colaboradores com acesso de escrita também contém somente lenin123.
 - [ ] O PR Infra .NET #53 e as PRs de release Native para main são de autoria lenin123 e não podem receber aprovação válida do próprio autor. Para destravar, é necessário adicionar um segundo usuário confiável com permissão Write nos repositórios correspondentes e solicitar a revisão; não precisa conceder Admin.
+
+## PR de release antiga do Dashboard — resolvida como obsoleta — 23/12/2026
+
+- [x] A PR Dashboard #101 (develop → release/v2026.12.22.21), que estava em conflito, foi fechada sem apagar branch ou commits. A release mais nova v2026.12.23.22 está à frente da base antiga e já contém os commits da develop, além da promoção HML Native registrada na PR #106.
+- [ ] A PR Dashboard #106 para main continua aguardando revisão independente; a publicação de produção não foi iniciada por esta ação.
