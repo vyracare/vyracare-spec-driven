@@ -1110,3 +1110,13 @@ Este read-back confirma versões Native publicadas e equalizadas, além de artef
 Referências oficiais: [desbloquear conta por problema de billing](https://docs.github.com/en/billing/how-tos/troubleshooting/locked-account) e [billing de GitHub Actions](https://docs.github.com/en/billing/concepts/product-billing/github-actions).
 
 O checklist geral permanece **em andamento**. A ficha já está implantada; o bloqueio de billing ainda impede os smokes web/Android autenticados mais recentes.
+
+## Native Dev — transição estreita dos pins OIDC — 23/12/2026
+
+- [x] O PR Infra Angular [#46](https://github.com/vyracare/vyracare-infra-pipes-angular/pull/46) foi integrado no branch experimental `experiment/native-dev-release-role-contract-20261216`, merge `f30f4adf287a355b4b2f690bf26853ad94573f75`.
+- [x] O trust do piloto agora aceita somente o pin anterior observado e o pin atual `5e19c0bd18aa11962b035a6d1c3fedd9dd89d8b0`, preservando `StringEquals` para audience, repositório, environment e branch; uploader e promoter seguem separados.
+- [x] Os testes locais dos contratos de plano/trust passaram: `plan-dev-release-roles.test.cjs`, `plan-dev-remaining-release-roles.test.cjs` e `release-iam-design.test.cjs` — 18/18 em Node 25.2.1.
+- [ ] Nenhum apply Terraform/IAM nem `AssumeRoleWithWebIdentity` real ocorreu com este merge. A alteração está apenas no branch experimental; ainda é preciso validar o workflow OIDC de Dev após liberar Actions, comparar claims reais e só então aplicar pela esteira autorizada.
+- [ ] Esta transição de trust não cria rollback Native nem lifecycle de S3; esses itens continuam pendentes na seção de auditoria dos 15 buckets.
+
+O resultado fecha uma correção de contrato IAM no código do piloto, não uma mudança efetiva de permissões AWS nem uma promoção de artefatos.
